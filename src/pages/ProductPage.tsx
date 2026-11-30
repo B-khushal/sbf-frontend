@@ -15,7 +15,8 @@ import { trackProductView } from '@/services/activityService';
 import { marketingTracker } from '@/services/marketingTracker';
 import SEOHead from '@/components/seo/SEOHead';
 import ContextualFaq from '@/components/faq/ContextualFaq';
-import { generateProductSeo } from '@/utils/seoGenerator';
+import { detectProductIntent, generateProductSeo } from '@/utils/seoGenerator';
+import { normalizeCategoryKey } from '@/utils/categoryTaxonomy';
 import { useValentine } from '@/contexts/ValentineContext';
 import { shouldShowValentineProductDetails } from '@/utils/productRouting';
 import NotFound from './NotFound';
@@ -186,10 +187,18 @@ const ProductPage = () => {
     ? product.category
     : (product.category as any)?.name || 'Flowers';
 
-  // Determine relevant flower or gift type
-  const giftType = product.flowerType 
-    ? `${product.flowerType} Flowers`
-    : (categoryName === 'Cakes' ? 'Celebration Cakes' : categoryName === 'Combos' ? 'Flower & Cake Combos' : `${categoryName} Bouquets`);
+  const productIntent = detectProductIntent({
+    ...product,
+    name: product.title,
+    category: categoryName,
+  });
+
+  // Determine relevant flower, plant, or gift type
+  const giftType = productIntent.isPlant
+    ? productIntent.type
+    : product.flowerType
+      ? `${product.flowerType} Flowers`
+      : (categoryName === 'Cakes' ? 'Celebration Cakes' : categoryName === 'Combos' ? 'Flower & Cake Combos' : `${categoryName} Bouquets`);
 
   // Extract verified product attributes or tags for dynamic description
   const productFeatures = product.shortDescription
@@ -223,6 +232,11 @@ const ProductPage = () => {
     '@type': 'Product',
     name: existingSeo.h1 || product.title,
     description: productSeoDesc,
+    category: productIntent.isPlant ? 'Live Plants' : categoryName,
+    brand: {
+      '@type': 'Brand',
+      name: 'Spring Blossoms Florist'
+    },
     image: (product.images && product.images.length > 0)
       ? product.images.map(img => img.startsWith('/') ? `https://sbflorist.in${img}` : img)
       : ['https://sbflorist.in/images/logo_final.png'],
@@ -255,10 +269,18 @@ const ProductPage = () => {
     }
   };
 
+  const normalizedCategorySlug = normalizeCategoryKey(categoryName);
+  const categoryCanonicalPath = productIntent.isPlant
+    ? (normalizedCategorySlug && normalizedCategorySlug !== 'plants' ? `/shop/${normalizedCategorySlug}` : '/shop/plants')
+    : (normalizedCategorySlug ? `/shop/${normalizedCategorySlug}` : '/shop');
+
   const breadcrumbs = [
     { name: 'Home', item: '/' },
     { name: 'Shop', item: '/shop' },
-    { name: categoryName, item: `/shop?category=${encodeURIComponent(categoryName)}` },
+    ...(productIntent.isPlant && categoryCanonicalPath !== '/shop/plants'
+      ? [{ name: 'Plants', item: '/shop/plants' }]
+      : []),
+    { name: productIntent.isPlant && categoryCanonicalPath === '/shop/plants' ? 'Plants' : categoryName, item: categoryCanonicalPath },
     { name: product.title, item: productCanonical }
   ];
 
@@ -300,8 +322,12 @@ const ProductPage = () => {
         {/* Contextual FAQs for Products */}
         <ContextualFaq
           location="product"
-          title="Product, Care & Delivery FAQs"
-          subtitle="Helpful information about flower freshness, vase life, delivery scheduling, and care."
+          title={productIntent.isPlant ? "Plant Care, Size & Delivery FAQs" : "Product, Care & Delivery FAQs"}
+          subtitle={
+            productIntent.isPlant
+              ? "Helpful guidance on indoor & outdoor plant care, planter sizing, and same-day delivery in Hyderabad."
+              : "Helpful information about flower freshness, vase life, delivery scheduling, and care."
+          }
           limit={4}
           className="bg-gray-50/60 border-t border-gray-100"
         />

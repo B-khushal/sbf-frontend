@@ -939,6 +939,7 @@ const App = () => {
                             <Route path="/flower-delivery-hyderabad" element={<HyderabadDeliveryPage />} />
                             <Route path="/flower-delivery-secunderabad" element={<SecunderabadDeliveryPage />} />
                             <Route path="/budget-friendly" element={<Navigate to="/shop/budget-friendly" replace />} />
+                            <Route path="/plants" element={<Navigate to="/shop/plants" replace />} />
                             {/* Valentine Special Pages */}
                             <Route path="/valentine-special" element={
                               <Suspense fallback={<LoadingFallback message="Loading Valentine\'s experience..." />}>

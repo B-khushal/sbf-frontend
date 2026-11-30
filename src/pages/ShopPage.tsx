@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import SEOHead from "@/components/seo/SEOHead";
-import { useParams, useNavigate, useSearchParams } from "react-router-dom";
+import { useParams, useNavigate, useSearchParams, Link } from "react-router-dom";
+import { PLANT_CATEGORY_SEO, isPlantCategoryKey } from "@/data/plantSeoData";
+import PlantsSeoGuide from "@/components/seo/PlantsSeoGuide";
 import ProductGrid from "@/components/ProductGrid";
 import useCart from "@/hooks/use-cart";
 import api from "@/services/api";
@@ -58,7 +60,10 @@ const CATEGORY_SLUG_MAP: Record<string, string> = {
   "anniversary-combos": "Anniversary Combos",
   "romantic-combos": "Romantic Combos",
   "special-occasion-combos": "Special Occasion Combos",
+  "plants": "Plants",
   "indoor-plants": "Indoor Plants",
+  "outdoor-plants": "Outdoor Plants",
+  "live-plants": "Live Plants",
   "succulents": "Succulents",
   "garden-plants": "Garden Plants",
   "air-purifying": "Air Purifying",
@@ -126,20 +131,53 @@ export const TARGET_CATEGORY_SEO: Record<string, {
     ]
   },
   plants: {
-    title: "Shop Plants Online | Spring Blossoms Florist",
-    description: "Shop indoor plants, air-purifying greens, succulents, and potted plant gifts online at Spring Blossoms Florist for homes, offices, and thoughtful gifting.",
-    h1: "Shop Plants Online",
-    canonical: "/shop/plants",
-    h2s: [
-      {
-        title: "Indoor & Gifting Plants",
-        body: "Bring lasting greenery into any space with our curated collection of low-maintenance indoor plants, lucky bamboo, peace lilies, money plants, and desktop succulents."
-      },
-      {
-        title: "Thoughtful Eco-Friendly Gifts",
-        body: "Potted plants make meaningful, long-lasting gifts for housewarmings, birthdays, corporate milestones, and best wishes."
-      }
-    ]
+    title: PLANT_CATEGORY_SEO.plants.title,
+    description: PLANT_CATEGORY_SEO.plants.description,
+    h1: PLANT_CATEGORY_SEO.plants.h1,
+    canonical: PLANT_CATEGORY_SEO.plants.canonical,
+    h2s: PLANT_CATEGORY_SEO.plants.h2s,
+  },
+  "indoor-plants": {
+    title: PLANT_CATEGORY_SEO["indoor-plants"].title,
+    description: PLANT_CATEGORY_SEO["indoor-plants"].description,
+    h1: PLANT_CATEGORY_SEO["indoor-plants"].h1,
+    canonical: PLANT_CATEGORY_SEO["indoor-plants"].canonical,
+    h2s: PLANT_CATEGORY_SEO["indoor-plants"].h2s,
+  },
+  "outdoor-plants": {
+    title: PLANT_CATEGORY_SEO["outdoor-plants"].title,
+    description: PLANT_CATEGORY_SEO["outdoor-plants"].description,
+    h1: PLANT_CATEGORY_SEO["outdoor-plants"].h1,
+    canonical: PLANT_CATEGORY_SEO["outdoor-plants"].canonical,
+    h2s: PLANT_CATEGORY_SEO["outdoor-plants"].h2s,
+  },
+  "garden-plants": {
+    title: PLANT_CATEGORY_SEO["garden-plants"].title,
+    description: PLANT_CATEGORY_SEO["garden-plants"].description,
+    h1: PLANT_CATEGORY_SEO["garden-plants"].h1,
+    canonical: PLANT_CATEGORY_SEO["garden-plants"].canonical,
+    h2s: PLANT_CATEGORY_SEO["garden-plants"].h2s,
+  },
+  "live-plants": {
+    title: PLANT_CATEGORY_SEO["live-plants"].title,
+    description: PLANT_CATEGORY_SEO["live-plants"].description,
+    h1: PLANT_CATEGORY_SEO["live-plants"].h1,
+    canonical: PLANT_CATEGORY_SEO["live-plants"].canonical,
+    h2s: PLANT_CATEGORY_SEO["live-plants"].h2s,
+  },
+  succulents: {
+    title: PLANT_CATEGORY_SEO.succulents.title,
+    description: PLANT_CATEGORY_SEO.succulents.description,
+    h1: PLANT_CATEGORY_SEO.succulents.h1,
+    canonical: PLANT_CATEGORY_SEO.succulents.canonical,
+    h2s: PLANT_CATEGORY_SEO.succulents.h2s,
+  },
+  "air-purifying": {
+    title: PLANT_CATEGORY_SEO["air-purifying"].title,
+    description: PLANT_CATEGORY_SEO["air-purifying"].description,
+    h1: PLANT_CATEGORY_SEO["air-purifying"].h1,
+    canonical: PLANT_CATEGORY_SEO["air-purifying"].canonical,
+    h2s: PLANT_CATEGORY_SEO["air-purifying"].h2s,
   },
   chocolates: {
     title: "Shop Chocolates Online | Spring Blossoms Florist",
@@ -1127,12 +1165,30 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
   // Target category SEO lookup
   const targetCategoryKey = (selectedCategoryKey || normalizeCategoryKey(category) || (resolvedCategory && resolvedCategory.slug) || "").toLowerCase();
   const targetSeo = TARGET_CATEGORY_SEO[targetCategoryKey];
+  const isPlantRoute = isPlantCategoryKey(targetCategoryKey);
+  const plantSeoConfig = isPlantRoute ? (PLANT_CATEGORY_SEO[targetCategoryKey] || PLANT_CATEGORY_SEO.plants) : null;
+
+  // Exclude parameterized filter/sort URLs from indexation to prevent duplicate thin combinations
+  const hasFilterQueryParams = [
+    "q",
+    "search",
+    "minPrice",
+    "maxPrice",
+    "sort",
+    "color",
+    "flowerType",
+    "occasion",
+    "delivery",
+    "inStock",
+    "bestseller",
+    "newArrival",
+  ].some((param) => Boolean(searchParams.get(param)));
 
   // Dynamically derive SEO metadata for categories and search
   let pageTitle = "Shop Flowers, Bouquets, Cakes & Gifts Online | Spring Blossoms Florist";
   let pageDescription = "Shop fresh flowers, handcrafted bouquets, celebration cakes, indoor plants, chocolates, and gift combos online at Spring Blossoms Florist.";
   let pageCanonical = "/shop";
-  let shouldNoindex = false;
+  let shouldNoindex = hasFilterQueryParams;
 
   if (searchQuery) {
     pageTitle = `Search Results for "${searchQuery}" | Spring Blossoms Florist`;
@@ -1146,7 +1202,7 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
   } else if (targetSeo) {
     pageTitle = targetSeo.title;
     pageDescription = targetSeo.description;
-    pageCanonical = pathCategory ? `/shop/${pathCategory.toLowerCase()}` : targetSeo.canonical;
+    pageCanonical = targetSeo.canonical || (pathCategory ? `/shop/${pathCategory.toLowerCase()}` : "/shop");
   } else if (resolvedCategory) {
     pageTitle = resolvedCategory.metaTitle || `${resolvedCategory.name} | Spring Blossoms Florist`;
     pageDescription = resolvedCategory.metaDescription || resolvedCategory.description || `Explore fresh ${resolvedCategory.name} arrangements and gifts online at Spring Blossoms Florist.`;
@@ -1161,12 +1217,33 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
     { name: "Home", item: "/" },
     { name: "Shop", item: "/shop" },
   ];
+  if (isPlantRoute && targetCategoryKey !== "plants") {
+    categoryBreadcrumbs.push({ name: "Plants", item: "/shop/plants" });
+  }
   if (category && category !== "All") {
     categoryBreadcrumbs.push({
-      name: category,
+      name: plantSeoConfig?.h1 && targetCategoryKey === "plants" ? "Plants" : category,
       item: pageCanonical,
     });
   }
+
+  // Genuine ItemList structured data (only emitted when live products exist)
+  const categoryItemListSchema =
+    !shouldNoindex && filteredProducts.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: targetSeo?.h1 || (category && category !== "All" ? category : "Spring Blossoms Florist Catalog"),
+          url: `https://sbflorist.in${pageCanonical}`,
+          numberOfItems: Math.min(filteredProducts.length, 24),
+          itemListElement: filteredProducts.slice(0, 24).map((prod, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            url: `https://sbflorist.in/product/${prod.slug || prod._id}`,
+            name: prod.title,
+          })),
+        }
+      : undefined;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-bloom-blue-50 via-bloom-pink-50 to-bloom-green-50">
@@ -1175,6 +1252,7 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
         description={pageDescription}
         canonical={pageCanonical}
         noindex={shouldNoindex}
+        jsonLd={categoryItemListSchema}
         breadcrumbs={categoryBreadcrumbs}
       />
       <div className="pt-20">
@@ -1272,6 +1350,34 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
                       : selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1)}
                   </span>
                 </div>
+
+                {/* Plants Quick Collection Navigation Pills */}
+                {isPlantRoute && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {[
+                      { label: "🌿 All Plants", path: "/shop/plants", key: "plants" },
+                      { label: "🪴 Indoor Plants", path: "/shop/indoor-plants", key: "indoor-plants" },
+                      { label: "☀️ Outdoor Plants", path: "/shop/outdoor-plants", key: "outdoor-plants" },
+                      { label: "🌱 Live Plants", path: "/shop/live-plants", key: "live-plants" },
+                      { label: "🌵 Succulents & Jade", path: "/shop/succulents", key: "succulents" },
+                      { label: "🍃 Air Purifying", path: "/shop/air-purifying", key: "air-purifying" },
+                    ].map((chip) => (
+                      <Link
+                        key={chip.key}
+                        to={chip.path}
+                        className={cn(
+                          "px-3.5 py-1.5 rounded-full text-xs font-bold transition-all border",
+                          targetCategoryKey === chip.key ||
+                            (chip.key === "outdoor-plants" && targetCategoryKey === "garden-plants")
+                            ? "bg-emerald-700 text-white border-emerald-700 shadow-sm"
+                            : "bg-white text-slate-700 border-emerald-200 hover:border-emerald-400 hover:bg-emerald-50/60"
+                        )}
+                      >
+                        {chip.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
 
                 {/* Roses Quick Color Collection Filter Pills */}
                 {targetCategoryKey === 'roses' && (
@@ -2094,6 +2200,41 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
                       Continue Shopping →
                     </button>
                   </div>
+                ) : isPlantRoute ? (
+                  <div className="text-center py-12 px-6 bg-[#FFFDF9] rounded-3xl border border-emerald-200/80 shadow-xs max-w-2xl mx-auto my-6">
+                    <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 flex items-center justify-center mx-auto mb-4">
+                      <Leaf className="w-7 h-7" />
+                    </div>
+                    <span className="text-[11px] uppercase tracking-widest text-emerald-800 font-bold px-3 py-1 bg-emerald-50 border border-emerald-200/70 rounded-full">
+                      SBF Plants Nursery • Hyderabad
+                    </span>
+                    <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900 mt-4 mb-2">
+                      Fresh Nursery Batch Being Styled for Online Ordering
+                    </h2>
+                    <p className="text-slate-600 text-sm sm:text-base max-w-lg mx-auto mb-6 leading-relaxed">
+                      Our curated indoor plants, jade plants, money plants, aglaonema duos, peace lilies, and designer planters are available via direct studio booking while our online batch updates.
+                    </p>
+                    <div className="flex flex-wrap items-center justify-center gap-3">
+                      <a
+                        href="tel:+919949683222"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition-colors"
+                      >
+                        Order Plants via Studio (+91 99496 83222)
+                      </a>
+                      <Link
+                        to="/shop/combos"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-stone-200 hover:border-emerald-300 text-slate-800 text-sm font-semibold transition-colors"
+                      >
+                        Explore Gift Combos
+                      </Link>
+                      <Link
+                        to="/shop/bouquets"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-stone-200 hover:border-rose-300 text-slate-800 text-sm font-semibold transition-colors"
+                      >
+                        Explore Fresh Bouquets
+                      </Link>
+                    </div>
+                  </div>
                 ) : (
                   <div className="text-center py-16">
                     <ShoppingBag size={48} className="mx-auto text-gray-400 mb-4" />
@@ -2151,6 +2292,8 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
                   </div>
                 </div>
               </section>
+            ) : isPlantRoute && plantSeoConfig ? (
+              <PlantsSeoGuide config={plantSeoConfig} renderH1={true} />
             ) : (
               <section className="mt-16 bg-white/95 backdrop-blur-sm rounded-3xl border border-rose-100/90 p-6 sm:p-10 shadow-xs space-y-8">
                 <div className={cn("text-center", targetSeo?.h2s && targetSeo.h2s.length > 0 && "border-b border-rose-100 pb-6")}>
@@ -2218,14 +2361,16 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
             </section>
           )}
 
-          {/* Category Contextual FAQs */}
-          <ContextualFaq
-            location="category"
-            title="Bouquet & Floral FAQs"
-            subtitle="Helpful questions about flower selection, freshness, vase care, and same-day delivery."
-            limit={4}
-            className="mt-8"
-          />
+          {/* Category Contextual FAQs (hidden on plant routes where dedicated Plant FAQs are rendered) */}
+          {!isPlantRoute && (
+            <ContextualFaq
+              location="category"
+              title="Bouquet & Floral FAQs"
+              subtitle="Helpful questions about flower selection, freshness, vase care, and same-day delivery."
+              limit={4}
+              className="mt-8"
+            />
+          )}
         </div>
       </div>
 

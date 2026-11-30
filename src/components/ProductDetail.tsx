@@ -21,7 +21,9 @@ import RecommendedProducts from '@/components/RecommendedProducts';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
 import { Card } from '@/components/ui/card';
 import { X, MapPin, Play, Pause, Volume2, VolumeX, Maximize2, Minimize2, Sliders, Film } from 'lucide-react';
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams, Link } from "react-router-dom";
+import { detectProductIntent, generateProductSeo } from '@/utils/seoGenerator';
+import { normalizeCategoryKey } from '@/utils/categoryTaxonomy';
 import { buildProductReviewUrl } from '@/utils/reviewUrls';
 import PinCodeInput from '@/components/ui/PinCodeInput';
 import ProtectedImage from './ui/ProtectedImage';
@@ -117,6 +119,63 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
   console.log("ProductDetail component product prop:", product);
   const [quantity, setQuantity] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
+
+  const productCategoryName = typeof product.category === 'string'
+    ? product.category
+    : ((product.category as any)?.name || 'Luxury Gifting');
+
+  const productIntent = React.useMemo(
+    () =>
+      detectProductIntent({
+        ...product,
+        name: product.title,
+        category: productCategoryName,
+      }),
+    [product, productCategoryName]
+  );
+
+  const computedHeroImageAlt = React.useMemo(() => {
+    const existingAlt = (product as any).seoSettings?.imageAlt;
+    if (existingAlt) return existingAlt;
+    const generated = generateProductSeo(
+      { ...product, name: product.title, category: productCategoryName },
+      (product as any).seoSettings
+    );
+    return generated.imageAlt;
+  }, [product, productCategoryName]);
+
+  const plantSpecItems = React.useMemo(() => {
+    const attrs = (product as any).plantAttributes;
+    if (!attrs || typeof attrs !== 'object' || Array.isArray(attrs)) return [];
+    const labelMap: Record<string, string> = {
+      plantSize: 'Plant Size',
+      size: 'Plant Size',
+      height: 'Plant Height',
+      potSize: 'Pot / Planter Size',
+      planterMaterial: 'Planter Material',
+      potMaterial: 'Planter Material',
+      planterColor: 'Planter Color',
+      sunlight: 'Sunlight',
+      lightRequirement: 'Light Requirement',
+      watering: 'Watering',
+      wateringFrequency: 'Watering Frequency',
+      placement: 'Placement',
+      indoorOutdoor: 'Suitability',
+      careLevel: 'Care Level',
+      airPurifying: 'Air Purifying',
+      petFriendly: 'Pet Friendly',
+    };
+    return Object.entries(attrs)
+      .filter(([, value]) => value !== null && value !== undefined && String(value).trim() !== '' && value !== false)
+      .map(([key, value]) => ({
+        label: labelMap[key] || key.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase()),
+        value: value === true ? 'Yes' : String(value),
+      }));
+  }, [product]);
+
+  const categoryBreadcrumbPath = productIntent.isPlant
+    ? '/shop/plants'
+    : `/shop/${normalizeCategoryKey(productCategoryName) || 'flowers'}`;
 
   // Combine images and videos into a single gallery array
   const galleryItems = React.useMemo(() => {
@@ -1254,7 +1313,9 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
                           {currentGalleryItem?.type === 'image' ? (
                             <MotionProtectedImage
                               src={imageUrl}
-                              alt={`${product.title} - Flower Delivery Hyderabad | Spring Blossoms Florist`}
+                              alt={computedHeroImageAlt}
+                              width={800}
+                              height={1000}
                               loading="eager"
                               fetchPriority="high"
                               onLoad={() => setIsImageLoading(false)}
@@ -1531,7 +1592,10 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
                       >
                         <ProtectedImage
                           src={thumbUrl}
-                          alt={`${product.title} visual ${index + 1}`}
+                          alt={`${product.title} - view ${index + 1}`}
+                          width={64}
+                          height={80}
+                          loading="lazy"
                           className="w-full h-full object-cover"
                         />
                         
@@ -1567,11 +1631,13 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
             </div>
 
             {/* 2. Category Breadcrumb */}
-            <div className="flex items-center gap-1 text-[10px] sm:text-xs font-bold tracking-[0.15em] text-slate-400 dark:text-slate-500 uppercase">
-              <span>Shop</span>
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[10px] sm:text-xs font-bold tracking-[0.15em] text-slate-400 dark:text-slate-500 uppercase">
+              <Link to="/shop" className="hover:text-primary transition-colors">Shop</Link>
               <span>/</span>
-              <span>{product.category || 'Luxury Gifting'}</span>
-            </div>
+              <Link to={categoryBreadcrumbPath} className="hover:text-primary transition-colors">
+                {productIntent.isPlant ? 'Plants' : productCategoryName}
+              </Link>
+            </nav>
 
             {/* 3. Rating & Reviews */}
             <div className="flex items-center gap-3">
@@ -2050,9 +2116,9 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
 
               {/* Trust & promise badges */}
               <div className="flex justify-between items-center pt-2 text-[8px] sm:text-[9px] text-slate-400 dark:text-slate-500 uppercase font-black tracking-widest border-t border-slate-100 dark:border-slate-800/80">
-                <span className="flex items-center gap-1.5">🌸 Fresh Flowers</span>
+                <span className="flex items-center gap-1.5">{productIntent.isPlant ? '🌿 Live Healthy Plant' : '🌸 Fresh Flowers'}</span>
                 <span className="flex items-center gap-1.5">🚚 Same Day</span>
-                <span className="flex items-center gap-1.5">🎁 Premium Pack</span>
+                <span className="flex items-center gap-1.5">{productIntent.isPlant ? '🪴 Gift Planter' : '🎁 Premium Pack'}</span>
               </div>
             </div>
 
@@ -2065,8 +2131,8 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
                   <Leaf size={16} />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-slate-800 dark:text-slate-250">Fresh Blooms</h4>
-                  <p className="text-[10px] text-slate-400 dark:text-slate-500">100% Freshness</p>
+                  <h4 className="text-xs font-bold text-slate-800 dark:text-slate-250">{productIntent.isPlant ? 'Nursery Fresh' : 'Fresh Blooms'}</h4>
+                  <p className="text-[10px] text-slate-400 dark:text-slate-500">{productIntent.isPlant ? 'Healthy Live Foliage' : '100% Freshness'}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/40 dark:bg-[#1E2024]/30 backdrop-blur-md border border-slate-200/40 dark:border-slate-850/40 shadow-sm">
@@ -2171,6 +2237,61 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
                     </div>
                   </AccordionContent>
                 </AccordionItem>
+              )}
+
+              {/* Verified Plant Specifications & Collection Links */}
+              {productIntent.isPlant && (
+                <div className="rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/15 border border-emerald-200/70 dark:border-emerald-900/40 p-4 space-y-4">
+                  <div className="flex items-center gap-2 text-emerald-900 dark:text-emerald-200 font-bold text-sm">
+                    <Leaf className="h-4 w-4 text-emerald-600" />
+                    <h2>Plant Specifications &amp; Related Collections</h2>
+                  </div>
+
+                  {plantSpecItems.length > 0 && (
+                    <dl className="grid grid-cols-2 gap-2.5">
+                      {plantSpecItems.map((spec) => (
+                        <div
+                          key={spec.label}
+                          className="rounded-xl bg-white/80 dark:bg-slate-900/50 border border-emerald-100 dark:border-emerald-900/30 p-2.5"
+                        >
+                          <dt className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                            {spec.label}
+                          </dt>
+                          <dd className="text-xs font-bold text-slate-900 dark:text-slate-100 mt-0.5">
+                            {spec.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <Link
+                      to="/shop/plants"
+                      className="px-3 py-1.5 rounded-full bg-white text-emerald-800 border border-emerald-200 hover:bg-emerald-100/70 text-[11px] font-semibold transition-colors"
+                    >
+                      All Plants Online
+                    </Link>
+                    <Link
+                      to="/shop/indoor-plants"
+                      className="px-3 py-1.5 rounded-full bg-white text-emerald-800 border border-emerald-200 hover:bg-emerald-100/70 text-[11px] font-semibold transition-colors"
+                    >
+                      Indoor Plants
+                    </Link>
+                    <Link
+                      to="/shop/outdoor-plants"
+                      className="px-3 py-1.5 rounded-full bg-white text-emerald-800 border border-emerald-200 hover:bg-emerald-100/70 text-[11px] font-semibold transition-colors"
+                    >
+                      Outdoor Plants
+                    </Link>
+                    <Link
+                      to="/shop/live-plants"
+                      className="px-3 py-1.5 rounded-full bg-white text-emerald-800 border border-emerald-200 hover:bg-emerald-100/70 text-[11px] font-semibold transition-colors"
+                    >
+                      Live Plants Nursery
+                    </Link>
+                  </div>
+                </div>
               )}
 
               {/* 12. Artisanal Care Instructions */}

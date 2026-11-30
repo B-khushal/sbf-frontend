@@ -88,10 +88,28 @@ const SEO_ROUTE_MAP: Record<string, RouteSeoEntry> = {
     canonical: "https://sbflorist.in/combos",
   },
   "/shop/plants": {
-    title: "Shop Plants Online | Spring Blossoms Florist",
-    description: "Shop indoor plants, air-purifying greens, succulents, and potted plant gifts online at Spring Blossoms Florist for homes, offices, and thoughtful gifting.",
-    h1: "Shop Plants Online",
+    title: "Buy Plants Online in Hyderabad | Spring Blossoms Florist",
+    description: "Buy live plants online from Spring Blossoms Florist. Explore indoor plants, outdoor plants, jade plants and money plants with delivery in Hyderabad.",
+    h1: "Buy Plants Online in Hyderabad",
     canonical: "https://sbflorist.in/shop/plants",
+  },
+  "/shop/indoor-plants": {
+    title: "Indoor Plants Online in Hyderabad | Spring Blossoms Florist",
+    description: "Buy indoor plants online in Hyderabad from Spring Blossoms Florist. Explore jade plants, money plants, aglaonema, snake plants and peace lilies.",
+    h1: "Indoor Plants Online in Hyderabad",
+    canonical: "https://sbflorist.in/shop/indoor-plants",
+  },
+  "/shop/outdoor-plants": {
+    title: "Outdoor Plants Online in Hyderabad | Spring Blossoms Florist",
+    description: "Buy outdoor plants online in Hyderabad from Spring Blossoms Florist. Discover sun-loving balcony, patio, and garden green plants delivered fresh.",
+    h1: "Outdoor Plants Online in Hyderabad",
+    canonical: "https://sbflorist.in/shop/outdoor-plants",
+  },
+  "/shop/live-plants": {
+    title: "Buy Live Plants Online in Hyderabad | SBF Plants Nursery",
+    description: "Buy live plants online from Spring Blossoms Florist's Hyderabad plants nursery. Fresh indoor, outdoor, jade, money & bonsai plants delivered.",
+    h1: "Buy Live Plants Online in Hyderabad",
+    canonical: "https://sbflorist.in/shop/live-plants",
   },
   "/shop/bouquets": {
     title: "Fresh Flower Bouquets | Spring Blossoms Florist",

@@ -78,7 +78,9 @@ export const CATEGORY_SUBCATEGORIES: Record<string, Array<{ value: string; label
   ],
   plants: [
     { value: "indoor-plants", label: "Indoor Plants" },
-    { value: "succulents", label: "Succulents" },
+    { value: "outdoor-plants", label: "Outdoor Plants" },
+    { value: "live-plants", label: "Live Plants" },
+    { value: "succulents", label: "Succulents & Jade" },
     { value: "garden-plants", label: "Garden Plants" },
     { value: "air-purifying", label: "Air Purifying" },
   ],
@@ -218,12 +220,13 @@ export const CATEGORY_NAV_ITEMS: CategoryNavItem[] = [
     name: "🌿 Plants",
     path: "/shop/plants",
     emoji: "🌿",
-    description: "Indoor & outdoor plants",
-    popular: false,
+    description: "Indoor, outdoor & live plants",
+    popular: true,
     subcategories: [
       { value: "indoor-plants", label: "Indoor Plants", path: "/shop/indoor-plants" },
-      { value: "succulents", label: "Succulents", path: "/shop/succulents" },
-      { value: "garden-plants", label: "Garden Plants", path: "/shop/garden-plants" },
+      { value: "outdoor-plants", label: "Outdoor Plants", path: "/shop/outdoor-plants" },
+      { value: "live-plants", label: "Live Plants", path: "/shop/live-plants" },
+      { value: "succulents", label: "Succulents & Jade", path: "/shop/succulents" },
       { value: "air-purifying", label: "Air Purifying", path: "/shop/air-purifying" },
     ],
   },
@@ -280,6 +283,11 @@ const CATEGORY_ALIASES: Record<string, string[]> = {
   "flower-cake-combos": ["cake-combos", "cake-flower-combos", "flower-cake-combos"],
   "birthday-cakes": ["birthday-cake", "birthday-cakes"],
   "birthday-cake": ["birthday-cakes", "birthday-cake"],
+  "outdoor-plants": ["outdoor-plants", "garden-plants", "balcony-plants"],
+  "garden-plants": ["garden-plants", "outdoor-plants"],
+  "live-plants": ["live-plants", "plants", "indoor-plants", "outdoor-plants"],
+  "plants-nursery": ["plants", "live-plants"],
+  "plant-nursery": ["plants", "live-plants"],
 };
 
 const CATEGORY_GROUPS: Record<string, string[]> = Object.fromEntries(
