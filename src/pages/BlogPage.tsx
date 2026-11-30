@@ -3,6 +3,18 @@ import { Link } from 'react-router-dom';
 import { BookOpen, Search, Calendar, Clock, ArrowRight, Sparkles, Flower2, MapPin, Gift, ChevronRight } from 'lucide-react';
 import SEOHead from '@/components/seo/SEOHead';
 import api from '@/services/api';
+import { getImageUrl } from '@/config';
+
+const DEFAULT_BLOG_CLOUDINARY_IMAGE =
+  'https://res.cloudinary.com/djtrhfqan/image/upload/v1796058428/sbf-blogs/blog-rose-colors-guide.jpg';
+
+const resolveBlogImage = (img?: string): string => {
+  const trimmed = String(img || '').trim();
+  if (!trimmed || trimmed.includes('hero-flower-shop.jpg')) {
+    return DEFAULT_BLOG_CLOUDINARY_IMAGE;
+  }
+  return getImageUrl(trimmed, { width: 960, height: 540, crop: 'fill' });
+};
 
 export interface BlogPostSummary {
   id: string;
@@ -25,98 +37,98 @@ export interface BlogPostSummary {
 
 const FALLBACK_BLOG_POSTS: BlogPostSummary[] = [
   {
-    id: 'blog-rose-colors-meaning',
-    slug: 'meaning-of-different-rose-colors-gifting-guide',
-    title: 'The Complete Guide to Rose Colors & Their Meanings for Every Occasion',
-    seoTitle: 'Meaning of Different Rose Colors | Rose Gifting Guide – SBFlorist',
-    metaDescription: 'Discover the hidden meaning behind red, pink, yellow, white, and lavender roses. Learn how to choose the right rose bouquet for birthdays, anniversaries & romance.',
+    id: 'blog-rose-colors-guide',
+    slug: 'meaning-of-different-rose-colors-complete-guide',
+    title: 'Meaning of Different Rose Colors: Red, Pink, Yellow, White & Peach Explained',
+    seoTitle: 'Meaning of Rose Colors: Red, Pink, Yellow & White Guide | SBFlorist',
+    metaDescription: 'Discover the meaning behind red, pink, yellow, white, and peach roses. Learn how to choose the right rose bouquet for birthdays, anniversaries, and romance at SBFlorist.',
     focusKeyword: 'meaning of rose colors',
     category: 'Flower Guides',
-    author: 'Spring Blossoms Master Florist',
-    publishedAt: '2026-01-15T09:00:00.000Z',
+    author: 'Spring Blossoms Master Florists',
+    publishedAt: '2026-10-15T09:00:00.000Z',
     readTime: '6 min read',
-    featuredImage: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900&auto=format&fit=crop&q=80',
-    imageAlt: 'Assorted fresh red, pink, white and yellow roses arranged by Spring Blossoms Florist',
-    excerpt: 'From passionate crimson roses to serene white blooms and joyful yellow stems, every rose shade carries a distinct emotional message. Learn which rose color fits your occasion.',
+    featuredImage: 'https://res.cloudinary.com/djtrhfqan/image/upload/v1796058428/sbf-blogs/blog-rose-colors-guide.jpg',
+    imageAlt: 'Handcrafted red, pink, yellow, and white Dutch rose bouquets by Spring Blossoms Florist',
+    excerpt: 'Every rose shade tells a distinct emotional story. Before sending your next bouquet, explore our florist guide to what red, blush pink, golden yellow, and ivory white roses symbolize.',
     relatedCategories: ['roses', 'premium-roses', 'romantic-bouquets'],
   },
   {
     id: 'blog-tulips-guide-india',
-    slug: 'complete-guide-to-tulip-flowers-colors-meaning-care',
-    title: 'Tulip Flowers in India: Colors, Symbolism & How to Keep Cut Tulips Fresh',
-    seoTitle: 'Tulip Flowers Guide: Meaning, Colors & Care Tips – SBFlorist',
-    metaDescription: 'Explore the elegance of red, pink, yellow, purple, and white tulips. Learn what tulip colors symbolize and how to keep fresh tulip bouquets blooming longer in Indian homes.',
+    slug: 'complete-guide-to-tulip-flowers-in-india',
+    title: 'Complete Guide to Tulip Flowers in India: Colors, Symbolism & Care Tips',
+    seoTitle: 'Tulip Flowers in India: Colors, Meaning & Care Guide | SBFlorist',
+    metaDescription: 'Explore our complete guide to tulip bouquets in India. Learn the symbolism of pink, yellow, red, orange, and white tulips plus expert care tips to keep tulips fresh.',
     focusKeyword: 'tulip flowers meaning and care',
     category: 'Flower Guides',
-    author: 'Spring Blossoms Master Florist',
-    publishedAt: '2026-01-20T09:00:00.000Z',
+    author: 'Spring Blossoms Master Florists',
+    publishedAt: '2026-10-18T09:00:00.000Z',
     readTime: '5 min read',
-    featuredImage: 'https://images.unsplash.com/photo-1520763185298-1b434c919102?w=900&auto=format&fit=crop&q=80',
-    imageAlt: 'Fresh pink, red and yellow tulip bouquet from Spring Blossoms Florist',
+    featuredImage: 'https://res.cloudinary.com/djtrhfqan/image/upload/v1796058433/sbf-blogs/blog-tulips-guide-india.jpg',
+    imageAlt: 'Fresh pink, yellow, red, and white tulip bouquets online at Spring Blossoms Florist',
     excerpt: 'Tulips are among the most sought-after luxury blooms in India. Discover what pink, red, yellow, and purple tulips signify and how to extend their vase life.',
     relatedCategories: ['tulips', 'bouquets', 'vase'],
   },
   {
     id: 'blog-orchid-care-gifting',
-    slug: 'purple-and-exotic-orchids-symbolism-care-gifting-guide',
-    title: 'Purple & Exotic Orchids: Why Dendrobium and Phalaenopsis Make Unforgettable Gifts',
-    seoTitle: 'Orchid Flowers Guide: Symbolism, Care & Gifting Ideas – SBFlorist',
-    metaDescription: 'Why are purple, blue, and white orchids the ultimate luxury gift? Learn about Dendrobium and Cymbidium orchids, their vase life, and care tips for Indian climates.',
+    slug: 'orchid-flower-care-and-gifting-guide',
+    title: 'Orchid Flower Care & Gifting Guide: Purple, Blue & White Exotic Orchids',
+    seoTitle: 'Orchid Bouquets & Care Guide: Purple, White & Cymbidium | SBFlorist',
+    metaDescription: 'Learn why purple dendrobium and cymbidium orchids make unforgettable luxury gifts. Read expert care tips to keep cut orchid bouquets fresh for up to two weeks.',
     focusKeyword: 'orchid flowers gifting and care',
     category: 'Flower Guides',
-    author: 'Spring Blossoms Master Florist',
-    publishedAt: '2026-01-24T09:00:00.000Z',
-    readTime: '5 min read',
-    featuredImage: 'https://images.unsplash.com/photo-1566907225472-514215c9e5cd?w=900&auto=format&fit=crop&q=80',
-    imageAlt: 'Luxury purple orchid bouquet arranged by Spring Blossoms Florist',
+    author: 'Spring Blossoms Master Florists',
+    publishedAt: '2026-10-20T09:00:00.000Z',
+    readTime: '6 min read',
+    featuredImage: 'https://res.cloudinary.com/djtrhfqan/image/upload/v1796058436/sbf-blogs/blog-orchid-care-gifting.jpg',
+    imageAlt: 'Exotic purple dendrobium and cymbidium orchid bouquets by Spring Blossoms Florist',
     excerpt: 'Orchids symbolize rare beauty, strength, and refined luxury. Discover why fresh orchid bouquets and basket arrangements are ideal for corporate, milestone, and romantic gifting.',
     relatedCategories: ['orchids', 'flower-baskets', 'bouquets'],
   },
   {
-    id: 'blog-lisianthus-hydrangea-luxury-blooms',
-    slug: 'luxury-pastel-flowers-lisianthus-eustoma-and-hydrangea-guide',
-    title: 'Lisianthus (Eustoma) & Hydrangeas: The Secret Behind Luxury Pastel Bouquets',
-    seoTitle: 'Lisianthus (Eustoma) & Hydrangea Flowers Guide – SBFlorist',
-    metaDescription: 'Discover why Lavender Lisianthus (Eustoma) and lush Hydrangeas are the top choice for modern luxury bouquets, wedding arrangements, and sophisticated gifting.',
+    id: 'blog-lisianthus-hydrangea-luxury-guide',
+    slug: 'eustoma-lisianthus-hydrangea-luxury-blooms-guide',
+    title: 'Guide to Lisianthus (Eustoma), Hydrangeas & Carnations: Luxury Pastel Blooms',
+    seoTitle: 'Lisianthus (Eustoma), Hydrangea & Carnation Flower Guide | SBFlorist',
+    metaDescription: 'Discover the charm of lavender lisianthus (eustoma), lush pink and blue hydrangeas, and ruffled carnations. Shop modern pastel floral arrangements online at SBFlorist.',
     focusKeyword: 'lisianthus eustoma and hydrangea flowers',
     category: 'Flower Guides',
-    author: 'Spring Blossoms Master Florist',
-    publishedAt: '2026-01-28T09:00:00.000Z',
-    readTime: '6 min read',
-    featuredImage: 'https://images.unsplash.com/photo-1508615039623-a25605d2b022?w=900&auto=format&fit=crop&q=80',
-    imageAlt: 'Pastel hydrangea and lavender lisianthus luxury floral arrangement',
+    author: 'Spring Blossoms Master Florists',
+    publishedAt: '2026-10-22T09:00:00.000Z',
+    readTime: '5 min read',
+    featuredImage: 'https://res.cloudinary.com/djtrhfqan/image/upload/v1796058440/sbf-blogs/blog-lisianthus-hydrangea-luxury-guide.jpg',
+    imageAlt: 'Lavender lisianthus eustoma and pastel hydrangea flower arrangement',
     excerpt: 'Looking beyond traditional blooms? Lavender Lisianthus (Eustoma) and cloud-like Hydrangeas bring European floral couture to Indian celebrations.',
     relatedCategories: ['lavender-lisianthus', 'hydrangea', 'vase'],
   },
   {
     id: 'blog-keep-cut-flowers-fresh',
-    slug: 'how-to-keep-cut-flowers-fresh-longer-at-home-india',
-    title: '7 Expert Florist Secrets to Keep Cut Flowers Fresh Longer in Indian Weather',
-    seoTitle: 'How to Keep Cut Flowers Fresh Longer at Home – SBFlorist Guide',
-    metaDescription: 'Learn practical, florist-tested steps to make roses, lilies, tulips, orchids, and hydrangeas last up to twice as long in warm Indian homes and offices.',
+    slug: 'how-to-keep-cut-flowers-fresh-at-home',
+    title: 'How to Keep Cut Flowers Fresh Longer in Indian Weather: 7 Florist Secrets',
+    seoTitle: 'How to Keep Cut Flowers Fresh Longer: 7 Florist Tips | SBFlorist',
+    metaDescription: 'Want your bouquet to stay vibrant for over a week? Learn 7 professional florist techniques to keep roses, lilies, sunflowers, and orchids fresh in Indian weather.',
     focusKeyword: 'how to keep cut flowers fresh longer',
     category: 'Educational',
-    author: 'Spring Blossoms Master Florist',
-    publishedAt: '2026-02-01T09:00:00.000Z',
-    readTime: '7 min read',
-    featuredImage: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=900&auto=format&fit=crop&q=80',
-    imageAlt: 'Fresh cut flowers in a clean glass vase on a sunlit table',
+    author: 'Spring Blossoms Master Florists',
+    publishedAt: '2026-10-25T09:00:00.000Z',
+    readTime: '5 min read',
+    featuredImage: 'https://res.cloudinary.com/djtrhfqan/image/upload/v1796058443/sbf-blogs/blog-keep-cut-flowers-fresh.jpg',
+    imageAlt: 'Fresh cut flower bouquet in glass vase with care instructions',
     excerpt: 'Warm weather does not have to shorten the life of your bouquet. Follow these 7 simple florist techniques to keep your flowers vibrant for days.',
     relatedCategories: ['vase', 'roses', 'lilies', 'orchids'],
   },
   {
-    id: 'blog-birthday-anniversary-flower-guide',
-    slug: 'how-to-choose-perfect-birthday-and-anniversary-flowers',
-    title: 'How to Choose the Perfect Flowers for Birthdays & Milestone Anniversaries',
-    seoTitle: 'Best Birthday & Anniversary Flowers Guide – SBFlorist India',
-    metaDescription: 'Not sure which bouquet to send for a birthday or wedding anniversary? Explore our expert guide matching flowers by milestone year, relationship, and personality.',
+    id: 'blog-birthday-anniversary-gifting-guide',
+    slug: 'best-flowers-for-birthday-and-anniversary-gifting',
+    title: 'Best Flowers for Birthday & Anniversary Gifting: How to Choose the Perfect Bouquet',
+    seoTitle: 'Best Flowers for Birthday & Anniversary Gifts | Gifting Guide – SBFlorist',
+    metaDescription: 'Not sure which flowers to send for a birthday or wedding anniversary? Explore our expert gifting guide matching roses, lilies, sunflowers, and orchids to every milestone.',
     focusKeyword: 'best flowers for birthday and anniversary',
     category: 'Gifting Guides',
-    author: 'Spring Blossoms Gifting Concierge',
-    publishedAt: '2026-02-03T09:00:00.000Z',
+    author: 'Spring Blossoms Gifting Curators',
+    publishedAt: '2026-10-27T09:00:00.000Z',
     readTime: '6 min read',
-    featuredImage: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=900&auto=format&fit=crop&q=80',
-    imageAlt: 'Luxury anniversary rose and lily bouquet with gift box',
+    featuredImage: 'https://res.cloudinary.com/djtrhfqan/image/upload/v1796058445/sbf-blogs/blog-birthday-anniversary-gifting-guide.jpg',
+    imageAlt: 'Birthday and anniversary flower bouquets and cake combos',
     excerpt: 'Whether celebrating a 1st paper anniversary, a 25th silver jubilee, or a best friend’s milestone birthday, choosing the right bloom turns a gift into a lasting memory.',
     relatedCategories: ['birthday-bouquets', 'romantic-bouquets', 'combos'],
   },
@@ -139,7 +151,7 @@ const BlogPage: React.FC = () => {
         if (isMounted && res.data?.blogs && Array.isArray(res.data.blogs) && res.data.blogs.length > 0) {
           const normalized = res.data.blogs.map((b: any) => ({
             ...b,
-            featuredImage: b.featuredImage || b.coverImage || 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900&auto=format&fit=crop&q=80',
+            featuredImage: resolveBlogImage(b.featuredImage || b.coverImage),
             relatedCategories: Array.isArray(b.relatedCategories)
               ? b.relatedCategories.map((rc: any) =>
                   typeof rc === 'string' ? rc : String(rc?.url || rc?.name || 'roses').replace(/^\/+/, '')
@@ -292,10 +304,17 @@ const BlogPage: React.FC = () => {
               >
                 <div className="lg:col-span-7 relative min-h-[260px] sm:min-h-[360px] overflow-hidden bg-stone-100">
                   <img
-                    src={featuredPost.featuredImage}
+                    src={resolveBlogImage(featuredPost.featuredImage)}
                     alt={featuredPost.imageAlt || featuredPost.title}
+                    width={960}
+                    height={540}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     loading="eager"
+                    onError={(e) => {
+                      if (e.currentTarget.src !== DEFAULT_BLOG_CLOUDINARY_IMAGE) {
+                        e.currentTarget.src = DEFAULT_BLOG_CLOUDINARY_IMAGE;
+                      }
+                    }}
                   />
                   <div className="absolute top-4 left-4">
                     <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-rose-800 text-xs font-semibold shadow-sm">
@@ -351,10 +370,17 @@ const BlogPage: React.FC = () => {
                     >
                       <Link to={`/blog/${post.slug}`} className="relative h-52 overflow-hidden bg-stone-100 block">
                         <img
-                          src={post.featuredImage}
+                          src={resolveBlogImage(post.featuredImage)}
                           alt={post.imageAlt || post.title}
+                          width={640}
+                          height={360}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           loading="lazy"
+                          onError={(e) => {
+                            if (e.currentTarget.src !== DEFAULT_BLOG_CLOUDINARY_IMAGE) {
+                              e.currentTarget.src = DEFAULT_BLOG_CLOUDINARY_IMAGE;
+                            }
+                          }}
                         />
                         <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm text-stone-800 text-[11px] font-semibold">
                           {post.category}

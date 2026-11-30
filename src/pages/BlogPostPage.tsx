@@ -18,6 +18,17 @@ import api from '@/services/api';
 import { useCurrency } from '@/contexts/CurrencyContext';
 import { getImageUrl } from '@/config';
 
+const DEFAULT_BLOG_CLOUDINARY_IMAGE =
+  'https://res.cloudinary.com/djtrhfqan/image/upload/v1796058428/sbf-blogs/blog-rose-colors-guide.jpg';
+
+const resolveBlogImage = (img?: string, width = 1280): string => {
+  const trimmed = String(img || '').trim();
+  if (!trimmed || trimmed.includes('hero-flower-shop.jpg')) {
+    return DEFAULT_BLOG_CLOUDINARY_IMAGE;
+  }
+  return getImageUrl(trimmed, { width, crop: 'limit' });
+};
+
 interface BlogSection {
   heading: string;
   body: string;
@@ -86,7 +97,7 @@ const BlogPostPage: React.FC = () => {
           const rawBlog = res.data.blog;
           const normalizedBlog: BlogPostDetail = {
             ...rawBlog,
-            featuredImage: rawBlog.featuredImage || rawBlog.coverImage || 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900&auto=format&fit=crop&q=80',
+            featuredImage: resolveBlogImage(rawBlog.featuredImage || rawBlog.coverImage, 1280),
             relatedCategories: Array.isArray(rawBlog.relatedCategories)
               ? rawBlog.relatedCategories.map((rc: any) =>
                   typeof rc === 'string' ? rc : String(rc?.url || rc?.name || 'roses').replace(/^\/+/, '')
@@ -99,7 +110,7 @@ const BlogPostPage: React.FC = () => {
           setRelatedPosts(
             rawRelatedBlogs.map((rb: any) => ({
               ...rb,
-              featuredImage: rb.featuredImage || rb.coverImage || 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900&auto=format&fit=crop&q=80',
+              featuredImage: resolveBlogImage(rb.featuredImage || rb.coverImage, 640),
             }))
           );
         } else if (isMounted) {
@@ -314,11 +325,20 @@ const BlogPostPage: React.FC = () => {
 
         {/* Featured Image */}
         {post.featuredImage && (
-          <div className="rounded-3xl overflow-hidden bg-stone-100 border border-stone-200/80 shadow-md mb-10 max-h-[480px]">
+          <div className="rounded-3xl overflow-hidden bg-stone-100 border border-stone-200/80 shadow-md mb-10 aspect-[16/9] max-h-[480px]">
             <img
-              src={post.featuredImage}
+              src={resolveBlogImage(post.featuredImage, 1280)}
               alt={post.imageAlt || post.title}
+              width={1280}
+              height={720}
+              loading="eager"
+              fetchPriority="high"
               className="w-full h-full object-cover"
+              onError={(e) => {
+                if (e.currentTarget.src !== DEFAULT_BLOG_CLOUDINARY_IMAGE) {
+                  e.currentTarget.src = DEFAULT_BLOG_CLOUDINARY_IMAGE;
+                }
+              }}
             />
           </div>
         )}
@@ -540,10 +560,17 @@ const BlogPostPage: React.FC = () => {
               >
                 <div className="h-44 overflow-hidden bg-stone-100">
                   <img
-                    src={rPost.featuredImage}
+                    src={resolveBlogImage(rPost.featuredImage, 640)}
                     alt={rPost.imageAlt || rPost.title}
+                    width={640}
+                    height={360}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
+                    onError={(e) => {
+                      if (e.currentTarget.src !== DEFAULT_BLOG_CLOUDINARY_IMAGE) {
+                        e.currentTarget.src = DEFAULT_BLOG_CLOUDINARY_IMAGE;
+                      }
+                    }}
                   />
                 </div>
                 <div className="p-5 flex-1 flex flex-col justify-between">
