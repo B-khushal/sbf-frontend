@@ -954,6 +954,10 @@ const App = () => {
                             <Route path="/flower-delivery-secunderabad" element={<SecunderabadDeliveryPage />} />
                             <Route path="/budget-friendly" element={<Navigate to="/shop/budget-friendly" replace />} />
                             <Route path="/plants" element={<Navigate to="/shop/plants" replace />} />
+                            <Route path="/cake-flower-combos" element={<Navigate to="/combos" replace />} />
+                            <Route path="/cakes/cake-flower-combos" element={<Navigate to="/combos" replace />} />
+                            <Route path="/fruit-baskets" element={<NotFound />} />
+                            <Route path="/shop/fruit-baskets" element={<NotFound />} />
                             {/* Valentine Special Pages */}
                             <Route path="/valentine-special" element={
                               <Suspense fallback={<LoadingFallback message="Loading Valentine\'s experience..." />}>

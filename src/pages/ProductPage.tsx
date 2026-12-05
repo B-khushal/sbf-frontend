@@ -30,6 +30,7 @@ const ProductPage = () => {
   const navigate = useNavigate();
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState<'none' | 'not_found' | 'network'>('none');
   
   const { 
     addToCart, 
@@ -46,13 +47,26 @@ const ProductPage = () => {
   const fetchProduct = async () => {
     try {
       setLoading(true);
+      setFetchError('none');
       // Fetch product using productService (includes care instructions)
       const productData = await productService.getProductById(actualId!);
-      setProduct(productData);
-      console.log("ProductPage - Product with care instructions:", productData);
-    } catch (error) {
+      if (!productData || !(productData._id || productData.id)) {
+        setProduct(null);
+        setFetchError('not_found');
+      } else {
+        setProduct(productData);
+        setFetchError('none');
+      }
+    } catch (error: any) {
+      const status = error?.response?.status;
       console.error("Error fetching product:", error);
       setProduct(null);
+      if (status === 404 || status === 410) {
+        setFetchError('not_found');
+      } else {
+        // Transient network / 5xx error: NEVER mask as a Soft 404 NotFound page
+        setFetchError('network');
+      }
     } finally {
       setLoading(false);
     }
@@ -163,7 +177,19 @@ const ProductPage = () => {
     }
   };
 
-  if (loading || valentineLoading || shouldOpenValentinePage) {
+  // Canonicalize legacy /products/:id or slug URLs to /product/:canonicalId when resolved
+  useEffect(() => {
+    if (!loading && product?._id && !shouldOpenValentinePage) {
+      const expectedPath = `/product/${product._id}`;
+      if (window.location.pathname !== expectedPath) {
+        navigate(`${expectedPath}${window.location.search}`, { replace: true });
+      }
+    }
+  }, [loading, product?._id, shouldOpenValentinePage, navigate]);
+
+  const waitingForValentineCheck = Boolean(product?.isValentineProduct && valentineLoading);
+
+  if (loading || waitingForValentineCheck || shouldOpenValentinePage) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
@@ -174,7 +200,28 @@ const ProductPage = () => {
     );
   }
 
-  // If no product and not loading, render NotFound page with noindex meta
+  // Transient backend/network error — render retryable fallback instead of a Soft 404 NotFound
+  if (!product && fetchError === 'network') {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4">
+        <div className="max-w-md w-full text-center space-y-4 bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
+          <h1 className="text-2xl font-bold text-slate-900">Unable to load product right now</h1>
+          <p className="text-sm text-slate-600">
+            We encountered a temporary connection issue while loading this item. Please try again.
+          </p>
+          <button
+            type="button"
+            onClick={fetchProduct}
+            className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition-colors"
+          >
+            Retry
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // If product genuinely does not exist (404/410), render NotFound page with noindex meta
   if (!product) {
     return <NotFound />;
   }
@@ -260,7 +307,7 @@ const ProductPage = () => {
       price: finalPrice,
       priceValidUntil: '2026-12-31',
       itemCondition: 'https://schema.org/NewCondition',
-      availability: (product.stock !== undefined && product.stock <= 0)
+      availability: (product.isAvailable === false || (product.stock !== undefined && product.stock <= 0))
         ? 'https://schema.org/OutOfStock'
         : 'https://schema.org/InStock',
       seller: {

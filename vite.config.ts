@@ -51,6 +51,201 @@ const buildPrerenderedMainHtml = (seo: (typeof SEO_ROUTE_MAP)[string]): string =
       </main>`;
 };
 
+const buildGoneHtml = (): string => `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>410 Gone — Collection No Longer Available | Spring Blossoms Florist</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <style>
+      body { font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif; background: #faf8f5; color: #0f172a; margin: 0; display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 1.5rem; }
+      main { max-width: 520px; width: 100%; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.25rem; padding: 2.25rem; text-align: center; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); }
+      h1 { font-size: 2rem; font-weight: 800; margin: 0 0 0.75rem; color: #0f172a; }
+      p { color: #475569; line-height: 1.6; margin: 0 0 1.5rem; font-size: 0.95rem; }
+      .links { display: flex; flex-wrap: wrap; gap: 0.65rem; justify-content: center; }
+      a { text-decoration: none; font-weight: 600; font-size: 0.875rem; padding: 0.65rem 1.1rem; border-radius: 0.75rem; border: 1px solid #e2e8f0; color: #334155; background: #ffffff; }
+      a.primary { background: #be123c; color: #ffffff; border-color: #be123c; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Collection No Longer Available</h1>
+      <p>This collection has been permanently discontinued from our Hyderabad catalog. Explore our active flower bouquets, baskets, celebration cakes, and gift hampers below.</p>
+      <div class="links">
+        <a href="/shop" class="primary">Browse Full Catalog</a>
+        <a href="/baskets">Flower &amp; Gift Baskets</a>
+        <a href="/gift-hampers">Gift Hampers</a>
+        <a href="/combos">Flower &amp; Cake Combos</a>
+        <a href="/">Return Home</a>
+      </div>
+    </main>
+  </body>
+</html>`;
+
+const buildNotFoundSpaShell = (html: string): string => {
+  let shell = buildCanonicalFreeSpaShell(html);
+  shell = shell.replace(/<title>[\s\S]*?<\/title>/i, "<title>404 Page Not Found | Spring Blossoms Florist</title>");
+  shell = shell.replace(
+    /<meta\s+name="robots"\s+content="[^"]*"[^>]*>/i,
+    '<meta name="robots" content="noindex, nofollow" data-rh="true" />'
+  );
+  return shell;
+};
+
+interface PrerenderProductRecord {
+  id: string;
+  title: string;
+  description?: string;
+  price: number;
+  discount?: number;
+  stock?: number;
+  isAvailable?: boolean;
+  category?: string;
+  images?: string[];
+  seoSettings?: Record<string, any>;
+}
+
+const buildPrerenderedProductHtml = (baseHtml: string, prod: PrerenderProductRecord): string => {
+  const id = String(prod.id || '').trim();
+  const title = String(prod.title || 'Handcrafted Floral Gift').trim();
+  const categoryName = String(prod.category || 'Flowers').trim();
+  const finalPrice = prod.discount && Number(prod.discount) > 0
+    ? Math.round(Number(prod.price) * (1 - Number(prod.discount) / 100))
+    : Math.round(Number(prod.price) || 0);
+  const rawDesc = String(prod.description || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  const richDesc = rawDesc.length >= 60
+    ? rawDesc
+    : `${title} handcrafted fresh by Spring Blossoms Florist in Mehdipatnam, Hyderabad. Order online for same-day (before 6:00 PM IST) and midnight delivery across Hyderabad and Secunderabad.${rawDesc ? ` ${rawDesc}.` : ''}`;
+  const metaDesc = richDesc.length > 158 ? `${richDesc.slice(0, 155).trim()}...` : richDesc;
+  const pageTitle = `${prod.seoSettings?.seoTitle || prod.seoSettings?.metaTitle || `${title} | Spring Blossoms Florist`}`;
+  const canonical = `https://sbflorist.in/product/${id}`;
+  const rawPrimaryImg = (Array.isArray(prod.images) && prod.images[0]) || '/images/og-preview.jpg';
+  const primaryImg = rawPrimaryImg.startsWith('/') ? `https://sbflorist.in${rawPrimaryImg}` : rawPrimaryImg;
+  const inStock = prod.isAvailable !== false && (prod.stock === undefined || Number(prod.stock) > 0);
+  const availabilityUrl = inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock';
+
+  const productSchema = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: title,
+    description: metaDesc,
+    category: categoryName,
+    brand: { '@type': 'Brand', name: 'Spring Blossoms Florist' },
+    image: (Array.isArray(prod.images) && prod.images.length > 0)
+      ? prod.images.map((img) => (img.startsWith('/') ? `https://sbflorist.in${img}` : img))
+      : [primaryImg],
+    sku: id,
+    offers: {
+      '@type': 'Offer',
+      url: canonical,
+      priceCurrency: 'INR',
+      price: finalPrice,
+      priceValidUntil: '2026-12-31',
+      itemCondition: 'https://schema.org/NewCondition',
+      availability: availabilityUrl,
+      seller: {
+        '@type': 'Florist',
+        '@id': 'https://sbflorist.in/#organization',
+        name: 'Spring Blossoms Florist',
+        url: 'https://sbflorist.in/',
+      },
+    },
+  }).replace(/</g, '\\u003c');
+
+  const safeTitle = escapeHtml(pageTitle);
+  const safeDesc = escapeHtml(metaDesc);
+  const safeH1 = escapeHtml(title);
+  const safeImg = escapeHtml(primaryImg);
+  const safeCat = escapeHtml(categoryName);
+
+  const productMainHtml = `<main style="max-width: 1080px; margin: 0 auto; padding: 2rem 1rem; font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;">
+        <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: #64748b; margin-bottom: 1.25rem;">
+          <a href="/" style="color: #64748b; text-decoration: none;">Home</a> &rsaquo;
+          <a href="/shop" style="color: #64748b; text-decoration: none;">Shop</a> &rsaquo;
+          <span>${safeH1}</span>
+        </nav>
+        <article style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: start; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.25rem; padding: 1.5rem;">
+          <div>
+            <img src="${safeImg}" alt="${safeH1} — Spring Blossoms Florist Hyderabad" style="width: 100%; height: auto; border-radius: 1rem; object-fit: cover;" />
+          </div>
+          <div>
+            <p style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #be123c; margin: 0 0 0.5rem;">${safeCat}</p>
+            <h1 style="font-size: 1.9rem; font-weight: 800; color: #0f172a; line-height: 1.25; margin: 0 0 0.75rem;">${safeH1}</h1>
+            <p style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin: 0 0 0.5rem;">₹${finalPrice.toLocaleString('en-IN')}</p>
+            <p style="font-size: 0.875rem; font-weight: 600; color: ${inStock ? '#047857' : '#b91c1c'}; margin: 0 0 1rem;">${inStock ? 'In Stock — Available for Same-Day & Midnight Delivery in Hyderabad & Secunderabad' : 'Currently Out of Stock'}</p>
+            <p style="font-size: 0.95rem; color: #475569; line-height: 1.65; margin: 0 0 1.25rem;">${escapeHtml(richDesc)}</p>
+            <ul style="font-size: 0.875rem; color: #334155; padding-left: 1.25rem; line-height: 1.7; margin: 0 0 1.25rem;">
+              <li>Handcrafted fresh at our Mehdipatnam, Hyderabad studio (Est. July 2006)</li>
+              <li>Same-day delivery across eligible Hyderabad &amp; Secunderabad pin codes (order before 6:00 PM IST)</li>
+              <li>Complimentary personalized gift message card included at checkout</li>
+            </ul>
+            <a href="/shop" style="display: inline-block; background: #be123c; color: #ffffff; padding: 0.7rem 1.35rem; border-radius: 0.75rem; text-decoration: none; font-weight: 700; font-size: 0.9rem;">Explore More Flowers &amp; Gifts</a>
+          </div>
+        </article>
+      </main>`;
+
+  let updated = baseHtml;
+  updated = updated.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`);
+  updated = updated.replace(/<meta\s+name="description"\s+content="[^"]*"[^>]*>/i, `<meta name="description" content="${safeDesc}" data-rh="true" />`);
+  updated = updated.replace(/<meta\s+property="og:title"\s+content="[^"]*"[^>]*>/i, `<meta property="og:title" content="${safeTitle}" data-rh="true" />`);
+  updated = updated.replace(/<meta\s+property="og:description"\s+content="[^"]*"[^>]*>/i, `<meta property="og:description" content="${safeDesc}" data-rh="true" />`);
+  updated = updated.replace(/<meta\s+property="og:type"\s+content="[^"]*"[^>]*>/i, `<meta property="og:type" content="product" data-rh="true" />`);
+  updated = updated.replace(/<meta\s+property="og:url"\s+content="[^"]*"[^>]*>/i, `<meta property="og:url" content="${canonical}" data-rh="true" />`);
+  updated = updated.replace(/<meta\s+property="og:image"\s+content="[^"]*"[^>]*>/i, `<meta property="og:image" content="${safeImg}" data-rh="true" />`);
+  updated = updated.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"[^>]*>/i, `<meta name="twitter:title" content="${safeTitle}" data-rh="true" />`);
+  updated = updated.replace(/<meta\s+name="twitter:description"\s+content="[^"]*"[^>]*>/i, `<meta name="twitter:description" content="${safeDesc}" data-rh="true" />`);
+  updated = updated.replace(/<meta\s+name="twitter:image"\s+content="[^"]*"[^>]*>/i, `<meta name="twitter:image" content="${safeImg}" data-rh="true" />`);
+  updated = updated.replace(/<link\s+rel="canonical"\s+href="[^"]*"[^>]*>/i, `<link rel="canonical" href="${canonical}" data-rh="true" />`);
+  updated = updated.replace(/<script\s+type="application\/ld\+json"\s+data-prerendered-seo="home">[\s\S]*?<\/script>\s*/gi, "");
+  updated = updated.replace(/<\/head>/i, `    <script type="application/ld+json" data-prerendered-seo="product">${productSchema}</script>\n  </head>`);
+  updated = updated.replace(/<main[\s\S]*?<\/main>/i, productMainHtml);
+  return updated;
+};
+
+const fetchActiveProductsForPrerender = async (apiBaseUrl: string): Promise<PrerenderProductRecord[]> => {
+  const snapshotPath = path.resolve(__dirname, 'scripts', 'prerender-products.snapshot.json');
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    const res = await fetch(`${apiBaseUrl.replace(/\/+$/, '')}/api/products`, {
+      signal: controller.signal,
+      headers: { Accept: 'application/json' },
+    });
+    clearTimeout(timer);
+    if (res.ok) {
+      const json: any = await res.json();
+      const rawList = Array.isArray(json?.products) ? json.products : (Array.isArray(json) ? json : []);
+      if (rawList.length > 0) {
+        return rawList
+          .filter((p: any) => (p._id || p.id) && !p.hidden)
+          .map((p: any) => ({
+            id: String(p._id || p.id),
+            title: String(p.title || p.name || ''),
+            description: String(p.description || ''),
+            price: Number(p.price || 0),
+            discount: Number(p.discount || 0),
+            stock: p.countInStock ?? p.stock,
+            isAvailable: p.isAvailable,
+            category: typeof p.category === 'string' ? p.category : (p.category?.name || 'Flowers'),
+            images: Array.isArray(p.images) ? p.images : [],
+            seoSettings: p.seoSettings || {},
+          }));
+      }
+    }
+  } catch {
+    // Offline or sandboxed build — gracefully fall back to local catalog snapshot
+  }
+
+  if (fs.existsSync(snapshotPath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(snapshotPath, 'utf-8'));
+      if (Array.isArray(parsed)) return parsed;
+    } catch {}
+  }
+  return [];
+};
+
 const buildCanonicalFreeSpaShell = (html: string): string => {
   let shell = html;
   shell = shell.replace(/<link\s+rel="canonical"\s+href="[^"]*"[^>]*>\s*/i, "");
@@ -234,15 +429,17 @@ export default defineConfig(({ mode }) => {
           });
         });
       },
-      closeBundle() {
+      async closeBundle() {
         const distDir = path.resolve(__dirname, 'dist');
         const distIndex = path.join(distDir, 'index.html');
         if (!fs.existsSync(distIndex)) return;
 
         const baseHtml = fs.readFileSync(distIndex, 'utf-8');
 
-        // Emit canonical-free SPA shell for dynamic product, private/auth, and 404 fallback routes
+        // Emit canonical-free SPA shell, noindex 404 SPA shell, and static 410 Gone page
         fs.writeFileSync(path.join(distDir, '_spa.html'), buildCanonicalFreeSpaShell(baseHtml), 'utf-8');
+        fs.writeFileSync(path.join(distDir, '_not_found.html'), buildNotFoundSpaShell(baseHtml), 'utf-8');
+        fs.writeFileSync(path.join(distDir, '_gone.html'), buildGoneHtml(), 'utf-8');
 
         for (const routePath of Object.keys(SEO_ROUTE_MAP)) {
           const relativeRoute = routePath.replace(/^\/+/, '');
@@ -251,6 +448,20 @@ export default defineConfig(({ mode }) => {
           const targetDir = path.join(distDir, relativeRoute);
           fs.mkdirSync(targetDir, { recursive: true });
           fs.writeFileSync(path.join(targetDir, 'index.html'), routeHtml, 'utf-8');
+        }
+
+        // Prerender all active product pages (/product/<id>/index.html) for instant HTTP 200 crawlable HTML
+        const activeProducts = await fetchActiveProductsForPrerender(backendTarget);
+        let prerenderedProducts = 0;
+        for (const prod of activeProducts) {
+          if (!prod.id || /[\\/?#]/.test(prod.id)) continue;
+          const prodDir = path.join(distDir, 'product', prod.id);
+          fs.mkdirSync(prodDir, { recursive: true });
+          fs.writeFileSync(path.join(prodDir, 'index.html'), buildPrerenderedProductHtml(baseHtml, prod), 'utf-8');
+          prerenderedProducts++;
+        }
+        if (prerenderedProducts > 0) {
+          console.log(`[seo-prerender] Generated ${prerenderedProducts} product HTML pages under dist/product/`);
         }
       },
     },

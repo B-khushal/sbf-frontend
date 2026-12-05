@@ -196,10 +196,10 @@ export const CATEGORY_NAV_ITEMS: CategoryNavItem[] = [
     description: "Elegant gift baskets",
     popular: false,
     subcategories: [
-      { value: "fruit-baskets", label: "Fruit Baskets", path: "/shop/fruit-baskets" },
-      { value: "flower-baskets", label: "Flower Baskets", path: "/shop/flower-baskets" },
-      { value: "mixed-baskets", label: "Mixed Baskets", path: "/shop/mixed-baskets" },
-      { value: "gift-hampers", label: "Gift Hampers", path: "/shop/gift-hampers" },
+      { value: "flower-baskets", label: "Flower Baskets", path: "/flower-baskets" },
+      { value: "mixed-baskets", label: "Mixed Baskets", path: "/mixed-baskets" },
+      { value: "chocolate-baskets", label: "Chocolate Baskets", path: "/chocolate-baskets" },
+      { value: "gift-hampers", label: "Gift Hampers", path: "/gift-hampers" },
     ],
   },
   {
@@ -288,6 +288,7 @@ const CATEGORY_ALIASES: Record<string, string[]> = {
   "live-plants": ["live-plants", "plants", "indoor-plants", "outdoor-plants"],
   "plants-nursery": ["plants", "live-plants"],
   "plant-nursery": ["plants", "live-plants"],
+  "gift-hampers": ["gift-hampers", "chocolate-gift-sets", "chocolate-baskets", "anniversary-gifts"],
 };
 
 const CATEGORY_GROUPS: Record<string, string[]> = Object.fromEntries(

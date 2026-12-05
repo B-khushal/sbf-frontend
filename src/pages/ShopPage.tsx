@@ -279,18 +279,6 @@ export const TARGET_CATEGORY_SEO: Record<string, {
       }
     ]
   },
-  baskets: {
-    title: "Flower Baskets in Hyderabad | Spring Blossoms Florist",
-    description: "Explore available flower baskets for birthdays, celebrations and thoughtful gifting. Find floral arrangements suited to your occasion.",
-    h1: "Flower Baskets for Special Occasions",
-    canonical: "/flower-baskets",
-    h2s: [
-      {
-        title: "Artisanal Flower Baskets for Celebrations",
-        body: "Woven wicker and luxury handled baskets overflowing with Dutch roses, lilies, orchids, and carnations designed for centerpieces and celebratory greetings."
-      }
-    ]
-  },
   hydrangea: {
     title: "Hydrangea Flower Bouquets | Buy Blue, Pink & White Hydrangeas – SBFlorist",
     description: "Explore exquisite blue, pink, white, and green hydrangea flower bouquets and luxury vase arrangements. Handcrafted by master florists at Spring Blossoms Florist.",
@@ -445,13 +433,241 @@ export const TARGET_CATEGORY_SEO: Record<string, {
   },
   "gift-hampers": {
     title: "Luxury Gift Hampers & Baskets Online | Flowers, Chocolates & Gourmet Gifts – SBFlorist",
-    description: "Order curated gift hampers, gourmet chocolate baskets, fruit hampers, and floral gift boxes online from Spring Blossoms Florist for festive and corporate gifting.",
+    description: "Order curated gift hampers, gourmet chocolate baskets, and floral gift boxes online in Hyderabad from Spring Blossoms Florist for festive and corporate gifting.",
     h1: "Curated Luxury Gift Hampers & Baskets",
     canonical: "/gift-hampers",
     h2s: [
       {
         title: "Artisanal Gift Hampers for Celebrations & Corporate Gifting",
-        body: "Thoughtfully assembled hampers combining fresh flowers, imported chocolates, dry fruits, gourmet treats, and keepsake baskets for festivals, weddings, and VIP appreciation."
+        body: "Thoughtfully assembled hampers combining fresh flowers, imported chocolates, gourmet treats, and keepsake baskets for birthdays, anniversaries, festivals, and appreciation."
+      }
+    ]
+  },
+  "baskets": {
+    title: "Flower & Gift Baskets Delivery in Hyderabad | Spring Blossoms Florist",
+    description: "Shop handcrafted flower baskets, mixed floral baskets, and gourmet chocolate gift baskets in Hyderabad & Secunderabad with same-day delivery from Spring Blossoms Florist.",
+    h1: "Handcrafted Flower & Gift Baskets",
+    canonical: "/baskets",
+    h2s: [
+      {
+        title: "Ready-to-Display Woven Floral & Gift Baskets",
+        body: "Explore hand-arranged rose, lily, orchid, mixed flower, and chocolate gift baskets styled in sturdy woven baskets for effortless gifting across Hyderabad and Secunderabad."
+      }
+    ]
+  },
+  "mixed-baskets": {
+    title: "Mixed Flower Baskets Delivery in Hyderabad | Spring Blossoms Florist",
+    description: "Order vibrant mixed flower baskets featuring roses, lilies, carnations, and seasonal blooms delivered fresh across Hyderabad & Secunderabad.",
+    h1: "Mixed Flower Baskets & Floral Arrangements",
+    canonical: "/mixed-baskets",
+    h2s: [
+      {
+        title: "Colorful Mixed Flower Baskets for Every Occasion",
+        body: "Our mixed flower baskets pair long-stemmed roses, fragrant lilies, and seasonal foliage in ready-to-display woven baskets suited for birthdays, anniversaries, and housewarmings."
+      }
+    ]
+  },
+  "chocolate-baskets": {
+    title: "Chocolate Gift Baskets Delivery in Hyderabad | Spring Blossoms Florist",
+    description: "Send luxury chocolate baskets filled with Ferrero Rocher, assorted chocolates, and fresh roses across Hyderabad & Secunderabad from Spring Blossoms Florist.",
+    h1: "Chocolate Gift Baskets & Sweet Hampers",
+    canonical: "/chocolate-baskets",
+    h2s: [
+      {
+        title: "Handcrafted Chocolate & Flower Gift Baskets",
+        body: "Combine premium chocolates with fresh floral accents in curated gift baskets designed for birthdays, anniversaries, festive celebrations, and thank-you gestures."
+      }
+    ]
+  },
+  "chocolate-bouquets": {
+    title: "Chocolate Bouquets Online in Hyderabad | Ferrero Rocher & Sweet Gifts – SBFlorist",
+    description: "Order handcrafted chocolate bouquets featuring Ferrero Rocher, Dairy Milk, and fresh roses with same-day delivery in Hyderabad & Secunderabad.",
+    h1: "Handcrafted Chocolate Bouquets",
+    canonical: "/chocolate-bouquets",
+    h2s: [
+      {
+        title: "Unique Chocolate Bouquets Wrapped by Local Florists",
+        body: "Celebrate sweet moments with hand-tied Ferrero Rocher and gourmet chocolate bouquets wrapped in premium floral paper with satin ribbons and personalized greeting cards."
+      }
+    ]
+  },
+  "chocolate-gift-sets": {
+    title: "Chocolate Gift Sets & Boxes in Hyderabad | Spring Blossoms Florist",
+    description: "Shop curated chocolate gift sets paired with roses, floral arrangements, and celebration hampers with same-day delivery across Hyderabad.",
+    h1: "Chocolate Gift Sets & Floral Pairings",
+    canonical: "/chocolate-gift-sets",
+    h2s: [
+      {
+        title: "Thoughtful Chocolate Gift Sets for Birthdays & Anniversaries",
+        body: "Surprise loved ones with neatly packaged chocolate gift sets paired with fresh blooms and personalized message cards from our Mehdipatnam, Hyderabad studio."
+      }
+    ]
+  },
+  "premium-chocolates": {
+    title: "Premium Chocolates & Floral Gifts in Hyderabad | Spring Blossoms Florist",
+    description: "Order premium imported chocolates, Ferrero Rocher bouquets, and luxury floral chocolate hampers online in Hyderabad from Spring Blossoms Florist.",
+    h1: "Premium Chocolates & Luxury Floral Gifts",
+    canonical: "/premium-chocolates",
+    h2s: [
+      {
+        title: "Luxury Chocolate Arrangements Delivered Fresh",
+        body: "Explore Ferrero Rocher and fine chocolate arrangements thoughtfully styled alongside fresh roses and carnations for milestone celebrations."
+      }
+    ]
+  },
+  "celebration-cakes": {
+    title: "Celebration Cakes Delivery in Hyderabad | Same-Day & Midnight – SBFlorist",
+    description: "Order fresh celebration cakes online in Hyderabad for birthdays, anniversaries, and milestones. Same-day and midnight delivery across Hyderabad & Secunderabad.",
+    h1: "Celebration Cakes Online in Hyderabad",
+    canonical: "/celebration-cakes",
+    h2s: [
+      {
+        title: "Freshly Crafted Cakes for Every Milestone",
+        body: "Choose from rich chocolate, red velvet, black forest, and seasonal fruit celebration cakes delivered with optional flower bouquets and custom greeting cards."
+      }
+    ]
+  },
+  "chocolate-cakes": {
+    title: "Chocolate Cakes Online in Hyderabad | Dutch Truffle & Rich Cocoa – SBFlorist",
+    description: "Order moist chocolate truffle and rich chocolate celebration cakes online in Hyderabad & Secunderabad with same-day and midnight delivery.",
+    h1: "Chocolate Cakes Delivery in Hyderabad",
+    canonical: "/chocolate-cakes",
+    h2s: [
+      {
+        title: "Indulgent Chocolate Truffle & Celebration Cakes",
+        body: "Crafted fresh to order for birthdays, anniversaries, and midnight surprises across Hyderabad and Secunderabad."
+      }
+    ]
+  },
+  "red-velvet-cakes": {
+    title: "Red Velvet Cakes Online in Hyderabad | Same-Day & Midnight Delivery – SBFlorist",
+    description: "Order classic red velvet celebration cakes online in Hyderabad & Secunderabad for anniversaries, birthdays, and romantic surprises.",
+    h1: "Red Velvet Cakes Delivery in Hyderabad",
+    canonical: "/red-velvet-cakes",
+    h2s: [
+      {
+        title: "Velvety Red Velvet Cakes for Romantic Celebrations",
+        body: "Pair our freshly prepared red velvet cake with Dutch red roses for anniversaries, Valentine's surprises, and milestone birthdays."
+      }
+    ]
+  },
+  "black-forest-cakes": {
+    title: "Black Forest Cakes Online in Hyderabad | Fresh Bakery Delivery – SBFlorist",
+    description: "Order classic Black Forest cakes layered with rich chocolate sponge, whipped cream, and cherries in Hyderabad & Secunderabad.",
+    h1: "Black Forest Cakes Delivery in Hyderabad",
+    canonical: "/black-forest-cakes",
+    h2s: [
+      {
+        title: "Timeless Black Forest Cakes for Birthdays & Gatherings",
+        body: "A crowd-favorite celebration cake prepared fresh and delivered across Hyderabad and Secunderabad with same-day and midnight delivery slots."
+      }
+    ]
+  },
+  "fruit-cakes": {
+    title: "Fruit & Strawberry Cakes Online in Hyderabad | Spring Blossoms Florist",
+    description: "Order refreshing fruit, pineapple, and strawberry celebration cakes online in Hyderabad & Secunderabad with same-day delivery.",
+    h1: "Fresh Fruit & Berry Cakes in Hyderabad",
+    canonical: "/fruit-cakes",
+    h2s: [
+      {
+        title: "Light & Refreshing Fruit Celebration Cakes",
+        body: "Delight family and friends with light sponge fruit and strawberry cakes delivered fresh alongside hand-tied floral bouquets."
+      }
+    ]
+  },
+  "birthday-cakes": {
+    title: "Birthday Cakes Online in Hyderabad | Same-Day & Midnight – SBFlorist",
+    description: "Order freshly baked birthday cakes online in Hyderabad & Secunderabad. Choose chocolate, red velvet, black forest, or fruit flavors with midnight delivery.",
+    h1: "Birthday Cakes Delivery in Hyderabad",
+    canonical: "/birthday-cakes",
+    h2s: [
+      {
+        title: "Fresh Birthday Cakes Delivered on Time",
+        body: "Celebrate birthdays with delicious freshly crafted cakes and optional rose or mixed flower bouquets delivered anywhere across serviceable Hyderabad pin codes."
+      }
+    ]
+  },
+  "anniversary-combos": {
+    title: "Anniversary Flower & Cake Combos in Hyderabad | Spring Blossoms Florist",
+    description: "Celebrate wedding milestones with romantic anniversary flower and cake combos delivered across Hyderabad & Secunderabad by Spring Blossoms Florist.",
+    h1: "Anniversary Flower & Cake Combos",
+    canonical: "/anniversary-combos",
+    h2s: [
+      {
+        title: "Romantic Bouquet & Cake Pairings for Anniversaries",
+        body: "Send hand-tied red roses paired with freshly baked celebration cakes and custom greeting cards for unforgettable anniversary surprises."
+      }
+    ]
+  },
+  "birthday-combos": {
+    title: "Birthday Flower & Cake Combos in Hyderabad | Same-Day & Midnight – SBFlorist",
+    description: "Order birthday combos pairing fresh flower bouquets, delicious cakes, and chocolates with same-day and midnight delivery in Hyderabad.",
+    h1: "Birthday Flower, Cake & Gift Combos",
+    canonical: "/birthday-combos",
+    h2s: [
+      {
+        title: "All-in-One Birthday Celebration Combos",
+        body: "Make birthday gifting effortless with paired bouquets and cakes handcrafted fresh at our Mehdipatnam studio."
+      }
+    ]
+  },
+  "combo-packs": {
+    title: "Flower, Cake & Chocolate Combo Packs in Hyderabad | Spring Blossoms Florist",
+    description: "Shop curated gift combo packs blending fresh bouquets, celebration cakes, and chocolates with same-day delivery across Hyderabad & Secunderabad.",
+    h1: "Curated Flower & Gift Combo Packs",
+    canonical: "/combo-packs",
+    h2s: [
+      {
+        title: "Thoughtful Combo Packs for Double Joy",
+        body: "Explore coordinated floral bouquets paired with gourmet cakes and sweet treats designed for birthdays, anniversaries, and festive gifting."
+      }
+    ]
+  },
+  "love-arrangements": {
+    title: "Love Flower Arrangements in Hyderabad | Romantic Roses & Lilies – SBFlorist",
+    description: "Express your affection with handcrafted love flower arrangements, red rose bouquets, and romantic floral baskets delivered in Hyderabad.",
+    h1: "Love & Romantic Flower Arrangements",
+    canonical: "/love-arrangements",
+    h2s: [
+      {
+        title: "Romantic Arrangements Styled with Fresh Dutch Roses",
+        body: "From intimate blush bouquets to statement red rose arrangements, express love thoughtfully with local hand delivery across Hyderabad."
+      }
+    ]
+  },
+  "anniversary-gifts": {
+    title: "Anniversary Gifts & Flowers in Hyderabad | Spring Blossoms Florist",
+    description: "Discover romantic anniversary gifts, rose bouquets, chocolate hampers, and floral arrangements delivered across Hyderabad & Secunderabad.",
+    h1: "Anniversary Flowers & Thoughtful Gifts",
+    canonical: "/anniversary-gifts",
+    h2s: [
+      {
+        title: "Memorable Anniversary Gifts Handcrafted Locally",
+        body: "Celebrate years together with curated flower arrangements, chocolate hampers, and personalized message cards."
+      }
+    ]
+  },
+  "kids-birthday": {
+    title: "Kids Birthday Flowers, Cakes & Gift Baskets in Hyderabad – SBFlorist",
+    description: "Celebrate kids' birthdays with cheerful flower baskets, chocolate treats, plush keepsakes, and delicious cakes delivered in Hyderabad.",
+    h1: "Kids Birthday Gifts, Baskets & Cakes",
+    canonical: "/kids-birthday",
+    h2s: [
+      {
+        title: "Cheerful Birthday Surprises for Kids",
+        body: "Brighten a child's birthday with colorful bloom baskets, sweet chocolate treats, and festive celebration gifts."
+      }
+    ]
+  },
+  "party-arrangements": {
+    title: "Party Flower Arrangements & Centerpieces in Hyderabad | SBFlorist",
+    description: "Order vibrant party floral arrangements, table baskets, and celebration bouquets delivered fresh across Hyderabad & Secunderabad.",
+    h1: "Party Floral Arrangements & Celebration Flowers",
+    canonical: "/party-arrangements",
+    h2s: [
+      {
+        title: "Statement Blooms for Celebrations & Gatherings",
+        body: "Elevate birthday parties, family dinners, and milestone events with ready-to-display floral baskets and bright bouquets."
       }
     ]
   }
@@ -1204,9 +1420,15 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
     pageDescription = targetSeo.description;
     pageCanonical = targetSeo.canonical || (pathCategory ? `/shop/${pathCategory.toLowerCase()}` : "/shop");
   } else if (resolvedCategory) {
-    pageTitle = resolvedCategory.metaTitle || `${resolvedCategory.name} | Spring Blossoms Florist`;
-    pageDescription = resolvedCategory.metaDescription || resolvedCategory.description || `Explore fresh ${resolvedCategory.name} arrangements and gifts online at Spring Blossoms Florist.`;
-    pageCanonical = resolvedCategory.categoryUrl || `/${resolvedCategory.slug || selectedCategoryKey}`;
+    pageTitle = resolvedCategory.metaTitle || resolvedCategory.seoTitle || `${resolvedCategory.name} | Spring Blossoms Florist`;
+    pageDescription = resolvedCategory.metaDescription || resolvedCategory.seoDescription || resolvedCategory.description || `Explore fresh ${resolvedCategory.name} arrangements and gifts online at Spring Blossoms Florist.`;
+    const rawCatUrl = String(resolvedCategory.categoryUrl || '').replace(/\/+$/, '');
+    const catSegs = rawCatUrl.split('/').filter(Boolean);
+    const normalizedCatCanonical =
+      resolvedCategory.slug && catSegs.length >= 2 && catSegs[0] !== 'shop' && catSegs[0] !== 'occasions'
+        ? `/${resolvedCategory.slug}`
+        : (rawCatUrl || `/${resolvedCategory.slug || selectedCategoryKey}`);
+    pageCanonical = normalizedCatCanonical;
   } else if (category && category !== "All") {
     pageTitle = `${category} | Spring Blossoms Florist`;
     pageDescription = `Explore fresh ${category.toLowerCase()} and handcrafted floral gifts online at Spring Blossoms Florist.`;
