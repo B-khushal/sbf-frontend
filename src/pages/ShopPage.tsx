@@ -243,15 +243,35 @@ export const TARGET_CATEGORY_SEO: Record<string, {
       }
     ]
   },
+  birthday: {
+    title: "Birthday Flowers, Bouquets & Gifts Delivery in Hyderabad | Spring Blossoms Florist",
+    description: "Order fresh birthday flower bouquets, rose arrangements, celebration cakes, and birthday gift combos in Hyderabad & Secunderabad with same-day and midnight delivery.",
+    h1: "Birthday Flowers, Bouquets & Gifts in Hyderabad",
+    canonical: "/birthday",
+    h2s: [
+      {
+        title: "Fresh Birthday Flowers & Hand-Tied Bouquets",
+        body: "Celebrate birthdays across Hyderabad and Secunderabad with freshly arranged Dutch red, pink, yellow, and white rose bouquets, fragrant Oriental lilies, exotic orchids, sunflowers, and festive mixed flower baskets."
+      },
+      {
+        title: "Birthday Cake Combos, Gift Baskets & Midnight Surprises",
+        body: "Pair fresh birthday blooms with Chocolate Truffle, Red Velvet, Black Forest, or fruit celebration cakes, chocolate gift hampers, and a complimentary personalized greeting card. Same-day orders placed before 6:00 PM IST and 11:00 PM–11:59 PM midnight slots are hand-delivered from our Mehdipatnam studio."
+      }
+    ]
+  },
   sunflowers: {
-    title: "Sunflower Bouquets in Hyderabad | Spring Blossoms Florist",
-    description: "Explore available sunflower bouquets for birthdays, thoughtful gifts and cheerful celebrations. Browse sunflower arrangements at Spring Blossoms Florist.",
-    h1: "Sunflower Bouquets",
+    title: "Sunflower Bouquets & Arrangements in Hyderabad | Spring Blossoms Florist",
+    description: "Order fresh sunflower bouquets and sunshine floral baskets in Hyderabad & Secunderabad—including 10-stem sunflower hand-ties and sunflower & white rose bouquets.",
+    h1: "Sunflower Bouquets & Sunshine Arrangements",
     canonical: "/sunflowers",
     h2s: [
       {
-        title: "Shop Sunflower Bouquets in Hyderabad",
-        body: "Golden, cheerful sunflowers that bring instant warmth and optimism. Sourced fresh and arranged with white roses or seasonal fillers for a radiant floral gift."
+        title: "Handcrafted Sunflower Bouquets Delivered Fresh in Hyderabad",
+        body: "Explore our current sunflower collection featuring the Golden Sunshine 10-Sunflower Bouquet, Elegant Sunflower & White Rose Bouquet, and Sunshine Rose & Lily Celebration Basket—each styled fresh at our Mehdipatnam floral studio."
+      },
+      {
+        title: "Occasions Suited for Sunflower Gifts",
+        body: "Bright golden sunflowers bring warmth and optimism to birthdays, congratulations, graduations, thank-you gestures, and get-well wishes across Hyderabad and Secunderabad."
       }
     ]
   },
@@ -280,46 +300,18 @@ export const TARGET_CATEGORY_SEO: Record<string, {
     ]
   },
   hydrangea: {
-    title: "Hydrangea Flower Bouquets | Buy Blue, Pink & White Hydrangeas – SBFlorist",
-    description: "Explore exquisite blue, pink, white, and green hydrangea flower bouquets and luxury vase arrangements. Handcrafted by master florists at Spring Blossoms Florist.",
-    h1: "Hydrangea Flower Bouquets & Luxury Arrangements",
+    title: "Hydrangea & Pastel Luxury Flower Arrangements in Hyderabad | Spring Blossoms Florist",
+    description: "Explore pastel luxury floral arrangements and seasonal hydrangea bouquets handcrafted at Spring Blossoms Florist in Mehdipatnam, Hyderabad. Call +91 99496 83222 for custom hydrangea requests.",
+    h1: "Hydrangea & Pastel Luxury Bouquets",
     canonical: "/hydrangea",
     h2s: [
       {
-        title: "Luxury Hydrangea Floral Arrangements",
-        body: "Lush, cloud-like hydrangea clusters in soft pastels and vibrant tones create opulent bouquets for weddings, milestone birthdays, and sophisticated home decor."
+        title: "Seasonal Hydrangeas & Couture Pastel Arrangements",
+        body: "Hydrangeas are prized for their full, cloud-like blooms in modern pastel gifting. Browse our currently available pastel luxury arrangements online, or contact our Mehdipatnam studio at +91 99496 83222 to confirm fresh seasonal hydrangea stem availability for bespoke bouquets and weddings."
       },
       {
-        title: "Popular Hydrangea Colors: Blue, Pink, White & Pastel Green",
-        body: "Choose serene powder-blue hydrangeas for calming elegance, blush pink hydrangeas for heartfelt romance, snow-white hydrangeas for wedding and anniversary tributes, or pastel green hydrangeas for botanical styling."
-      },
-      {
-        title: "Hydrangea Vase Care & Same-Day Delivery",
-        body: "Hydrangeas drink water through both stems and petals. Keep their vase brimming with cool fresh water and mist the blooms lightly to enjoy days of voluminous beauty."
-      }
-    ]
-  },
-  tulips: {
-    title: "Buy Tulip Flowers Online | Red, Pink, Yellow & Purple Tulips – SBFlorist",
-    description: "Order fresh tulip bouquets online from Spring Blossoms Florist. Explore red, pink, yellow, white, orange, and purple tulips crafted for romantic and milestone gifting.",
-    h1: "Fresh Tulip Flowers & Luxury Tulip Bouquets",
-    canonical: "/tulips",
-    h2s: [
-      {
-        title: "Shop Imported & Fresh-Cut Tulip Bouquets Online",
-        body: "Celebrated for their sculptural cup-shaped petals and European elegance, our fresh tulips are conditioned in cold chambers and hand-tied in signature Korean matte wraps or crystal vases."
-      },
-      {
-        title: "Meaning of Red, Pink, Yellow, Purple & White Tulips",
-        body: "Red tulips declare deep, true love; pink tulips convey warm affection and congratulations; yellow tulips radiate sunshine and cheer; purple tulips signify royalty and admiration; white tulips express peace and sincerity."
-      },
-      {
-        title: "Best Occasions for Tulip Gifting",
-        body: "Tulip bouquets are an unforgettable choice for anniversaries, Valentine's surprises, milestone birthdays, housewarmings, and executive congratulations."
-      },
-      {
-        title: "How to Care for Cut Tulips in Indian Homes",
-        body: "Place tulips in shallow, cool water (you can even add an ice cube daily) away from direct sunlight and ceiling fans. Cut tulips continue to grow slightly in the vase and curve gracefully toward the light."
+        title: "Hydration Care for Lush Pastel Blooms",
+        body: "Keep hydrangea and pastel mixed bouquets in clean, cool water away from direct heat and trim stems at an angle every two days to preserve freshness in Hyderabad's warm climate."
       }
     ]
   },
@@ -364,18 +356,18 @@ export const TARGET_CATEGORY_SEO: Record<string, {
     ]
   },
   carnation: {
-    title: "Buy Carnation Bouquets Online | Pink, Red, White & Mixed Carnations – SBFlorist",
-    description: "Shop fresh carnation flower bouquets and baskets online at Spring Blossoms Florist. Ruffled pink, red, yellow, peach, and white carnations delivered fresh.",
-    h1: "Fresh Carnation Flower Bouquets & Baskets",
+    title: "Carnation Bouquets, Baskets & Vase Arrangements in Hyderabad | Spring Blossoms Florist",
+    description: "Shop fresh carnation bouquets, mixed floral baskets, garden glass vases, and peaceful condolence wreaths hand-delivered across Hyderabad & Secunderabad.",
+    h1: "Carnation Bouquets, Baskets & Arrangements",
     canonical: "/carnation",
     h2s: [
       {
-        title: "Handcrafted Carnation Bouquets for Every Celebration",
-        body: "Known for their clove-sweet fragrance, ruffled petals, and remarkable longevity, fresh carnations are a beloved choice for Mother's Day, birthdays, teachers' tributes, and anniversaries."
+        title: "Long-Lasting Carnation Arrangements in Hyderabad",
+        body: "Valued for their ruffled petals and dependable vase life in warm weather, our available carnation arrangements span mixed rose-lily-carnation baskets, pastel garden vases, lisianthus pairings, and serene sympathy wreaths."
       },
       {
-        title: "Carnation Colors & Symbolism",
-        body: "Pink carnations symbolize maternal love and gratitude, red carnations express deep affection, white carnations stand for pure good luck, and peach or yellow carnations bring joyful warmth."
+        title: "Thoughtful Gifting Occasions for Carnations",
+        body: "Send carnation baskets and bouquets for birthdays, Mother's Day, anniversaries, thank-you gestures, housewarmings, and dignified condolence tributes across Hyderabad and Secunderabad."
       }
     ]
   },
@@ -1257,6 +1249,15 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
         ]
           .map((value) => normalizeCategoryKey(value))
           .filter(Boolean);
+
+        // Surface genuine title-matched sunflower & carnation catalog items even when tagged under broader categories
+        const titleLower = String(product.title || product.name || '').toLowerCase();
+        if (selectedCategoryKey === 'sunflowers' && titleLower.includes('sunflower')) {
+          return true;
+        }
+        if (selectedCategoryKey === 'carnation' && titleLower.includes('carnation')) {
+          return true;
+        }
 
         return exactMatches.some((matchKey) => {
           if (matchKey === selectedCategoryKey) return true;

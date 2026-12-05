@@ -18,6 +18,7 @@ export interface SEOHeadProps {
   ogImageAlt?: string;
   noindex?: boolean;
   noIndex?: boolean;
+  robots?: string;
   jsonLd?: Record<string, any> | Array<Record<string, any>>;
   structuredData?: Record<string, any> | Array<Record<string, any>>;
   breadcrumbs?: BreadcrumbItem[];
@@ -82,6 +83,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   ogImageAlt,
   noindex = false,
   noIndex = false,
+  robots,
   jsonLd,
   structuredData,
   breadcrumbs,
@@ -174,7 +176,9 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
         <meta name="google-site-verification" content={globalSettings.googleSiteVerification} />
       )}
 
-      {shouldNoIndex ? (
+      {robots ? (
+        <meta name="robots" content={robots} />
+      ) : shouldNoIndex ? (
         <meta name="robots" content="noindex, nofollow" />
       ) : (
         <meta name="robots" content={globalSettings?.defaultRobots || "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />

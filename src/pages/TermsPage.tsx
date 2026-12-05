@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from "framer-motion";
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import SEOHead from '@/components/seo/SEOHead';
 import { FileText, Scale, CreditCard, Truck, RefreshCw, Sparkles, Shield, Users, AlertCircle, Gavel } from 'lucide-react';
 
 // Animation variants
@@ -31,6 +32,15 @@ const itemVariants = {
 const TermsPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-teal-50 to-blue-50 relative overflow-hidden">
+      <SEOHead
+        title="Terms & Conditions | Spring Blossoms Florist"
+        description="Read the Terms and Conditions for ordering fresh flower bouquets, celebration cakes, live plants, and gift hampers from Spring Blossoms Florist in Hyderabad."
+        canonical="/terms"
+        breadcrumbs={[
+          { name: 'Home', item: '/' },
+          { name: 'Terms & Conditions', item: '/terms' },
+        ]}
+      />
       {/* Animated Background Elements */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-1/2 -left-1/2 w-full h-full bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 rounded-full blur-3xl animate-spin-slow" />
@@ -126,7 +136,7 @@ const TermsPage: React.FC = () => {
                   </div>
                   <div>
                     <h2 className="text-3xl font-black text-gray-800">Terms & Conditions</h2>
-                    <p className="text-gray-600 mt-1">Spring Blossoms Florist - Effective Date: [Insert Effective Date]</p>
+                    <p className="text-gray-600 mt-1">Spring Blossoms Florist &mdash; Serving Hyderabad Since July 2006 (Updated 2026)</p>
                   </div>
                 </div>
                 
@@ -405,7 +415,7 @@ const TermsPage: React.FC = () => {
                         Governing Law and Jurisdiction
                       </h3>
                       <p className="text-gray-700 leading-relaxed">
-                        These terms shall be governed by the laws of India. Any disputes shall be subject to the exclusive jurisdiction of the courts located in [Insert City], India.
+                        These terms shall be governed by the laws of India. Any disputes shall be subject to the exclusive jurisdiction of the courts located in Hyderabad, Telangana, India.
                       </p>
                     </motion.div>
 
@@ -439,10 +449,9 @@ const TermsPage: React.FC = () => {
                       </p>
                       <div className="bg-white/50 p-4 rounded-xl border border-white/30">
                         <p className="font-bold text-gray-800 mb-2">Spring Blossoms Florist</p>
-                        <p className="text-gray-700">Door No. 12-2-786/A & B, Najam Centre,
-                        Pillar No. 32,Rethi Bowli, Mehdipatnam, Hyderabad, Telangana 500028</p>
+                        <p className="text-gray-700">Pillar Number 32, Najam Centre, A/B, Door No. 12-2, 786, Rethi Bowli Road, Mehdipatnam, Hyderabad, Telangana 500006</p>
                         <p className="text-gray-700">Email: contact@sbflorist.in</p>
-                        <p className="text-gray-700">Phone: +91 9949683222</p>
+                        <p className="text-gray-700">Phone: +91 99496 83222</p>
                       </div>
                     </motion.div>
 

@@ -126,11 +126,12 @@ export const CATEGORY_NAV_ITEMS: CategoryNavItem[] = [
     description: "Fresh blooms for every occasion",
     popular: true,
     subcategories: [
-      { value: "roses", label: "Roses", path: "/shop/roses" },
-      { value: "lilies", label: "Lilies", path: "/shop/lilies" },
-      { value: "tulips", label: "Tulips", path: "/shop/tulips" },
-      { value: "orchids", label: "Orchids", path: "/shop/orchids" },
-      { value: "sunflowers", label: "Sunflowers", path: "/shop/sunflowers" },
+      { value: "roses", label: "Roses", path: "/roses" },
+      { value: "lilies", label: "Lilies", path: "/lilies" },
+      { value: "orchids", label: "Orchids", path: "/orchids" },
+      { value: "sunflowers", label: "Sunflowers", path: "/sunflowers" },
+      { value: "hydrangea", label: "Hydrangeas", path: "/hydrangea" },
+      { value: "carnation", label: "Carnations", path: "/carnation" },
     ],
   },
   {

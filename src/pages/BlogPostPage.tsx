@@ -149,6 +149,11 @@ const BlogPostPage: React.FC = () => {
   if (notFound || !post) {
     return (
       <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center px-4 py-20">
+        <SEOHead
+          title="404: Floral Guide Not Found | Spring Blossoms Florist"
+          description="The requested floral guide could not be found. Browse our published flower care and gifting guides."
+          noindex={true}
+        />
         <div className="max-w-md w-full bg-white rounded-3xl p-8 text-center border border-stone-200 shadow-sm">
           <BookOpen className="w-12 h-12 text-rose-600 mx-auto mb-4" />
           <h1 className="text-2xl font-serif font-bold text-stone-900 mb-2">Floral Guide Not Found</h1>

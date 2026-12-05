@@ -205,9 +205,10 @@ const NON_INDEXABLE_ROUTE_REGEX =
 const PrivateRouteNoIndex = () => {
   const { pathname } = useLocation();
   if (!NON_INDEXABLE_ROUTE_REGEX.test(pathname)) return null;
+  const isWishlist = /^\/wishlist(\/|$)/i.test(pathname);
   return (
     <Helmet>
-      <meta name="robots" content="noindex, nofollow" />
+      <meta name="robots" content={isWishlist ? "noindex, follow" : "noindex, nofollow"} />
     </Helmet>
   );
 };
@@ -956,6 +957,8 @@ const App = () => {
                             <Route path="/plants" element={<Navigate to="/shop/plants" replace />} />
                             <Route path="/cake-flower-combos" element={<Navigate to="/combos" replace />} />
                             <Route path="/cakes/cake-flower-combos" element={<Navigate to="/combos" replace />} />
+                            <Route path="/tulips" element={<Navigate to="/bouquets" replace />} />
+                            <Route path="/shop/tulips" element={<Navigate to="/bouquets" replace />} />
                             <Route path="/fruit-baskets" element={<NotFound />} />
                             <Route path="/shop/fruit-baskets" element={<NotFound />} />
                             {/* Valentine Special Pages */}

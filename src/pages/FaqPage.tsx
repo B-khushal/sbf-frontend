@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
+import SEOHead from '@/components/seo/SEOHead';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search,
@@ -136,6 +136,8 @@ export const FaqPage: React.FC = () => {
         if (isMounted) {
           setCategories(catsData);
           setFaqs(faqsData);
+          // Keep top published FAQs expanded by default so answers are visibly rendered in DOM (100% parity with FAQPage JSON-LD)
+          setExpandedItems(faqsData.slice(0, 12).map((item) => item.id));
         }
       } catch (err: any) {
         console.error('Failed to load FAQs:', err);
@@ -263,34 +265,37 @@ export const FaqPage: React.FC = () => {
     setTimeout(() => setCopiedId(null), 2500);
   };
 
-  // Structured Data (FAQPage Schema)
+  // Structured Data (FAQPage Schema — strictly matched to the visibly expanded FAQs so zero hidden Q&As appear in schema)
   const faqSchema = useMemo(() => {
-    const publishedList = faqs.slice(0, 30); // Top published items for schema
+    const visibleList = faqs.filter((item) => expandedItems.includes(item.id)).slice(0, 20);
+    if (visibleList.length === 0) return undefined;
     return {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: publishedList.map((item) => ({
+      '@id': 'https://sbflorist.in/faq#faq',
+      mainEntity: visibleList.map((item) => ({
         '@type': 'Question',
         name: item.question,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: item.answer.replace(/<[^>]+>/g, ' '),
+          text: item.answer.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
         },
       })),
     };
-  }, [faqs]);
+  }, [faqs, expandedItems]);
 
   return (
     <div className="min-h-screen bg-[#faf8f5] flex flex-col selection:bg-rose-100 selection:text-rose-900">
-      <Helmet>
-        <title>FAQs | Flower, Cake & Gift Delivery in Hyderabad | SB Florist</title>
-        <meta
-          name="description"
-          content="Find answers about flower delivery in Hyderabad and Secunderabad, bouquets, cakes, gift combos, order tracking, payments, cancellations and refunds at Spring Blossoms Florist."
-        />
-        <link rel="canonical" href="https://sbflorist.in/faq" />
-        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
-      </Helmet>
+      <SEOHead
+        title="Frequently Asked Questions | Spring Blossoms Florist Hyderabad"
+        description="Find genuine answers about same-day and midnight flower delivery in Hyderabad & Secunderabad, cakes, live plants, gift combos, order tracking, payments, cancellations, and refunds."
+        canonical="/faq"
+        jsonLd={faqSchema}
+        breadcrumbs={[
+          { name: 'Home', item: '/' },
+          { name: 'Frequently Asked Questions', item: '/faq' },
+        ]}
+      />
 
       <Navigation />
 

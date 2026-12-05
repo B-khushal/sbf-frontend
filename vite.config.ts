@@ -28,21 +28,34 @@ const buildPrerenderedMainHtml = (seo: (typeof SEO_ROUTE_MAP)[string]): string =
     )
     .join("");
 
+  const customLinksHtml = (seo.links && seo.links.length > 0)
+    ? `<section style="margin: 1.75rem 0; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 0.75rem; background: #ffffff;">
+          <h2 style="font-size: 1.2rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem;">Featured Links &amp; Guides</h2>
+          <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.65rem; font-size: 0.9rem;">
+            ${seo.links.map((item) => `<li><a href="${escapeHtml(item.href)}" style="color: #be123c; font-weight: 600; text-decoration: none;">${escapeHtml(item.label)}</a></li>`).join("")}
+          </ul>
+        </section>`
+    : "";
+
   return `<main style="max-width: 1080px; margin: 0 auto; padding: 2.5rem 1rem;">
         <section style="text-align: center; margin-bottom: 2.5rem;">
           <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a; line-height: 1.25; margin-bottom: 1rem;">${safeH1}</h1>
           <p style="font-size: 1.05rem; color: #475569; max-width: 780px; margin: 0 auto 1.5rem; line-height: 1.65;">${safeIntro}</p>
-        </section>${highlightsHtml}
+        </section>${highlightsHtml}${customLinksHtml}
         <nav aria-label="Related Collections" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 2rem 0; font-size: 0.875rem; font-weight: 600;">
           <a href="/shop" style="color: #e11d48; text-decoration: none;">Shop All</a>
+          <a href="/birthday" style="color: #334155; text-decoration: none;">Birthday Flowers</a>
           <a href="/roses" style="color: #334155; text-decoration: none;">Rose Bouquets</a>
           <a href="/bouquets" style="color: #334155; text-decoration: none;">Flower Bouquets</a>
+          <a href="/sunflowers" style="color: #334155; text-decoration: none;">Sunflowers</a>
+          <a href="/hydrangea" style="color: #334155; text-decoration: none;">Hydrangeas</a>
+          <a href="/carnation" style="color: #334155; text-decoration: none;">Carnations</a>
           <a href="/cakes" style="color: #334155; text-decoration: none;">Cakes</a>
           <a href="/combos" style="color: #334155; text-decoration: none;">Combos</a>
           <a href="/shop/plants" style="color: #047857; text-decoration: none;">Buy Plants Online</a>
           <a href="/blog" style="color: #334155; text-decoration: none;">Floral Blog</a>
-          <a href="/flower-delivery-hyderabad" style="color: #e11d48; text-decoration: none;">Hyderabad Delivery</a>
-          <a href="/flower-delivery-secunderabad" style="color: #0284c7; text-decoration: none;">Secunderabad Delivery</a>
+          <a href="/faq" style="color: #334155; text-decoration: none;">FAQ</a>
+          <a href="/terms" style="color: #334155; text-decoration: none;">Terms</a>
         </nav>
         <footer style="border-top: 1px solid #e2e8f0; padding-top: 1.5rem; text-align: center; font-size: 0.85rem; color: #64748b;">
           <p style="font-weight: 700; color: #1e293b; margin-bottom: 0.25rem;">Spring Blossoms Florist &mdash; Mehdipatnam, Hyderabad</p>
@@ -89,6 +102,28 @@ const buildNotFoundSpaShell = (html: string): string => {
   shell = shell.replace(
     /<meta\s+name="robots"\s+content="[^"]*"[^>]*>/i,
     '<meta name="robots" content="noindex, nofollow" data-rh="true" />'
+  );
+  return shell;
+};
+
+const buildWishlistSpaShell = (html: string): string => {
+  let shell = buildCanonicalFreeSpaShell(html);
+  shell = shell.replace(/<title>[\s\S]*?<\/title>/i, "<title>Your Wishlist | Spring Blossoms Florist</title>");
+  shell = shell.replace(
+    /<meta\s+name="description"\s+content="[^"]*"[^>]*>/i,
+    '<meta name="description" content="View and manage your saved flower bouquets, cakes, plants, and gifts at Spring Blossoms Florist." data-rh="true" />'
+  );
+  shell = shell.replace(
+    /<meta\s+property="og:title"\s+content="[^"]*"[^>]*>/i,
+    '<meta property="og:title" content="Your Wishlist | Spring Blossoms Florist" data-rh="true" />'
+  );
+  shell = shell.replace(
+    /<meta\s+name="twitter:title"\s+content="[^"]*"[^>]*>/i,
+    '<meta name="twitter:title" content="Your Wishlist | Spring Blossoms Florist" data-rh="true" />'
+  );
+  shell = shell.replace(
+    /<meta\s+name="robots"\s+content="[^"]*"[^>]*>/i,
+    '<meta name="robots" content="noindex, follow" data-rh="true" />'
   );
   return shell;
 };
@@ -436,8 +471,9 @@ export default defineConfig(({ mode }) => {
 
         const baseHtml = fs.readFileSync(distIndex, 'utf-8');
 
-        // Emit canonical-free SPA shell, noindex 404 SPA shell, and static 410 Gone page
+        // Emit canonical-free SPA shell, dedicated wishlist shell, noindex 404 SPA shell, and static 410 Gone page
         fs.writeFileSync(path.join(distDir, '_spa.html'), buildCanonicalFreeSpaShell(baseHtml), 'utf-8');
+        fs.writeFileSync(path.join(distDir, '_wishlist.html'), buildWishlistSpaShell(baseHtml), 'utf-8');
         fs.writeFileSync(path.join(distDir, '_not_found.html'), buildNotFoundSpaShell(baseHtml), 'utf-8');
         fs.writeFileSync(path.join(distDir, '_gone.html'), buildGoneHtml(), 'utf-8');
 

@@ -104,7 +104,7 @@ export const OccasionProductsPage: React.FC = () => {
   const normalizedSlug = (slug || '').trim().toLowerCase();
   const isExplicitOccasionPath = location.pathname.toLowerCase().startsWith('/occasions');
   const staticOccasionConfig = normalizedSlug ? OCCASION_SEO_MAP[normalizedSlug] : undefined;
-  const isKnownOccasion = Boolean(isExplicitOccasionPath || staticOccasionConfig);
+  const isKnownOccasion = Boolean(isExplicitOccasionPath || (staticOccasionConfig && !TARGET_CATEGORY_SEO[normalizedSlug]));
 
   const { isSeasonalCampaignSlug } = useSeasonalCampaign();
   const isSeasonal = Boolean(normalizedSlug && isSeasonalCampaignSlug(normalizedSlug));

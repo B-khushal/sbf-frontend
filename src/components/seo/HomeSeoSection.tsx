@@ -274,8 +274,8 @@ export const HomeSeoSection: React.FC = () => {
           </div>
 
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-medium">
-            <Link to="/tulips" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
-              Tulip Bouquets
+            <Link to="/birthday" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
+              Birthday Flowers
             </Link>
             <Link to="/hydrangea" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
               Hydrangea Arrangements

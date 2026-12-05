@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { useCurrency } from "@/contexts/CurrencyContext";
 import ProtectedImage from "@/components/ui/ProtectedImage";
+import SEOHead from "@/components/seo/SEOHead";
 import { getImageUrl } from "@/config";
 import { promptLoginForAddToCart } from "@/utils/cartAuthHelper";
 
@@ -111,6 +112,13 @@ const WishlistPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#1E1B18] overflow-x-clip">
+      <SEOHead
+        title="Your Wishlist | Spring Blossoms Florist"
+        description="View and manage your saved flower bouquets, cakes, plants, and gifts at Spring Blossoms Florist."
+        canonical="/wishlist"
+        noindex={true}
+        robots="noindex, follow"
+      />
       <div className="mx-auto w-full max-w-7xl px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-8 pb-16">
         {/* Header Bar */}
         <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 rounded-2xl border border-[#EDE5DD] bg-white p-4 sm:p-6 shadow-[0_4px_20px_rgba(30,27,24,0.03)]">

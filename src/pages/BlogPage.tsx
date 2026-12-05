@@ -194,8 +194,9 @@ const BlogPage: React.FC = () => {
       url: 'https://sbflorist.in/blog',
       publisher: {
         '@type': 'Organization',
+        '@id': 'https://sbflorist.in/#organization',
         name: 'Spring Blossoms Florist',
-        url: 'https://sbflorist.in',
+        url: 'https://sbflorist.in/',
         logo: {
           '@type': 'ImageObject',
           url: 'https://sbflorist.in/images/logosbf.png',
