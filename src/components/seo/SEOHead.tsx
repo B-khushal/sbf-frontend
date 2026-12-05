@@ -30,7 +30,7 @@ export const DEFAULT_DESCRIPTION =
   'Order fresh flowers, celebration cakes and gifts in Hyderabad & Secunderabad. Free delivery on orders ₹999+ with same-day and midnight delivery options.';
 export const DEFAULT_OG_IMAGE = 'https://sbflorist.in/images/og-preview.jpg';
 export const DEFAULT_OG_IMAGE_ALT =
-  'Spring Blossoms Florist — Fresh Flowers, Luxury Bouquets, Cakes & Gifts Online in India';
+  'Spring Blossoms Florist — Flowers, Cakes, Plants & Gifts Delivery in Hyderabad & Secunderabad';
 
 let cachedGlobalSeoSettings: any = null;
 let globalSeoSettingsPromise: Promise<any> | null = null;

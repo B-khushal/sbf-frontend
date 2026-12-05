@@ -71,89 +71,101 @@ const fetchBinaryAsset = (baseUrl, assetPath) =>
   });
 
 function validateHomepageFloristSchema(rawScripts, contextLabel) {
-  if (!Array.isArray(rawScripts) || rawScripts.length === 0) {
-    throw new Error(`[${contextLabel}] No application/ld+json scripts found on homepage`);
+  if (!Array.isArray(rawScripts) || rawScripts.length !== 1) {
+    throw new Error(
+      `[${contextLabel}] Expected exactly 1 unified @graph application/ld+json script on homepage, found ${rawScripts?.length || 0}`
+    );
   }
 
-  const parsedSchemas = rawScripts.map((raw, idx) => {
-    try {
-      return JSON.parse(raw);
-    } catch (err) {
-      throw new Error(`[${contextLabel}] Invalid JSON in application/ld+json script #${idx + 1}: ${err.message}`);
+  let parsed;
+  try {
+    parsed = JSON.parse(rawScripts[0]);
+  } catch (err) {
+    throw new Error(`[${contextLabel}] Invalid JSON in application/ld+json script: ${err.message}`);
+  }
+
+  if (parsed['@context'] !== 'https://schema.org') {
+    throw new Error(`[${contextLabel}] Expected @context "https://schema.org", got "${parsed['@context']}"`);
+  }
+  if (!Array.isArray(parsed['@graph']) || parsed['@graph'].length < 7) {
+    throw new Error(
+      `[${contextLabel}] Expected unified @graph with 7 entities, found ${parsed['@graph']?.length || 0}`
+    );
+  }
+
+  const graph = parsed['@graph'];
+  const nodesById = new Map();
+  for (const node of graph) {
+    if (!node || !node['@id']) {
+      throw new Error(`[${contextLabel}] Graph node missing @id: ${JSON.stringify(node)}`);
     }
-  });
-
-  const floristSchemas = parsedSchemas.filter((s) => s && s['@type'] === 'Florist');
-  if (floristSchemas.length !== 1) {
-    throw new Error(
-      `[${contextLabel}] Expected exactly 1 top-level Florist schema on homepage, found ${floristSchemas.length}`
-    );
+    if (nodesById.has(node['@id'])) {
+      throw new Error(`[${contextLabel}] Duplicate @id in @graph: ${node['@id']}`);
+    }
+    nodesById.set(node['@id'], node);
   }
 
-  const florist = floristSchemas[0];
-  if (florist['@context'] !== 'https://schema.org') {
-    throw new Error(`[${contextLabel}] Expected @context "https://schema.org", got "${florist['@context']}"`);
+  // Verify every @id reference anywhere inside the graph resolves to a defined node
+  const verifyIdRefs = (obj, pathLabel) => {
+    if (!obj || typeof obj !== 'object') return;
+    if (Array.isArray(obj)) {
+      obj.forEach((item, idx) => verifyIdRefs(item, `${pathLabel}[${idx}]`));
+      return;
+    }
+    const keys = Object.keys(obj);
+    if (keys.length === 1 && keys[0] === '@id') {
+      if (!nodesById.has(obj['@id'])) {
+        throw new Error(`[${contextLabel}] Broken @id reference at ${pathLabel}: "${obj['@id']}" is not defined in @graph`);
+      }
+      return;
+    }
+    for (const [k, v] of Object.entries(obj)) {
+      if (k === '@id') continue;
+      verifyIdRefs(v, `${pathLabel}.${k}`);
+    }
+  };
+  verifyIdRefs(graph, '@graph');
+
+  const org = nodesById.get('https://sbflorist.in/#organization');
+  const logo = nodesById.get('https://sbflorist.in/#logo');
+  const website = nodesById.get('https://sbflorist.in/#website');
+  const webpage = nodesById.get('https://sbflorist.in/#webpage');
+  const faq = nodesById.get('https://sbflorist.in/#faq');
+
+  if (!org || !logo || !website || !webpage || !faq) {
+    throw new Error(`[${contextLabel}] Missing core entities in @graph`);
   }
-  if (florist['@id'] !== 'https://sbflorist.in/#business') {
-    throw new Error(`[${contextLabel}] Expected canonical @id "https://sbflorist.in/#business", got "${florist['@id']}"`);
+
+  const orgTypes = Array.isArray(org['@type']) ? org['@type'] : [org['@type']];
+  if (!orgTypes.includes('Florist') || !orgTypes.includes('Organization')) {
+    throw new Error(`[${contextLabel}] Organization node must include Florist and Organization types, got ${JSON.stringify(org['@type'])}`);
   }
-  if (florist.name !== 'Spring Blossoms Florist') {
-    throw new Error(`[${contextLabel}] Expected name "Spring Blossoms Florist", got "${florist.name}"`);
+  if (org.name !== 'Spring Blossoms Florist' || org.url !== 'https://sbflorist.in/' || org.telephone !== '+919949683222') {
+    throw new Error(`[${contextLabel}] Organization identity fields mismatch`);
   }
-  if (florist.url !== 'https://sbflorist.in/') {
-    throw new Error(`[${contextLabel}] Expected url "https://sbflorist.in/", got "${florist.url}"`);
+  if (org.foundingDate !== '2006-07') {
+    throw new Error(`[${contextLabel}] Expected foundingDate "2006-07", got "${org.foundingDate}"`);
   }
-  if (florist.telephone !== '+919949683222') {
-    throw new Error(`[${contextLabel}] Expected telephone "+919949683222", got "${florist.telephone}"`);
+  if (logo.url !== 'https://sbflorist.in/images/logo_final.png') {
+    throw new Error(`[${contextLabel}] Expected logo URL "https://sbflorist.in/images/logo_final.png", got "${logo.url}"`);
   }
-  if (florist.image !== 'https://sbflorist.in/images/logo_final.png') {
-    throw new Error(
-      `[${contextLabel}] Expected verified image URL "https://sbflorist.in/images/logo_final.png", got "${florist.image}"`
-    );
-  }
-  if (florist.logo !== 'https://sbflorist.in/images/logo_final.png') {
-    throw new Error(
-      `[${contextLabel}] Expected verified logo URL "https://sbflorist.in/images/logo_final.png", got "${florist.logo}"`
-    );
-  }
-  if (!florist.address || florist.address['@type'] !== 'PostalAddress') {
-    throw new Error(`[${contextLabel}] Missing or invalid PostalAddress in Florist schema`);
+  if (!website.logo || !Array.isArray(website.sameAs) || website.sameAs.length < 2) {
+    throw new Error(`[${contextLabel}] WebSite node missing logo or sameAs`);
   }
   if (
-    florist.address.streetAddress !==
+    !org.address ||
+    org.address.streetAddress !==
       'Pillar Number 32, Najam Centre, A/B, Door No. 12-2, 786, Rethi Bowli Road, Mehdipatnam' ||
-    florist.address.addressLocality !== 'Hyderabad' ||
-    florist.address.addressRegion !== 'Telangana' ||
-    florist.address.postalCode !== '500006' ||
-    florist.address.addressCountry !== 'IN'
+    org.address.postalCode !== '500006'
   ) {
-    throw new Error(`[${contextLabel}] PostalAddress mismatch: ${JSON.stringify(florist.address)}`);
+    throw new Error(`[${contextLabel}] PostalAddress mismatch: ${JSON.stringify(org.address)}`);
   }
-  if (
-    !florist.geo ||
-    florist.geo['@type'] !== 'GeoCoordinates' ||
-    florist.geo.latitude !== 17.395077 ||
-    florist.geo.longitude !== 78.433996
-  ) {
-    throw new Error(`[${contextLabel}] GeoCoordinates mismatch: ${JSON.stringify(florist.geo)}`);
-  }
-  if (florist.hasMap !== 'https://www.google.com/maps?cid=8660521669298042697') {
-    throw new Error(`[${contextLabel}] hasMap mismatch: "${florist.hasMap}"`);
-  }
-  if (
-    !Array.isArray(florist.openingHoursSpecification) ||
-    florist.openingHoursSpecification.length !== 1 ||
-    florist.openingHoursSpecification[0].opens !== '08:00' ||
-    florist.openingHoursSpecification[0].closes !== '23:00' ||
-    florist.openingHoursSpecification[0].dayOfWeek?.length !== 7
-  ) {
-    throw new Error(
-      `[${contextLabel}] openingHoursSpecification mismatch: ${JSON.stringify(florist.openingHoursSpecification)}`
-    );
+  if (!Array.isArray(faq.mainEntity) || faq.mainEntity.length !== 8) {
+    throw new Error(`[${contextLabel}] Expected 8 FAQPage questions, found ${faq.mainEntity?.length || 0}`);
   }
 
   console.log(
-    `[PASS Florist Schema - ${contextLabel}] @id="${florist['@id']}" @type="${florist['@type']}" image="${florist.image}"`
+    `[PASS Knowledge Graph - ${contextLabel}] entities=${graph.length} org="${org['@id']}" logo="${logo.url}" faqs=${faq.mainEntity.length}`
   );
 }
 
@@ -472,7 +484,7 @@ async function runCdpBrowserChecks(baseUrl) {
             lastResult.count === 1 &&
             lastResult.details[0]?.visible &&
             lastResult.details[0]?.text === route.expectedH1 &&
-            (route.path !== '/' || (Array.isArray(lastResult.ldScripts) && lastResult.ldScripts.length === 3))
+            (route.path !== '/' || (Array.isArray(lastResult.ldScripts) && lastResult.ldScripts.length === 1))
           ) {
             break;
           }

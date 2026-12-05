@@ -1,386 +1,547 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  MapPin, 
-  Clock, 
-  Sparkles, 
-  Gift, 
-  ChevronDown, 
-  Truck, 
-  Heart, 
-  ShieldCheck, 
-  Cake, 
+import {
+  MapPin,
+  Clock,
+  Sparkles,
+  Gift,
+  Truck,
+  Heart,
+  Cake,
   ArrowRight,
+  Flower2,
+  Leaf,
+  CheckCircle2,
+  CreditCard,
   PhoneCall,
-  Flower2
 } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { HOME_FAQS } from './floristSchema';
 
-interface FAQItem {
-  question: string;
-  answer: string;
-}
+const CATEGORY_GUIDE_ITEMS = [
+  {
+    title: 'Flower Bouquets',
+    href: '/bouquets',
+    description:
+      'Hand-tied fresh seasonal bouquets arranged daily at our Mehdipatnam studio for everyday expressions and celebrations.',
+  },
+  {
+    title: 'Rose Bouquets',
+    href: '/roses',
+    description:
+      'Red, pink, yellow, and white Dutch roses available in classic 10-stem wraps through grand 50-stem presentations.',
+  },
+  {
+    title: 'Tulips & Exotic Orchids',
+    href: '/orchids',
+    description:
+      'Long-lasting purple and white Dendrobium orchids alongside seasonal tulips for luxury and corporate gifting.',
+  },
+  {
+    title: 'Lilies & Hydrangeas',
+    href: '/lilies',
+    description:
+      'Fragrant Oriental lilies, pastel hydrangeas, and ruffled lisianthus arranged in wraps, baskets, and glass vases.',
+  },
+  {
+    title: 'Flower Baskets & Vases',
+    href: '/flower-baskets',
+    description:
+      'Ready-to-display woven flower baskets and sleek glass vase arrangements requiring zero extra setup from the recipient.',
+  },
+  {
+    title: 'Cakes & Flower Combos',
+    href: '/combos',
+    description:
+      'Freshly crafted Chocolate Truffle, Red Velvet, Black Forest, and Pineapple cakes paired with flowers and chocolates.',
+  },
+  {
+    title: 'Chocolates & Gift Hampers',
+    href: '/gift-hampers',
+    description:
+      'Curated gift hampers and Ferrero Rocher chocolate bouquets suited for birthdays, anniversaries, and festive visits.',
+  },
+  {
+    title: 'Indoor & Outdoor Plants',
+    href: '/shop/plants',
+    description:
+      'Live indoor plants, outdoor balcony greens, jade plants, money plants, and aglaonema planters for homes and offices.',
+  },
+];
 
-const FAQ_DATA: FAQItem[] = [
+const OCCASION_GUIDE_ITEMS = [
   {
-    question: "Do you offer same-day flower delivery in Hyderabad?",
-    answer: "Yes! Spring Blossoms Florist provides same-day flower, cake, and gift delivery across Hyderabad and Secunderabad. Simply place your order during daytime hours and select your preferred delivery time slot at checkout."
+    title: 'Birthday Flowers',
+    href: '/occasions/birthday',
+    description: 'Vibrant mixed bouquets, sunflowers, roses, and birthday cake combos.',
   },
   {
-    question: "Can I schedule midnight cake and flower delivery in Hyderabad?",
-    answer: "Absolutely. Our Midnight Surprise Delivery slot (11:00 PM – 11:59 PM) is available for birthdays, anniversaries, and romantic surprises across all major localities in Hyderabad and Secunderabad."
+    title: 'Anniversary Flowers',
+    href: '/occasions/anniversary',
+    description: 'Romantic red and blush rose bouquets, fragrant lilies, and celebration sets.',
   },
   {
-    question: "What are the delivery charges across Hyderabad and Secunderabad?",
-    answer: "New customers enjoy Free Delivery on their 1st order! Additionally, standard delivery is FREE on all orders of ₹999 and above. Orders below ₹999 carry a nominal ₹150 delivery fee."
+    title: "Valentine's Day",
+    href: '/occasions/valentines-day',
+    description: 'Long-stem red Dutch roses, heart arrangements, and midnight gift surprises.',
   },
   {
-    question: "How do you keep flowers and cakes fresh during delivery?",
-    answer: "Every bouquet is handcrafted using fresh-cut Dutch roses, lilies, orchids, and seasonal blooms shortly before dispatch from our Mehdipatnam studio. Cakes are sourced fresh and transported in temperature-controlled packaging."
+    title: 'Wedding Flowers',
+    href: '/occasions/wedding',
+    description: 'Grand flower baskets, white roses, and pastel hydrangea arrangements.',
   },
   {
-    question: "Can I include a personalized message card with my gift?",
-    answer: "Yes, every order includes a complimentary message card where you can add your custom note for the recipient during checkout."
-  }
+    title: 'Congratulations',
+    href: '/occasions/congratulations',
+    description: 'Exotic purple orchids, lily bouquets, and executive gift hampers.',
+  },
+  {
+    title: 'Thank You',
+    href: '/occasions/thank-you',
+    description: 'Graceful pink roses, carnations, and thoughtful appreciation bouquets.',
+  },
+  {
+    title: 'Friendship Day',
+    href: '/occasions/friendship-day',
+    description: 'Cheerful yellow roses, golden sunflowers, and chocolate gift bundles.',
+  },
+  {
+    title: "Mother's & Father's Day",
+    href: '/occasions/mothers-day',
+    description: 'Fragrant carnations, oriental lilies, orchids, cakes, and desktop planters.',
+  },
+  {
+    title: 'Get Well Soon',
+    href: '/occasions/get-well-soon',
+    description: 'Bright, uplifting blooms and fresh fruit baskets to brighten recovery.',
+  },
+  {
+    title: 'Housewarming & Sympathy',
+    href: '/occasions/housewarming',
+    description: 'Ready-to-display vase arrangements, indoor plants, and serene white tributes.',
+  },
+];
+
+const ORDER_STEPS = [
+  {
+    step: '01',
+    title: 'Explore Flowers, Cakes & Plants',
+    body: 'Browse fresh flower bouquets, rose collections, celebration cakes, combos, gift hampers, and indoor or outdoor plants by category or occasion.',
+  },
+  {
+    step: '02',
+    title: 'Select Your Preferred Gift',
+    body: 'Choose your arrangement, stem count, cake flavor or weight, and optional add-ons such as chocolates or greeting cards on the product page.',
+  },
+  {
+    step: '03',
+    title: 'Enter Delivery Details & Message',
+    body: 'Add the Hyderabad or Secunderabad delivery address, pick your date and time slot (same-day 9 AM – 9 PM, fixed-time, or midnight), and write a personal note.',
+  },
+  {
+    step: '04',
+    title: 'Complete Secure Checkout & Track',
+    body: 'Pay securely via Razorpay (UPI, cards, net banking, or wallets) and receive instant order confirmation with status tracking in your account.',
+  },
 ];
 
 const POPULAR_LOCALITIES_HYD = [
-  "Banjara Hills", "Jubilee Hills", "Gachibowli", "Madhapur", "Kondapur", 
-  "Mehdipatnam", "Hitec City", "Kukatpally", "Somajiguda", "Himayatnagar",
-  "Begumpet", "Manikonda", "Miyapur", "Tolichowki", "Dilsukhnagar"
+  'Banjara Hills',
+  'Jubilee Hills',
+  'Gachibowli',
+  'Madhapur',
+  'Kondapur',
+  'Mehdipatnam',
+  'HITEC City',
+  'Kukatpally',
+  'Somajiguda',
+  'Himayatnagar',
+  'Begumpet',
+  'Manikonda',
+  'Miyapur',
+  'Tolichowki',
+  'Dilsukhnagar',
 ];
 
 const POPULAR_LOCALITIES_SEC = [
-  "Secunderabad HO", "Sainikpuri", "Marredpally", "Bowenpally", "ECIL", 
-  "AS Rao Nagar", "Neredmet", "Bolaram", "Sitaphalmandi", "Rail Nilayam", 
-  "Lallaguda", "Tarkana", "Kompally", "Alwal", "Malkajgiri"
+  'Secunderabad HO',
+  'Sainikpuri',
+  'Marredpally',
+  'Bowenpally',
+  'ECIL',
+  'AS Rao Nagar',
+  'Neredmet',
+  'Bolaram',
+  'Sitaphalmandi',
+  'Rail Nilayam',
+  'Lallaguda',
+  'Kompally',
+  'Alwal',
+  'Malkajgiri',
 ];
 
 export const HomeSeoSection: React.FC = () => {
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-
-  const toggleFaq = (index: number) => {
-    setOpenFaqIndex(openFaqIndex === index ? null : index);
-  };
-
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-white via-rose-50/20 to-white py-16 md:py-24 3xl:py-28 border-t border-rose-100/60">
-      {/* Decorative Glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] 3xl:w-[900px] h-[350px] bg-rose-200/25 blur-[120px] rounded-full pointer-events-none" />
-
-      <div className="w-full max-w-7xl 2xl:max-w-[1560px] 3xl:max-w-[1840px] 4xl:max-w-[2160px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 3xl:px-16 relative">
-        
-        {/* Main Header */}
-        <div className="text-center max-w-3xl 3xl:max-w-4xl mx-auto mb-14 3xl:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-100/80 text-rose-700 text-xs font-semibold uppercase tracking-wider mb-4 border border-rose-200/70">
-            <Sparkles className="w-3.5 h-3.5" />
-            Hyderabad &amp; Secunderabad's Trusted Local Florist
-          </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl 3xl:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Why Choose{' '}
-            <span className="bg-gradient-to-r from-rose-600 via-pink-600 to-amber-600 bg-clip-text text-transparent">
-              Spring Blossoms Florist?
+    <section
+      aria-label="About Spring Blossoms Florist, Categories, Delivery and FAQs"
+      className="relative overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-rose-50/20 to-white py-14 md:py-20 border-t border-rose-100/70"
+    >
+      <div className="w-full max-w-7xl 2xl:max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        {/* Section 1: Brand Summary & Introduction */}
+        <div className="rounded-3xl bg-white border border-rose-100/90 p-6 sm:p-10 shadow-xs">
+          <div className="max-w-4xl mx-auto text-center">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-rose-50 text-rose-800 text-xs font-semibold uppercase tracking-wider border border-rose-200/70 mb-4">
+              <Sparkles className="w-3.5 h-3.5" />
+              Hyderabad Florist Since July 2006
             </span>
-          </h2>
-          <p className="mt-4 text-sm sm:text-base 3xl:text-lg text-slate-600 leading-relaxed">
-            Welcome to <strong className="font-semibold text-slate-800">Spring Blossoms Florist</strong>, your neighborhood floral studio delivering hand-tied bouquets, luscious artisanal cakes, and luxury gift hampers throughout the Twin Cities with precision same-day and midnight delivery.
-          </p>
-        </div>
-
-        {/* Benefits Highlights Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 3xl:gap-8 mb-16">
-          <div className="rounded-2xl p-5 bg-white/80 backdrop-blur-md border border-rose-150/70 shadow-sm hover:shadow-md transition-shadow">
-            <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-3">
-              <Truck className="w-5 h-5" />
-            </div>
-            <p className="text-base font-bold text-slate-900">1st Order Free Delivery</p>
-            <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-              Enjoy ₹0 delivery fee on your first order! Plus free standard delivery on orders ₹999+ across Twin Cities.
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-slate-900 tracking-tight mb-4">
+              What Is Spring Blossoms Florist?
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              <strong className="font-semibold text-slate-900">Spring Blossoms Florist (SBFlorist)</strong> is a
+              Hyderabad-based florist offering fresh flower bouquets, floral arrangements, celebration cakes, gift
+              hampers, and live indoor and outdoor plants. Established in July 2006 at Mehdipatnam, Hyderabad, we help
+              customers celebrate birthdays, anniversaries, weddings, and everyday moments with thoughtfully crafted
+              flowers and gifts. Customers can order online with same-day delivery across eligible Hyderabad and
+              Secunderabad neighborhoods, fixed-time slots, and midnight surprise delivery.
             </p>
-          </div>
-
-          <div className="rounded-2xl p-5 bg-white/80 backdrop-blur-md border border-rose-150/70 shadow-sm hover:shadow-md transition-shadow">
-            <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center mb-3">
-              <Clock className="w-5 h-5" />
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-semibold">
+              <Link
+                to="/shop"
+                className="px-4 py-2 rounded-full bg-rose-700 text-white hover:bg-rose-800 transition-colors"
+              >
+                Shop All Flowers &amp; Gifts
+              </Link>
+              <Link
+                to="/flower-delivery-hyderabad"
+                className="px-4 py-2 rounded-full bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition-colors"
+              >
+                Flower Delivery in Hyderabad
+              </Link>
+              <Link
+                to="/shop/plants"
+                className="px-4 py-2 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors"
+              >
+                Buy Live Plants Online
+              </Link>
+              <Link
+                to="/about"
+                className="px-4 py-2 rounded-full bg-white text-slate-700 border border-slate-200 hover:border-slate-300 transition-colors"
+              >
+                About Our Studio
+              </Link>
             </div>
-            <p className="text-base font-bold text-slate-900">Midnight &amp; Same-Day</p>
-            <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-              Order by afternoon for same-day delivery, or book an 11 PM – 12 AM Midnight Surprise for birthdays and anniversaries.
-            </p>
-          </div>
-
-          <div className="rounded-2xl p-5 bg-white/80 backdrop-blur-md border border-rose-150/70 shadow-sm hover:shadow-md transition-shadow">
-            <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center mb-3">
-              <Heart className="w-5 h-5" />
-            </div>
-            <p className="text-base font-bold text-slate-900">Farm-Fresh Florals</p>
-            <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-              Dutch roses, oriental lilies, carnations, and orchids arranged by master florists at our Mehdipatnam design studio.
-            </p>
-          </div>
-
-          <div className="rounded-2xl p-5 bg-white/80 backdrop-blur-md border border-rose-150/70 shadow-sm hover:shadow-md transition-shadow">
-            <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-3">
-              <Cake className="w-5 h-5" />
-            </div>
-            <p className="text-base font-bold text-slate-900">Cakes With Flowers</p>
-            <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-              Pair freshly baked Dutch Truffle, Red Velvet, or Pineapple cakes with custom bouquets and chocolates in one order.
-            </p>
           </div>
         </div>
 
-        {/* Structured SEO Editorial Section 1: Bouquets & Roses */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          
-          {/* H2: Shop Bouquets in Hyderabad */}
-          <div className="rounded-3xl p-6 sm:p-8 bg-white border border-rose-200/60 shadow-sm flex flex-col justify-between">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/50 mb-3">
-                <Flower2 className="w-3.5 h-3.5" /> Handcrafted Floral Bouquets
-              </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
-                Discover Beautiful Flower Bouquets for Every Occasion
+        {/* Section 2: Shop by Category */}
+        <div>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div className="max-w-2xl">
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
+                Shop Flowers, Cakes, Hampers &amp; Plants by Category
               </h2>
-              <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                Looking for fresh <strong>bouquets in Hyderabad</strong> or searching for a trusted <strong>florist in Hyderabad</strong>? At Spring Blossoms Florist, our master florists hand-craft vibrant bouquets using farm-fresh Dutch roses, delicate gypsophila (baby's breath), fragrant Asiatic lilies, and tropical orchids. Whether you need a birthday surprise, anniversary celebration, congratulations bouquet, or sympathy arrangement, we offer beautiful arrangements starting from under ₹1,000 with same-day delivery.
+              <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Explore real catalog collections handcrafted at our Mehdipatnam studio—from classic rose bouquets and
+                exotic orchids to cakes, gift hampers, and indoor or outdoor plants.
               </p>
-              <div className="flex flex-wrap gap-2 mb-6">
-                <Link to="/bouquets" className="text-xs px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold transition-colors">
-                  All Flower Bouquets &rarr;
-                </Link>
-                <Link to="/shop/budget-friendly" className="text-xs px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium transition-colors">
-                  Under ₹1,000
-                </Link>
-                <Link to="/flower-baskets" className="text-xs px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium transition-colors">
-                  Flower Baskets
-                </Link>
-              </div>
-            </div>
-            <Link
-              to="/bouquets"
-              className="inline-flex items-center justify-between w-full px-5 py-3 rounded-xl bg-rose-50 hover:bg-rose-100/80 border border-rose-200 text-rose-800 font-semibold text-sm transition-colors group"
-            >
-              <span>Explore All Flower Bouquets</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-
-          {/* H2: Find Your Perfect Roses Bouquet */}
-          <div className="rounded-3xl p-6 sm:p-8 bg-white border border-rose-200/60 shadow-sm flex flex-col justify-between">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/50 mb-3">
-                <Heart className="w-3.5 h-3.5" /> Signature Rose Collections
-              </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
-                Shop Fresh Flowers and Premium Bouquets Online
-              </h2>
-              <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                Roses express what words cannot. Discover our celebrated selection of <strong>roses in Hyderabad</strong>, ranging from classic 10 and 20 red rose bouquets to grand 50-stem presentations. Choose from passionate red roses, delicate pink roses, radiant yellow roses for friendship, and elegant white roses for peaceful congratulations.
-              </p>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
-                <Link to="/roses?color=red" className="text-xs p-2.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 font-semibold text-center transition-colors">
-                  🌹 Red Roses
-                </Link>
-                <Link to="/roses?color=pink" className="text-xs p-2.5 rounded-lg bg-pink-50 hover:bg-pink-100 text-pink-700 font-semibold text-center transition-colors">
-                  🌸 Pink Roses
-                </Link>
-                <Link to="/roses?color=yellow" className="text-xs p-2.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 font-semibold text-center transition-colors">
-                  🌻 Yellow Roses
-                </Link>
-                <Link to="/roses?color=white" className="text-xs p-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-center transition-colors">
-                  🤍 White Roses
-                </Link>
-              </div>
-            </div>
-            <Link
-              to="/roses"
-              className="inline-flex items-center justify-between w-full px-5 py-3 rounded-xl bg-rose-50 hover:bg-rose-100/80 border border-rose-200 text-rose-800 font-semibold text-sm transition-colors group"
-            >
-              <span>Browse All Rose Bouquets</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-        </div>
-
-        {/* Structured SEO Editorial Section 2: Exotic Varieties & Cakes/Combos */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          
-          {/* H2: Sunflowers, Lilies and Fresh Seasonal Flowers */}
-          <div className="rounded-3xl p-6 sm:p-8 bg-white border border-amber-200/60 shadow-sm flex flex-col justify-between">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200/50 mb-3">
-                <Sparkles className="w-3.5 h-3.5" /> Exotic &amp; Seasonal Blooms
-              </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
-                Send Birthday and Anniversary Flowers in Hyderabad
-              </h2>
-              <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                Brighten any room with golden <strong>sunflowers</strong>, magnificent oriental <strong>lilies</strong>, and lush <strong>hydrangeas</strong>. Our seasonal flower varieties are sourced directly from sustainable growers and kept in climate-regulated freshness chambers so your recipient receives long-lasting blossoms that open gracefully over days.
-              </p>
-              <div className="flex flex-wrap gap-2 mb-6">
-                <Link to="/tulips" className="text-xs px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 font-semibold transition-colors">
-                  🌷 Tulip Bouquets
-                </Link>
-                <Link to="/orchids" className="text-xs px-3 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 font-semibold transition-colors">
-                  🪻 Purple &amp; Exotic Orchids
-                </Link>
-                <Link to="/lavender-lisianthus" className="text-xs px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-semibold transition-colors">
-                  ✨ Lavender Lisianthus (Eustoma)
-                </Link>
-                <Link to="/sunflowers" className="text-xs px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold transition-colors">
-                  🌻 Sunflower Bouquets
-                </Link>
-                <Link to="/lilies" className="text-xs px-3 py-1.5 rounded-lg bg-pink-50 hover:bg-pink-100 text-pink-800 font-semibold transition-colors">
-                  🌸 Lily Arrangements
-                </Link>
-                <Link to="/hydrangea" className="text-xs px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 font-semibold transition-colors">
-                  💐 Hydrangea Collections
-                </Link>
-                <Link to="/carnation" className="text-xs px-3 py-1.5 rounded-lg bg-pink-50 hover:bg-pink-100 text-pink-700 font-semibold transition-colors">
-                  🌺 Fresh Carnations
-                </Link>
-                <Link to="/vase" className="text-xs px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold transition-colors">
-                  🏺 Glass Vase Arrangements
-                </Link>
-              </div>
             </div>
             <Link
               to="/shop"
-              className="inline-flex items-center justify-between w-full px-5 py-3 rounded-xl bg-amber-50 hover:bg-amber-100/80 border border-amber-200 text-amber-800 font-semibold text-sm transition-colors group"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-700 hover:text-rose-800 whitespace-nowrap"
             >
-              <span>Explore Seasonal Flower Catalog</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              Browse Full Catalog <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          {/* H2: Cakes and Flower Gift Combos */}
-          <div className="rounded-3xl p-6 sm:p-8 bg-white border border-pink-200/60 shadow-sm flex flex-col justify-between">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-pink-50 text-pink-800 border border-pink-200/50 mb-3">
-                <Cake className="w-3.5 h-3.5" /> Patisserie &amp; Celebration Bundles
-              </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
-                Cakes and Flower Gift Combos
-              </h2>
-              <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                Elevate your surprise with seamless <strong>cakes delivery in Hyderabad</strong> and our signature <strong>flower and cake combos</strong>. Enjoy gourmet cakes including Belgian Dark Chocolate Truffle, classic Black Forest, Red Velvet with cream cheese frosting, and fresh Pineapple cakes paired with fresh roses and chocolates.
-              </p>
-              <div className="flex flex-wrap gap-2 mb-6">
-                <Link to="/cakes" className="text-xs px-3 py-1.5 rounded-lg bg-pink-50 hover:bg-pink-100 text-pink-800 font-semibold transition-colors">
-                  🎂 Cakes in Hyderabad
-                </Link>
-                <Link to="/combos" className="text-xs px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 font-semibold transition-colors">
-                  🎁 Flower &amp; Cake Combos
-                </Link>
-                <Link to="/flower-baskets" className="text-xs px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium transition-colors">
-                  Gift Baskets &amp; Hampers
-                </Link>
-              </div>
-            </div>
-            <Link
-              to="/combos"
-              className="inline-flex items-center justify-between w-full px-5 py-3 rounded-xl bg-pink-50 hover:bg-pink-100/80 border border-pink-200 text-pink-800 font-semibold text-sm transition-colors group"
-            >
-              <span>Browse Celebration Combos</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {CATEGORY_GUIDE_ITEMS.map((item) => (
+              <Link
+                key={item.href}
+                to={item.href}
+                className="group rounded-2xl bg-white border border-stone-200/80 hover:border-rose-300 p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-3"
+              >
+                <div>
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-rose-700 transition-colors mb-1.5">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.description}</p>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-rose-700">
+                  Explore {item.title} <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-4 flex flex-wrap gap-2 text-xs font-medium">
+            <Link to="/tulips" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
+              Tulip Bouquets
+            </Link>
+            <Link to="/hydrangea" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
+              Hydrangea Arrangements
+            </Link>
+            <Link to="/lavender-lisianthus" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
+              Lisianthus (Eustoma)
+            </Link>
+            <Link to="/carnation" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
+              Carnation Bouquets
+            </Link>
+            <Link to="/sunflowers" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
+              Sunflower Bouquets
+            </Link>
+            <Link to="/vase" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
+              Glass Vase Arrangements
+            </Link>
+            <Link to="/cakes" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
+              Celebration Cakes
+            </Link>
+            <Link to="/shop/indoor-plants" className="px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100">
+              Indoor Plants
+            </Link>
+            <Link to="/shop/outdoor-plants" className="px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100">
+              Outdoor Plants
+            </Link>
+            <Link to="/shop/budget-friendly" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
+              Budget Friendly Under ₹1,000
             </Link>
           </div>
         </div>
 
-        {/* H2: Order Flowers Online with Convenient Delivery */}
-        <div className="mb-16">
-          <div className="text-center max-w-2xl mx-auto mb-8">
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900">
-              Order Flowers Online with Convenient Delivery
+        {/* Section 3: Flowers for Every Occasion */}
+        <div className="rounded-3xl bg-white border border-stone-200/80 p-6 sm:p-8 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div className="max-w-2xl">
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
+                Flowers and Gifts for Every Occasion
+              </h2>
+              <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Choose blooms matched to your celebration—whether sending birthday bouquets, milestone anniversary
+                roses, wedding baskets, festive gifts, or peaceful sympathy tributes.
+              </p>
+            </div>
+            <Link
+              to="/occasions"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-700 hover:text-rose-800 whitespace-nowrap"
+            >
+              View All Occasions <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            {OCCASION_GUIDE_ITEMS.map((occ) => (
+              <Link
+                key={occ.href}
+                to={occ.href}
+                className="group rounded-2xl bg-[#FAF8F5] hover:bg-rose-50/60 border border-stone-200/70 hover:border-rose-200 p-4 transition-colors"
+              >
+                <h3 className="text-sm font-bold text-slate-900 group-hover:text-rose-700 mb-1">
+                  {occ.title}
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{occ.description}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Section 4: Flower Delivery in Hyderabad & Secunderabad */}
+        <div>
+          <div className="text-center max-w-3xl mx-auto mb-8">
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
+              How Does Flower Delivery in Hyderabad &amp; Secunderabad Work?
             </h2>
-            <p className="text-sm text-slate-600 mt-2">
-              Fast, climate-conscious delivery directly from our Mehdipatnam floral studio to all major residential and commercial hubs across Hyderabad &amp; Secunderabad.
+            <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+              Operating from our studio in Mehdipatnam, Hyderabad since July 2006, Spring Blossoms Florist delivers
+              orders directly across serviceable Hyderabad and Secunderabad pin codes. Orders placed before 6:00 PM IST
+              are eligible for same-day standard delivery (9:00 AM – 9:00 PM), subject to availability and location.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Hyderabad Spotlight */}
-            <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-white via-rose-50/40 to-pink-50/30 border border-rose-200/60 shadow-sm flex flex-col justify-between">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="rounded-3xl p-6 sm:p-8 bg-white border border-rose-200/70 shadow-xs flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 flex items-center gap-1">
-                    <MapPin className="w-3 h-3" /> Hyderabad City
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-800 inline-flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5" /> Hyderabad City
                   </span>
-                  <span className="text-xs font-medium text-slate-500">50+ Localities Served</span>
+                  <span className="text-xs font-medium text-slate-500">Same-Day Before 6 PM IST</span>
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2">
-                  Online Flower &amp; Cake Delivery in Hyderabad
+                  Flower, Cake &amp; Plant Delivery in Hyderabad
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                  Whether you need romantic red roses in <strong>Banjara Hills</strong>, celebratory bouquets in <strong>Jubilee Hills</strong>, gourmet cakes delivered to <strong>Gachibowli &amp; Madhapur tech corridors</strong>, or traditional celebrations in <strong>Mehdipatnam &amp; Old City</strong>, Spring Blossoms Florist ensures hand-delivered freshness with live tracking.
+                  Direct local dispatch from our Rethi Bowli Road, Mehdipatnam studio across residential neighborhoods
+                  and IT corridors including Banjara Hills, Jubilee Hills, Gachibowli, Madhapur, HITEC City, Kondapur,
+                  Kukatpally, Miyapur, Manikonda, and Dilsukhnagar.
                 </p>
                 <div className="flex flex-wrap gap-1.5 mb-5">
-                  {POPULAR_LOCALITIES_HYD.slice(0, 10).map((area) => (
-                    <span key={area} className="text-[11px] px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-medium">
+                  {POPULAR_LOCALITIES_HYD.slice(0, 12).map((area) => (
+                    <span
+                      key={area}
+                      className="text-[11px] px-2.5 py-1 rounded-lg bg-[#FAF8F5] border border-stone-200 text-slate-700 font-medium"
+                    >
                       {area}
                     </span>
                   ))}
-                  <span className="text-[11px] px-2 py-1 text-rose-600 font-semibold">+ more</span>
                 </div>
               </div>
               <Link
                 to="/flower-delivery-hyderabad"
-                className="inline-flex items-center justify-between w-full px-5 py-3 rounded-xl bg-white border border-rose-200 text-rose-700 font-semibold text-sm hover:bg-rose-50/80 transition-colors group"
+                className="inline-flex items-center justify-between w-full px-5 py-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 font-semibold text-sm transition-colors group"
               >
-                <span>Explore Hyderabad Delivery Guide</span>
+                <span>View Hyderabad Delivery Coverage</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
 
-            {/* Secunderabad Spotlight */}
-            <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-white via-sky-50/40 to-indigo-50/30 border border-sky-200/60 shadow-sm flex flex-col justify-between">
+            <div className="rounded-3xl p-6 sm:p-8 bg-white border border-sky-200/70 shadow-xs flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 flex items-center gap-1">
-                    <MapPin className="w-3 h-3" /> Secunderabad Twin City
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-800 inline-flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5" /> Secunderabad
                   </span>
-                  <span className="text-xs font-medium text-slate-500">Full Coverage</span>
+                  <span className="text-xs font-medium text-slate-500">9 AM – 9 PM &amp; Midnight Slots</span>
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2">
-                  Send Flowers &amp; Gifts to Secunderabad
+                  Flower &amp; Gift Delivery in Secunderabad
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                  We take special pride in servicing our sister city. From <strong>Begumpet</strong> and <strong>Secunderabad HO</strong> to cantonment suburbs like <strong>Bowenpally, Sainikpuri, Marredpally, ECIL</strong>, and <strong>AS Rao Nagar</strong>, enjoy direct florist dispatch without third-party courier delays.
+                  Reliable doorstep delivery across Secunderabad HO, Begumpet, Marredpally, Bowenpally, Sainikpuri,
+                  ECIL, AS Rao Nagar, Neredmet, Kompally, Alwal, and surrounding Twin Cities pin codes, with free
+                  standard delivery on your first order and orders ₹999+.
                 </p>
                 <div className="flex flex-wrap gap-1.5 mb-5">
-                  {POPULAR_LOCALITIES_SEC.slice(0, 10).map((area) => (
-                    <span key={area} className="text-[11px] px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-medium">
+                  {POPULAR_LOCALITIES_SEC.slice(0, 12).map((area) => (
+                    <span
+                      key={area}
+                      className="text-[11px] px-2.5 py-1 rounded-lg bg-[#FAF8F5] border border-stone-200 text-slate-700 font-medium"
+                    >
                       {area}
                     </span>
                   ))}
-                  <span className="text-[11px] px-2 py-1 text-sky-600 font-semibold">+ more</span>
                 </div>
               </div>
               <Link
                 to="/flower-delivery-secunderabad"
-                className="inline-flex items-center justify-between w-full px-5 py-3 rounded-xl bg-white border border-sky-200 text-sky-700 font-semibold text-sm hover:bg-sky-50/80 transition-colors group"
+                className="inline-flex items-center justify-between w-full px-5 py-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-semibold text-sm transition-colors group"
               >
-                <span>Explore Secunderabad Delivery Guide</span>
+                <span>View Secunderabad Delivery Coverage</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
           </div>
         </div>
 
-        {/* H2: Floral Care, Flower Meanings & Gifting Journal */}
-        <div className="mb-16 rounded-3xl p-6 sm:p-8 bg-white border border-rose-200/60 shadow-sm">
+        {/* Section 5: Why Choose Spring Blossoms Florist */}
+        <div>
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
+              Why Choose Spring Blossoms Florist?
+            </h2>
+            <p className="text-sm text-slate-600 mt-1.5">
+              A dedicated Hyderabad floral studio combining handcrafted arrangements with convenient online ordering and
+              local hand delivery.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="rounded-2xl p-5 bg-white border border-stone-200/80 shadow-xs">
+              <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center mb-3">
+                <Heart className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-slate-900">Established Since 2006</h3>
+              <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Operating our physical floral studio in Mehdipatnam, Hyderabad since July 2006 with experienced florists
+                preparing arrangements to order.
+              </p>
+            </div>
+
+            <div className="rounded-2xl p-5 bg-white border border-stone-200/80 shadow-xs">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3">
+                <Truck className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-slate-900">Local Hand Delivery</h3>
+              <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Same-day (order before 6:00 PM IST), fixed-time, and midnight delivery across Hyderabad and Secunderabad
+                with free delivery on first orders and ₹999+.
+              </p>
+            </div>
+
+            <div className="rounded-2xl p-5 bg-white border border-stone-200/80 shadow-xs">
+              <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-3">
+                <Gift className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-slate-900">Complete Gifting Range</h3>
+              <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Fresh bouquets, celebration cakes, flower-and-cake combos, chocolate hampers, live plants, and
+                personalized message cards in one checkout.
+              </p>
+            </div>
+
+            <div className="rounded-2xl p-5 bg-white border border-stone-200/80 shadow-xs">
+              <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center mb-3">
+                <CreditCard className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-slate-900">Secure Online Ordering</h3>
+              <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                PIN code serviceability verification, saved delivery addresses, SSL-encrypted Razorpay checkout, and
+                direct studio phone support at +91 99496 83222.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Section 6: How to Order */}
+        <div className="rounded-3xl bg-[#FFFDF9] border border-rose-100/90 p-6 sm:p-8 shadow-xs">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
+              How to Order Flowers, Cakes &amp; Plants Online
+            </h2>
+            <p className="text-sm text-slate-600 mt-1.5">
+              Four straightforward steps from browsing our Hyderabad catalog to doorstep delivery.
+            </p>
+          </div>
+
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {ORDER_STEPS.map((item) => (
+              <li
+                key={item.step}
+                className="rounded-2xl bg-white border border-stone-200/80 p-5 flex flex-col gap-2"
+              >
+                <span className="text-xs font-extrabold tracking-widest text-rose-700 uppercase">
+                  Step {item.step}
+                </span>
+                <h3 className="text-base font-bold text-slate-900">{item.title}</h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.body}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-slate-600">
+            <Link to="/shipping" className="hover:text-rose-700 underline underline-offset-4">
+              Delivery &amp; Shipping Policy
+            </Link>
+            <Link to="/refund-policy" className="hover:text-rose-700 underline underline-offset-4">
+              Refund Policy
+            </Link>
+            <Link to="/cancellation-policy" className="hover:text-rose-700 underline underline-offset-4">
+              Cancellation Policy
+            </Link>
+            <Link to="/contact" className="hover:text-rose-700 underline underline-offset-4">
+              Contact Studio Support
+            </Link>
+          </div>
+        </div>
+
+        {/* Floral Care & Gifting Journal (Verified Live Blog Slugs) */}
+        <div className="rounded-3xl p-6 sm:p-8 bg-white border border-stone-200/80 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/60 mb-2">
                 <Flower2 className="w-3.5 h-3.5" /> Spring Blossoms Floral Journal
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-                Expert Guides on Flower Meanings, Care &amp; Gifting Etiquette
+              <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">
+                Flower Meanings, Care Tips &amp; Gifting Guides
               </h2>
-              <p className="text-sm text-slate-600 mt-1">
-                Learn what different flower varieties symbolize and how to keep fresh bouquets blooming longer in Indian homes.
-              </p>
             </div>
             <Link
               to="/blog"
@@ -392,122 +553,124 @@ export const HomeSeoSection: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <Link
-              to="/blog/meaning-of-different-rose-colors-gifting-guide"
-              className="p-4 rounded-2xl bg-rose-50/40 hover:bg-rose-50 border border-rose-100 transition-all group"
+              to="/blog/meaning-of-different-rose-colors-complete-guide"
+              className="p-4 rounded-2xl bg-[#FAF8F5] hover:bg-rose-50/60 border border-stone-200/70 transition-all group"
             >
               <span className="text-[11px] font-semibold uppercase tracking-wider text-rose-700">Flower Guide</span>
               <h3 className="text-sm font-bold text-slate-900 group-hover:text-rose-700 mt-1 mb-1.5">
                 Meaning of Red, Pink, Yellow &amp; White Rose Colors
               </h3>
-              <p className="text-xs text-slate-600 line-clamp-2">
-                Discover which rose shade and stem count fits birthdays, anniversaries, and romantic milestones.
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Choose the right rose shade and stem count for birthdays, anniversaries, and romantic milestones.
               </p>
             </Link>
 
             <Link
-              to="/blog/complete-guide-to-tulip-flowers-colors-meaning-care"
-              className="p-4 rounded-2xl bg-amber-50/40 hover:bg-amber-50 border border-amber-100 transition-all group"
+              to="/blog/complete-guide-to-tulip-flowers-in-india"
+              className="p-4 rounded-2xl bg-[#FAF8F5] hover:bg-amber-50/60 border border-stone-200/70 transition-all group"
             >
               <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-800">Exotic Blooms</span>
               <h3 className="text-sm font-bold text-slate-900 group-hover:text-amber-800 mt-1 mb-1.5">
                 Tulip Flowers in India: Colors, Symbolism &amp; Care
               </h3>
-              <p className="text-xs text-slate-600 line-clamp-2">
-                How to choose red, pink, yellow, or purple tulips and keep cut tulips fresh with ice-water care.
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Learn what tulip shades symbolize and how cold-water care keeps cut tulips fresh longer.
               </p>
             </Link>
 
             <Link
-              to="/blog/purple-and-exotic-orchids-symbolism-care-gifting-guide"
-              className="p-4 rounded-2xl bg-purple-50/40 hover:bg-purple-50 border border-purple-100 transition-all group"
+              to="/blog/orchid-flower-care-and-gifting-guide"
+              className="p-4 rounded-2xl bg-[#FAF8F5] hover:bg-purple-50/60 border border-stone-200/70 transition-all group"
             >
               <span className="text-[11px] font-semibold uppercase tracking-wider text-purple-800">Luxury Florals</span>
               <h3 className="text-sm font-bold text-slate-900 group-hover:text-purple-800 mt-1 mb-1.5">
                 Purple &amp; Exotic Orchids: Care &amp; Gifting Guide
               </h3>
-              <p className="text-xs text-slate-600 line-clamp-2">
-                Why Dendrobium and Cymbidium orchids are the longest-lasting tropical blooms for Indian climates.
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Explore Dendrobium and Cymbidium orchid bouquets and vase tips for Indian climates.
               </p>
             </Link>
 
             <Link
-              to="/blog/how-to-keep-cut-flowers-fresh-longer-at-home-india"
-              className="p-4 rounded-2xl bg-emerald-50/40 hover:bg-emerald-50 border border-emerald-100 transition-all group"
+              to="/blog/how-to-keep-cut-flowers-fresh-at-home"
+              className="p-4 rounded-2xl bg-[#FAF8F5] hover:bg-emerald-50/60 border border-stone-200/70 transition-all group"
             >
               <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-800">Care Tips</span>
               <h3 className="text-sm font-bold text-slate-900 group-hover:text-emerald-800 mt-1 mb-1.5">
                 7 Florist Secrets to Keep Cut Flowers Fresh Longer
               </h3>
-              <p className="text-xs text-slate-600 line-clamp-2">
-                Simple stem-trimming and hydration steps to double vase life in warm Indian weather.
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Practical stem-trimming and vase hydration steps tailored for warm Indian weather.
               </p>
             </Link>
           </div>
         </div>
 
-        {/* H2: Frequently Asked Questions */}
-        <div className="max-w-4xl 3xl:max-w-5xl mx-auto">
+        {/* Section 7: Always-Visible Frequently Asked Questions (100% Parity With FAQPage JSON-LD) */}
+        <div id="homepage-faq" className="max-w-5xl mx-auto">
           <div className="text-center mb-8">
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900">
-              Frequently Asked Questions About Flower Delivery
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
+              Frequently Asked Questions About Spring Blossoms Florist
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              Everything you need to know about placing flower, cake, and bouquet orders with Spring Blossoms Florist.
+            <p className="text-sm text-slate-600 mt-1.5">
+              Direct answers about our Hyderabad studio, same-day delivery cutoff, cakes, plants, tracking, and payments.
             </p>
           </div>
 
-          <div className="space-y-3">
-            {FAQ_DATA.map((faq, index) => {
-              const isOpen = openFaqIndex === index;
-              return (
-                <div 
-                  key={index} 
-                  className={cn(
-                    "rounded-2xl border transition-all duration-200 overflow-hidden bg-white",
-                    isOpen ? "border-rose-300 shadow-sm" : "border-slate-200 hover:border-slate-300"
-                  )}
-                >
-                  <h3 className="m-0">
-                    <button
-                      type="button"
-                      onClick={() => toggleFaq(index)}
-                      className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer select-none"
-                      aria-expanded={isOpen}
-                    >
-                      <span className="text-sm sm:text-base font-semibold text-slate-800">
-                        {faq.question}
-                      </span>
-                      <ChevronDown 
-                        className={cn(
-                          "w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200",
-                          isOpen && "rotate-180 text-rose-600"
-                        )} 
-                      />
-                    </button>
-                  </h3>
-                  <div className={cn(
-                    "px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3",
-                    !isOpen && "hidden"
-                  )}>
-                    {faq.answer}
-                  </div>
-                </div>
-              );
-            })}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {HOME_FAQS.map((faq) => (
+              <article
+                key={faq.question}
+                className="rounded-2xl bg-white border border-stone-200/80 p-5 shadow-xs"
+              >
+                <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-2 flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{faq.question}</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{faq.answer}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-6 text-center">
+            <Link
+              to="/faq"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-700 hover:text-rose-800"
+            >
+              Read All Customer FAQs <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
 
-        {/* Physical Florist Credentials Bar */}
-        <div className="mt-14 pt-8 border-t border-slate-200/80 text-center text-xs text-slate-500 max-w-3xl mx-auto space-y-1">
-          <p className="font-semibold text-slate-700">
-            Spring Blossoms Florist Studio: Pillar Number 32, Najam Centre, A/B, Door No. 12-2, 786, Rethi Bowli Road, Mehdipatnam, Hyderabad, Telangana 500006
+        {/* Verified Physical Studio Credentials Bar */}
+        <div className="pt-8 border-t border-stone-200/80 text-center text-xs text-slate-600 max-w-3xl mx-auto space-y-1.5">
+          <p className="font-semibold text-slate-800">
+            Spring Blossoms Florist Studio (Est. July 2006): Pillar Number 32, Najam Centre, A/B, Door No. 12-2, 786,
+            Rethi Bowli Road, Mehdipatnam, Hyderabad, Telangana 500006
           </p>
-          <p>
-            Serving: Banjara Hills, Jubilee Hills, Gachibowli, Madhapur, Begumpet, Secunderabad, Sainikpuri, Marredpally, Bowenpally, ECIL &amp; all Twin Cities pin codes. Direct Helpline: <a href="tel:+919949683222" className="text-rose-600 font-semibold hover:underline">+91 9949683222</a>
+          <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span>Open Daily: 8:00 AM – 11:00 PM</span>
+            <span>•</span>
+            <a href="tel:+919949683222" className="text-rose-700 font-semibold hover:underline inline-flex items-center gap-1">
+              <PhoneCall className="w-3.5 h-3.5" aria-hidden="true" /> +91 99496 83222
+            </a>
+            <span>•</span>
+            <a href="mailto:contact@sbflorist.in" className="text-rose-700 font-semibold hover:underline">
+              contact@sbflorist.in
+            </a>
+            <span>•</span>
+            <Link to="/shop/plants" className="text-emerald-700 font-semibold hover:underline inline-flex items-center gap-1">
+              <Leaf className="w-3.5 h-3.5" aria-hidden="true" /> Plants Nursery
+            </Link>
+            <span>•</span>
+            <Link to="/cakes" className="text-rose-700 font-semibold hover:underline inline-flex items-center gap-1">
+              <Cake className="w-3.5 h-3.5" aria-hidden="true" /> Cakes
+            </Link>
           </p>
         </div>
       </div>
     </section>
   );
 };
+
 export default HomeSeoSection;

@@ -749,7 +749,7 @@ const ValentineProductDetailsPage: React.FC = () => {
       availability: isOutOfStock ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
       seller: {
         '@type': 'Florist',
-        '@id': 'https://sbflorist.in/#business',
+        '@id': 'https://sbflorist.in/#organization',
         name: 'Spring Blossoms Florist',
         url: 'https://sbflorist.in/'
       }

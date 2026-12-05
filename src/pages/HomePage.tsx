@@ -301,42 +301,46 @@ const HomePage = () => {
     return (
       <div className="min-h-screen relative">
         <SEOHead
-          title="Online Flower Delivery in Hyderabad | Spring Blossoms Florist"
-          description="Order fresh flower bouquets, premium roses, cakes and beautiful gift combos online from Spring Blossoms Florist. Make every occasion special with flower delivery in Hyderabad."
-          keywords="Online Flower Delivery Hyderabad, Best Florist Hyderabad, Buy Flowers Online, Fresh Flower Bouquets, Premium Flower Delivery"
+          title="Flowers & Cakes Delivery in Hyderabad | Spring Blossoms Florist"
+          description="Order fresh flower bouquets, roses, celebration cakes, gift hampers, and live plants in Hyderabad & Secunderabad from Spring Blossoms Florist, established in 2006."
+          keywords="Florist in Hyderabad, Flower Delivery in Hyderabad, Buy Flowers Online, Fresh Flower Bouquets, Rose Bouquets, Birthday Flowers, Anniversary Flowers, Flower and Cake Combos, Indoor Plants Hyderabad"
           canonical="/"
           ogType="website"
           jsonLd={HOME_PAGE_SCHEMAS}
         />
         <div className="max-w-7xl mx-auto px-4 pt-4 pb-2 text-center">
           <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Online Flower Delivery in Hyderabad
+            Flowers, Cakes &amp; Gifts Delivery in Hyderabad
           </h1>
-          <p className="mt-2 text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto">
-            Order fresh flower bouquets, premium roses, cakes and beautiful gift combos online from Spring Blossoms Florist. Make every occasion special with flower delivery in Hyderabad.
+          <p className="mt-2 text-xs sm:text-sm text-slate-600 max-w-3xl mx-auto leading-relaxed">
+            Spring Blossoms Florist is a Hyderabad-based florist established in July 2006 offering fresh flower bouquets,
+            floral arrangements, celebration cakes, gift hampers, and indoor and outdoor plants with same-day and midnight
+            delivery across Hyderabad and Secunderabad.
           </p>
         </div>
         <HomePageSkeleton />
+        <HomeSeoSection />
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-4">
+      <div className="min-h-screen flex flex-col">
         <SEOHead
-          title="Spring Blossoms Florist | Buy Flowers & Gifts Online in India"
-          description="Order fresh flower bouquets, luxury roses, tulips, orchids, cakes, chocolates, and thoughtful gifts online from Spring Blossoms Florist. Same-day & midnight delivery in Hyderabad, Secunderabad & across India."
-          keywords="buy flowers online, flower delivery in India, online florist, fresh flower bouquets, luxury flower arrangements, flower and gift delivery, roses online, tulips online, orchids online, chocolates and gifts online, online flower delivery Hyderabad"
+          title="Flowers & Cakes Delivery in Hyderabad | Spring Blossoms Florist"
+          description="Order fresh flower bouquets, roses, celebration cakes, gift hampers, and live plants in Hyderabad & Secunderabad from Spring Blossoms Florist, established in 2006."
+          keywords="Florist in Hyderabad, Flower Delivery in Hyderabad, Buy Flowers Online, Fresh Flower Bouquets, Rose Bouquets, Birthday Flowers, Anniversary Flowers, Indoor Plants Hyderabad"
           canonical="/"
           ogType="website"
           jsonLd={HOME_PAGE_SCHEMAS}
         />
-        <div className="text-center max-w-md">
+        <div className="text-center max-w-md mx-auto py-16 px-4">
           <AlertTriangle className="w-12 h-12 text-red-500 mx-auto mb-4" />
-          <h2 className="text-xl font-semibold text-gray-800 mb-2">Oops! Something went wrong</h2>
+          <h1 className="text-2xl font-bold text-gray-900 mb-2">Flowers, Cakes &amp; Gifts Delivery in Hyderabad</h1>
           <p className="text-gray-600">{error}</p>
         </div>
+        <HomeSeoSection />
       </div>
     );
   }
@@ -349,9 +353,9 @@ const HomePage = () => {
       className="min-h-screen relative"
     >
       <SEOHead
-        title="Spring Blossoms Florist | Buy Flowers & Gifts Online in India"
-        description="Order fresh flower bouquets, luxury roses, tulips, orchids, cakes, chocolates, and thoughtful gifts online from Spring Blossoms Florist. Same-day & midnight delivery in Hyderabad, Secunderabad & across India."
-        keywords="buy flowers online, flower delivery in India, online florist, fresh flower bouquets, luxury flower arrangements, flower and gift delivery, roses online, tulips online, orchids online, chocolates and gifts online, online flower delivery Hyderabad"
+        title="Flowers & Cakes Delivery in Hyderabad | Spring Blossoms Florist"
+        description="Order fresh flower bouquets, roses, celebration cakes, gift hampers, and live plants in Hyderabad & Secunderabad from Spring Blossoms Florist, established in 2006."
+        keywords="Florist in Hyderabad, Flower Delivery in Hyderabad, Buy Flowers Online, Fresh Flower Bouquets, Rose Bouquets, Birthday Flowers, Anniversary Flowers, Flower and Cake Combos, Online Gift Delivery, Indoor Plants, Outdoor Plants"
         canonical="/"
         ogType="website"
         jsonLd={HOME_PAGE_SCHEMAS}
@@ -387,10 +391,12 @@ const HomePage = () => {
                 <SeasonalCampaignHomeSection />
                 <div className="max-w-7xl mx-auto px-4 pt-4 pb-2 text-center">
                   <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                    Spring Blossoms Florist — Buy Fresh Flowers, Luxury Bouquets & Gifts Online
+                    Flowers, Cakes &amp; Gifts Delivery in Hyderabad
                   </h1>
-                  <p className="mt-2 text-xs sm:text-sm text-slate-600 max-w-3xl mx-auto">
-                    Order farm-fresh roses, exotic tulips, purple orchids, lilies, hydrangeas, artisanal cakes, and gourmet gift combos online. Express same-day & midnight flower delivery in Hyderabad, Secunderabad, and across India.
+                  <p className="mt-2 text-xs sm:text-sm text-slate-600 max-w-3xl mx-auto leading-relaxed">
+                    Spring Blossoms Florist is a Hyderabad-based florist established in July 2006 offering fresh flower
+                    bouquets, roses, tulips, orchids, celebration cakes, gift hampers, and live indoor and outdoor plants
+                    with same-day (order before 6:00 PM IST) and midnight delivery across Hyderabad and Secunderabad.
                   </p>
                 </div>
                 <motion.div

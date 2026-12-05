@@ -1,19 +1,104 @@
-export const FLORIST_BUSINESS_ID = 'https://sbflorist.in/#business';
-export const FLORIST_BUSINESS_URL = 'https://sbflorist.in/';
-export const FLORIST_BUSINESS_IMAGE = 'https://sbflorist.in/images/logo_final.png';
+export const SITE_URL = 'https://sbflorist.in/';
+export const FLORIST_ORGANIZATION_ID = 'https://sbflorist.in/#organization';
+export const FLORIST_BUSINESS_ID = FLORIST_ORGANIZATION_ID;
+export const FLORIST_WEBSITE_ID = 'https://sbflorist.in/#website';
+export const FLORIST_WEBPAGE_ID = 'https://sbflorist.in/#webpage';
+export const FLORIST_LOGO_ID = 'https://sbflorist.in/#logo';
+export const FLORIST_PRIMARY_IMAGE_ID = 'https://sbflorist.in/#primaryimage';
+export const FLORIST_BREADCRUMB_ID = 'https://sbflorist.in/#breadcrumb';
+export const FLORIST_FAQ_ID = 'https://sbflorist.in/#faq';
 
-export const FLORIST_LOCAL_BUSINESS_SCHEMA = {
-  '@context': 'https://schema.org',
-  '@type': 'Florist',
-  '@id': FLORIST_BUSINESS_ID,
+export const FLORIST_BUSINESS_URL = SITE_URL;
+export const FLORIST_BUSINESS_IMAGE = 'https://sbflorist.in/images/logo_final.png';
+export const FLORIST_OG_IMAGE = 'https://sbflorist.in/images/og-preview.jpg';
+
+export const VERIFIED_SAME_AS = [
+  'https://www.instagram.com/sbf_india/',
+  'https://www.google.com/maps?cid=8660521669298042697',
+];
+
+export interface HomeFaqItem {
+  question: string;
+  answer: string;
+}
+
+export const HOME_FAQS: HomeFaqItem[] = [
+  {
+    question: 'Where is Spring Blossoms Florist located?',
+    answer:
+      'Spring Blossoms Florist operates our floral design studio at Pillar Number 32, Najam Centre, A/B, Door No. 12-2, 786, Rethi Bowli Road, Mehdipatnam, Hyderabad, Telangana 500006. Established in July 2006, our studio is open daily from 8:00 AM to 11:00 PM and can be reached at +91 99496 83222.',
+  },
+  {
+    question: 'Does Spring Blossoms Florist offer same-day flower delivery in Hyderabad?',
+    answer:
+      'Yes. We provide same-day hand delivery for fresh flower bouquets, cakes, gift hampers, and plants across eligible Hyderabad and Secunderabad pin codes, subject to availability. Standard daytime delivery operates between 9:00 AM and 9:00 PM, alongside fixed-time and midnight (11:00 PM – 11:59 PM) slots.',
+  },
+  {
+    question: 'What is the cutoff time for same-day flower delivery?',
+    answer:
+      'For same-day standard delivery across Hyderabad and Secunderabad, place your order before 6:00 PM IST, subject to availability and serviceable delivery locations. First-time orders and orders of ₹999 or above qualify for complimentary standard delivery; orders under ₹999 carry a ₹150 delivery fee, and midnight delivery is ₹300.',
+  },
+  {
+    question: 'Can I send flowers with a personalized message?',
+    answer:
+      'Yes. During checkout, you can include a personalized gift message card and specify recipient details when sending an order as a gift. Our studio prints your message neatly and attaches it with your floral bouquet, cake, or gift hamper.',
+  },
+  {
+    question: 'Does Spring Blossoms Florist offer cakes and gift hampers?',
+    answer:
+      'Yes. Alongside fresh flower bouquets, we offer freshly crafted celebration cakes including Chocolate Truffle, Red Velvet, Black Forest, Butterscotch, and Pineapple flavors, as well as paired flower-and-cake combos, chocolate bouquets, fruit baskets, and curated gift hampers.',
+  },
+  {
+    question: 'Can I order indoor and outdoor plants online?',
+    answer:
+      'Yes. You can browse our online plants collection featuring indoor plants, outdoor plants, jade plants, money plants, aglaonema varieties, peace lilies, snake plants, and decorative planters for homes, offices, and gifting across Hyderabad, or call +91 99496 83222 for custom planter requests.',
+  },
+  {
+    question: 'How can I track my order?',
+    answer:
+      'Once your order is confirmed, you receive an order confirmation email with your order number and tracking details. Signed-in customers can view live order status updates anytime under My Orders in their account profile, or check status directly via the tracking link sent by email.',
+  },
+  {
+    question: 'What payment methods are accepted?',
+    answer:
+      'All online payments on sbflorist.in are processed securely via Razorpay with SSL encryption. Accepted payment methods include UPI (Google Pay, PhonePe, Paytm), Visa, Mastercard, and RuPay credit and debit cards, Net Banking, and supported digital wallets.',
+  },
+];
+
+export const FLORIST_LOGO_NODE = {
+  '@type': 'ImageObject',
+  '@id': FLORIST_LOGO_ID,
+  url: FLORIST_BUSINESS_IMAGE,
+  contentUrl: FLORIST_BUSINESS_IMAGE,
+  caption: 'Spring Blossoms Florist Official Logo',
+  inLanguage: 'en-IN',
+};
+
+export const FLORIST_PRIMARY_IMAGE_NODE = {
+  '@type': 'ImageObject',
+  '@id': FLORIST_PRIMARY_IMAGE_ID,
+  url: FLORIST_OG_IMAGE,
+  contentUrl: FLORIST_OG_IMAGE,
+  width: 1200,
+  height: 630,
+  caption: 'Spring Blossoms Florist — Fresh Flowers, Cakes, Plants & Gifts in Hyderabad',
+  inLanguage: 'en-IN',
+};
+
+export const FLORIST_ORGANIZATION_NODE = {
+  '@type': ['Florist', 'Organization'],
+  '@id': FLORIST_ORGANIZATION_ID,
   name: 'Spring Blossoms Florist',
+  alternateName: 'SBFlorist',
   url: FLORIST_BUSINESS_URL,
+  foundingDate: '2006-07',
   telephone: '+919949683222',
+  email: 'contact@sbflorist.in',
   priceRange: '₹₹',
-  image: FLORIST_BUSINESS_IMAGE,
-  logo: FLORIST_BUSINESS_IMAGE,
+  logo: { '@id': FLORIST_LOGO_ID },
+  image: { '@id': FLORIST_LOGO_ID },
   description:
-    'Spring Blossoms Florist offers flower bouquets, floral arrangements, celebration cakes and gifts for birthdays, anniversaries, celebrations and other special occasions across Hyderabad and Secunderabad.',
+    'Spring Blossoms Florist is a Hyderabad-based florist established in July 2006 offering fresh flower bouquets, floral arrangements, celebration cakes, gift hampers, and indoor & outdoor plants with local delivery across Hyderabad and Secunderabad.',
   address: {
     '@type': 'PostalAddress',
     streetAddress:
@@ -33,7 +118,17 @@ export const FLORIST_LOCAL_BUSINESS_SCHEMA = {
     { '@type': 'City', name: 'Secunderabad' },
   ],
   hasMap: 'https://www.google.com/maps?cid=8660521669298042697',
-  sameAs: ['https://www.google.com/maps?cid=8660521669298042697'],
+  sameAs: VERIFIED_SAME_AS,
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      telephone: '+919949683222',
+      email: 'contact@sbflorist.in',
+      contactType: 'customer service',
+      areaServed: 'IN',
+      availableLanguage: ['English', 'Hindi', 'Telugu'],
+    },
+  ],
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
@@ -52,15 +147,18 @@ export const FLORIST_LOCAL_BUSINESS_SCHEMA = {
   ],
 };
 
-export const WEBSITE_SCHEMA = {
-  '@context': 'https://schema.org',
+export const WEBSITE_NODE = {
   '@type': 'WebSite',
-  '@id': 'https://sbflorist.in/#website',
+  '@id': FLORIST_WEBSITE_ID,
   url: FLORIST_BUSINESS_URL,
   name: 'Spring Blossoms Florist',
-  publisher: {
-    '@id': FLORIST_BUSINESS_ID,
-  },
+  alternateName: 'SBFlorist',
+  description:
+    'Online flower, bouquet, cake, gift hamper, and plant delivery storefront for Hyderabad and Secunderabad by Spring Blossoms Florist.',
+  inLanguage: 'en-IN',
+  publisher: { '@id': FLORIST_ORGANIZATION_ID },
+  logo: { '@id': FLORIST_LOGO_ID },
+  sameAs: VERIFIED_SAME_AS,
   potentialAction: {
     '@type': 'SearchAction',
     target: 'https://sbflorist.in/shop?q={search_term_string}',
@@ -68,57 +166,74 @@ export const WEBSITE_SCHEMA = {
   },
 };
 
-export const HOME_FAQ_SCHEMA = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  '@id': 'https://sbflorist.in/#faq',
-  mainEntity: [
+export const HOME_WEBPAGE_NODE = {
+  '@type': 'WebPage',
+  '@id': FLORIST_WEBPAGE_ID,
+  url: FLORIST_BUSINESS_URL,
+  name: 'Flowers & Cakes Delivery in Hyderabad | Spring Blossoms Florist',
+  description:
+    'Order fresh flower bouquets, roses, celebration cakes, gift hampers, and live plants in Hyderabad & Secunderabad from Spring Blossoms Florist, established in 2006.',
+  inLanguage: 'en-IN',
+  isPartOf: { '@id': FLORIST_WEBSITE_ID },
+  about: { '@id': FLORIST_ORGANIZATION_ID },
+  publisher: { '@id': FLORIST_ORGANIZATION_ID },
+  primaryImageOfPage: { '@id': FLORIST_PRIMARY_IMAGE_ID },
+  breadcrumb: { '@id': FLORIST_BREADCRUMB_ID },
+};
+
+export const HOME_BREADCRUMB_NODE = {
+  '@type': 'BreadcrumbList',
+  '@id': FLORIST_BREADCRUMB_ID,
+  itemListElement: [
     {
-      '@type': 'Question',
-      name: 'Do you offer same-day flower delivery in Hyderabad?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes! Spring Blossoms Florist provides same-day flower, cake, and gift delivery across Hyderabad and Secunderabad. Simply place your order during daytime hours and select your preferred delivery time slot at checkout.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can I schedule midnight cake and flower delivery in Hyderabad?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Absolutely. Our Midnight Surprise Delivery slot (11:00 PM – 11:59 PM) is available for birthdays, anniversaries, and romantic surprises across all major localities in Hyderabad and Secunderabad.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What are the delivery charges across Hyderabad and Secunderabad?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'New customers enjoy Free Delivery on their 1st order! Additionally, standard delivery is FREE on all orders of ₹999 and above. Orders below ₹999 carry a nominal ₹150 delivery fee.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How do you keep flowers and cakes fresh during delivery?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Every bouquet is handcrafted using fresh-cut Dutch roses, lilies, orchids, and seasonal blooms shortly before dispatch from our Mehdipatnam studio. Cakes are sourced fresh and transported in temperature-controlled packaging.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can I include a personalized message card with my gift?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes, every order includes a complimentary message card where you can add your custom note for the recipient during checkout.',
-      },
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: FLORIST_BUSINESS_URL,
     },
   ],
 };
 
-export const HOME_PAGE_SCHEMAS = [
-  FLORIST_LOCAL_BUSINESS_SCHEMA,
-  WEBSITE_SCHEMA,
-  HOME_FAQ_SCHEMA,
-];
+export const HOME_FAQ_NODE = {
+  '@type': 'FAQPage',
+  '@id': FLORIST_FAQ_ID,
+  isPartOf: { '@id': FLORIST_WEBPAGE_ID },
+  mainEntity: HOME_FAQS.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
 
+// Unified Knowledge Graph — every @id resolves cleanly within the single @graph
+export const HOME_KNOWLEDGE_GRAPH = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    FLORIST_LOGO_NODE,
+    FLORIST_PRIMARY_IMAGE_NODE,
+    FLORIST_ORGANIZATION_NODE,
+    WEBSITE_NODE,
+    HOME_WEBPAGE_NODE,
+    HOME_BREADCRUMB_NODE,
+    HOME_FAQ_NODE,
+  ],
+};
+
+// Backwards-compatible exports
+export const FLORIST_LOCAL_BUSINESS_SCHEMA = {
+  '@context': 'https://schema.org',
+  ...FLORIST_ORGANIZATION_NODE,
+};
+export const WEBSITE_SCHEMA = {
+  '@context': 'https://schema.org',
+  ...WEBSITE_NODE,
+};
+export const HOME_FAQ_SCHEMA = {
+  '@context': 'https://schema.org',
+  ...HOME_FAQ_NODE,
+};
+
+export const HOME_PAGE_SCHEMAS = HOME_KNOWLEDGE_GRAPH;
