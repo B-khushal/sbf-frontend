@@ -214,7 +214,10 @@ const ProductPage = () => {
 
   const productSeoTitle = existingSeo.seoTitle || existingSeo.metaTitle || generatedSeo.seoTitle;
   const productSeoDesc = existingSeo.metaDescription || existingSeo.seoDescription || generatedSeo.metaDescription;
-  const productCanonical = existingSeo.canonicalUrl || `/product/${product.slug || product._id || actualId}`;
+  const canonicalProductId = product._id || actualId;
+  const productCanonical = existingSeo.isManual && existingSeo.canonicalUrl
+    ? existingSeo.canonicalUrl
+    : `/product/${canonicalProductId}`;
   const productKeywords = existingSeo.focusKeyword 
     ? `${existingSeo.focusKeyword}, ${Array.isArray(existingSeo.secondaryKeywords) ? existingSeo.secondaryKeywords.join(', ') : existingSeo.secondaryKeywords}`
     : generatedSeo.focusKeyword 
@@ -252,7 +255,7 @@ const ProductPage = () => {
     } : {}),
     offers: {
       '@type': 'Offer',
-      url: `https://sbflorist.in/product/${product.slug || product._id || actualId}`,
+      url: `https://sbflorist.in/product/${canonicalProductId}`,
       priceCurrency: 'INR',
       price: finalPrice,
       priceValidUntil: '2026-12-31',

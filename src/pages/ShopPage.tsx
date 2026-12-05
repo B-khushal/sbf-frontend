@@ -1239,7 +1239,7 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
           itemListElement: filteredProducts.slice(0, 24).map((prod, idx) => ({
             "@type": "ListItem",
             position: idx + 1,
-            url: `https://sbflorist.in/product/${prod.slug || prod._id}`,
+            url: `https://sbflorist.in/product/${prod._id}`,
             name: prod.title,
           })),
         }

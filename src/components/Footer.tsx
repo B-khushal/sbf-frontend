@@ -526,7 +526,7 @@ const Footer = () => {
             <p className="text-center sm:text-left">
               {footerSettings.copyright}
             </p>
-            <Link to="/vendors-consent" className="inline-flex justify-center">
+            <Link to="/vendors-consent" rel="nofollow" className="inline-flex justify-center">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors text-xs font-bold uppercase tracking-wider">
                 <Store className="w-3.5 h-3.5" /> Become a Vendor
               </span>

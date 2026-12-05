@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { lazy, Suspense, useEffect } from 'react';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { CurrencyProvider } from '@/contexts/CurrencyContext';
@@ -10,7 +10,7 @@ import { SettingsProvider } from '@/contexts/SettingsContext';
 import { NotificationProvider } from '@/contexts/NotificationContext';
 import { ValentineProvider } from '@/contexts/ValentineContext';
 import { SeasonalCampaignProvider } from '@/contexts/SeasonalCampaignContext';
-import { HelmetProvider } from 'react-helmet-async';
+import { Helmet, HelmetProvider } from 'react-helmet-async';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import MainLayout from './components/MainLayout';
@@ -199,6 +199,19 @@ const TestModeBanner = () => (
   </div>
 );
 
+const NON_INDEXABLE_ROUTE_REGEX =
+  /^\/(admin|dashboard|vendor|vendors-consent|marketing|checkout|cart|orders|profile|account|wishlist|login|signup|register|forgot-password|track)(\/|$)/i;
+
+const PrivateRouteNoIndex = () => {
+  const { pathname } = useLocation();
+  if (!NON_INDEXABLE_ROUTE_REGEX.test(pathname)) return null;
+  return (
+    <Helmet>
+      <meta name="robots" content="noindex, nofollow" />
+    </Helmet>
+  );
+};
+
 const handleGoogleScriptLoadError = () => {
   console.warn('Google OAuth script failed to load');
 };
@@ -239,6 +252,7 @@ const App = () => {
                     <Toaster />
                     <Sonner />
                     <BrowserRouter>
+                      <PrivateRouteNoIndex />
                       <PwaInstallManager />
                       <ScrollToTop />
                       <ActivityRouteTracker />
