@@ -87,19 +87,28 @@ const ThreadReplies = ({
     <div className="space-y-4">
       {replies.map((reply) => (
         <div key={reply._id} className="space-y-3">
-          <div className="rounded-3xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-slate-800/80 dark:bg-slate-900/60">
+          <div
+            className={cn(
+              'rounded-2xl border p-4',
+              reply.isAdminReply
+                ? 'border-rose-200/80 border-l-4 border-l-rose-500 bg-rose-50/50 dark:border-rose-900/50 dark:border-l-rose-500 dark:bg-rose-950/25'
+                : 'border-slate-200/80 bg-slate-50/80 dark:border-slate-800/80 dark:bg-slate-900/60'
+            )}
+          >
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <Badge
                 className={cn(
-                  'rounded-full px-2.5 py-1 text-[11px] font-semibold',
+                  'rounded-full px-2.5 py-0.5 text-[11px] font-semibold',
                   reply.isAdminReply
-                    ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-200'
+                    ? 'bg-rose-600 text-white hover:bg-rose-600 dark:bg-rose-500 dark:text-white'
                     : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-200'
                 )}
               >
-                {reply.isAdminReply ? 'SBF Team' : reply.authorName}
+                {reply.isAdminReply ? 'Response from Spring Blossoms Florist' : reply.authorName}
               </Badge>
-              <span className="text-xs text-slate-400">{formatDate(reply.createdAt)}</span>
+              {reply.createdAt ? (
+                <span className="text-xs text-slate-400">{formatDate(reply.createdAt)}</span>
+              ) : null}
             </div>
             <p className="text-sm leading-6 text-slate-700 dark:text-slate-200">{reply.message}</p>
             {onReply && reply.isAdminReply && (
@@ -359,8 +368,26 @@ const ReviewCard = ({
           ) : null}
 
           {review.replies?.length ? (
-            <div className="rounded-[28px] border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-800/80 dark:bg-slate-900/50">
+            <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80">
               <ThreadReplies replies={review.replies} review={review} onReply={allowReply ? onReply : undefined} />
+            </div>
+          ) : review.response?.text ? (
+            <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+              <div className="rounded-2xl border border-rose-200/80 border-l-4 border-l-rose-500 bg-rose-50/50 p-4 dark:border-rose-900/50 dark:border-l-rose-500 dark:bg-rose-950/25">
+                <div className="mb-2 flex flex-wrap items-center gap-2">
+                  <Badge className="rounded-full bg-rose-600 px-2.5 py-0.5 text-[11px] font-semibold text-white hover:bg-rose-600">
+                    Response from Spring Blossoms Florist
+                  </Badge>
+                  {review.response.respondedAt ? (
+                    <span className="text-xs text-slate-400">
+                      {formatDate(review.response.respondedAt)}
+                    </span>
+                  ) : null}
+                </div>
+                <p className="text-sm leading-6 text-slate-700 dark:text-slate-200">
+                  {review.response.text}
+                </p>
+              </div>
             </div>
           ) : null}
 

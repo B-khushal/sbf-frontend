@@ -316,6 +316,7 @@ const ProductReviews = ({ productId, productTitle = 'This arrangement', onReview
                   key={review._id}
                   review={review}
                   currentUserId={user?.id}
+                  allowReply={Boolean(user && (review.user?._id === user.id || user.role === 'admin'))}
                   onHelpfulToggle={user ? handleHelpfulToggle : undefined}
                   onEdit={user ? (item) => {
                     setActiveReview(item);
