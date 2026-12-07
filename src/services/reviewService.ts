@@ -35,7 +35,11 @@ export interface Review {
   };
   product?: {
     _id: string;
+    id?: string;
     title: string;
+    name?: string;
+    slug?: string;
+    price?: number;
     images?: string[];
     category?: string;
   };

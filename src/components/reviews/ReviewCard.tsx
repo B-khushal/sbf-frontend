@@ -46,8 +46,8 @@ const initialsFromName = (name: string) =>
 
 const reviewStatusLabel: Record<Review['status'], string> = {
   pending: 'Pending Approval',
-  approved: 'Published',
-  rejected: 'Needs Revision',
+  approved: 'Approved',
+  rejected: 'Rejected',
   spam: 'Spam',
 };
 
