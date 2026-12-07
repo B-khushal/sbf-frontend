@@ -389,16 +389,7 @@ const HomePage = () => {
             return (
               <div key={`hero-${index}`} className="contents">
                 <SeasonalCampaignHomeSection />
-                <div className="max-w-7xl mx-auto px-4 pt-4 pb-2 text-center">
-                  <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                    Flowers, Cakes &amp; Gifts Delivery in Hyderabad
-                  </h1>
-                  <p className="mt-2 text-xs sm:text-sm text-slate-600 max-w-3xl mx-auto leading-relaxed">
-                    Spring Blossoms Florist is a Hyderabad-based florist established in July 2006 offering fresh flower
-                    bouquets, roses, lilies, orchids, celebration cakes, gift hampers, and live indoor and outdoor plants
-                    with same-day (order before 6:00 PM IST) and midnight delivery across Hyderabad and Secunderabad.
-                  </p>
-                </div>
+                <h1 className="sr-only">Flowers, Cakes &amp; Gifts Delivery in Hyderabad</h1>
                 <motion.div
                   variants={itemVariants}
                   className="relative w-full overflow-hidden"
