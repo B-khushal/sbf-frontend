@@ -39,6 +39,7 @@ import { getImageUrl } from '@/config';
 import { Input } from '@/components/ui/input';
 import { useNavigate } from 'react-router-dom';
 import { useCurrency } from '@/contexts/CurrencyContext';
+import ProductDeleteConfirmDialog from '@/components/Admin/ProductDeleteConfirmDialog';
 
 interface Product {
   _id: string;
@@ -327,28 +328,30 @@ const VendorProducts: React.FC = () => {
         </div>
       )}
 
-      {/* Delete Confirmation Dialog */}
-      <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Delete Product</AlertDialogTitle>
-            <AlertDialogDescription>
-              Are you sure you want to delete <strong>"{productToDelete?.title}"</strong>? This action cannot be undone
-              and will permanently remove the product from your store.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={handleDeleteConfirm}
-              disabled={deleting}
-              className="bg-red-600 hover:bg-red-700 focus:ring-red-600"
-            >
-              {deleting ? 'Deleting...' : 'Delete Product'}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      {/* Two-Step Delete Confirmation Dialog */}
+      <ProductDeleteConfirmDialog
+        open={deleteDialogOpen && Boolean(productToDelete)}
+        targets={
+          productToDelete
+            ? [
+                {
+                  id: productToDelete._id,
+                  title: productToDelete.title,
+                  image:
+                    Array.isArray(productToDelete.images) && productToDelete.images[0]
+                      ? getImageUrl(productToDelete.images[0])
+                      : undefined,
+                },
+              ]
+            : []
+        }
+        isDeleting={deleting}
+        onClose={() => {
+          setDeleteDialogOpen(false);
+          setProductToDelete(null);
+        }}
+        onConfirmDelete={handleDeleteConfirm}
+      />
     </div>
   );
 };

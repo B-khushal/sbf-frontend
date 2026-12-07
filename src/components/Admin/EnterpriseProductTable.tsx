@@ -46,6 +46,7 @@ import {
 } from "lucide-react";
 import { BulkCategoryModal } from "./BulkCategoryModal";
 import ProductCatalogExportModal from "./ProductCatalogExportModal";
+import ProductDeleteConfirmDialog, { ProductDeleteTarget } from "./ProductDeleteConfirmDialog";
 
 interface EnterpriseProductTableProps {
   products: ProductData[];
@@ -67,6 +68,8 @@ export const EnterpriseProductTable: React.FC<EnterpriseProductTableProps> = ({
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
+  const [pendingDeleteTargets, setPendingDeleteTargets] = useState<ProductDeleteTarget[]>([]);
+  const [isDeletingProducts, setIsDeletingProducts] = useState(false);
   const [viewMode, setViewMode] = useState<"grid" | "table">("grid");
   const [isReorderMode, setIsReorderMode] = useState(false);
   const [orderedProducts, setOrderedProducts] = useState<ProductData[]>([]);
@@ -321,6 +324,21 @@ export const EnterpriseProductTable: React.FC<EnterpriseProductTableProps> = ({
       return;
     }
 
+    // Require two-step confirmation before deleting any product(s)
+    if (action === "delete") {
+      const targets: ProductDeleteTarget[] = ids.map((id) => {
+        const prod = products.find((p) => p._id === id);
+        const rawImg = Array.isArray(prod?.images) && prod.images.length > 0 ? prod.images[0] : "";
+        return {
+          id,
+          title: prod?.title || "Untitled Product",
+          image: rawImg ? getImageUrl(rawImg) : undefined,
+        };
+      });
+      setPendingDeleteTargets(targets);
+      return;
+    }
+
     try {
       await productService.executeBulkAction(action, ids);
       toast({
@@ -335,6 +353,34 @@ export const EnterpriseProductTable: React.FC<EnterpriseProductTableProps> = ({
         title: "Action Failed",
         description: error.message || "An error occurred during operation.",
       });
+    }
+  };
+
+  const handleConfirmDeleteProducts = async () => {
+    const ids = pendingDeleteTargets.map((t) => t.id);
+    if (ids.length === 0) return;
+
+    try {
+      setIsDeletingProducts(true);
+      await productService.executeBulkAction("delete", ids);
+      toast({
+        title: "Product Deleted",
+        description:
+          ids.length === 1
+            ? `"${pendingDeleteTargets[0].title}" has been permanently deleted.`
+            : `Successfully deleted ${ids.length} products.`,
+      });
+      setSelectedIds((prev) => prev.filter((id) => !ids.includes(id)));
+      setPendingDeleteTargets([]);
+      if (onRefresh) onRefresh();
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Delete Failed",
+        description: error.message || "Failed to delete product(s).",
+      });
+    } finally {
+      setIsDeletingProducts(false);
     }
   };
 
@@ -1174,6 +1220,15 @@ export const EnterpriseProductTable: React.FC<EnterpriseProductTableProps> = ({
         selectedProductIds={selectedIds}
         products={products}
         categories={uniqueCategories}
+      />
+
+      {/* Two-Step Product Delete Confirmation Modal */}
+      <ProductDeleteConfirmDialog
+        open={pendingDeleteTargets.length > 0}
+        targets={pendingDeleteTargets}
+        isDeleting={isDeletingProducts}
+        onClose={() => setPendingDeleteTargets([])}
+        onConfirmDelete={handleConfirmDeleteProducts}
       />
     </div>
   );

@@ -22,6 +22,7 @@ import { getImageUrl } from "@/config";
 import { useSeasonalCampaign } from "@/contexts/SeasonalCampaignContext";
 import { useValentine } from "@/contexts/ValentineContext";
 import ProductCatalogExportModal from "@/components/Admin/ProductCatalogExportModal";
+import ProductDeleteConfirmDialog, { ProductDeleteTarget } from "@/components/Admin/ProductDeleteConfirmDialog";
 
 
 type Product = ProductData & {
@@ -1028,14 +1029,29 @@ const AdminProducts: React.FC = () => {
     }
   };
 
-  const handleDeleteProduct = async (id: string) => {
+  const [productToDelete, setProductToDelete] = useState<ProductDeleteTarget | null>(null);
+  const [isDeletingProduct, setIsDeletingProduct] = useState(false);
+
+  const requestDeleteProduct = (product: Product) => {
+    const rawImg = Array.isArray(product.images) && product.images.length > 0 ? product.images[0] : "";
+    setProductToDelete({
+      id: product._id,
+      title: product.title || "Untitled Product",
+      image: rawImg ? getImageUrl(rawImg) : undefined,
+    });
+  };
+
+  const handleConfirmDeleteProduct = async () => {
+    if (!productToDelete) return;
     try {
-      await api.delete(`/products/${id}`);
-      setProducts(products.filter((p) => p._id !== id));
-      toast({ 
-        title: "Success", 
-        description: "Product deleted successfully" 
+      setIsDeletingProduct(true);
+      await api.delete(`/products/${productToDelete.id}`);
+      setProducts((prev) => prev.filter((p) => p._id !== productToDelete.id));
+      toast({
+        title: "Success",
+        description: `"${productToDelete.title}" deleted successfully`,
       });
+      setProductToDelete(null);
     } catch (error) {
       console.error("Error deleting product:", error);
       toast({
@@ -1043,6 +1059,8 @@ const AdminProducts: React.FC = () => {
         description: "Failed to delete product",
         variant: "destructive",
       });
+    } finally {
+      setIsDeletingProduct(false);
     }
   };
 
@@ -2232,7 +2250,7 @@ const AdminProducts: React.FC = () => {
                           <Button variant="ghost" size="sm" onClick={() => navigate(`/admin/products/edit/${product._id}`, { state: { from: '/admin/products/all' } })} className="touch-action-btn">
                             <Edit className="h-4 w-4" />
                           </Button>
-                          <Button variant="ghost" size="sm" onClick={() => handleDeleteProduct(product._id)} className="touch-action-btn">
+                          <Button variant="ghost" size="sm" onClick={() => requestDeleteProduct(product)} className="touch-action-btn">
                             <Trash2 className="h-4 w-4" />
                           </Button>
                         </div>
@@ -2488,7 +2506,7 @@ const AdminProducts: React.FC = () => {
                       <Button
                         variant="ghost"
                         size="sm"
-                        onClick={() => handleDeleteProduct(product._id)}
+                        onClick={() => requestDeleteProduct(product)}
                         className="flex-1 h-8 text-xs text-red-600 hover:text-red-700 hover:bg-red-50 flex items-center justify-center gap-1"
                       >
                         <Trash2 className="h-3 w-3" /> Delete
@@ -2510,6 +2528,15 @@ const AdminProducts: React.FC = () => {
         selectedProductIds={selectedProductIds}
         products={products}
         categories={categories}
+      />
+
+      {/* Two-Step Product Delete Confirmation Modal */}
+      <ProductDeleteConfirmDialog
+        open={Boolean(productToDelete)}
+        targets={productToDelete ? [productToDelete] : []}
+        isDeleting={isDeletingProduct}
+        onClose={() => setProductToDelete(null)}
+        onConfirmDelete={handleConfirmDeleteProduct}
       />
     </div>
   );
