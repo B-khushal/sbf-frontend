@@ -2479,17 +2479,20 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
                 }}
               />
             )}
-
-            {/* Product Reviews Section */}
-            <div id="reviews-section" className="pt-8 border-t border-slate-200/40 dark:border-slate-800/40 overflow-visible relative">
-              <ProductReviews
-                productId={product._id}
-                productTitle={product.title}
-                onReviewSubmit={onReviewSubmit}
-              />
-            </div>
           </div>
         </div>
+      </div>
+
+      {/* Customer Reviews Section — Full Width Below Product Image & Details, Above Bespoke Floral Curations */}
+      <div
+        id="reviews-section"
+        className="w-full max-w-7xl 2xl:max-w-9xl 3xl:max-w-11xl 4xl:max-w-qhd mx-auto px-4 sm:px-6 md:px-8 2xl:px-12 mb-10 scroll-mt-24"
+      >
+        <ProductReviews
+          productId={product._id}
+          productTitle={product.title}
+          onReviewSubmit={onReviewSubmit}
+        />
       </div>
 
       {/* Recommended Products Section */}

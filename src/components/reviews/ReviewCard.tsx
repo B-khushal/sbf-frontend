@@ -408,11 +408,6 @@ const ReviewCard = ({
               {isLiking ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <HeartHandshake className="mr-2 h-4 w-4" />}
               Helpful ({review.helpfulVotes || 0})
             </Button>
-            {allowReply && onReply && !review.replies?.some((reply) => reply.isAdminReply === false) && review.response ? (
-              <Badge variant="secondary" className="rounded-full">
-                You can reply to the SBF team below
-              </Badge>
-            ) : null}
           </div>
         </div>
       </article>

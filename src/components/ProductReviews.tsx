@@ -139,7 +139,7 @@ const ProductReviews = ({ productId, productTitle = 'This arrangement', onReview
   };
 
   return (
-    <section className="mt-20 rounded-[36px] border border-slate-200/80 bg-white/80 p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] backdrop-blur-sm dark:border-slate-800/80 dark:bg-slate-950/60 sm:p-8">
+    <section className="mt-6 rounded-[36px] border border-slate-200/80 bg-white/80 p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] backdrop-blur-sm dark:border-slate-800/80 dark:bg-slate-950/60 sm:p-8">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
         <div className="max-w-2xl space-y-3">
           <Badge className="w-fit rounded-full bg-rose-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-rose-700 dark:bg-rose-950/50 dark:text-rose-200">
