@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { HYDERABAD_LOCATIONS } from '@/data/hyderabadLocationsData';
 import {
   Mail,
   Phone,
@@ -220,6 +221,8 @@ const Footer = () => {
                 <Link to="/shipping" className="rounded-xl bg-white border border-gray-100/60 px-3 py-2.5 text-gray-700 text-center hover:bg-pink-50/40">Shipping Policy</Link>
                 <Link to="/refund-policy" className="rounded-xl bg-white border border-gray-100/60 px-3 py-2.5 text-gray-700 text-center hover:bg-pink-50/40">Refund Policy</Link>
                 <Link to="/cancellation-policy" className="rounded-xl bg-white border border-gray-100/60 px-3 py-2.5 text-gray-700 text-center hover:bg-pink-50/40">Cancellation</Link>
+                <Link to="/terms" className="rounded-xl bg-white border border-gray-100/60 px-3 py-2.5 text-gray-700 text-center hover:bg-pink-50/40">Terms</Link>
+                <Link to="/privacy" className="rounded-xl bg-white border border-gray-100/60 px-3 py-2.5 text-gray-700 text-center hover:bg-pink-50/40">Privacy Policy</Link>
               </div>
             </details>
             <details className="group rounded-2xl border border-gray-100 bg-gray-50/60 p-4 transition-all duration-300 [&_summary::-webkit-details-marker]:hidden">
@@ -227,9 +230,18 @@ const Footer = () => {
                 <span>Twin Cities Delivery Hubs</span>
                 <span className="text-gray-400 group-open:rotate-180 transition-transform duration-300 text-xs">▼</span>
               </summary>
-              <div className="mt-3 grid grid-cols-1 gap-2 text-xs font-semibold">
-                <Link to="/flower-delivery-hyderabad" className="rounded-xl bg-white border border-rose-150 px-3 py-2.5 text-rose-700 text-center hover:bg-rose-50/40">🌸 Flower Delivery in Hyderabad</Link>
-                <Link to="/flower-delivery-secunderabad" className="rounded-xl bg-white border border-sky-150 px-3 py-2.5 text-sky-700 text-center hover:bg-sky-50/40">💐 Flower Delivery in Secunderabad</Link>
+              <div className="mt-3 grid grid-cols-2 gap-2 text-xs font-semibold">
+                <Link to="/flower-delivery-hyderabad" className="col-span-2 rounded-xl bg-white border border-rose-150 px-3 py-2.5 text-rose-700 text-center hover:bg-rose-50/40">Flower Delivery in Hyderabad</Link>
+                <Link to="/flower-delivery-secunderabad" className="col-span-2 rounded-xl bg-white border border-sky-150 px-3 py-2.5 text-sky-700 text-center hover:bg-sky-50/40">Flower Delivery in Secunderabad</Link>
+                {HYDERABAD_LOCATIONS.slice(0, 6).map((loc) => (
+                  <Link
+                    key={loc.slug}
+                    to={loc.route}
+                    className="rounded-xl bg-white border border-gray-100 px-3 py-2 text-gray-700 text-center hover:bg-rose-50/40"
+                  >
+                    {loc.name}
+                  </Link>
+                ))}
               </div>
             </details>
           </div>
@@ -585,68 +597,72 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Local SEO Keywords Section */}
-      <div className="border-t border-gray-200 mt-8 pt-8">
-        <details className="group border border-gray-200 bg-white/60 backdrop-blur-sm rounded-2xl p-5 transition-all duration-300 [&_summary::-webkit-details-marker]:hidden">
-          <summary className="cursor-pointer list-none flex items-center justify-between text-base font-bold text-gray-800">
-            <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-              🌸 Flower Delivery Services & Florist Locations in Hyderabad & Secunderabad
-            </span>
-            <span className="text-primary group-open:rotate-180 transition-transform duration-300 text-sm">▼</span>
-          </summary>
-          <div className="mt-4 text-xs sm:text-sm text-gray-600 space-y-4 leading-relaxed font-medium">
-            <div className="flex flex-wrap gap-2 pt-1 pb-3">
-              <Link to="/flower-delivery-hyderabad" className="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 font-semibold border border-rose-200 hover:bg-rose-100 transition-colors">
-                📍 Flower Delivery in Hyderabad Hub
-              </Link>
-              <Link to="/flower-delivery-secunderabad" className="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 font-semibold border border-sky-200 hover:bg-sky-100 transition-colors">
-                📍 Flower Delivery in Secunderabad Hub
-              </Link>
-              <Link to="/blog" className="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 font-semibold border border-amber-200 hover:bg-amber-100 transition-colors">
-                📖 Flower &amp; Gifting Blog
-              </Link>
-              <Link to="/roses" className="px-2.5 py-1.5 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 transition-colors">
-                🌹 Roses
-              </Link>
-              <Link to="/tulips" className="px-2.5 py-1.5 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 transition-colors">
-                🌷 Tulips
-              </Link>
-              <Link to="/orchids" className="px-2.5 py-1.5 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 transition-colors">
-                🪻 Orchids
-              </Link>
-              <Link to="/lilies" className="px-2.5 py-1.5 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 transition-colors">
-                🌸 Lilies
-              </Link>
-              <Link to="/lavender-lisianthus" className="px-2.5 py-1.5 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 transition-colors">
-                ✨ Lisianthus (Eustoma)
-              </Link>
-              <Link to="/hydrangea" className="px-2.5 py-1.5 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 transition-colors">
-                💐 Hydrangeas
-              </Link>
-              <Link to="/carnation" className="px-2.5 py-1.5 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 transition-colors">
-                🌺 Carnations
-              </Link>
-              <Link to="/sunflowers" className="px-2.5 py-1.5 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 transition-colors">
-                🌻 Sunflowers
-              </Link>
-              <Link to="/vase" className="px-2.5 py-1.5 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 transition-colors">
-                🏺 Glass Vase Florals
-              </Link>
+      {/* Clean Crawlable Site Directory: Flower Categories, Occasions & Hyderabad Neighborhoods */}
+      <div className="border-t border-gray-200 mt-8 pt-8 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 rounded-2xl border border-gray-200 bg-white/75 backdrop-blur-sm p-5 sm:p-6">
+          {/* Popular Flower & Gift Categories */}
+          <div className="space-y-3">
+            <p className="text-xs font-bold uppercase tracking-wider text-gray-900">
+              Shop Flowers, Cakes &amp; Plants
+            </p>
+            <div className="flex flex-wrap gap-1.5 text-xs">
+              <Link to="/bouquets" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Flower Bouquets</Link>
+              <Link to="/roses" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Rose Bouquets</Link>
+              <Link to="/orchids" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Orchids</Link>
+              <Link to="/lilies" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Lilies</Link>
+              <Link to="/sunflowers" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Sunflowers</Link>
+              <Link to="/hydrangea" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Hydrangeas</Link>
+              <Link to="/carnation" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Carnations</Link>
+              <Link to="/lavender-lisianthus" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Lisianthus</Link>
+              <Link to="/vase" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Glass Vase Florals</Link>
+              <Link to="/flower-baskets" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Flower Baskets</Link>
+              <Link to="/cakes" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Cakes</Link>
+              <Link to="/combos" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Combos</Link>
+              <Link to="/shop/plants" className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200 hover:bg-emerald-100 transition-colors">Buy Live Plants</Link>
             </div>
-            <p>
-              Looking for the best <strong>florist Hyderabad</strong> or <strong>florist in Secunderabad</strong>? SB Florist is the <strong>best florist in Hyderabad</strong> and your premier choice for <strong>flower delivery in Hyderabad</strong> and <strong>flower delivery in Secunderabad</strong>. We provide <strong>fresh flowers delivery Hyderabad</strong> and <strong>fresh flowers in Secunderabad</strong> for every occasion with <strong>online flower delivery Hyderabad</strong>. We specialize in <strong>same day flower delivery Hyderabad</strong>, <strong>same day flower delivery Secunderabad</strong>, and <strong>midnight flower delivery Hyderabad</strong> to make your celebrations extra special.
-            </p>
-            <p>
-              As a leading <strong>flower shop Hyderabad</strong>, we are the <strong>online florist Hyderabad</strong> that customers trust. From <strong>bouquet delivery Hyderabad</strong>, <strong>roses to Hyderabad</strong>, and <strong>bouquets to Hyderabad</strong> to <strong>birthday flowers Hyderabad</strong>, <strong>birthday gifts Hyderabad</strong>, <strong>birthday gifts Secunderabad</strong>, <strong>anniversary flowers Hyderabad</strong>, <strong>anniversary gifts Hyderabad</strong>, <strong>anniversary gifts Secunderabad</strong>, and <strong>wedding flowers Hyderabad</strong>, our expert team designs breathtaking <strong>flower arrangements Hyderabad</strong>.
-            </p>
-            <p>
-              We offer convenient options like <strong>flower bouquet online Hyderabad</strong>, <strong>send flowers to Hyderabad</strong>, <strong>send flowers to Secunderabad</strong>, <strong>online gifts Secunderabad</strong>, <strong>cakes with flowers Secunderabad</strong>, and <strong>cakes with flowers Hyderabad</strong>. Find <strong>local florist Hyderabad</strong> easily and order <strong>red roses delivery Hyderabad</strong>, <strong>orchid delivery Hyderabad</strong>, <strong>lily flower delivery Hyderabad</strong>, or delightful gift combos with <strong>first order free delivery</strong> and free shipping on orders above ₹999.
-            </p>
-            <p>
-              We deliver to all key areas including finding a <strong>florist near Hyderabad airport</strong> or ordering prompt delivery to <strong>Gachibowli</strong>, <strong>Hitech City</strong>, <strong>Banjara Hills</strong>, <strong>Jubilee Hills</strong>, <strong>Kondapur</strong>, <strong>Kukatpally</strong>, <strong>Begumpet</strong>, <strong>Sainikpuri</strong>, <strong>Marredpally</strong>, <strong>Bowenpally</strong>, and <strong>Secunderabad</strong>.
-            </p>
           </div>
-        </details>
+
+          {/* Occasion Collections */}
+          <div className="space-y-3">
+            <p className="text-xs font-bold uppercase tracking-wider text-gray-900">
+              Shop by Occasion
+            </p>
+            <div className="flex flex-wrap gap-1.5 text-xs">
+              <Link to="/occasions" className="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-semibold border border-rose-200 hover:bg-rose-100 transition-colors">All Occasions</Link>
+              <Link to="/birthday" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Birthday</Link>
+              <Link to="/occasions/anniversary" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Anniversary</Link>
+              <Link to="/occasions/romance" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Romance</Link>
+              <Link to="/occasions/wedding" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Wedding</Link>
+              <Link to="/occasions/congratulations" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Congratulations</Link>
+              <Link to="/occasions/get-well-soon" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Get Well Soon</Link>
+              <Link to="/occasions/sympathy" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Sympathy</Link>
+              <Link to="/occasions/teachers-day" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Teacher&apos;s Day</Link>
+              <Link to="/occasions/baby-shower" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Baby Shower</Link>
+              <Link to="/occasions/womens-day" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Women&apos;s Day</Link>
+              <Link to="/occasions/housewarming" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Housewarming</Link>
+            </div>
+          </div>
+
+          {/* Hyderabad & Secunderabad Neighborhood Delivery */}
+          <div className="space-y-3">
+            <p className="text-xs font-bold uppercase tracking-wider text-gray-900">
+              Hyderabad &amp; Secunderabad Delivery Areas
+            </p>
+            <div className="flex flex-wrap gap-1.5 text-xs">
+              <Link to="/flower-delivery-hyderabad" className="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-semibold border border-rose-200 hover:bg-rose-100 transition-colors">Hyderabad Hub</Link>
+              <Link to="/flower-delivery-secunderabad" className="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 font-semibold border border-sky-200 hover:bg-sky-100 transition-colors">Secunderabad Hub</Link>
+              {HYDERABAD_LOCATIONS.map((loc) => (
+                <Link
+                  key={loc.slug}
+                  to={loc.route}
+                  className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors"
+                >
+                  {loc.name}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Map Section */}

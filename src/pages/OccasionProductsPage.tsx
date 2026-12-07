@@ -2,6 +2,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { useParams, useNavigate, useLocation, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import SEOHead from '@/components/seo/SEOHead';
+import RelatedLinksStrip from '@/components/seo/RelatedLinksStrip';
 import { ProductCard } from '@/components/ProductGrid';
 import productService, { OccasionData, ProductData } from '@/services/productService';
 import api from '@/services/api';
@@ -83,6 +84,132 @@ export const OCCASION_SEO_MAP: Record<string, OccasionSeoConfig> = {
     icon: 'Award',
     accentColor: '#7C3AED',
     keywords: ['congratulations', 'congrats', 'success', 'achievement', 'bouquet', 'combo'],
+  },
+  'love-romance': {
+    name: 'Love & Romance',
+    h1: 'Love & Romance Flowers & Gifts',
+    title: 'Love & Romance Flowers & Gifts | Spring Blossoms Florist',
+    description: 'Send romantic red rose bouquets, luxury floral boxes, and midnight surprises across Hyderabad with Spring Blossoms Florist.',
+    icon: 'Heart',
+    accentColor: '#E11D48',
+    keywords: ['romance', 'romantic', 'love', 'rose', 'red rose', 'heart', 'anniversary'],
+  },
+  wedding: {
+    name: 'Wedding',
+    h1: 'Wedding Flowers & Luxury Floral Gifts',
+    title: 'Wedding Flowers & Luxury Floral Gifts | Spring Blossoms Florist',
+    description: 'Order grand wedding flower baskets, white rose bouquets, and luxury floral hampers delivered in Hyderabad from Spring Blossoms Florist.',
+    icon: 'Sparkles',
+    accentColor: '#DB2777',
+    keywords: ['wedding', 'white', 'orchid', 'lily', 'basket', 'luxury', 'rose'],
+  },
+  housewarming: {
+    name: 'Housewarming',
+    h1: 'Housewarming Flowers & Plant Gifts',
+    title: 'Housewarming Flowers & Plant Gifts | Spring Blossoms Florist',
+    description: 'Send auspicious housewarming flower vase arrangements, live indoor plants, and floral baskets across Hyderabad & Secunderabad.',
+    icon: 'Home',
+    accentColor: '#059669',
+    keywords: ['housewarming', 'plant', 'jade', 'money plant', 'vase', 'lily', 'basket'],
+  },
+  'thank-you': {
+    name: 'Thank You',
+    h1: 'Thank You Flowers & Gratitude Gifts',
+    title: 'Thank You Flowers & Gratitude Gifts | Spring Blossoms Florist',
+    description: 'Express heartfelt appreciation with pink rose bouquets, carnation arrangements, and gourmet gift hampers from Spring Blossoms Florist.',
+    icon: 'HeartHandshake',
+    accentColor: '#EC4899',
+    keywords: ['thank you', 'gratitude', 'pink', 'carnation', 'rose', 'hamper'],
+  },
+  'baby-shower': {
+    name: 'Baby Shower',
+    h1: 'Baby Shower & New Baby Flowers',
+    title: 'Baby Shower & New Baby Flowers | Spring Blossoms Florist',
+    description: 'Welcome little ones with cheerful pastel rose, lily, and floral basket bouquets delivered across Hyderabad by Spring Blossoms Florist.',
+    icon: 'Sparkles',
+    accentColor: '#F472B6',
+    keywords: ['baby', 'pastel', 'pink', 'white', 'yellow', 'bouquet', 'basket'],
+  },
+  'mothers-day': {
+    name: "Mother's Day",
+    h1: "Mother's Day Flowers, Cakes & Gifts",
+    title: "Mother's Day Flowers, Cakes & Gifts | Spring Blossoms Florist",
+    description: 'Celebrate Mom with pink carnations, fragrant lilies, live indoor plants, and celebration cakes delivered in Hyderabad.',
+    icon: 'Heart',
+    accentColor: '#DB2777',
+    keywords: ['mother', 'carnation', 'lily', 'pink', 'rose', 'cake', 'plant'],
+  },
+  'fathers-day': {
+    name: "Father's Day",
+    h1: "Father's Day Flowers, Plants & Gift Hampers",
+    title: "Father's Day Flowers, Plants & Gift Hampers | Spring Blossoms Florist",
+    description: 'Surprise Dad with exotic orchids, indoor desk plants, gourmet chocolate hampers, and cakes across Hyderabad.',
+    icon: 'Award',
+    accentColor: '#0284C7',
+    keywords: ['father', 'orchid', 'plant', 'chocolate', 'hamper', 'cake', 'vase'],
+  },
+  'womens-day': {
+    name: "Women's Day",
+    h1: "Women's Day Flowers & Gifts",
+    title: "Women's Day Flowers & Gifts in Hyderabad | Spring Blossoms Florist",
+    description: "Celebrate Women's Day with fresh pink roses, fragrant lilies, orchids, and curated gift sets delivered across Hyderabad & Secunderabad.",
+    icon: 'Sparkles',
+    accentColor: '#C026D3',
+    keywords: ['women', 'pink', 'rose', 'orchid', 'lily', 'bouquet', 'chocolate'],
+  },
+  'friendship-day': {
+    name: 'Friendship Day',
+    h1: 'Friendship Day Flowers & Gifts',
+    title: 'Friendship Day Flowers & Gifts in Hyderabad | Spring Blossoms Florist',
+    description: 'Celebrate best friends with sunny yellow roses, golden sunflowers, chocolate bouquets, and gift combos across Hyderabad & Secunderabad.',
+    icon: 'Sun',
+    accentColor: '#D97706',
+    keywords: ['friendship', 'yellow', 'sunflower', 'chocolate', 'rose', 'combo'],
+  },
+  'teachers-day': {
+    name: "Teacher's Day",
+    h1: "Teacher's Day Flowers & Appreciation Gifts",
+    title: "Teacher's Day Flowers & Appreciation Gifts in Hyderabad | Spring Blossoms Florist",
+    description: "Honor mentors and teachers with fresh bouquets, elegant orchids, indoor desk plants, and appreciation gift hampers delivered across Hyderabad.",
+    icon: 'Award',
+    accentColor: '#0D9488',
+    keywords: ['teacher', 'carnation', 'orchid', 'plant', 'bouquet', 'sunflower', 'thank you'],
+  },
+  'valentines-day': {
+    name: "Valentine's Day",
+    h1: "Valentine's Day Flowers & Gifts",
+    title: "Valentine's Day Flowers, Roses & Combos | Spring Blossoms Florist",
+    description: "Send romantic Dutch red roses, celebration cakes, and midnight Valentine's Day surprises in Hyderabad from Spring Blossoms Florist.",
+    icon: 'Heart',
+    accentColor: '#E11D48',
+    keywords: ['valentine', 'red rose', 'rose', 'romantic', 'chocolate', 'combo'],
+  },
+  diwali: {
+    name: 'Diwali',
+    h1: 'Diwali Flowers, Festive Hampers & Plant Gifts',
+    title: 'Diwali Flowers & Festive Gift Hampers in Hyderabad | Spring Blossoms Florist',
+    description: 'Send auspicious Diwali floral baskets, gourmet chocolate hampers, and indoor gifting plants across Hyderabad & Secunderabad.',
+    icon: 'Sparkles',
+    accentColor: '#D97706',
+    keywords: ['diwali', 'festive', 'hamper', 'chocolate', 'basket', 'plant', 'flower'],
+  },
+  christmas: {
+    name: 'Christmas',
+    h1: 'Christmas Flowers, Cakes & Holiday Hampers',
+    title: 'Christmas Flowers, Cakes & Gift Hampers in Hyderabad | Spring Blossoms Florist',
+    description: 'Celebrate Christmas in Hyderabad with festive red & white flower bouquets, fresh celebration cakes, and holiday chocolate hampers.',
+    icon: 'Sparkles',
+    accentColor: '#DC2626',
+    keywords: ['christmas', 'holiday', 'red', 'white', 'cake', 'hamper', 'chocolate'],
+  },
+  'new-year': {
+    name: 'New Year',
+    h1: 'New Year Flowers, Cakes & Celebration Gifts',
+    title: 'New Year Flowers, Cakes & Gift Hampers in Hyderabad | Spring Blossoms Florist',
+    description: 'Welcome the New Year in Hyderabad with fresh bouquets, celebration cakes, auspicious indoor plants, and midnight gift combos.',
+    icon: 'Sparkles',
+    accentColor: '#7C3AED',
+    keywords: ['new year', 'celebration', 'cake', 'combo', 'plant', 'bouquet', 'hamper'],
   },
 };
 
@@ -499,6 +626,26 @@ export const OccasionProductsPage: React.FC = () => {
             </p>
           </div>
         </div>
+
+        {/* Occasion-to-Category, Guide & Local Delivery Internal Links */}
+        <RelatedLinksStrip
+          className="mt-10"
+          heading={`Explore Related ${headingText} Collections & Guides`}
+          categories={[
+            { label: 'Fresh Flower Bouquets', href: '/bouquets' },
+            { label: 'Rose Bouquets', href: '/roses' },
+            { label: 'Flower & Cake Combos', href: '/combos' },
+            { label: 'Celebration Cakes', href: '/cakes' },
+            { label: 'Exotic Orchids', href: '/orchids' },
+            { label: 'Buy Live Plants', href: '/shop/plants' },
+            { label: 'All Occasions', href: '/occasions' },
+          ]}
+          guides={[
+            { label: 'Best Flowers for Birthday & Anniversary Gifting', href: '/blog/best-flowers-for-birthday-and-anniversary-gifting' },
+            { label: 'Flower Meanings & Symbolism Gifting Guide', href: '/blog/flower-meanings-and-symbolism-gifting-guide' },
+            { label: 'Flower & Cake Combo Ideas for Midnight Surprises', href: '/blog/flower-and-cake-combo-ideas-for-midnight-surprises' },
+          ]}
+        />
       </div>
 
       {/* Mobile Filter Sheet/Drawer Overlay */}

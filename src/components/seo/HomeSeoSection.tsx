@@ -16,6 +16,7 @@ import {
   PhoneCall,
 } from 'lucide-react';
 import { HOME_FAQS } from './floristSchema';
+import { HYDERABAD_LOCATIONS } from '@/data/hyderabadLocationsData';
 
 const CATEGORY_GUIDE_ITEMS = [
   {
@@ -374,13 +375,14 @@ export const HomeSeoSection: React.FC = () => {
                   Kukatpally, Miyapur, Manikonda, and Dilsukhnagar.
                 </p>
                 <div className="flex flex-wrap gap-1.5 mb-5">
-                  {POPULAR_LOCALITIES_HYD.slice(0, 12).map((area) => (
-                    <span
-                      key={area}
-                      className="text-[11px] px-2.5 py-1 rounded-lg bg-[#FAF8F5] border border-stone-200 text-slate-700 font-medium"
+                  {HYDERABAD_LOCATIONS.map((loc) => (
+                    <Link
+                      key={loc.slug}
+                      to={loc.route}
+                      className="text-[11px] px-2.5 py-1 rounded-lg bg-[#FAF8F5] hover:bg-rose-50 border border-stone-200 hover:border-rose-300 text-slate-700 hover:text-rose-800 font-medium transition-colors"
                     >
-                      {area}
-                    </span>
+                      {loc.name}
+                    </Link>
                   ))}
                 </div>
               </div>

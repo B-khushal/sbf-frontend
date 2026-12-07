@@ -384,8 +384,14 @@ export const SecunderabadDeliveryPage: React.FC = () => {
                 Sending Flowers to Hyderabad?
               </h4>
               <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                We also provide extensive coverage across Banjara Hills, Jubilee Hills, Gachibowli, Madhapur, and 50+ Hyderabad localities.
+                Explore our main Hyderabad delivery hub and nearby central areas including Begumpet, Somajiguda, Banjara Hills, Jubilee Hills, and Gachibowli.
               </p>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                <Link to="/flower-delivery-begumpet" className="px-2.5 py-1 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-800 text-[11px] font-semibold">Begumpet</Link>
+                <Link to="/flower-delivery-somajiguda" className="px-2.5 py-1 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-800 text-[11px] font-semibold">Somajiguda</Link>
+                <Link to="/flower-delivery-banjara-hills" className="px-2.5 py-1 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-800 text-[11px] font-semibold">Banjara Hills</Link>
+                <Link to="/flower-delivery-mehdipatnam" className="px-2.5 py-1 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-800 text-[11px] font-semibold">Mehdipatnam</Link>
+              </div>
               <Link
                 to="/flower-delivery-hyderabad"
                 className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 hover:text-rose-800"
@@ -418,7 +424,7 @@ export const SecunderabadDeliveryPage: React.FC = () => {
           </div>
         </div>
 
-        {/* High-Intent FAQ Accordion */}
+        {/* Always-Visible High-Intent FAQs (Full Parity With FAQPage JSON-LD) */}
         <div className="mt-16 max-w-4xl mx-auto">
           <div className="text-center mb-8">
             <h2 className="text-2xl font-bold text-slate-900">
@@ -429,41 +435,20 @@ export const SecunderabadDeliveryPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="space-y-3">
-            {FAQS_SEC.map((faq, index) => {
-              const isOpen = openFaq === index;
-              return (
-                <div
-                  key={index}
-                  className={cn(
-                    "rounded-2xl border transition-all duration-200 overflow-hidden bg-white",
-                    isOpen ? "border-sky-300 shadow-xs" : "border-slate-200 hover:border-slate-300"
-                  )}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : index)}
-                    className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer select-none"
-                    aria-expanded={isOpen}
-                  >
-                    <span className="text-sm font-semibold text-slate-800">
-                      {faq.q}
-                    </span>
-                    <ChevronDown
-                      className={cn(
-                        "w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200",
-                        isOpen && "rotate-180 text-sky-600"
-                      )}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+          <div className="space-y-4">
+            {FAQS_SEC.map((faq, index) => (
+              <article
+                key={index}
+                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+              >
+                <h3 className="text-sm font-bold text-slate-900 mb-2">
+                  {faq.q}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {faq.a}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

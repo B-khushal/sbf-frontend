@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import PinCodeInput, { SERVICEABLE_PINCODES, ServiceablePinCode } from '@/components/ui/PinCodeInput';
 import { FLORIST_LOCAL_BUSINESS_SCHEMA } from '@/components/seo/floristSchema';
+import { HYDERABAD_LOCATIONS } from '@/data/hyderabadLocationsData';
 import { cn } from '@/lib/utils';
 import api from '@/services/api';
 import { getImageUrl } from '@/config';
@@ -603,6 +604,30 @@ export const HyderabadDeliveryPage: React.FC = () => {
               </div>
             </div>
 
+            {/* Dedicated Neighborhood Delivery Guides */}
+            <div className="rounded-3xl p-6 bg-white border border-rose-200/80 shadow-xs space-y-3">
+              <div className="flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-rose-600" />
+                <h4 className="text-sm font-bold text-slate-900">
+                  Hyderabad Neighborhood Delivery Guides
+                </h4>
+              </div>
+              <p className="text-xs text-slate-500 leading-relaxed">
+                Explore area-specific PIN codes, delivery slots, and gift recommendations:
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {HYDERABAD_LOCATIONS.map((loc) => (
+                  <Link
+                    key={loc.slug}
+                    to={loc.route}
+                    className="px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-800 text-[11px] font-semibold transition-colors"
+                  >
+                    {loc.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
             {/* Floral Guides & Resources */}
             <div className="rounded-3xl p-6 bg-white border border-slate-200 shadow-xs space-y-3">
               <div className="flex items-center gap-2">
@@ -631,7 +656,7 @@ export const HyderabadDeliveryPage: React.FC = () => {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/blog/how-to-keep-fresh-flowers-lasting-longer-in-india" className="hover:text-rose-600 font-medium flex items-center justify-between gap-2">
+                  <Link to="/blog/how-to-keep-cut-flowers-fresh-at-home" className="hover:text-rose-600 font-medium flex items-center justify-between gap-2">
                     <span>How to Keep Cut Flowers Fresh in Indian Weather</span>
                     <ArrowRight className="w-3 h-3 shrink-0 text-slate-400" />
                   </Link>
@@ -645,7 +670,7 @@ export const HyderabadDeliveryPage: React.FC = () => {
           </div>
         </div>
 
-        {/* High-Intent FAQ Accordion */}
+        {/* Always-Visible High-Intent FAQs (Full Parity With FAQPage JSON-LD) */}
         <div className="mt-16 max-w-4xl mx-auto">
           <div className="text-center mb-8">
             <h2 className="text-2xl font-bold text-slate-900">
@@ -656,41 +681,20 @@ export const HyderabadDeliveryPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="space-y-3">
-            {FAQS.map((faq, index) => {
-              const isOpen = openFaq === index;
-              return (
-                <div
-                  key={index}
-                  className={cn(
-                    "rounded-2xl border transition-all duration-200 overflow-hidden bg-white",
-                    isOpen ? "border-rose-300 shadow-xs" : "border-slate-200 hover:border-slate-300"
-                  )}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : index)}
-                    className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer select-none"
-                    aria-expanded={isOpen}
-                  >
-                    <span className="text-sm font-semibold text-slate-800">
-                      {faq.q}
-                    </span>
-                    <ChevronDown
-                      className={cn(
-                        "w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200",
-                        isOpen && "rotate-180 text-rose-600"
-                      )}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+          <div className="space-y-4">
+            {FAQS.map((faq, index) => (
+              <article
+                key={index}
+                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+              >
+                <h3 className="text-sm font-bold text-slate-900 mb-2">
+                  {faq.q}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {faq.a}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

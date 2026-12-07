@@ -38,6 +38,8 @@ import CancellationPolicyPage from "./pages/CancellationPolicyPage";
 import { OccasionProductsPage } from "./pages/OccasionProductsPage";
 import HyderabadDeliveryPage from "./pages/HyderabadDeliveryPage";
 import SecunderabadDeliveryPage from "./pages/SecunderabadDeliveryPage";
+import LocalDeliveryAreaPage from "./pages/LocalDeliveryAreaPage";
+import { HYDERABAD_LOCATIONS } from "./data/hyderabadLocationsData";
 
 // Lazy-loaded auth and consent pages
 const LoginPage = lazy(() => import("./pages/LoginPage"));
@@ -953,10 +955,29 @@ const App = () => {
                             } />
                             <Route path="/flower-delivery-hyderabad" element={<HyderabadDeliveryPage />} />
                             <Route path="/flower-delivery-secunderabad" element={<SecunderabadDeliveryPage />} />
+                            <Route path="/flower-delivery-hyderabad/secunderabad" element={<Navigate to="/flower-delivery-secunderabad" replace />} />
+                            {HYDERABAD_LOCATIONS.map((loc) => (
+                              <Route
+                                key={loc.slug}
+                                path={loc.route}
+                                element={<LocalDeliveryAreaPage areaSlug={loc.slug} />}
+                              />
+                            ))}
                             <Route path="/budget-friendly" element={<Navigate to="/shop/budget-friendly" replace />} />
                             <Route path="/plants" element={<Navigate to="/shop/plants" replace />} />
                             <Route path="/cake-flower-combos" element={<Navigate to="/combos" replace />} />
                             <Route path="/cakes/cake-flower-combos" element={<Navigate to="/combos" replace />} />
+                            <Route path="/shop/bouquets" element={<Navigate to="/bouquets" replace />} />
+                            <Route path="/category/bouquets" element={<Navigate to="/bouquets" replace />} />
+                            <Route path="/romance" element={<Navigate to="/occasions/romance" replace />} />
+                            <Route path="/occasions/love" element={<Navigate to="/occasions/romance" replace />} />
+                            <Route path="/occasions/romantic" element={<Navigate to="/occasions/romance" replace />} />
+                            <Route path="/flower-delivery" element={<Navigate to="/flower-delivery-hyderabad" replace />} />
+                            <Route path="/same-day-flower-delivery" element={<Navigate to="/flower-delivery-hyderabad" replace />} />
+                            <Route path="/flower-bouquets" element={<Navigate to="/bouquets" replace />} />
+                            <Route path="/lily-bouquets" element={<Navigate to="/lilies" replace />} />
+                            <Route path="/orchid-flowers" element={<Navigate to="/orchids" replace />} />
+                            <Route path="/red-roses" element={<Navigate to="/roses" replace />} />
                             <Route path="/tulips" element={<Navigate to="/bouquets" replace />} />
                             <Route path="/shop/tulips" element={<Navigate to="/bouquets" replace />} />
                             <Route path="/fruit-baskets" element={<NotFound />} />

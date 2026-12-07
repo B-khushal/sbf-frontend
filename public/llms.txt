@@ -1,33 +1,69 @@
-# Spring Blossoms Florist
+# Spring Blossoms Florist (SBFlorist)
 
-> Premier online florist and bakery in Hyderabad and Secunderabad, delivering fresh floral arrangements, hand-crafted celebration cakes, and personalized gifts since 2012.
+> Local floral design studio in Mehdipatnam, Hyderabad (established July 2006) delivering farm-fresh flower bouquets, celebration cakes, gift hampers, and live indoor & outdoor plants across Hyderabad and Secunderabad.
 
-## Business Overview
-- Legal Entity: Spring Blossoms Florist
-- Headquarters & Retail Hub: Shop No. 12-2-718/2, Pillar No. 43, Mehdipatnam, Hyderabad, Telangana 500028, India
-- Phone: +91 88860 03009 / +91 88860 03008
-- Email: info@sbflorist.in
-- Website: https://sbflorist.in
-- Geographic Coordinates: Latitude 17.395077, Longitude 78.433996
+## Verified Business Identity (NAP)
+- Legal / Brand Name: Spring Blossoms Florist (SBFlorist)
+- Established: July 2006
+- Physical Studio Address: Pillar Number 32, Najam Centre, A/B, Door No. 12-2, 786, Rethi Bowli Road, Mehdipatnam, Hyderabad, Telangana 500006, India
+- Phone / WhatsApp: +91 99496 83222
+- Email: contact@sbflorist.in
+- Website: https://sbflorist.in/
+- Operating Hours: Monday – Sunday, 8:00 AM – 11:00 PM IST
+- Official Profiles:
+  - Instagram: https://www.instagram.com/sbf_india/
+  - Google Maps: https://www.google.com/maps?cid=8660521669298042697
 
-## Service Areas
-- Hyderabad Metropolitan Region (Same-day & Midnight delivery)
-- Secunderabad (Same-day & Midnight delivery)
-- Key Localities: Banjara Hills, Jubilee Hills, Gachibowli, Hitec City, Madhapur, Kondapur, Kukatpally, Begumpet, Somajiguda, Ameerpet, Himayatnagar, Abids, Charminar, Mehdipatnam.
+## Core Storefront Collections
+- Full Catalog: https://sbflorist.in/shop
+- Fresh Flower Bouquets: https://sbflorist.in/bouquets
+- Rose Bouquets: https://sbflorist.in/roses
+- Exotic Orchids: https://sbflorist.in/orchids
+- Lily Flowers & Bouquets: https://sbflorist.in/lilies
+- Sunflower Bouquets: https://sbflorist.in/sunflowers
+- Hydrangea & Pastel Luxury Bouquets: https://sbflorist.in/hydrangea
+- Carnation Bouquets & Baskets: https://sbflorist.in/carnation
+- Lavender Lisianthus (Eustoma): https://sbflorist.in/lavender-lisianthus
+- Glass Vase Floral Arrangements: https://sbflorist.in/vase
+- Flower Baskets: https://sbflorist.in/flower-baskets
+- Celebration Cakes: https://sbflorist.in/cakes
+- Flower & Cake Combos: https://sbflorist.in/combos
+- Buy Live Plants Online (Indoor & Outdoor): https://sbflorist.in/shop/plants
+- Budget-Friendly Gifts Under ₹1,000: https://sbflorist.in/shop/budget-friendly
 
-## Core Products & Services
-- Fresh Flower Bouquets (Roses, Lilies, Carnations, Orchids, Tulips, Mixed Bouquets)
-- Celebration Cakes (Black Forest, Red Velvet, Chocolate Truffle, Butterscotch, Fondant Cakes)
-- Flower & Cake Combos
-- Indoor Plants & Succulents
-- Occasion Specialties: Birthdays, Anniversaries, Valentine's Day, Mother's Day, Get Well Soon, Sympathy
+## Occasion Collections
+- All Occasions Hub: https://sbflorist.in/occasions
+- Birthday Flowers & Gifts: https://sbflorist.in/birthday
+- Anniversary Flowers & Gifts: https://sbflorist.in/occasions/anniversary
+- Romantic Flowers & Gifts: https://sbflorist.in/occasions/romance
+- Wedding Flowers & Luxury Gifts: https://sbflorist.in/occasions/wedding
+- Sympathy & Condolence Flowers: https://sbflorist.in/occasions/sympathy
+- Teacher's Day Flowers & Gifts: https://sbflorist.in/occasions/teachers-day
+- Baby Shower Flowers: https://sbflorist.in/occasions/baby-shower
+- Women's Day Flowers & Gifts: https://sbflorist.in/occasions/womens-day
 
-## Delivery Guarantees & Shipping Policy
-- Same-Day Delivery: Available for orders placed before 7:00 PM IST
-- Midnight Delivery: 11:00 PM - 12:00 AM IST slot
-- Delivery Charges: Free standard delivery on orders ₹999 and above; ₹150 delivery fee for orders below ₹999. First orders receive free delivery.
+## Hyderabad & Secunderabad Local Delivery Hubs
+- Hyderabad Delivery Hub: https://sbflorist.in/flower-delivery-hyderabad
+- Secunderabad Delivery Hub: https://sbflorist.in/flower-delivery-secunderabad
+- Mehdipatnam (Studio HQ): https://sbflorist.in/flower-delivery-mehdipatnam
+- Banjara Hills: https://sbflorist.in/flower-delivery-banjara-hills
+- Jubilee Hills: https://sbflorist.in/flower-delivery-jubilee-hills
+- Gachibowli: https://sbflorist.in/flower-delivery-gachibowli
+- HITEC City: https://sbflorist.in/flower-delivery-hitech-city
+- Madhapur: https://sbflorist.in/flower-delivery-madhapur
+- Tolichowki: https://sbflorist.in/flower-delivery-tolichowki
+- Malakpet: https://sbflorist.in/flower-delivery-malakpet
+- Kukatpally: https://sbflorist.in/flower-delivery-kukatpally
+- Kondapur: https://sbflorist.in/flower-delivery-kondapur
+- Begumpet: https://sbflorist.in/flower-delivery-begumpet
+- Somajiguda: https://sbflorist.in/flower-delivery-somajiguda
 
-## Return & Refund Policy
-- Perishable Goods Policy: Fresh flowers, flower arrangements, and freshly baked cakes are perishable goods. Cancellations after booking confirmation and returns by mail are not accepted.
-- Quality Assurance: In case of damaged or incorrect items upon delivery, customers may report within 2 hours with photographs for immediate replacement or store refund.
-
+## Delivery, Payment & Policy Summary
+- Same-Day Standard Delivery (9:00 AM – 9:00 PM IST): Available on orders placed before 6:00 PM IST across eligible Hyderabad & Secunderabad PIN codes.
+- Midnight Surprise Delivery (11:00 PM – 11:59 PM IST): ₹300 across serviceable Twin Cities PIN codes.
+- Standard Delivery Fees: Free on first orders and on all orders ₹999+; ₹150 for orders below ₹999.
+- Payments: Secure online checkout via Razorpay (UPI, Visa/Mastercard/RuPay cards, Net Banking, Wallets).
+- Editorial Floral Guides: https://sbflorist.in/blog
+- Customer FAQs: https://sbflorist.in/faq
+- Policies: https://sbflorist.in/shipping | https://sbflorist.in/refund-policy | https://sbflorist.in/cancellation-policy | https://sbflorist.in/terms | https://sbflorist.in/privacy
+- XML Sitemap Index: https://sbflorist.in/sitemap.xml

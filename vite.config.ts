@@ -44,15 +44,20 @@ const buildPrerenderedMainHtml = (seo: (typeof SEO_ROUTE_MAP)[string]): string =
         </section>${highlightsHtml}${customLinksHtml}
         <nav aria-label="Related Collections" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 2rem 0; font-size: 0.875rem; font-weight: 600;">
           <a href="/shop" style="color: #e11d48; text-decoration: none;">Shop All</a>
+          <a href="/occasions" style="color: #334155; text-decoration: none;">Occasions</a>
           <a href="/birthday" style="color: #334155; text-decoration: none;">Birthday Flowers</a>
           <a href="/roses" style="color: #334155; text-decoration: none;">Rose Bouquets</a>
           <a href="/bouquets" style="color: #334155; text-decoration: none;">Flower Bouquets</a>
+          <a href="/orchids" style="color: #334155; text-decoration: none;">Orchids</a>
+          <a href="/lilies" style="color: #334155; text-decoration: none;">Lilies</a>
           <a href="/sunflowers" style="color: #334155; text-decoration: none;">Sunflowers</a>
           <a href="/hydrangea" style="color: #334155; text-decoration: none;">Hydrangeas</a>
           <a href="/carnation" style="color: #334155; text-decoration: none;">Carnations</a>
           <a href="/cakes" style="color: #334155; text-decoration: none;">Cakes</a>
           <a href="/combos" style="color: #334155; text-decoration: none;">Combos</a>
           <a href="/shop/plants" style="color: #047857; text-decoration: none;">Buy Plants Online</a>
+          <a href="/flower-delivery-hyderabad" style="color: #be123c; text-decoration: none;">Hyderabad Delivery</a>
+          <a href="/flower-delivery-secunderabad" style="color: #0369a1; text-decoration: none;">Secunderabad Delivery</a>
           <a href="/blog" style="color: #334155; text-decoration: none;">Floral Blog</a>
           <a href="/faq" style="color: #334155; text-decoration: none;">FAQ</a>
           <a href="/terms" style="color: #334155; text-decoration: none;">Terms</a>

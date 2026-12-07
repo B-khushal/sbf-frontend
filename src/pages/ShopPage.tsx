@@ -4,6 +4,7 @@ import SEOHead from "@/components/seo/SEOHead";
 import { useParams, useNavigate, useSearchParams, Link } from "react-router-dom";
 import { PLANT_CATEGORY_SEO, isPlantCategoryKey } from "@/data/plantSeoData";
 import PlantsSeoGuide from "@/components/seo/PlantsSeoGuide";
+import RelatedLinksStrip from "@/components/seo/RelatedLinksStrip";
 import ProductGrid from "@/components/ProductGrid";
 import useCart from "@/hooks/use-cart";
 import api from "@/services/api";
@@ -110,7 +111,7 @@ export const TARGET_CATEGORY_SEO: Record<string, {
     title: "Fresh Flower Bouquets | Spring Blossoms Florist",
     description: "Explore fresh flower bouquets for birthdays, anniversaries, and special occasions. Browse handcrafted floral styles and order your favorite bouquet online.",
     h1: "Fresh Flower Bouquets",
-    canonical: "/shop/bouquets",
+    canonical: "/bouquets",
     h2s: [
       {
         title: "Shop Flower Bouquets",
@@ -2582,6 +2583,30 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
                 ))}
               </div>
             </section>
+          )}
+
+          {/* Contextual Related Collections, Floral Guides & Hyderabad Delivery */}
+          {!isPlantRoute && (
+            <RelatedLinksStrip
+              className="mt-10"
+              categories={[
+                { label: 'Fresh Flower Bouquets', href: '/bouquets' },
+                { label: 'Rose Bouquets', href: '/roses' },
+                { label: 'Exotic Orchids', href: '/orchids' },
+                { label: 'Lily Bouquets', href: '/lilies' },
+                { label: 'Sunflowers', href: '/sunflowers' },
+                { label: 'Carnations', href: '/carnation' },
+                { label: 'Celebration Cakes', href: '/cakes' },
+                { label: 'Flower & Cake Combos', href: '/combos' },
+                { label: 'Buy Plants Online', href: '/shop/plants' },
+              ]}
+              guides={[
+                { label: 'Meaning of Different Rose Colors: Complete Guide', href: '/blog/meaning-of-different-rose-colors-complete-guide' },
+                { label: 'How to Keep Cut Flowers Fresh Longer: 7 Florist Secrets', href: '/blog/how-to-keep-cut-flowers-fresh-at-home' },
+                { label: 'Best Flowers for Birthday & Anniversary Gifting', href: '/blog/best-flowers-for-birthday-and-anniversary-gifting' },
+                { label: 'Same-Day & Midnight Flower Delivery Guide in Hyderabad', href: '/blog/best-flower-delivery-guide-hyderabad-secunderabad' },
+              ]}
+            />
           )}
 
           {/* Category Contextual FAQs (hidden on plant routes where dedicated Plant FAQs are rendered) */}

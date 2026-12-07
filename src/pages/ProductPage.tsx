@@ -15,6 +15,7 @@ import { trackProductView } from '@/services/activityService';
 import { marketingTracker } from '@/services/marketingTracker';
 import SEOHead from '@/components/seo/SEOHead';
 import ContextualFaq from '@/components/faq/ContextualFaq';
+import RelatedLinksStrip from '@/components/seo/RelatedLinksStrip';
 import { detectProductIntent, generateProductSeo } from '@/utils/seoGenerator';
 import { normalizeCategoryKey } from '@/utils/categoryTaxonomy';
 import { useValentine } from '@/contexts/ValentineContext';
@@ -319,10 +320,22 @@ const ProductPage = () => {
     }
   };
 
+  const SHOP_PREFIX_CATEGORIES = new Set([
+    'plants',
+    'indoor-plants',
+    'outdoor-plants',
+    'live-plants',
+    'succulents',
+    'air-purifying',
+    'budget-friendly',
+    'chocolates',
+  ]);
   const normalizedCategorySlug = normalizeCategoryKey(categoryName);
   const categoryCanonicalPath = productIntent.isPlant
     ? (normalizedCategorySlug && normalizedCategorySlug !== 'plants' ? `/shop/${normalizedCategorySlug}` : '/shop/plants')
-    : (normalizedCategorySlug ? `/shop/${normalizedCategorySlug}` : '/shop');
+    : (normalizedCategorySlug
+        ? (SHOP_PREFIX_CATEGORIES.has(normalizedCategorySlug) ? `/shop/${normalizedCategorySlug}` : `/${normalizedCategorySlug}`)
+        : '/shop');
 
   const breadcrumbs = [
     { name: 'Home', item: '/' },
@@ -368,6 +381,41 @@ const ProductPage = () => {
             onReviewSubmit={fetchProduct}
           />
         )}
+
+        {/* Contextual Internal Links for Crawl Depth & Related Guides */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <RelatedLinksStrip
+            heading="Related Collections, Care Guides & Hyderabad Delivery"
+            categories={[
+              { label: categoryName, href: categoryCanonicalPath },
+              ...(productIntent.isPlant
+                ? [
+                    { label: 'Buy Plants Online', href: '/shop/plants' },
+                    { label: 'Indoor Plants', href: '/shop/indoor-plants' },
+                    { label: 'Outdoor Plants', href: '/shop/outdoor-plants' },
+                    { label: 'Housewarming Gifts', href: '/occasions/housewarming' },
+                  ]
+                : [
+                    { label: 'Fresh Flower Bouquets', href: '/bouquets' },
+                    { label: 'Rose Bouquets', href: '/roses' },
+                    { label: 'Flower & Cake Combos', href: '/combos' },
+                    { label: 'Birthday Flowers', href: '/birthday' },
+                  ]),
+            ]}
+            guides={
+              productIntent.isPlant
+                ? [
+                    { label: 'Best Flowers & Indoor Plants for Office Desks', href: '/blog/office-and-desk-flowers-for-positivity-and-productivity' },
+                    { label: 'Hyderabad & Secunderabad Delivery Guide', href: '/blog/best-flower-delivery-guide-hyderabad-secunderabad' },
+                  ]
+                : [
+                    { label: 'How to Keep Cut Flowers Fresh Longer: 7 Florist Secrets', href: '/blog/how-to-keep-cut-flowers-fresh-at-home' },
+                    { label: 'Best Flowers for Birthday & Anniversary Gifting', href: '/blog/best-flowers-for-birthday-and-anniversary-gifting' },
+                    { label: 'Meaning of Different Rose Colors: Complete Guide', href: '/blog/meaning-of-different-rose-colors-complete-guide' },
+                  ]
+            }
+          />
+        </div>
 
         {/* Contextual FAQs for Products */}
         <ContextualFaq

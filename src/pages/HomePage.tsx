@@ -395,7 +395,7 @@ const HomePage = () => {
                   </h1>
                   <p className="mt-2 text-xs sm:text-sm text-slate-600 max-w-3xl mx-auto leading-relaxed">
                     Spring Blossoms Florist is a Hyderabad-based florist established in July 2006 offering fresh flower
-                    bouquets, roses, tulips, orchids, celebration cakes, gift hampers, and live indoor and outdoor plants
+                    bouquets, roses, lilies, orchids, celebration cakes, gift hampers, and live indoor and outdoor plants
                     with same-day (order before 6:00 PM IST) and midnight delivery across Hyderabad and Secunderabad.
                   </p>
                 </div>

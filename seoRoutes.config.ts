@@ -1,3 +1,5 @@
+import { HYDERABAD_LOCATIONS } from "./src/data/hyderabadLocationsData";
+
 export interface RouteSeoEntry {
   title: string;
   description: string;
@@ -14,9 +16,9 @@ export const SEO_ROUTE_MAP: Record<string, RouteSeoEntry> = {
     description: "Shop fresh flowers, handcrafted bouquets, celebration cakes, indoor plants, chocolates, and gift combos online at Spring Blossoms Florist.",
     h1: "Shop Flowers, Bouquets, Cakes & Gifts Online",
     canonical: "https://sbflorist.in/shop",
-    intro: "Browse our full collection of Dutch rose bouquets, fragrant oriental lilies, orchids, tulips, celebration cakes, indoor and outdoor live plants, chocolates, and gift hampers with same-day and midnight delivery across Hyderabad and Secunderabad.",
+    intro: "Browse our full collection of Dutch rose bouquets, fragrant oriental lilies, orchids, sunflowers, celebration cakes, indoor and outdoor live plants, chocolates, and gift hampers with same-day and midnight delivery across Hyderabad and Secunderabad.",
     highlights: [
-      { h2: "Handcrafted Flowers & Luxury Bouquets", body: "Freshly arranged Dutch roses, lilies, tulips, orchids, hydrangeas, sunflowers, and carnations styled daily at our Mehdipatnam, Hyderabad studio." },
+      { h2: "Handcrafted Flowers & Luxury Bouquets", body: "Freshly arranged Dutch roses, lilies, orchids, hydrangeas, sunflowers, and carnations styled daily at our Mehdipatnam, Hyderabad studio." },
       { h2: "Same-Day & Midnight Gift Delivery", body: "Order before 6:00 PM IST for same-day delivery or book our 11:00 PM – 11:59 PM midnight slot across Hyderabad & Secunderabad." },
     ],
   },
@@ -118,6 +120,21 @@ export const SEO_ROUTE_MAP: Record<string, RouteSeoEntry> = {
     highlights: [
       { h2: "Direct Dispatch from Our Mehdipatnam Studio", body: "Handcrafted fresh to order and delivered across Hyderabad in 2–4 hours with complimentary delivery on your 1st order and orders ₹999+." },
     ],
+    links: [
+      { label: "Flower Delivery in Mehdipatnam", href: "/flower-delivery-mehdipatnam" },
+      { label: "Flower Delivery in Banjara Hills", href: "/flower-delivery-banjara-hills" },
+      { label: "Flower Delivery in Jubilee Hills", href: "/flower-delivery-jubilee-hills" },
+      { label: "Flower Delivery in Gachibowli", href: "/flower-delivery-gachibowli" },
+      { label: "Flower Delivery in HITEC City", href: "/flower-delivery-hitech-city" },
+      { label: "Flower Delivery in Madhapur", href: "/flower-delivery-madhapur" },
+      { label: "Flower Delivery in Tolichowki", href: "/flower-delivery-tolichowki" },
+      { label: "Flower Delivery in Malakpet", href: "/flower-delivery-malakpet" },
+      { label: "Flower Delivery in Kukatpally", href: "/flower-delivery-kukatpally" },
+      { label: "Flower Delivery in Kondapur", href: "/flower-delivery-kondapur" },
+      { label: "Flower Delivery in Begumpet", href: "/flower-delivery-begumpet" },
+      { label: "Flower Delivery in Somajiguda", href: "/flower-delivery-somajiguda" },
+      { label: "Flower Delivery in Secunderabad", href: "/flower-delivery-secunderabad" },
+    ],
   },
   "/flower-delivery-secunderabad": {
     title: "Flower Delivery in Secunderabad | Same-Day & Midnight Florist | SB Florist",
@@ -127,6 +144,12 @@ export const SEO_ROUTE_MAP: Record<string, RouteSeoEntry> = {
     intro: "Send fresh flowers, luxury bouquets, cakes, live plants, and gift hampers to Begumpet, Marredpally, Bowenpally, Sainikpuri, ECIL, AS Rao Nagar, Kompally, Alwal, and all Secunderabad pin codes.",
     highlights: [
       { h2: "Same-Day & Midnight Delivery Across Secunderabad", body: "Enjoy punctual doorstep hand-delivery across Secunderabad with complimentary standard delivery on first orders and orders ₹999+." },
+    ],
+    links: [
+      { label: "Flower Delivery in Hyderabad", href: "/flower-delivery-hyderabad" },
+      { label: "Flower Delivery in Begumpet", href: "/flower-delivery-begumpet" },
+      { label: "Flower Delivery in Somajiguda", href: "/flower-delivery-somajiguda" },
+      { label: "Flower Delivery in Banjara Hills", href: "/flower-delivery-banjara-hills" },
     ],
   },
   "/shop/cakes": {
@@ -202,13 +225,6 @@ export const SEO_ROUTE_MAP: Record<string, RouteSeoEntry> = {
     h1: "Air-Purifying Indoor Plants Online",
     canonical: "https://sbflorist.in/shop/air-purifying",
     intro: "Refresh bedrooms, living rooms, and offices with air-purifying snake plants, peace lilies, money plants, and evergreen indoor foliage.",
-  },
-  "/shop/bouquets": {
-    title: "Fresh Flower Bouquets | Spring Blossoms Florist",
-    description: "Explore fresh flower bouquets for birthdays, anniversaries, and special occasions. Browse handcrafted floral styles and order your favorite bouquet online.",
-    h1: "Fresh Flower Bouquets",
-    canonical: "https://sbflorist.in/shop/bouquets",
-    intro: "Browse hand-tied flower bouquets crafted with Dutch roses, oriental lilies, carnations, sunflowers, and seasonal foliage.",
   },
   "/bouquets": {
     title: "Fresh Flower Bouquets | Spring Blossoms Florist",
@@ -317,14 +333,14 @@ export const SEO_ROUTE_MAP: Record<string, RouteSeoEntry> = {
   },
   "/vase": {
     title: "Flower Vase Arrangements Online | Luxury Glass Vase Florals – SBFlorist",
-    description: "Order fresh flowers in glass vases online from Spring Blossoms Florist. Ready-to-display rose, lily, orchid, tulip, and hydrangea vase arrangements for home and office.",
+    description: "Order fresh flowers in glass vases online from Spring Blossoms Florist. Ready-to-display rose, lily, orchid, carnation, and pastel vase arrangements for home and office.",
     h1: "Luxury Flower Vase Arrangements",
     canonical: "https://sbflorist.in/vase",
     intro: "Ready-to-display luxury floral arrangements styled in sleek crystal and ceramic vases for homes, offices, and reception consoles.",
   },
   "/flowers": {
     title: "Buy Fresh Flowers Online in Hyderabad | Spring Blossoms Florist",
-    description: "Order fresh flowers online in Hyderabad from Spring Blossoms Florist. Explore roses, lilies, tulips, orchids, hydrangeas, sunflowers, and luxury bouquets.",
+    description: "Order fresh flowers online in Hyderabad from Spring Blossoms Florist. Explore roses, lilies, orchids, hydrangeas, sunflowers, carnations, and luxury bouquets.",
     h1: "Fresh Flowers Online in Hyderabad",
     canonical: "https://sbflorist.in/flowers",
     intro: "Shop farm-fresh flowers hand-arranged daily at our Mehdipatnam studio with same-day and midnight delivery across Hyderabad and Secunderabad.",
@@ -450,7 +466,7 @@ export const SEO_ROUTE_MAP: Record<string, RouteSeoEntry> = {
   },
   "/romantic-bouquets": {
     title: "Romantic Flower Bouquets Online | Love & Anniversary Flowers – SBFlorist",
-    description: "Express your deepest feelings with romantic red roses, pink lilies, tulips, and heart-shaped flower arrangements from Spring Blossoms Florist.",
+    description: "Express your deepest feelings with romantic red roses, pink lilies, orchids, and luxury flower arrangements from Spring Blossoms Florist.",
     h1: "Romantic Flower Bouquets & Love Arrangements",
     canonical: "https://sbflorist.in/romantic-bouquets",
     intro: "Handcrafted red rose hand-ties, pastel lily bouquets, and romantic floral arrangements finished with luxury ribbons and custom love notes.",
@@ -544,7 +560,7 @@ export const SEO_ROUTE_MAP: Record<string, RouteSeoEntry> = {
     description: "Brighten their recovery with cheerful get well soon flowers, fresh bouquets, and thoughtful gifts from Spring Blossoms Florist.",
     h1: "Get Well Soon Flowers & Gifts",
     canonical: "https://sbflorist.in/occasions/get-well-soon",
-    intro: "Send uplifting sunflowers, yellow roses, fresh fruit baskets, and low-pollen bouquets to wish a speedy recovery.",
+    intro: "Send uplifting sunflowers, yellow roses, fresh indoor plants, and low-pollen bouquets to wish a speedy recovery.",
   },
   "/occasions/congratulations": {
     title: "Congratulations Flowers & Gifts | Spring Blossoms Florist",
@@ -597,10 +613,55 @@ export const SEO_ROUTE_MAP: Record<string, RouteSeoEntry> = {
   },
   "/occasions/womens-day": {
     title: "Women's Day Flowers & Gifts in Hyderabad | Spring Blossoms Florist",
-    description: "Celebrate Women's Day with fresh tulips, pink roses, orchids, and curated gift sets delivered across Hyderabad & Secunderabad.",
+    description: "Celebrate Women's Day with fresh pink roses, fragrant lilies, orchids, and curated gift sets delivered across Hyderabad & Secunderabad.",
     h1: "Women's Day Flowers & Gifts",
     canonical: "https://sbflorist.in/occasions/womens-day",
-    intro: "Appreciate inspiring women with fresh tulips, blush roses, and thoughtful floral hampers.",
+    intro: "Appreciate inspiring women with fragrant lilies, blush roses, orchids, and thoughtful floral hampers.",
+  },
+  "/occasions/teachers-day": {
+    title: "Teacher's Day Flowers & Appreciation Gifts in Hyderabad | Spring Blossoms Florist",
+    description: "Honor mentors and teachers with fresh bouquets, elegant orchids, indoor desk plants, and appreciation gift hampers delivered across Hyderabad & Secunderabad.",
+    h1: "Teacher's Day Flowers & Appreciation Gifts",
+    canonical: "https://sbflorist.in/occasions/teachers-day",
+    intro: "Express sincere gratitude to teachers and mentors in Hyderabad with fresh rose and carnation bouquets, long-lasting orchids, indoor desk plants, and personalized greeting cards.",
+    highlights: [
+      { h2: "Popular Teacher's Day Bouquets & Desk Plants", body: "Choose cheerful sunflowers, graceful pink carnations, orchid hand-ties, or easy-care tabletop jade and money plants delivered directly to schools, colleges, and homes." },
+      { h2: "Same-Day Delivery Across Hyderabad & Secunderabad", body: "Order before 6:00 PM IST for same-day delivery with a complimentary custom appreciation card and free standard delivery on first orders and orders ₹999+." },
+    ],
+    links: [
+      { label: "Thank You Flowers", href: "/occasions/thank-you" },
+      { label: "Exotic Orchid Bouquets", href: "/orchids" },
+      { label: "Indoor Desk Plants", href: "/shop/indoor-plants" },
+      { label: "Carnation Arrangements", href: "/carnation" },
+    ],
+  },
+  "/occasions/friendship-day": {
+    title: "Friendship Day Flowers & Gifts in Hyderabad | Spring Blossoms Florist",
+    description: "Celebrate best friends with sunny yellow roses, golden sunflowers, chocolate bouquets, and gift combos delivered across Hyderabad & Secunderabad.",
+    h1: "Friendship Day Flowers & Gifts",
+    canonical: "https://sbflorist.in/occasions/friendship-day",
+    intro: "Surprise your closest friends in Hyderabad with radiant yellow roses, sunflower hand-ties, Ferrero Rocher chocolate bouquets, and fresh cake combos.",
+  },
+  "/occasions/diwali": {
+    title: "Diwali Flowers & Festive Gift Hampers in Hyderabad | Spring Blossoms Florist",
+    description: "Send auspicious Diwali floral baskets, gourmet chocolate hampers, and indoor gifting plants across Hyderabad & Secunderabad.",
+    h1: "Diwali Flowers, Festive Hampers & Plant Gifts",
+    canonical: "https://sbflorist.in/occasions/diwali",
+    intro: "Celebrate Diwali in Hyderabad with vibrant flower baskets, gourmet chocolate hampers, and auspicious indoor jade and money plants.",
+  },
+  "/occasions/christmas": {
+    title: "Christmas Flowers, Cakes & Gift Hampers in Hyderabad | Spring Blossoms Florist",
+    description: "Celebrate Christmas in Hyderabad with festive red & white flower bouquets, fresh celebration cakes, and holiday chocolate hampers.",
+    h1: "Christmas Flowers, Cakes & Holiday Hampers",
+    canonical: "https://sbflorist.in/occasions/christmas",
+    intro: "Share holiday cheer across Hyderabad and Secunderabad with red and white floral arrangements, freshly baked cakes, and festive hampers.",
+  },
+  "/occasions/new-year": {
+    title: "New Year Flowers, Cakes & Gift Hampers in Hyderabad | Spring Blossoms Florist",
+    description: "Welcome the New Year in Hyderabad with fresh bouquets, celebration cakes, auspicious indoor plants, and midnight gift combos.",
+    h1: "New Year Flowers, Cakes & Celebration Gifts",
+    canonical: "https://sbflorist.in/occasions/new-year",
+    intro: "Ring in the New Year with fresh floral bouquets, celebration cakes, auspicious indoor plants, and midnight surprise combos.",
   },
   "/occasions/valentines-day": {
     title: "Valentine's Day Flowers, Roses & Combos | Spring Blossoms Florist",
@@ -766,4 +827,24 @@ export const SEO_ROUTE_MAP: Record<string, RouteSeoEntry> = {
     h1: "Occasions & Celebrations Sitemap",
     canonical: "https://sbflorist.in/sitemap/occasions",
   },
+  ...HYDERABAD_LOCATIONS.reduce<Record<string, RouteSeoEntry>>((acc, loc) => {
+    acc[loc.route] = {
+      title: loc.title,
+      description: loc.metaDescription,
+      h1: loc.h1,
+      canonical: `https://sbflorist.in${loc.route}`,
+      intro: loc.heroSummary,
+      highlights: [
+        ...loc.sections.map((s) => ({ h2: s.heading, body: s.body })),
+        ...loc.faqs.map((f) => ({ h2: f.q, body: f.a })),
+      ],
+      links: [
+        ...loc.popularGifts.map((g) => ({ label: g.label, href: g.href })),
+        { label: loc.relatedBlog.title, href: loc.relatedBlog.href },
+        { label: "Flower Delivery in Hyderabad", href: "/flower-delivery-hyderabad" },
+        { label: "Flower Delivery in Secunderabad", href: "/flower-delivery-secunderabad" },
+      ],
+    };
+    return acc;
+  }, {}),
 };
