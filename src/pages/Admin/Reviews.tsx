@@ -1030,7 +1030,10 @@ const AdminReviews = () => {
           <AlertDialogFooter>
             <AlertDialogCancel disabled={Boolean(actionLoadingId)}>Cancel</AlertDialogCancel>
             <AlertDialogAction
-              onClick={handleConfirmDelete}
+              onClick={(event) => {
+                event.preventDefault();
+                void handleConfirmDelete();
+              }}
               disabled={Boolean(actionLoadingId)}
               className="bg-rose-600 hover:bg-rose-700"
             >

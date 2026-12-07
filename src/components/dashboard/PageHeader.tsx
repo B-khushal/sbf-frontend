@@ -77,7 +77,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
         {breadcrumbs && breadcrumbs.length > 0 && (
           <nav className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium mb-1">
             {breadcrumbs.map((b, idx) => (
-              <React.Fragment key={idx}>
+              <span key={idx} className="inline-flex items-center gap-1.5">
                 {idx > 0 && <ChevronRight className="w-3 h-3 text-slate-400 shrink-0" />}
                 {b.href ? (
                   <Link
@@ -91,7 +91,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
                     {b.label}
                   </span>
                 )}
-              </React.Fragment>
+              </span>
             ))}
           </nav>
         )}
