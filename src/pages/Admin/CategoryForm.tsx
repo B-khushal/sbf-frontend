@@ -129,7 +129,7 @@ const CategoryForm: React.FC = () => {
       const formData = new FormData();
       formData.append('image', file);
 
-      const res = await api.post('/upload', formData, {
+      const res = await api.post('/uploads?type=category', formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
 

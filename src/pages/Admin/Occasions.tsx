@@ -168,7 +168,7 @@ const AdminOccasions: React.FC = () => {
       if (target === 'banner') setIsUploadingBanner(true);
       if (target === 'thumbnail') setIsUploadingThumbnail(true);
 
-      const response = await api.post('/upload', formData, {
+      const response = await api.post('/uploads?type=category', formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
 
