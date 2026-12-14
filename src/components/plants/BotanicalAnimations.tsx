@@ -350,7 +350,7 @@ export const GlassBotanicalSphereHero: React.FC<GlassBotanicalSphereHeroProps> =
   return (
     <div
       ref={containerRef}
-      className="relative mx-auto flex w-full max-w-[460px] items-center justify-center py-4 sm:py-6"
+      className="relative mx-auto flex w-full max-w-[360px] items-center justify-center py-2 sm:py-3"
     >
       {/* Soft Botanical Aura Glow */}
       <div
@@ -406,7 +406,7 @@ export const GlassBotanicalSphereHero: React.FC<GlassBotanicalSphereHeroProps> =
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="relative aspect-square w-[290px] sm:w-[360px] md:w-[400px] rounded-full p-2.5 sm:p-3.5"
+        className="relative aspect-square w-[210px] sm:w-[290px] md:w-[330px] rounded-full p-2 sm:p-3"
       >
         {/* Outer Glass Halo Ring */}
         <motion.div
