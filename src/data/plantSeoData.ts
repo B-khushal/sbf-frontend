@@ -52,7 +52,7 @@ export const isPlantCategoryKey = (key?: string): boolean => {
 const CORE_PLANT_LINKS: PlantSeoLink[] = [
   {
     label: "All Plants Online",
-    href: "/shop/plants",
+    href: "/plants",
     description: "Complete SBF plants nursery collection",
   },
   {
@@ -267,7 +267,7 @@ export const PLANT_CATEGORY_SEO: Record<string, PlantCategorySeoConfig> = {
     description:
       "Buy live plants online from Spring Blossoms Florist. Explore indoor plants, outdoor plants, jade plants and money plants with delivery in Hyderabad.",
     h1: "Buy Plants Online in Hyderabad",
-    canonical: "/shop/plants",
+    canonical: "/plants",
     eyebrow: "SBF Online Plants Nursery • Hyderabad & Secunderabad",
     intro:
       "Bring lasting greenery home or surprise someone special with nursery-fresh indoor and outdoor plants, thoughtfully styled planters, and curated plant duos hand-delivered by Spring Blossoms Florist.",
@@ -427,7 +427,7 @@ export const PLANT_CATEGORY_SEO: Record<string, PlantCategorySeoConfig> = {
             h3: "Live Plants for Everyday Gifting",
             description:
               "Celebrate birthdays, promotions, anniversaries, and housewarmings with living gifts that grow for years.",
-            href: "/shop/plants",
+            href: "/plants",
             linkLabel: "All Plants Collection",
           },
           {

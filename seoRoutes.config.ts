@@ -180,15 +180,15 @@ export const SEO_ROUTE_MAP: Record<string, RouteSeoEntry> = {
     canonical: "https://sbflorist.in/combos",
     intro: "Explore curated flower, cake, and chocolate combo packs crafted by Spring Blossoms Florist for celebrations across Hyderabad and Secunderabad.",
   },
-  "/shop/plants": {
-    title: "Buy Plants Online in Hyderabad | Spring Blossoms Florist",
-    description: "Buy live plants online from Spring Blossoms Florist. Explore indoor plants, outdoor plants, jade plants and money plants with delivery in Hyderabad.",
-    h1: "Buy Plants Online in Hyderabad",
-    canonical: "https://sbflorist.in/shop/plants",
-    intro: "Buy live indoor and outdoor plants online from our Hyderabad plants nursery—featuring jade plants, money plants, aglaonema plants, bonsai, peace lilies, snake plants, and plant duos in decorative planters.",
+  "/plants": {
+    title: "Plants Online | Indoor Plants & Green Collections – Spring Blossoms Florist",
+    description: "Shop beautiful indoor plants at Spring Blossoms Florist. Discover air-purifying plants, flowering plants, succulents and low-maintenance greenery to elevate your space.",
+    h1: "The Art of Living Green",
+    canonical: "https://sbflorist.in/plants",
+    intro: "Shop curated indoor plants, air-purifying plants, flowering plants, succulents, bonsai, and low-maintenance greenery in designer ceramic planters from Spring Blossoms Florist, delivered fresh across Hyderabad and Secunderabad.",
     highlights: [
-      { h2: "Explore Our Indoor and Outdoor Plants", body: "Curated low-maintenance indoor plants and sun-friendly balcony and garden outdoor plants hand-delivered across Hyderabad and Secunderabad." },
-      { h2: "Discover Jade, Money and Aglaonema Plants", body: "Explore tabletop jade plants, money plants in gold-tone metal planters, Birkin and Red Aglaonema plant duos, bonsai, peace lilies, and snake plants." },
+      { h2: "Curated Indoor & Air-Purifying Plants", body: "Explore ZZ plants, variegated snake plants, peperomia, jade succulents, and Ficus bonsai potted in sculptural ceramic planters." },
+      { h2: "Everything Your Plant Needs to Thrive", body: "Guided sunlight, watering, indoor placement, maintenance difficulty, and pet-friendly care advice tailored for Hyderabad homes and offices." },
     ],
   },
   "/shop/indoor-plants": {

@@ -618,7 +618,7 @@ const Footer = () => {
               <Link to="/flower-baskets" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Flower Baskets</Link>
               <Link to="/cakes" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Cakes</Link>
               <Link to="/combos" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Combos</Link>
-              <Link to="/shop/plants" className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200 hover:bg-emerald-100 transition-colors">Buy Live Plants</Link>
+              <Link to="/plants" className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200 hover:bg-emerald-100 transition-colors">Buy Live Plants</Link>
             </div>
           </div>
 

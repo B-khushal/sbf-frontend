@@ -63,7 +63,7 @@ const CATEGORY_GUIDE_ITEMS = [
   },
   {
     title: 'Indoor & Outdoor Plants',
-    href: '/shop/plants',
+    href: '/plants',
     description:
       'Live indoor plants, outdoor balcony greens, jade plants, money plants, and aglaonema planters for homes and offices.',
   },
@@ -219,7 +219,7 @@ export const HomeSeoSection: React.FC = () => {
                 Flower Delivery in Hyderabad
               </Link>
               <Link
-                to="/shop/plants"
+                to="/plants"
                 className="px-4 py-2 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors"
               >
                 Buy Live Plants Online
@@ -661,7 +661,7 @@ export const HomeSeoSection: React.FC = () => {
               contact@sbflorist.in
             </a>
             <span>•</span>
-            <Link to="/shop/plants" className="text-emerald-700 font-semibold hover:underline inline-flex items-center gap-1">
+            <Link to="/plants" className="text-emerald-700 font-semibold hover:underline inline-flex items-center gap-1">
               <Leaf className="w-3.5 h-3.5" aria-hidden="true" /> Plants Nursery
             </Link>
             <span>•</span>

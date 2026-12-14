@@ -133,6 +133,7 @@ const AdminOccasions = lazy(() => import('./pages/Admin/Occasions'));
 const SitemapViewerPage = lazy(() => import('./pages/SitemapViewerPage'));
 const BlogPage = lazy(() => import('./pages/BlogPage'));
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
+const PlantsCollectionPage = lazy(() => import('./pages/PlantsCollectionPage'));
 
 // Valentine Pages
 const ValentineSpecialPage = lazy(() => import('./pages/ValentineSpecialPage'));
@@ -852,6 +853,7 @@ const App = () => {
                             <Route path="/shop/cakes" element={<CakesCategoryPage />} />
                             <Route path="/combos" element={<CombosCategoryPage />} />
                             <Route path="/shop/combos" element={<CombosCategoryPage />} />
+                            <Route path="/shop/plants" element={<Navigate to="/plants" replace />} />
                             <Route path="/shop/:category" element={<ShopPage />} />
                             <Route path="/product/:id" element={
                               <Suspense fallback={<LoadingFallback message="Loading product..." />}>
@@ -964,7 +966,14 @@ const App = () => {
                               />
                             ))}
                             <Route path="/budget-friendly" element={<Navigate to="/shop/budget-friendly" replace />} />
-                            <Route path="/plants" element={<Navigate to="/shop/plants" replace />} />
+                            <Route
+                              path="/plants"
+                              element={
+                                <Suspense fallback={<LoadingFallback message="Loading Plants Collection..." />}>
+                                  <PlantsCollectionPage />
+                                </Suspense>
+                              }
+                            />
                             <Route path="/cake-flower-combos" element={<Navigate to="/combos" replace />} />
                             <Route path="/cakes/cake-flower-combos" element={<Navigate to="/combos" replace />} />
                             <Route path="/shop/bouquets" element={<Navigate to="/bouquets" replace />} />

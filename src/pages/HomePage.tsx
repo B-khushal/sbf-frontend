@@ -32,6 +32,7 @@ import { HomeSeoSection } from "../components/seo/HomeSeoSection";
 import { BudgetFriendlySection } from "../components/BudgetFriendlySection";
 import { CakesSection } from "../components/CakesSection";
 import { CombosSection } from "../components/CombosSection";
+import { HomePlantsSection } from "../components/plants/HomePlantsSection";
 import ContextualFaq from "../components/faq/ContextualFaq";
 
 import api from "../services/api";
@@ -279,6 +280,30 @@ const HomePage = () => {
       }
     }
 
+    // Inject Plants Collection showcase right after combos
+    if (!sections.some(s => s.type === 'plants')) {
+      const plantsSection = {
+        id: 'plants',
+        type: 'plants',
+        enabled: true,
+        order: 3.8,
+        title: 'Bring Nature Into Your Space',
+        subtitle:
+          'Discover our curated collection of beautiful indoor plants, thoughtfully selected to bring freshness, elegance and life into every corner.',
+      };
+      const combosIdx = sections.findIndex(s => s.type === 'combos');
+      if (combosIdx !== -1) {
+        sections.splice(combosIdx + 1, 0, plantsSection);
+      } else {
+        const cakeIdx = sections.findIndex(s => s.type === 'cakes');
+        if (cakeIdx !== -1) {
+          sections.splice(cakeIdx + 1, 0, plantsSection);
+        } else {
+          sections.push(plantsSection);
+        }
+      }
+    }
+
     // Inject SocialGallery at the bottom if not already configured
     if (!sections.some(s => s.type === 'social')) {
       sections.push({ id: 'social', type: 'social', enabled: true, order: 99, title: '', subtitle: '' });
@@ -308,11 +333,9 @@ const HomePage = () => {
           ogType="website"
           jsonLd={HOME_PAGE_SCHEMAS}
         />
-        <div className="max-w-7xl mx-auto px-4 pt-4 pb-2 text-center">
-          <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Flowers, Cakes &amp; Gifts Delivery in Hyderabad
-          </h1>
-          <p className="mt-2 text-xs sm:text-sm text-slate-600 max-w-3xl mx-auto leading-relaxed">
+        <div className="sr-only">
+          <h1>Flowers, Cakes &amp; Gifts Delivery in Hyderabad</h1>
+          <p>
             Spring Blossoms Florist is a Hyderabad-based florist established in July 2006 offering fresh flower bouquets,
             floral arrangements, celebration cakes, gift hampers, and indoor and outdoor plants with same-day and midnight
             delivery across Hyderabad and Secunderabad.
@@ -477,6 +500,17 @@ const HomePage = () => {
                 className="relative"
               >
                 <CombosSection section={section as any} onAddToCart={handleAddToCart} />
+              </motion.section>
+            );
+
+          case 'plants':
+            return (
+              <motion.section
+                key={`plants-${index}`}
+                variants={itemVariants}
+                className="relative"
+              >
+                <HomePlantsSection onAddToCart={handleAddToCart} />
               </motion.section>
             );
 
