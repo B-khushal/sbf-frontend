@@ -83,6 +83,7 @@ const DeliverySettingsPage = lazy(() => import("./pages/Admin/DeliverySettingsPa
 const AssignmentRules = lazy(() => import("./pages/Admin/AssignmentRules"));
 const TrackOrderPage = lazy(() => import("./pages/TrackOrderPage"));
 const AdminProducts = lazy(() => import("./pages/Admin/Products"));
+const DiscountedProductsPage = lazy(() => import("./pages/Admin/DiscountedProductsPage"));
 const ProductsLayout = lazy(() => import("./pages/Admin/ProductsLayout"));
 const ProductsOverview = lazy(() => import("./pages/Admin/ProductsOverview"));
 const BouquetsPage = lazy(() => import("./pages/Admin/BouquetsPage"));
@@ -374,6 +375,7 @@ const App = () => {
                               <Route index element={<ProductsOverview />} />
                               <Route path="overview" element={<ProductsOverview />} />
                               <Route path="all" element={<AdminProducts />} />
+                              <Route path="discounted" element={<DiscountedProductsPage />} />
                               <Route path="bouquets" element={<BouquetsPage />} />
                               <Route path="cakes" element={<CakesPage />} />
                               <Route path="plants" element={<PlantsPage />} />

@@ -442,6 +442,18 @@ export const AdminDashboard: React.FC = () => {
                 <span>All Products</span>
               </Link>
               <Link
+                to="/admin/products/discounted"
+                className={cn(
+                  "flex items-center gap-2 py-2 px-3 rounded-xl transition-all font-semibold",
+                  location.pathname === "/admin/products/discounted"
+                    ? "sbf-nav-active"
+                    : "text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/40"
+                )}
+              >
+                <Percent className="w-3.5 h-3.5 text-rose-500" />
+                <span>Discounted Products</span>
+              </Link>
+              <Link
                 to="/admin/products/bouquets"
                 className={cn(
                   "flex items-center gap-2 py-2 px-3 rounded-xl transition-all font-semibold",

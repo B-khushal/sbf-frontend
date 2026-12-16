@@ -7,7 +7,9 @@ import { useToast } from "@/hooks/use-toast";
 import productService, { OverviewStats, ProductData } from "@/services/productService";
 import { getImageUrl } from "@/config";
 import AdminProducts from "./Products";
+import DiscountedProductsPage from "./DiscountedProductsPage";
 import {
+  BadgePercent,
   Package,
   CheckCircle,
   AlertTriangle,
@@ -127,6 +129,12 @@ const ProductsOverview: React.FC = () => {
                 >
                   <Boxes className="h-3.5 w-3.5" /> All Products ({stats?.totalProducts || 181})
                 </TabsTrigger>
+                <TabsTrigger
+                  value="discounted"
+                  className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-lg data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-rose-600"
+                >
+                  <BadgePercent className="h-3.5 w-3.5" /> Discounted
+                </TabsTrigger>
               </TabsList>
               
               <SoftButton
@@ -229,6 +237,15 @@ const ProductsOverview: React.FC = () => {
                     <Gift className="h-4 w-4" />
                   </div>
                   <span className="text-[11px] font-bold text-slate-800">Create Hamper</span>
+                </div>
+              </Link>
+
+              <Link to="/admin/products/discounted">
+                <div className="p-3 rounded-xl sbf-neumo-raised-hover bg-[var(--sbf-card)] flex flex-col items-center gap-1.5 text-center group">
+                  <div className="w-8 h-8 rounded-lg sbf-neumo-inset-sm flex items-center justify-center text-rose-600 group-hover:scale-110 transition-transform">
+                    <BadgePercent className="h-4 w-4" />
+                  </div>
+                  <span className="text-[11px] font-bold text-slate-800">Discounted</span>
                 </div>
               </Link>
 
@@ -485,6 +502,10 @@ const ProductsOverview: React.FC = () => {
 
         <TabsContent value="table" className="mt-0">
           <AdminProducts />
+        </TabsContent>
+
+        <TabsContent value="discounted" className="mt-0">
+          <DiscountedProductsPage embedded />
         </TabsContent>
       </Tabs>
     </div>
