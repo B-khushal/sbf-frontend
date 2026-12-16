@@ -152,13 +152,10 @@ export const EditorialProductCard: React.FC<EditorialProductCardProps> = React.m
       ? computedEffective
       : computeComboEffectivePrice(product, computedEffective);
 
-    const compareCandidate = activeVariant
-      ? Number(activeVariant.comparePrice || 0)
-      : Number(product.comparePrice || 0);
+    // Only show a discount when an actual active discount reduces effectivePrice below baseRawPrice
+    // (matches ProductDetail.tsx and prevents stale comparePrice from showing fake discounts when discount is 0)
     const regularPrice =
-      compareCandidate > effectivePrice
-        ? compareCandidate
-        : effectivePrice < baseRawPrice
+      effectivePrice > 0 && effectivePrice < baseRawPrice
         ? baseRawPrice
         : effectivePrice;
 
