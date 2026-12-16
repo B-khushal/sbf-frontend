@@ -233,10 +233,6 @@ const ValentineShopPage: React.FC = () => {
       }
 
       await addToCart(cartItem);
-      
-      setTimeout(() => {
-        navigate('/cart');
-      }, 300);
     } catch (err) {
       console.error('Error adding Valentine product to cart:', err);
     } finally {

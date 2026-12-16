@@ -9,6 +9,7 @@ import {
 import * as cartService from '@/services/cartService';
 import { marketingTracker } from '@/services/marketingTracker';
 import usePendingReviewStore from './use-pending-review';
+import { emitCartAddedAnimation } from '@/utils/cartAnimationBus';
 
 const transformCartItem = (cartItem: any) => ({
   _id: cartItem._id,
@@ -176,6 +177,14 @@ export const useCart = create<CartState>((set, get) => ({
         price: normalizedItem.price,
         quantity: normalizedItem.quantity,
         category: normalizedItem.category
+      });
+
+      emitCartAddedAnimation({
+        title: normalizedItem.title,
+        image: normalizedItem.images?.[0] || normalizedItem.image,
+        price: normalizedItem.price,
+        quantity: normalizedItem.quantity,
+        variantLabel: normalizedItem.selectedVariant?.label,
       });
     } catch (error: any) {
       const errMsg = error?.message || error?.response?.data?.message || '';

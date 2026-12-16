@@ -14,6 +14,7 @@ import { Helmet, HelmetProvider } from 'react-helmet-async';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import MainLayout from './components/MainLayout';
+import CartAddAnimationOverlay from './components/CartAddAnimationOverlay';
 import MobileBottomNav from '@/components/MobileBottomNav';
 import WhatsAppWidget from '@/components/WhatsAppWidget';
 import ProtectedRoute from '@/components/ProtectedRoute';
@@ -260,6 +261,7 @@ const App = () => {
                       <PwaInstallManager />
                       <ScrollToTop />
                       <ActivityRouteTracker />
+                      <CartAddAnimationOverlay />
                       <Suspense fallback={<LoadingFallback />}>
                         <Routes>
                           {/* Legal Pages */}

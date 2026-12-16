@@ -109,7 +109,7 @@ const ProductPage = () => {
     });
   }, [product?._id, product?.title, product?.price, loading, valentineLoading, shouldOpenValentinePage]);
 
-  const handleAddToCart = (item: {
+  const handleAddToCart = async (item: {
     id: string;
     productId: string;
     title: string;
@@ -166,12 +166,7 @@ const ProductPage = () => {
         return;
       }
 
-      addToCart(cartItem);
-      
-      // Redirect to cart page after successful addition
-      setTimeout(() => {
-        navigate('/cart');
-      }, 1000);
+      await addToCart(cartItem);
     } catch (error) {
       console.error('Error adding to cart:', error);
       throw error;

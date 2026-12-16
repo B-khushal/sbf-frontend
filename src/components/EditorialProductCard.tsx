@@ -437,7 +437,6 @@ export const EditorialProductCard: React.FC<EditorialProductCardProps> = React.m
           await Promise.resolve(onAddToCart(cartItem, 1));
         } else {
           await addToCart(cartItem);
-          toast.success(`${title} added to cart`);
         }
 
         try {

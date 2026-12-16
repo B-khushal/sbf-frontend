@@ -115,11 +115,6 @@ const HomePage = () => {
 
       addToCart(cartItem);
 
-      // Redirect to cart page after successful addition
-      setTimeout(() => {
-        navigate('/cart');
-      }, 1000);
-
       return true;
     } catch (error) {
       console.error('Error adding to cart:', error);

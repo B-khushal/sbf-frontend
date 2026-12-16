@@ -108,8 +108,10 @@ const ProductGrid = ({
   return (
     <section
       className={cn(
-        "py-6 sm:py-10 lg:py-14 px-3 sm:px-4 md:px-6 lg:px-8",
-        className
+        shopView
+          ? "py-1 sm:py-2 px-0"
+          : "py-6 sm:py-10 lg:py-14 px-3 sm:px-4 md:px-6 lg:px-8",
+        !shopView && className
       )}
     >
       {(title || subtitle) && (
@@ -187,10 +189,10 @@ const ProductGrid = ({
       ) : (
         <div
           className={cn(
-            "grid gap-2.5 sm:gap-4 md:gap-5 lg:gap-6 items-stretch",
+            "grid items-stretch",
             shopView
-              ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-3 2xl:grid-cols-4 3xl:grid-cols-5"
-              : "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 3xl:grid-cols-6",
+              ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-4 3xl:grid-cols-5 gap-2.5 sm:gap-3.5 lg:gap-4"
+              : "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 3xl:grid-cols-6 gap-2.5 sm:gap-4 md:gap-5 lg:gap-6",
             className
           )}
         >

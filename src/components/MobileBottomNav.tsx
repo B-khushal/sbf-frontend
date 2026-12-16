@@ -9,6 +9,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { useValentine } from '@/contexts/ValentineContext';
 import { useSeasonalCampaign } from '@/contexts/SeasonalCampaignContext';
 import { createPortal } from 'react-dom';
+import { subscribeCartIconPulse } from '@/utils/cartAnimationBus';
 
 const SbfMonogram = ({ isActive, glowColor }: { isActive?: boolean; glowColor?: string }) => {
   const glowStyle = isActive && glowColor
@@ -137,6 +138,20 @@ export const MobileBottomNav = () => {
   const { items: wishlistItems } = useWishlist();
   const wishlistCount = wishlistItems?.length || 0;
   const [mounted, setMounted] = useState(false);
+  const [cartPulsing, setCartPulsing] = useState(false);
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const unsub = subscribeCartIconPulse(() => {
+      setCartPulsing(true);
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => setCartPulsing(false), 450);
+    });
+    return () => {
+      unsub();
+      if (timer) clearTimeout(timer);
+    };
+  }, []);
 
   useEffect(() => {
     setMounted(true);
@@ -507,11 +522,13 @@ export const MobileBottomNav = () => {
             <Link
               key={item.id}
               to={item.href}
+              data-cart-target={item.id === 'cart' ? 'true' : undefined}
               className={cn(
                 "relative flex flex-col items-center justify-center h-full py-1 text-[10px] font-semibold transition-all duration-200 rounded-xl z-10 select-none",
                 item.isActive 
                   ? (activeColor ? "" : "text-primary font-bold")
-                  : "text-gray-500 hover:text-primary dark:text-gray-400"
+                  : "text-gray-500 hover:text-primary dark:text-gray-400",
+                item.id === 'cart' && cartPulsing && "scale-110 text-[#BE185D]"
               )}
               style={item.isActive && activeColor ? {
                 color: activeColor

@@ -12,7 +12,10 @@ const CURRENCY_LABEL: Record<CurrencyCode, string> = {
   GBP: '£ GBP'
 };
 
-const CurrencyConverter: React.FC<{ className?: string }> = ({ className }) => {
+const CurrencyConverter: React.FC<{ className?: string; darkSurface?: boolean }> = ({
+  className,
+  darkSurface = false,
+}) => {
   const { currency, setCurrency } = useCurrency();
   const [isOpen, setIsOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
@@ -38,7 +41,11 @@ const CurrencyConverter: React.FC<{ className?: string }> = ({ className }) => {
       <Button
         variant="outline"
         size="sm"
-        className="flex items-center gap-1 h-8 md:h-8"
+        className={
+          darkSurface
+            ? "flex items-center gap-1 h-8 md:h-9 rounded-full border-white/25 bg-white/15 text-white hover:bg-white/25 hover:text-white backdrop-blur-md"
+            : "flex items-center gap-1 h-8 md:h-8"
+        }
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         aria-haspopup="menu"
@@ -56,7 +63,13 @@ const CurrencyConverter: React.FC<{ className?: string }> = ({ className }) => {
       </Button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2 z-dropdown min-w-[190px] rounded-md border bg-white p-1 shadow-md">
+        <div
+          style={{
+            backdropFilter: "blur(24px) saturate(180%)",
+            WebkitBackdropFilter: "blur(24px) saturate(180%)",
+          }}
+          className="absolute right-0 top-full mt-2 z-dropdown min-w-[195px] rounded-2xl border border-stone-200/90 bg-white/95 p-1.5 text-stone-800 shadow-xl"
+        >
           <button
             type="button"
             className="w-full rounded-sm px-2 py-1.5 text-left text-sm hover:bg-accent"

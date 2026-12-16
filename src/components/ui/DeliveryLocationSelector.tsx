@@ -298,17 +298,17 @@ export const DeliveryLocationSelector: React.FC<DeliveryLocationSelectorProps> =
       ) : (
         <div 
           onClick={() => setIsOpen(!isOpen)}
-          className="flex items-center gap-2 px-3 py-2 bg-gradient-to-r from-sky-50/50 to-pink-50/30 border border-[#f3d7e2]/30 hover:border-primary/30 rounded-xl cursor-pointer hover:shadow-sm transition-all duration-300 group whitespace-nowrap select-none"
+          className="flex items-center gap-2 px-3 py-1.5 bg-white/15 hover:bg-white/25 border border-white/25 rounded-full cursor-pointer backdrop-blur-md transition-all duration-200 group whitespace-nowrap select-none"
         >
-          <span className="text-base group-hover:scale-110 transition-transform hidden sm:inline">🇮🇳</span>
-          <MapPin size={14} className="text-primary group-hover:scale-110 transition-transform sm:hidden" />
-          <div className="flex flex-col text-left">
-            <span className="text-[8px] sm:text-[9px] font-bold text-gray-400 uppercase tracking-wider hidden sm:block">Deliver To</span>
-            <span className="text-[11px] sm:text-[12px] font-semibold text-gray-800 dark:text-slate-200 max-w-[80px] sm:max-w-[120px] truncate">
+          <span className="text-sm group-hover:scale-110 transition-transform hidden sm:inline">🇮🇳</span>
+          <MapPin size={14} className="text-pink-200 group-hover:scale-110 transition-transform sm:hidden" />
+          <div className="flex flex-col text-left leading-tight">
+            <span className="text-[8px] sm:text-[9px] font-semibold text-pink-100/80 uppercase tracking-wider hidden sm:block">Deliver To</span>
+            <span className="text-[11px] sm:text-[12px] font-semibold text-white max-w-[80px] sm:max-w-[125px] truncate">
               {selectedLocation ? displayText : 'Select Pincode'}
             </span>
           </div>
-          <Edit2 size={10} className="text-gray-450 group-hover:text-primary transition-colors ml-1 hidden sm:block" />
+          <Edit2 size={10} className="text-white/75 group-hover:text-white transition-colors ml-0.5 hidden sm:block" />
         </div>
       )}
 

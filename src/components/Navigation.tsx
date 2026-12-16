@@ -55,6 +55,7 @@ import {
 import searchService from "@/services/searchService";
 import { getImageUrl } from "@/config";
 import { getProductDetailsPath } from "@/utils/productRouting";
+import { subscribeCartIconPulse } from "@/utils/cartAnimationBus";
 
 interface NavigationProps {
   cartItemCount?: number;
@@ -141,6 +142,7 @@ const Navigation: React.FC<NavigationProps> = () => {
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [showShopMenu, setShowShopMenu] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const [cartPulsing, setCartPulsing] = useState(false);
 
   // Search state
   const [searchQuery, setSearchQuery] = useState("");
@@ -242,6 +244,19 @@ const Navigation: React.FC<NavigationProps> = () => {
     middleware: [offset(8), flip({ fallbackPlacements: ["top"] }), shift({ padding: 12 })],
     whileElementsMounted: autoUpdate,
   });
+
+  useEffect(() => {
+    let pulseTimer: ReturnType<typeof setTimeout> | null = null;
+    const unsub = subscribeCartIconPulse(() => {
+      setCartPulsing(true);
+      if (pulseTimer) clearTimeout(pulseTimer);
+      pulseTimer = setTimeout(() => setCartPulsing(false), 450);
+    });
+    return () => {
+      unsub();
+      if (pulseTimer) clearTimeout(pulseTimer);
+    };
+  }, []);
 
   // Close menus on route change
   useEffect(() => {
@@ -566,7 +581,7 @@ const Navigation: React.FC<NavigationProps> = () => {
 
   return (
     <>
-      <header className="relative bg-white/95 backdrop-blur-xl border-b border-stone-200/80 shadow-[0_1px_12px_rgba(30,27,24,0.04)] z-nav">
+      <header className="relative bg-gradient-to-r from-[#831843] via-[#581C6B] to-[#1E3A8A] text-white backdrop-blur-xl border-b border-white/15 shadow-[0_8px_28px_-10px_rgba(30,27,75,0.5)] z-nav">
         {/* =================================================================== */}
         {/* MOBILE INTERNAL PAGE COMPACT BAR (< md on non-home pages)           */}
         {/* =================================================================== */}
@@ -577,11 +592,11 @@ const Navigation: React.FC<NavigationProps> = () => {
                 type="button"
                 onClick={handleBackClick}
                 aria-label="Go back"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-stone-700 transition-colors hover:bg-stone-100 active:scale-95"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/15 hover:text-white active:scale-95"
               >
                 <ArrowLeft className="h-5 w-5" />
               </button>
-              <Link to="/" className="flex items-center shrink-0">
+              <Link to="/" className="flex items-center shrink-0 rounded-xl bg-white/95 px-2 py-0.5 shadow-sm ring-1 ring-white/40">
                 <img
                   src={logoSrc}
                   alt="Spring Blossoms Florist"
@@ -589,7 +604,7 @@ const Navigation: React.FC<NavigationProps> = () => {
                   height={36}
                   loading="eager"
                   decoding="async"
-                  className="h-8 w-auto max-w-[132px] object-contain"
+                  className="h-7 w-auto max-w-[128px] object-contain"
                 />
               </Link>
             </div>
@@ -602,19 +617,23 @@ const Navigation: React.FC<NavigationProps> = () => {
                   window.setTimeout(() => searchInputRef.current?.focus(), 60);
                 }}
                 aria-label="Search products"
-                className="flex h-9 w-9 items-center justify-center rounded-full text-stone-700 transition-colors hover:bg-stone-100 active:scale-95"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/15 hover:text-white active:scale-95"
               >
                 {mobileSearchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
               </button>
 
               <Link
                 to="/cart"
+                data-cart-target="true"
                 aria-label="Shopping cart"
-                className="relative flex h-9 w-9 items-center justify-center rounded-full text-stone-700 transition-colors hover:bg-stone-100 active:scale-95"
+                className={cn(
+                  "relative flex h-9 w-9 items-center justify-center rounded-full text-white/90 transition-all duration-200 hover:bg-white/15 hover:text-white active:scale-95",
+                  cartPulsing && "scale-125 bg-white/25 text-white"
+                )}
               >
                 <ShoppingBag className="h-[18px] w-[18px]" />
                 {actualCartCount > 0 && (
-                  <span className="absolute right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#BE185D] px-1 text-[10px] font-bold text-white shadow-xs">
+                  <span className="absolute right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#EC4899] px-1 text-[10px] font-bold text-white shadow-xs ring-1 ring-white/50">
                     {actualCartCount}
                   </span>
                 )}
@@ -625,7 +644,7 @@ const Navigation: React.FC<NavigationProps> = () => {
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open menu"
                 aria-expanded={mobileMenuOpen}
-                className="flex h-9 w-9 items-center justify-center rounded-full text-stone-800 transition-colors hover:bg-stone-100 active:scale-95"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-white/95 transition-colors hover:bg-white/15 active:scale-95"
               >
                 <Menu className="h-5 w-5" />
               </button>
@@ -641,7 +660,7 @@ const Navigation: React.FC<NavigationProps> = () => {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.18 }}
-              className="md:hidden overflow-hidden border-t border-stone-100 bg-[#FAF9F6] px-3 py-2"
+              className="md:hidden overflow-hidden border-t border-white/15 bg-[#3B174D]/95 px-3 py-2 backdrop-blur-xl"
             >
               <form onSubmit={handleSearchSubmit} className="relative flex items-center">
                 <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-stone-400" />
@@ -682,7 +701,7 @@ const Navigation: React.FC<NavigationProps> = () => {
             <div className="flex items-center gap-2.5 lg:gap-4 shrink-0">
               <Link
                 to="/"
-                className="group flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D]/40 rounded-lg"
+                className="group flex items-center shrink-0 rounded-xl bg-white/95 px-2.5 py-1 shadow-sm ring-1 ring-white/40 transition-all hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-300"
               >
                 <img
                   src={logoSrc}
@@ -691,12 +710,12 @@ const Navigation: React.FC<NavigationProps> = () => {
                   height={48}
                   loading="eager"
                   decoding="async"
-                  className="h-8 sm:h-9 md:h-10 lg:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                  className="h-7 sm:h-8 md:h-9 lg:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                 />
               </Link>
 
               <div className="hidden md:flex items-center">
-                <span aria-hidden="true" className="mr-3 h-5 w-px bg-stone-200/90" />
+                <span aria-hidden="true" className="mr-3 h-5 w-px bg-white/20" />
                 <DeliveryLocationSelector variant="navbar" />
               </div>
             </div>
@@ -721,15 +740,15 @@ const Navigation: React.FC<NavigationProps> = () => {
                         className={cn(
                           "inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors",
                           shopActive || showShopMenu
-                            ? "bg-rose-50/90 font-semibold text-[#BE185D]"
-                            : "text-stone-700 hover:bg-stone-100/80 hover:text-stone-950"
+                            ? "bg-white/20 font-semibold text-white ring-1 ring-white/30"
+                            : "text-white/90 hover:bg-white/15 hover:text-white"
                         )}
                       >
                         <span>{item.label}</span>
                         <ChevronDown
                           className={cn(
-                            "h-3.5 w-3.5 text-stone-400 transition-transform duration-200",
-                            showShopMenu && "rotate-180 text-[#BE185D]"
+                            "h-3.5 w-3.5 text-pink-100/80 transition-transform duration-200",
+                            showShopMenu && "rotate-180 text-white"
                           )}
                         />
                       </Link>
@@ -857,8 +876,8 @@ const Navigation: React.FC<NavigationProps> = () => {
                     className={cn(
                       "rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors whitespace-nowrap",
                       isActiveLink
-                        ? "bg-rose-50/90 font-semibold text-[#BE185D]"
-                        : "text-stone-700 hover:bg-stone-100/80 hover:text-stone-950"
+                        ? "bg-white/20 font-semibold text-white ring-1 ring-white/30"
+                        : "text-white/90 hover:bg-white/15 hover:text-white"
                     )}
                   >
                     {item.label}
@@ -872,8 +891,8 @@ const Navigation: React.FC<NavigationProps> = () => {
                   className={cn(
                     "inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors whitespace-nowrap",
                     pathname === "/valentine-special"
-                      ? "bg-rose-100 text-[#BE185D]"
-                      : "text-[#BE185D] hover:bg-rose-50"
+                      ? "bg-pink-500/30 text-white ring-1 ring-pink-300/60"
+                      : "text-pink-200 hover:bg-white/15 hover:text-white"
                   )}
                 >
                   <span>Valentine&apos;s</span>
@@ -888,8 +907,8 @@ const Navigation: React.FC<NavigationProps> = () => {
                   className={cn(
                     "rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors whitespace-nowrap",
                     pathname === `/${campaign.slug}`
-                      ? "bg-violet-100 text-violet-800"
-                      : "text-violet-700 hover:bg-violet-50"
+                      ? "bg-white/20 text-white ring-1 ring-white/30"
+                      : "text-sky-200 hover:bg-white/15 hover:text-white"
                   )}
                 >
                   {campaign.name}
@@ -935,10 +954,10 @@ const Navigation: React.FC<NavigationProps> = () => {
                     onChange={(e) => setSearchQuery(e.target.value)}
                     onFocus={handleSearchFocus}
                     className={cn(
-                      "h-9 sm:h-10 w-full rounded-full border pl-9 sm:pl-10 pr-10 text-xs sm:text-[13.5px] text-stone-800 placeholder:text-stone-400 transition-all duration-200 focus:outline-none",
+                      "h-9 sm:h-10 w-full rounded-full border pl-9 sm:pl-10 pr-10 text-xs sm:text-[13.5px] text-stone-900 placeholder:text-stone-500 transition-all duration-200 focus:outline-none",
                       isSearchFocused
-                        ? "border-[#BE185D]/60 bg-white ring-4 ring-rose-500/10 shadow-xs"
-                        : "border-stone-200/90 bg-[#F7F5F2] hover:border-stone-300 hover:bg-white"
+                        ? "border-pink-300 bg-white ring-4 ring-pink-400/25 shadow-md"
+                        : "border-white/30 bg-white/95 hover:bg-white shadow-xs"
                     )}
                   />
 
@@ -965,7 +984,7 @@ const Navigation: React.FC<NavigationProps> = () => {
                       <button
                         type="submit"
                         aria-label="Submit search"
-                        className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1E1B18] text-white transition-all hover:bg-[#BE185D] active:scale-95"
+                        className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-r from-[#9D174D] to-[#1D4ED8] text-white shadow-xs transition-all hover:opacity-95 active:scale-95"
                       >
                         <ArrowRight className="h-3.5 w-3.5" />
                       </button>
@@ -976,14 +995,14 @@ const Navigation: React.FC<NavigationProps> = () => {
 
               {/* Mobile Home Currency Switcher */}
               <div className="md:hidden shrink-0">
-                <CurrencyConverter />
+                <CurrencyConverter darkSurface />
               </div>
             </div>
 
             {/* RIGHT: Compact Luxury Utility Actions */}
             <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
               <div className="hidden md:block">
-                <CurrencyConverter />
+                <CurrencyConverter darkSurface />
               </div>
 
               {/* Wishlist */}
@@ -992,13 +1011,13 @@ const Navigation: React.FC<NavigationProps> = () => {
                 title="Wishlist"
                 aria-label="Wishlist"
                 className={cn(
-                  "hidden md:inline-flex relative h-9 w-9 items-center justify-center rounded-full text-stone-700 transition-colors hover:bg-rose-50 hover:text-[#BE185D]",
-                  pathname === "/wishlist" && "bg-rose-50 text-[#BE185D]"
+                  "hidden md:inline-flex relative h-9 w-9 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/15 hover:text-white",
+                  pathname === "/wishlist" && "bg-white/20 text-white"
                 )}
               >
                 <Heart className="h-[18px] w-[18px]" />
                 {wishlistCount > 0 && (
-                  <span className="absolute right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#BE185D] px-1 text-[10px] font-bold text-white shadow-xs">
+                  <span className="absolute right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#EC4899] px-1 text-[10px] font-bold text-white shadow-xs ring-1 ring-white/50">
                     {wishlistCount}
                   </span>
                 )}
@@ -1007,16 +1026,18 @@ const Navigation: React.FC<NavigationProps> = () => {
               {/* Cart */}
               <Link
                 to="/cart"
+                data-cart-target="true"
                 title="Cart"
                 aria-label="Shopping cart"
                 className={cn(
-                  "hidden md:inline-flex relative h-9 items-center gap-1.5 rounded-full px-2.5 text-stone-700 transition-colors hover:bg-rose-50 hover:text-[#BE185D]",
-                  pathname === "/cart" && "bg-rose-50 text-[#BE185D]"
+                  "hidden md:inline-flex relative h-9 items-center gap-1.5 rounded-full px-2.5 text-white/90 transition-all duration-200 hover:bg-white/15 hover:text-white",
+                  pathname === "/cart" && "bg-white/20 text-white",
+                  cartPulsing && "scale-110 bg-white/25 text-white ring-2 ring-pink-300/70"
                 )}
               >
                 <ShoppingBag className="h-[18px] w-[18px]" />
                 {actualCartCount > 0 && (
-                  <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#1E1B18] px-1.5 text-[10.5px] font-bold text-white">
+                  <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-white px-1.5 text-[10.5px] font-bold text-[#831843] shadow-xs">
                     {actualCartCount}
                   </span>
                 )}
@@ -1032,17 +1053,17 @@ const Navigation: React.FC<NavigationProps> = () => {
                       aria-expanded={showUserMenu}
                       aria-label="Account menu"
                       className={cn(
-                        "inline-flex h-9 items-center gap-1.5 rounded-full border border-stone-200/90 bg-white pl-1 pr-2.5 text-xs font-semibold text-stone-800 transition-all hover:border-rose-200 hover:bg-rose-50/40",
-                        showUserMenu && "border-rose-300 bg-rose-50/50"
+                        "inline-flex h-9 items-center gap-1.5 rounded-full border border-white/25 bg-white/15 pl-1 pr-2.5 text-xs font-semibold text-white backdrop-blur-md transition-all hover:bg-white/25",
+                        showUserMenu && "border-white/45 bg-white/25"
                       )}
                     >
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#BE185D] to-[#9D174D] text-[11px] font-bold text-white">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[11px] font-bold text-[#831843] shadow-xs">
                         {userInitial}
                       </span>
                       <ChevronDown
                         className={cn(
-                          "h-3.5 w-3.5 text-stone-400 transition-transform duration-200",
-                          showUserMenu && "rotate-180 text-[#BE185D]"
+                          "h-3.5 w-3.5 text-white/80 transition-transform duration-200",
+                          showUserMenu && "rotate-180 text-white"
                         )}
                       />
                     </button>
@@ -1136,7 +1157,7 @@ const Navigation: React.FC<NavigationProps> = () => {
                 ) : (
                   <Link
                     to="/login"
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#1E1B18] px-4 text-xs font-semibold text-white transition-all hover:bg-[#BE185D] active:scale-95"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-semibold text-[#831843] shadow-sm transition-all hover:bg-pink-50 active:scale-95"
                   >
                     <LogIn className="h-3.5 w-3.5" />
                     <span>Sign In</span>
@@ -1150,7 +1171,7 @@ const Navigation: React.FC<NavigationProps> = () => {
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open navigation menu"
                 aria-expanded={mobileMenuOpen}
-                className="xl:hidden flex h-9 w-9 items-center justify-center rounded-full text-stone-800 transition-colors hover:bg-stone-100 active:scale-95"
+                className="xl:hidden flex h-9 w-9 items-center justify-center rounded-full text-white/95 transition-colors hover:bg-white/15 active:scale-95"
               >
                 <Menu className="h-5 w-5" />
               </button>

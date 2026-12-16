@@ -6,6 +6,7 @@ import { PLANT_CATEGORY_SEO, isPlantCategoryKey } from "@/data/plantSeoData";
 import PlantsSeoGuide from "@/components/seo/PlantsSeoGuide";
 import RelatedLinksStrip from "@/components/seo/RelatedLinksStrip";
 import ProductGrid from "@/components/ProductGrid";
+import ShopCategoriesCarousel from "@/components/ShopCategoriesCarousel";
 import useCart from "@/hooks/use-cart";
 import api from "@/services/api";
 import categoryService, { Category } from "@/services/categoryService";
@@ -1479,8 +1480,8 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
         jsonLd={categoryItemListSchema}
         breadcrumbs={categoryBreadcrumbs}
       />
-      <div className="pt-20">
-        <div className="w-full max-w-8xl 2xl:max-w-9xl 3xl:max-w-11xl 4xl:max-w-qhd mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 py-8">
+      <div>
+        <div className="w-full max-w-8xl 2xl:max-w-9xl 3xl:max-w-11xl 4xl:max-w-qhd mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 pt-3 pb-8">
           {/* Search Results Header */}
           {searchQuery && (
             <div className="mb-12">
@@ -1510,50 +1511,12 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
             </div>
           )}
 
-          {/* Explore Our Exquisite Range - Category Quick Grid (Only when no category is selected and no search) */}
+          {/* Compact Luxury Side-Scroll Category Strip (Only when no category is selected and no search) */}
           {!selectedCategory && !searchQuery && (
-            <div className="mb-10">
-              {/* Mobile Responsive Category Grid */}
-              <div className="max-w-6xl 2xl:max-w-8xl mx-auto">
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-6 justify-items-center">
-                  {flowerCategories.map((category, index) => (
-                    <div 
-                      key={category.category}
-                      onClick={() => handleCategoryClick(category.category)}
-                      onMouseEnter={prefetchShopCatalog}
-                      onTouchStart={prefetchShopCatalog}
-                      className="group relative w-full bg-gradient-to-br from-white to-gray-50 rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer transform transition-all duration-300 hover:scale-[1.03] hover:shadow-xl border border-gray-100 hover:border-primary/30"
-                    >
-                      {/* 2:3 Aspect Ratio Image — Optimized Thumbnail Size */}
-                      <div className="aspect-[2/3] w-full overflow-hidden bg-[#F5F0EA]">
-                        <img 
-                          src={getImageUrl(category.image, { width: 400, height: 600, crop: "fill" })} 
-                          alt={category.name}
-                          loading={index < 6 ? "eager" : "lazy"}
-                          decoding="async"
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                        {/* Gradient Overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent"></div>
-                      </div>
-                      
-                      {/* Content Overlay */}
-                      <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 text-white">
-                        <p className="text-xs sm:text-sm lg:text-base font-bold mb-1 leading-tight">{category.name}</p>
-                        <p className="text-xs text-white/80 hidden sm:block">{category.count} products</p>
-                      </div>
-                      
-                      {/* Popular Badge */}
-                      {category.featured && (
-                        <div className="absolute top-2 right-2 bg-gradient-to-r from-yellow-400 to-orange-500 text-white text-xs font-bold px-2 py-1 rounded-full">
-                          ✨
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <ShopCategoriesCarousel
+              categories={flowerCategories}
+              onSelectCategory={handleCategoryClick}
+            />
           )}
 
           {/* Slim Breadcrumb & Quick Rose Color Pills - Show when a category is selected */}
@@ -2117,10 +2080,10 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-4 2xl:grid-cols-5 3xl:grid-cols-6 gap-8 mt-4">
+          <div className="grid grid-cols-1 lg:grid-cols-[232px_minmax(0,1fr)] xl:grid-cols-[248px_minmax(0,1fr)] gap-5 lg:gap-6 mt-4">
             
             {/* Filters Sidebar - Desktop Only (>= lg) */}
-            <div className="hidden lg:block lg:col-span-1">
+            <div className="hidden lg:block">
               <div className="bg-white/90 backdrop-blur-md rounded-xl shadow-sm border border-sky-100 p-4 sticky top-24 max-h-[calc(100vh-110px)] overflow-y-auto sidebar-scrollable pr-2">
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-pink-500 flex items-center gap-2">
@@ -2300,7 +2263,7 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
             </div>
 
             {/* Products Grid & Active Filter Pills Bar */}
-            <div className="lg:col-span-3 2xl:col-span-4 3xl:col-span-5">
+            <div className="min-w-0">
               {/* Active Filter Chips & View Mode Controls */}
               <div className="mb-6 flex flex-wrap items-center justify-between gap-3 bg-white/70 backdrop-blur-sm p-3.5 rounded-2xl border border-sky-100/80 shadow-xs">
                 <div className="flex flex-wrap items-center gap-2">
@@ -2393,8 +2356,8 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
               </div>
 
               {isLoading ? (
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 2xl:grid-cols-4 3xl:grid-cols-5 gap-2.5 sm:gap-4 md:gap-6">
-                  {[...Array(6)].map((_, i) => (
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-4 3xl:grid-cols-5 gap-2.5 sm:gap-3.5 lg:gap-4">
+                  {[...Array(8)].map((_, i) => (
                     <div key={i} className="bg-white p-3 sm:p-4 rounded-2xl border border-[#EDE5DD] animate-pulse">
                       <div className="w-full aspect-[4/5] bg-[#EFE9E2] rounded-xl"></div>
                       <div className="mt-3 h-4 bg-[#EFE9E2] rounded w-3/4"></div>
@@ -2470,7 +2433,11 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
                 <ProductGrid 
                   products={filteredProducts} 
                   loading={isLoading}
-                  className={viewMode === "list" ? "grid-cols-1 gap-4" : ""}
+                  className={
+                    viewMode === "list"
+                      ? "!grid-cols-1 gap-4"
+                      : ""
+                  }
                   shopView={true}
                 />
               )}

@@ -51,9 +51,12 @@ const getCategoryUrl = (category: any): string => {
   const normalizedName = (category.name || '').toLowerCase().trim();
   const slug = (category.slug || toCategoryQueryValue(category.name || '')).toLowerCase().trim();
 
-  // Explicit route for Cakes collection
+  // Explicit canonical routes for Cakes and Plants collections
   if (normalizedName === 'cakes' || slug === 'cakes') {
     return '/cakes';
+  }
+  if (normalizedName === 'plants' || slug === 'plants') {
+    return '/plants';
   }
 
   // If a direct categoryUrl or link exists on the category object
@@ -130,11 +133,11 @@ const CategoryCard = ({ category, index = 0, onCardClick }: CategoryCardProps) =
         "group relative block overflow-hidden rounded-2xl bg-white",
         "shadow-[0_4px_18px_rgba(0,0,0,0.04)] border border-gray-100 hover:border-pink-300/70",
         "transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_16px_32px_rgba(236,72,153,0.15)]",
-        "w-[150px] xs:w-[165px] sm:w-[190px] md:w-[215px] lg:w-[230px] xl:w-[245px] 2xl:w-[260px] 3xl:w-[275px]",
+        "w-[136px] xs:w-[148px] sm:w-[164px] md:w-[178px] lg:w-[190px] xl:w-[200px] 2xl:w-[212px]",
         "flex-shrink-0 snap-start select-none"
       )}
     >
-      <div className="relative aspect-[4/5] min-h-[180px] xs:min-h-[200px] sm:min-h-[230px] md:min-h-[250px] bg-[#F5F0EA]">
+      <div className="relative aspect-[4/4] sm:aspect-[4/5] min-h-[144px] sm:min-h-[185px] md:min-h-[205px] bg-[#F5F0EA]">
         {/* Placeholder skeleton while loading */}
         {!imageLoaded && (
           <div className="absolute inset-0 bg-[#F5F0EA] animate-pulse" />
@@ -323,7 +326,7 @@ const Categories = ({ title, subtitle }: CategoriesProps) => {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden pt-8 sm:pt-12 md:pt-16 pb-6 sm:pb-10 md:pb-14 px-4 sm:px-6 md:px-8 bg-gradient-to-b from-[#fffafc] via-white to-white"
+      className="relative overflow-hidden pt-6 sm:pt-8 md:pt-10 pb-5 sm:pb-7 md:pb-9 px-4 sm:px-6 md:px-8 bg-gradient-to-b from-[#fffafc] via-white to-white"
       aria-label="Shop by category and occasion"
     >
       {/* Scrollbar style injection */}
@@ -375,7 +378,7 @@ const Categories = ({ title, subtitle }: CategoriesProps) => {
         )}
 
         {/* Section Header */}
-        <div className="text-center mb-6 sm:mb-8 md:mb-10">
+        <div className="text-center mb-4 sm:mb-6 md:mb-7">
           {/* Pill Badge */}
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF0F5] border border-[#f3d7e2]/80 px-3.5 py-1 text-[10px] font-bold tracking-[0.18em] text-[#b53d69] uppercase mb-3 shadow-sm">
             <Sparkles className="h-3 w-3 animate-pulse text-[#b53d69]" />

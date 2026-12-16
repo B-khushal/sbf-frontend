@@ -825,18 +825,6 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
       if (useCart.getState().showMixedCartModal || usePendingReviewStore.getState().hasPendingReview) {
         return;
       }
-
-      toast({
-        title: "Added to Cart",
-        description: `${product.title} ${selectedVariant ? `(${selectedVariant.label})` : ''} has been added to your cart successfully`,
-        type: "cart",
-        image: getImageUrl(product.images[0]),
-      });
-
-      // Redirect to cart page after successful addition
-      setTimeout(() => {
-        navigate('/cart');
-      }, 1000);
     } catch (error) {
       console.error('Error adding to cart:', error);
       toast({
@@ -2466,16 +2454,6 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
                   }
 
                   addToCart(cartItem);
-                  toast({
-                    title: "Added to cart",
-                    description: `${quantity} × ${product.title} added to your cart`,
-                    duration: 3000,
-                  });
-
-                  // Redirect to cart page after successful addition
-                  setTimeout(() => {
-                    navigate('/cart');
-                  }, 1000);
                 }}
               />
             )}

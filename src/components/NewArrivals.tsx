@@ -456,14 +456,6 @@ const LuxuryProductCard = ({
       }
 
       addToCartFn(cartItem, 1);
-      toast.success("🛒 Added to cart!", {
-        description: `${product.title} has been added to your cart`,
-        duration: 3000,
-      });
-
-      setTimeout(() => {
-        navigate("/cart");
-      }, 1000);
     } catch (err) {
       console.error(err);
       toast.error("Failed to add item to cart");

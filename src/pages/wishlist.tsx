@@ -96,11 +96,6 @@ const WishlistPage: React.FC = () => {
 
       await addToCart(cartItem);
       await removeItem(item.id);
-      toast({
-        title: "Added to Cart",
-        description: `${item.title} has been moved to your cart`,
-      });
-      navigate("/cart");
     } catch {
       toast({
         title: "Error",
