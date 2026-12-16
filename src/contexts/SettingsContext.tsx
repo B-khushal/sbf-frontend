@@ -192,9 +192,9 @@ interface SettingsContextType {
 }
 
 const defaultHeaderSettings: HeaderSettings = {
-  logo: "/images/logo-header.png",
-  stickyLogo: "/images/logo-header.png",
-  mobileLogo: "/images/logo-header.png",
+  logo: "/images/logo-header.png?v=3",
+  stickyLogo: "/images/logo-header.png?v=3",
+  mobileLogo: "/images/logo-header.png?v=3",
   announcementBar: {
     enabled: true,
     text: 'Use code SBF10 to get an exclusive discount — only on your first order! 🌸',

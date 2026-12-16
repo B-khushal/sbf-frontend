@@ -615,13 +615,13 @@ export const CombosCategoryPage: React.FC = () => {
           {/* Products Grid Area (Matches Cakes Category Standard) */}
           <section className="lg:col-span-3 2xl:col-span-4 3xl:col-span-5">
             {loading ? (
-              <div className="grid grid-cols-2 md:grid-cols-3 2xl:grid-cols-4 3xl:grid-cols-5 gap-2.5 sm:gap-5 2xl:gap-6">
-                {[...Array(6)].map((_, i) => (
+              <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 3xl:grid-cols-5 gap-2.5 sm:gap-4 md:gap-5">
+                {[...Array(8)].map((_, i) => (
                   <div
                     key={i}
-                    className="h-[380px] rounded-2xl bg-white border border-rose-100 animate-pulse p-3.5 flex flex-col justify-between"
+                    className="h-[360px] rounded-2xl bg-white border border-rose-100 animate-pulse p-2.5 sm:p-3.5 flex flex-col justify-between"
                   >
-                    <div className="w-full aspect-square bg-rose-50/80 rounded-xl" />
+                    <div className="w-full aspect-[4/5] bg-rose-50/80 rounded-xl" />
                     <div className="space-y-2 mt-3">
                       <div className="h-4 bg-slate-100 rounded-md w-3/4" />
                       <div className="h-3 bg-slate-100 rounded-md w-1/2" />
@@ -652,8 +652,8 @@ export const CombosCategoryPage: React.FC = () => {
                 </Button>
               </div>
             ) : (
-              /* Products Grid (2 columns on mobile, 3 columns on tablet/desktop, 4-5 on big screens) */
-              <div className="grid grid-cols-2 md:grid-cols-3 2xl:grid-cols-4 3xl:grid-cols-5 gap-2.5 sm:gap-5 2xl:gap-6">
+              /* Products Grid (matches normal product card sizing across mobile -> 4K) */
+              <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 3xl:grid-cols-5 gap-2.5 sm:gap-4 md:gap-5">
                 {filteredProducts.map((combo) => (
                   <motion.div
                     key={combo._id || combo.id}

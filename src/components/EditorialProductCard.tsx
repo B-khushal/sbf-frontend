@@ -663,48 +663,32 @@ export const EditorialProductCard: React.FC<EditorialProductCardProps> = React.m
                 </Link>
               </h3>
 
-              {/* Real Product-Specific Highlights (Combo items / Attributes / Short Description) */}
+              {/* Real Product-Specific Highlights (Compact single-line rhythm matching normal product cards) */}
               {realComboComponents.length > 0 ? (
-                <div className="flex flex-wrap items-center gap-1 pt-0.5">
+                <div className="flex flex-nowrap items-center gap-1 overflow-hidden pt-0.5 min-w-0">
                   {realComboComponents.slice(0, 2).map((item, idx) => (
                     <span
                       key={`${prodId}-comp-${idx}`}
                       title={item.name}
-                      className="inline-flex max-w-full items-center gap-1 rounded-md border border-[#F3DCE3] bg-[#FFF7F9] px-1.5 py-0.5 text-[10px] font-medium text-[#8E244D]"
+                      className="inline-flex min-w-0 shrink items-center gap-1 rounded-md border border-[#F3DCE3] bg-[#FFF7F9] px-1.5 py-0.5 text-[9.5px] font-medium text-[#8E244D]"
                     >
                       <CheckCircle2 className="h-2.5 w-2.5 shrink-0 text-[#BE185D]" aria-hidden="true" />
-                      <span className="truncate max-w-[125px]">
+                      <span className="truncate">
                         {formatComboTagName(item.name, item.type)}
                       </span>
                     </span>
                   ))}
                   {realComboComponents.length > 2 && (
-                    <span className="text-[10px] font-medium text-[#7A7168] px-0.5">
-                      +{realComboComponents.length - 2} more
+                    <span className="shrink-0 text-[9.5px] font-medium text-[#7A7168]">
+                      +{realComboComponents.length - 2}
                     </span>
                   )}
                 </div>
-              ) : attributeHighlights.length > 0 ? (
-                <div className="flex flex-wrap items-center gap-1 pt-0.5">
-                  {attributeHighlights.slice(0, 2).map((attr, idx) => (
-                    <span
-                      key={`${prodId}-attr-${idx}`}
-                      className="inline-flex items-center rounded-md border border-[#E9E0D7] bg-[#FAF7F3] px-1.5 py-0.5 text-[10px] font-medium text-[#5D544C] truncate max-w-[140px]"
-                    >
-                      {attr}
-                    </span>
-                  ))}
-                </div>
-              ) : cleanShortDesc ? (
-                <p className="text-[11px] leading-snug text-[#746B62] line-clamp-1">
-                  {cleanShortDesc}
-                </p>
-              ) : null}
-
-              {/* Real Variant Weight / Size Pills with Live Price */}
-              {variants.length > 1 ? (
+              ) : variants.length > 1 ? (
+                /* Single-row scrollable variant weight/size pills so Cake cards match normal card height */
                 <div
-                  className="flex flex-wrap items-center gap-1 pt-0.5"
+                  className="flex flex-nowrap items-center gap-1 overflow-x-auto no-scrollbar pt-0.5"
+                  style={{ scrollbarWidth: "none" }}
                   role="group"
                   aria-label="Available sizes and pricing"
                 >
@@ -729,7 +713,7 @@ export const EditorialProductCard: React.FC<EditorialProductCardProps> = React.m
                           setSelectedVariantIdx(vIdx);
                         }}
                         className={cn(
-                          "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium transition-colors border tabular-nums",
+                          "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-1.5 py-0.5 text-[9.5px] font-medium transition-colors border tabular-nums",
                           isActive
                             ? "border-[#EAB6C8] bg-[#FFF1F5] text-[#9D174D]"
                             : "border-[#E9E1D9] bg-[#FAF8F5] text-[#6B635B] hover:border-[#D7CBC0]",
@@ -744,34 +728,49 @@ export const EditorialProductCard: React.FC<EditorialProductCardProps> = React.m
                     );
                   })}
                   {variants.length > 3 && (
-                    <span className="text-[10px] text-[#8A8076] pl-0.5">
+                    <span className="shrink-0 text-[9.5px] text-[#8A8076] pl-0.5">
                       +{variants.length - 3}
                     </span>
                   )}
                 </div>
+              ) : attributeHighlights.length > 0 ? (
+                <div className="flex flex-nowrap items-center gap-1 overflow-hidden pt-0.5 min-w-0">
+                  {attributeHighlights.slice(0, 2).map((attr, idx) => (
+                    <span
+                      key={`${prodId}-attr-${idx}`}
+                      className="inline-flex min-w-0 items-center rounded-md border border-[#E9E0D7] bg-[#FAF7F3] px-1.5 py-0.5 text-[9.5px] font-medium text-[#5D544C] truncate"
+                    >
+                      {attr}
+                    </span>
+                  ))}
+                </div>
+              ) : cleanShortDesc ? (
+                <p className="text-[11px] leading-snug text-[#746B62] line-clamp-1">
+                  {cleanShortDesc}
+                </p>
               ) : !isCake && displayWeight ? (
                 <p className="text-[11px] font-medium text-[#5A7562] truncate">
                   {displayWeight}
                 </p>
               ) : null}
 
-              {/* Real Delivery / Customization / Low Stock Micro-Cues */}
+              {/* Real Delivery / Customization / Low Stock Micro-Cues (strictly single-row) */}
               {(supportsSameDay || isCustomizable || isLowStock) && (
-                <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[10px]">
+                <div className="flex flex-nowrap items-center gap-1.5 overflow-hidden pt-0.5 text-[9.5px] sm:text-[10px]">
                   {supportsSameDay && !isOutOfStock && (
-                    <span className="inline-flex items-center gap-1 font-medium text-[#3F6349]">
-                      <Truck className="h-3 w-3 shrink-0" aria-hidden="true" />
-                      <span>Same-Day Delivery</span>
+                    <span className="inline-flex shrink-0 items-center gap-1 font-medium text-[#3F6349] whitespace-nowrap">
+                      <Truck className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0" aria-hidden="true" />
+                      <span>Same-Day</span>
                     </span>
                   )}
                   {isCustomizable && (
-                    <span className="inline-flex items-center gap-0.5 rounded bg-[#FDF2F6] px-1.5 py-0.5 font-medium text-[#A62858]">
-                      <Wand2 className="h-2.5 w-2.5" aria-hidden="true" />
+                    <span className="inline-flex shrink-0 items-center gap-0.5 rounded bg-[#FDF2F6] px-1.5 py-0.5 font-medium text-[#A62858] whitespace-nowrap">
+                      <Wand2 className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
                       <span>Customizable</span>
                     </span>
                   )}
                   {isLowStock && (
-                    <span className="font-semibold text-[#B45309]">
+                    <span className="shrink-0 font-semibold text-[#B45309] whitespace-nowrap">
                       Only {activeStock} left
                     </span>
                   )}

@@ -477,7 +477,7 @@ export const CakesCategoryPage: React.FC = () => {
           {/* Product Grid Area */}
           <section className="lg:col-span-3 2xl:col-span-4 3xl:col-span-5">
             {loading ? (
-              <div className="grid grid-cols-2 md:grid-cols-3 2xl:grid-cols-4 3xl:grid-cols-5 gap-2.5 sm:gap-5 2xl:gap-6">
+              <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 3xl:grid-cols-5 gap-2.5 sm:gap-4 md:gap-5">
                 {Array.from({ length: 6 }).map((_, idx) => (
                   <div
                     key={`skel-${idx}`}
@@ -490,7 +490,7 @@ export const CakesCategoryPage: React.FC = () => {
                 ))}
               </div>
             ) : filteredProducts.length > 0 ? (
-              <div className="grid grid-cols-2 md:grid-cols-3 2xl:grid-cols-4 3xl:grid-cols-5 gap-2.5 sm:gap-5 2xl:gap-6">
+              <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 3xl:grid-cols-5 gap-2.5 sm:gap-4 md:gap-5">
                 {filteredProducts.map((cake) => (
                   <CakeProductCard key={cake._id || cake.id} product={cake} className="h-full" />
                 ))}
@@ -535,8 +535,8 @@ export const CakesCategoryPage: React.FC = () => {
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-5">
-                  {comboProducts.slice(0, 3).map((combo) => (
+                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4 md:gap-5">
+                  {comboProducts.slice(0, 4).map((combo) => (
                     <CakeComboCard key={combo._id || combo.id} combo={combo} className="h-full" />
                   ))}
                 </div>

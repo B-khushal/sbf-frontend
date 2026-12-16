@@ -399,7 +399,7 @@ const Invoice: React.FC<InvoiceProps> = ({ order, isAdmin = false }) => {
       <div className="invoice-header">
         <div className="header-left">
           <img
-            src="https://res.cloudinary.com/djtrhfqan/image/upload/v1791793251/logo_f_without_bg_mdrtys.png"
+            src="/images/logo_final.png?v=3"
             alt="Spring Blossoms Florist"
             className="header-logo"
           />

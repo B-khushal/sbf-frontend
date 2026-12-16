@@ -6,7 +6,7 @@ export const SECTION_CONTAINER_CLASS =
   "relative mx-auto w-full max-w-7xl 2xl:max-w-[1560px] 3xl:max-w-[1840px] 4xl:max-w-[2160px] px-4 sm:px-6 lg:px-8 2xl:px-12 3xl:px-16";
 
 export const CAROUSEL_CARD_WIDTH_CLASS =
-  "shrink-0 grow-0 snap-start flex w-[calc((100%-14px)/1.62)] xs:w-[calc((100%-14px)/1.85)] sm:w-[calc((100%-40px)/3.25)] md:w-[calc((100%-60px)/3.65)] lg:w-[calc((100%-80px)/4.35)] xl:w-[calc((100%-100px)/5.35)] 2xl:w-[calc((100%-120px)/6.25)] 3xl:w-[calc((100%-140px)/7.25)] 4xl:w-[calc((100%-160px)/8.25)]";
+  "shrink-0 grow-0 snap-start flex w-[calc((100%-12px)/2.05)] xs:w-[calc((100%-12px)/2.12)] sm:w-[calc((100%-40px)/3.25)] md:w-[calc((100%-60px)/3.65)] lg:w-[calc((100%-80px)/4.35)] xl:w-[calc((100%-100px)/5.35)] 2xl:w-[calc((100%-120px)/6.25)] 3xl:w-[calc((100%-140px)/7.25)] 4xl:w-[calc((100%-160px)/8.25)]";
 
 export function useHorizontalCarousel(deps: unknown[] = [], resetKey?: string | number) {
   const trackRef = useRef<HTMLDivElement>(null);

@@ -269,7 +269,7 @@ export const AdminDashboard: React.FC = () => {
         <Link to="/" className="flex items-center gap-3 group">
           <div className="sbf-neumo-raised-sm w-12 h-12 rounded-2xl p-1.5 flex items-center justify-center bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 shrink-0 group-hover:scale-105 transition-transform">
             <img
-              src="https://res.cloudinary.com/djtrhfqan/image/upload/v1791793251/logo_f_without_bg_mdrtys.png"
+              src="/images/logo_emblem.png?v=3"
               alt="Spring Blossoms Florist"
               className="w-full h-full object-contain"
             />

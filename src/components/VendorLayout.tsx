@@ -103,8 +103,8 @@ const VendorLayout: React.FC = () => {
           <img
             src={
               collapsed
-                ? 'https://res.cloudinary.com/djtrhfqan/image/upload/v1791793251/logo_f_without_bg_mdrtys.png'
-                : 'https://res.cloudinary.com/djtrhfqan/image/upload/v1791793252/logo_final_tp7ymk.png'
+                ? '/images/logo_emblem.png?v=3'
+                : '/images/logo-header.png?v=3'
             }
             alt="Spring Blossoms Florist Logo"
             className={cn(
