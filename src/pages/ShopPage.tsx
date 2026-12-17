@@ -108,6 +108,22 @@ export const TARGET_CATEGORY_SEO: Record<string, {
   canonical: string;
   h2s?: Array<{ title: string; body: string }>;
 }> = {
+  flowers: {
+    title: "Buy Flowers Online in Hyderabad | Fresh Bouquets & Delivery | Spring Blossoms Florist",
+    description: "Buy fresh flowers online in Hyderabad & Secunderabad from Spring Blossoms Florist. Shop Dutch roses, lilies, orchids, sunflowers, carnations & bouquets with same-day & midnight delivery.",
+    h1: "Buy Flowers Online in Hyderabad",
+    canonical: "/flowers",
+    h2s: [
+      {
+        title: "Fresh Farm-Picked Flowers Arranged Daily in Hyderabad",
+        body: "Every bouquet is hand-tied at our Mehdipatnam, Hyderabad studio (established July 2006) using fresh Dutch roses, fragrant oriental lilies, exotic orchids, sunflowers, and ruffled carnations."
+      },
+      {
+        title: "Same-Day & Midnight Flower Delivery Across Hyderabad & Secunderabad",
+        body: "Order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM) or reserve our 11:00 PM – 11:59 PM midnight surprise slot. Enjoy free standard delivery on your first order and orders ₹999+."
+      }
+    ]
+  },
   bouquets: {
     title: "Fresh Flower Bouquets | Spring Blossoms Florist",
     description: "Explore fresh flower bouquets for birthdays, anniversaries, and special occasions. Browse handcrafted floral styles and order your favorite bouquet online.",
@@ -1443,7 +1459,7 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
     { name: "Shop", item: "/shop" },
   ];
   if (isPlantRoute && targetCategoryKey !== "plants") {
-    categoryBreadcrumbs.push({ name: "Plants", item: "/shop/plants" });
+    categoryBreadcrumbs.push({ name: "Plants", item: "/plants" });
   }
   if (category && category !== "All") {
     categoryBreadcrumbs.push({
@@ -1542,7 +1558,7 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
                 {isPlantRoute && (
                   <div className="flex flex-wrap items-center gap-2">
                     {[
-                      { label: "🌿 All Plants", path: "/shop/plants", key: "plants" },
+                      { label: "🌿 All Plants", path: "/plants", key: "plants" },
                       { label: "🪴 Indoor Plants", path: "/shop/indoor-plants", key: "indoor-plants" },
                       { label: "☀️ Outdoor Plants", path: "/shop/outdoor-plants", key: "outdoor-plants" },
                       { label: "🌱 Live Plants", path: "/shop/live-plants", key: "live-plants" },

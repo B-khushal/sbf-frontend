@@ -1,6 +1,8 @@
 export interface HyderabadLocationConfig {
   slug: string;
   route: string;
+  cakeRoute?: string;
+  naturalAnchor?: string;
   name: string;
   cityLabel: string;
   pincodes: string[];
@@ -35,6 +37,8 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
   {
     slug: 'mehdipatnam',
     route: '/flower-delivery-mehdipatnam',
+    cakeRoute: '/local/cake-delivery-mehdipatnam',
+    naturalAnchor: 'Fresh flowers from our Mehdipatnam studio',
     name: 'Mehdipatnam',
     cityLabel: 'Hyderabad',
     pincodes: ['500006', '500028', '500057'],
@@ -59,7 +63,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       { label: 'Fresh Flower Bouquets', href: '/bouquets', note: 'Hand-tied roses, lilies & seasonal blooms' },
       { label: 'Birthday Flowers & Cakes', href: '/birthday', note: 'Same-day & 11 PM midnight surprise combos' },
       { label: 'Rose Bouquets', href: '/roses', note: 'Red, blush pink, yellow & white Dutch roses' },
-      { label: 'Buy Live Plants Online', href: '/shop/plants', note: 'Jade, money & aglaonema desk planters' }
+      { label: 'Buy Live Plants Online', href: '/plants', note: 'Jade, money & aglaonema desk planters' }
     ],
     faqs: [
       {
@@ -79,7 +83,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
         a: 'Yes. Call or WhatsApp our studio florists directly at +91 99496 83222 for bespoke stem counts, custom pastel wraps, or urgent local delivery coordination.'
       }
     ],
-    nearbySlugs: ['tolichowki', 'banjara-hills', 'somajiguda', 'malakpet'],
+    nearbySlugs: ['attapur', 'tolichowki', 'banjara-hills', 'abids'],
     relatedBlog: {
       title: 'Complete Guide to Same-Day & Midnight Flower Delivery in Hyderabad',
       href: '/blog/best-flower-delivery-guide-hyderabad-secunderabad'
@@ -88,6 +92,8 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
   {
     slug: 'banjara-hills',
     route: '/flower-delivery-banjara-hills',
+    cakeRoute: '/local/cake-delivery-banjara-hills',
+    naturalAnchor: 'Send birthday flowers in Banjara Hills',
     name: 'Banjara Hills',
     cityLabel: 'Hyderabad',
     pincodes: ['500034'],
@@ -141,6 +147,8 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
   {
     slug: 'jubilee-hills',
     route: '/flower-delivery-jubilee-hills',
+    cakeRoute: '/local/cake-delivery-jubilee-hills',
+    naturalAnchor: 'Luxury bouquets delivered in Jubilee Hills',
     name: 'Jubilee Hills',
     cityLabel: 'Hyderabad',
     pincodes: ['500033', '500096'],
@@ -194,6 +202,8 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
   {
     slug: 'gachibowli',
     route: '/flower-delivery-gachibowli',
+    cakeRoute: '/local/cake-delivery-gachibowli',
+    naturalAnchor: 'Order flowers in Gachibowli',
     name: 'Gachibowli',
     cityLabel: 'Hyderabad',
     pincodes: ['500046'],
@@ -216,7 +226,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
     ],
     popularGifts: [
       { label: 'Flower & Cake Combos', href: '/combos', note: 'Roses + fresh celebration cakes in one delivery' },
-      { label: 'Buy Live Plants Online', href: '/shop/plants', note: 'Air-purifying office desk & apartment plants' },
+      { label: 'Buy Live Plants Online', href: '/plants', note: 'Air-purifying office desk & apartment plants' },
       { label: 'Birthday Combos', href: '/birthday-combos', note: 'Best-selling midnight birthday packages' },
       { label: 'Chocolate Bouquets', href: '/chocolate-bouquets', note: 'Ferrero Rocher & gourmet sweet bouquets' }
     ],
@@ -238,7 +248,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
         a: 'Yes. Our Indoor Plants collection features easy-care snake plants, jade plants, money plants, and aglaonema duos ideal for Gachibowli desks and corporate milestones.'
       }
     ],
-    nearbySlugs: ['hitech-city', 'kondapur', 'madhapur', 'tolichowki'],
+    nearbySlugs: ['hitech-city', 'narsingi', 'kondapur', 'madhapur'],
     relatedBlog: {
       title: 'Best Flowers & Indoor Plants for Office Desks and Corporate Gifting',
       href: '/blog/office-and-desk-flowers-for-positivity-and-productivity'
@@ -247,6 +257,8 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
   {
     slug: 'hitech-city',
     route: '/flower-delivery-hitech-city',
+    cakeRoute: '/local/cake-delivery-hitec-city',
+    naturalAnchor: 'Same-day flowers in HITEC City',
     name: 'HITEC City',
     cityLabel: 'Hyderabad',
     pincodes: ['500081'],
@@ -300,6 +312,8 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
   {
     slug: 'madhapur',
     route: '/flower-delivery-madhapur',
+    cakeRoute: '/local/cake-delivery-madhapur',
+    naturalAnchor: 'Shop flowers online in Madhapur',
     name: 'Madhapur',
     cityLabel: 'Hyderabad',
     pincodes: ['500081'],
@@ -353,6 +367,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
   {
     slug: 'tolichowki',
     route: '/flower-delivery-tolichowki',
+    naturalAnchor: 'Send fresh bouquets to Tolichowki',
     name: 'Tolichowki',
     cityLabel: 'Hyderabad',
     pincodes: ['500008'],
@@ -397,7 +412,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
         a: 'Yes. All online orders are processed securely via Razorpay supporting UPI, Visa/Mastercard/RuPay cards, Net Banking, and wallets.'
       }
     ],
-    nearbySlugs: ['mehdipatnam', 'jubilee-hills', 'gachibowli', 'banjara-hills'],
+    nearbySlugs: ['mehdipatnam', 'attapur', 'narsingi', 'jubilee-hills'],
     relatedBlog: {
       title: 'Meaning of Different Rose Colors: Complete Guide',
       href: '/blog/meaning-of-different-rose-colors-complete-guide'
@@ -406,6 +421,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
   {
     slug: 'malakpet',
     route: '/flower-delivery-malakpet',
+    naturalAnchor: 'Flower delivery across Malakpet',
     name: 'Malakpet',
     cityLabel: 'Hyderabad',
     pincodes: ['500036', '500047'],
@@ -459,6 +475,8 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
   {
     slug: 'kukatpally',
     route: '/flower-delivery-kukatpally',
+    cakeRoute: '/local/cake-delivery-kukatpally',
+    naturalAnchor: 'Birthday flowers in Kukatpally',
     name: 'Kukatpally',
     cityLabel: 'Hyderabad',
     pincodes: ['500072', '500085'],
@@ -512,6 +530,8 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
   {
     slug: 'kondapur',
     route: '/flower-delivery-kondapur',
+    cakeRoute: '/local/cake-delivery-kondapur',
+    naturalAnchor: 'Order fresh bouquets in Kondapur',
     name: 'Kondapur',
     cityLabel: 'Hyderabad',
     pincodes: ['500084'],
@@ -533,7 +553,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       }
     ],
     popularGifts: [
-      { label: 'Indoor & Outdoor Plants', href: '/shop/plants', note: 'Balcony greens & apartment tabletop planters' },
+      { label: 'Indoor & Outdoor Plants', href: '/plants', note: 'Balcony greens & apartment tabletop planters' },
       { label: 'Lily Flowers & Bouquets', href: '/lilies', note: 'Fragrant oriental & asiatic lily arrangements' },
       { label: 'Housewarming Gifts', href: '/occasions/housewarming', note: 'Auspicious plants, vases & floral baskets' },
       { label: 'Red Velvet Cakes', href: '/red-velvet-cakes', note: 'Popular for anniversaries & midnight surprises' }
@@ -565,6 +585,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
   {
     slug: 'begumpet',
     route: '/flower-delivery-begumpet',
+    naturalAnchor: 'Deliver flowers to Begumpet',
     name: 'Begumpet',
     cityLabel: 'Hyderabad & Secunderabad',
     pincodes: ['500016', '500003'],
@@ -609,7 +630,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
         a: 'Yes. Standard delivery is free on your first order and on all orders ₹999+. Orders below ₹999 are ₹150, and midnight delivery (11:00 PM – 11:59 PM) is ₹300.'
       }
     ],
-    nearbySlugs: ['somajiguda', 'banjara-hills', 'kukatpally', 'mehdipatnam'],
+    nearbySlugs: ['somajiguda', 'banjara-hills', 'sainikpuri', 'abids'],
     relatedBlog: {
       title: 'Complete Guide to Same-Day & Midnight Flower Delivery in Hyderabad',
       href: '/blog/best-flower-delivery-guide-hyderabad-secunderabad'
@@ -618,6 +639,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
   {
     slug: 'somajiguda',
     route: '/flower-delivery-somajiguda',
+    naturalAnchor: 'Florist delivery in Somajiguda',
     name: 'Somajiguda',
     cityLabel: 'Hyderabad',
     pincodes: ['500082', '500041'],
@@ -662,10 +684,283 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
         a: 'Yes. Every online order generates a downloadable invoice accessible directly from your account and confirmation email.'
       }
     ],
-    nearbySlugs: ['banjara-hills', 'begumpet', 'mehdipatnam', 'malakpet'],
+    nearbySlugs: ['banjara-hills', 'begumpet', 'abids', 'mehdipatnam'],
     relatedBlog: {
       title: 'Best Flowers for Birthday & Anniversary Gifting',
       href: '/blog/best-flowers-for-birthday-and-anniversary-gifting'
+    }
+  },
+  {
+    slug: 'abids',
+    route: '/flower-delivery-abids',
+    cakeRoute: '/local/cake-delivery-abids',
+    naturalAnchor: 'Send roses and bouquets in Abids',
+    name: 'Abids',
+    cityLabel: 'Hyderabad',
+    pincodes: ['500001'],
+    landmarks: ['Hyderabad GPO (General Post Office)', 'Abids Circle & Tilak Road', 'Boggulkunta & Gunfoundry', 'Nampally Station Road', 'Moazzampura & Gandhi Bhavan'],
+    badge: 'Central Heritage Hyderabad Delivery — 500001',
+    title: 'Flower Delivery in Abids, Hyderabad | Fresh Bouquets & Cakes | SB Florist',
+    metaDescription: 'Order fresh rose bouquets, lilies, celebration cakes & floral baskets in Abids & GPO (500001), Hyderabad. Direct local delivery from SB Florist Mehdipatnam since 2006.',
+    h1: 'Flower Delivery in Abids, Hyderabad',
+    heroSummary: 'Deliver handcrafted Dutch rose bouquets, fragrant oriental lilies, festive floral baskets, and freshly baked celebration cakes across Abids Circle, GPO, Gunfoundry, Tilak Road, and Nampally (PIN 500001) directly from our nearby Mehdipatnam studio.',
+    dispatchNote: 'Direct central-city corridor from Rethi Bowli Road, Mehdipatnam via Nampally into Abids and GPO (PIN 500001) with same-day and midnight slots.',
+    sections: [
+      {
+        heading: 'Heritage Showrooms, Hotels & Family Homes Across Abids (500001)',
+        body: 'Abids is one of Hyderabad’s oldest commercial and cultural hubs—home to landmark showrooms along Tilak Road, historic family residences around Boggulkunta and Gunfoundry, heritage hotels, and offices near Hyderabad GPO. Our florists craft crisp congratulations baskets for store openings, refined white lily vases for formal visits, and abundant red rose bouquets for milestone anniversaries.'
+      },
+      {
+        heading: 'Fast Central Dispatch for Birthdays, Festivals & Condolence Tributes',
+        body: 'Situated just a short drive from our Mehdipatnam design studio, PIN 500001 receives punctual hand-delivery without courier delays. Order before 6:00 PM IST for same-day delivery (9:00 AM – 9:00 PM) or reserve our 11:00 PM – 11:59 PM midnight surprise slot with complimentary delivery on first orders and orders ₹999+.'
+      }
+    ],
+    popularGifts: [
+      { label: 'Flower Baskets in Hyderabad', href: '/flower-baskets', note: 'Statement baskets for showroom & family milestones' },
+      { label: 'Cake Delivery in Abids', href: '/local/cake-delivery-abids', note: 'Chocolate, Black Forest & Pineapple celebration cakes' },
+      { label: 'Fresh Rose Bouquets', href: '/roses', note: '10 to 50 long-stem red, pink & yellow Dutch roses' },
+      { label: 'Sympathy & Condolence Flowers', href: '/sympathy', note: 'Dignified white lilies and peaceful wreaths' }
+    ],
+    faqs: [
+      {
+        q: 'Which Abids landmarks and PIN codes are serviceable for flower delivery?',
+        a: 'We deliver across verified PIN code 500001 covering Abids Circle, Hyderabad GPO, Tilak Road, Gunfoundry, Boggulkunta, Gandhi Bhavan, Moazzampura, and Nampally Station Road.'
+      },
+      {
+        q: 'Can I send a flower and cake combo to Abids on the same day?',
+        a: 'Yes. Place your order before 6:00 PM IST to receive freshly tied bouquets paired with Chocolate, Black Forest, Butterscotch, Pineapple, or Red Velvet cakes the very same day.'
+      },
+      {
+        q: 'What are the delivery charges for Abids (500001)?',
+        a: 'Standard daytime delivery is free on your first order and on all orders ₹999+. Orders below ₹999 carry ₹150 standard delivery, and midnight delivery (11:00 PM – 11:59 PM) is ₹300.'
+      },
+      {
+        q: 'Do you deliver corporate congratulations baskets to shops and offices in Abids?',
+        a: 'Yes. Include the business name, floor/landmark, and recipient phone number at checkout so our rider can hand-deliver directly to the store counter or reception.'
+      }
+    ],
+    nearbySlugs: ['mehdipatnam', 'somajiguda', 'malakpet', 'banjara-hills'],
+    relatedBlog: {
+      title: 'Flower & Cake Delivery Across Hyderabad: Service Areas Guide',
+      href: '/blog/flower-delivery-across-hyderabad-service-areas'
+    }
+  },
+  {
+    slug: 'narsingi',
+    route: '/flower-delivery-narsingi',
+    cakeRoute: '/local/cake-delivery-narsingi',
+    naturalAnchor: 'Order fresh flowers in Narsingi',
+    name: 'Narsingi',
+    cityLabel: 'Hyderabad',
+    pincodes: ['500089'],
+    landmarks: ['Narsingi ORR Rotary & Junction', 'Puppalaguda & Alkapoor Township', 'Manikonda & Lanco Hills Corridor', 'Manchirevula Residential Enclaves', 'High-Rise Gated Communities'],
+    badge: 'West Hyderabad Gated Communities — 500089',
+    title: 'Flower Delivery in Narsingi, Hyderabad | Same-Day & Midnight | SB Florist',
+    metaDescription: 'Send fresh flower bouquets, roses, celebration cakes, combos & live indoor plants to Narsingi, Manikonda & Puppalaguda (500089). Same-day & midnight delivery by SB Florist.',
+    h1: 'Flower Delivery in Narsingi, Hyderabad',
+    heroSummary: 'Deliver crisp Dutch rose bouquets, fragrant lilies, birthday cake combos, and air-purifying indoor plants across Narsingi, Puppalaguda, Manchirevula, and the Manikonda residential belt (PIN 500089) with direct studio hand-delivery.',
+    dispatchNote: 'Direct western corridor dispatch from Mehdipatnam via Tolichowki and Shaikpet into Narsingi and Manikonda gated communities (PIN 500089).',
+    sections: [
+      {
+        heading: 'Gated-Society Celebrations & Housewarming Gifts in Narsingi (500089)',
+        body: 'Narsingi and neighboring Puppalaguda and Manikonda have grown into one of West Hyderabad’s premier high-rise family neighborhoods. Whether welcoming neighbors to a new flat with ready-to-display glass vase lilies and tabletop jade plants or celebrating an anniversary with 24 red roses and a freshly baked cake, every arrangement arrives hydration-wrapped for crisp petals.'
+      },
+      {
+        heading: 'Seamless Same-Day & Midnight Delivery Along the Narsingi – ORR Belt',
+        body: 'Our riders travel directly from our Mehdipatnam studio along the Tolichowki–Manikonda corridor into PIN 500089. Place orders before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM) or schedule our 11:00 PM – 11:59 PM midnight surprise delivery with free standard shipping on first orders and orders ₹999+.'
+      }
+    ],
+    popularGifts: [
+      { label: 'Cake Delivery in Narsingi', href: '/local/cake-delivery-narsingi', note: 'Birthday & anniversary cakes delivered to your tower' },
+      { label: 'Flower & Cake Combos', href: '/combos', note: 'Rose & orchid bouquets paired with fresh cakes' },
+      { label: 'Housewarming Flowers & Plants', href: '/occasions/housewarming', note: 'Vase florals & auspicious indoor plants for new homes' },
+      { label: 'Birthday Bouquets', href: '/birthday-bouquets', note: 'Vibrant sunflowers, lilies & colorful roses' }
+    ],
+    faqs: [
+      {
+        q: 'Does SBFlorist deliver to gated apartment communities in Narsingi (500089)?',
+        a: 'Yes. PIN code 500089 (Manikonda / Manchirevula / Narsingi) is a verified serviceable zone. Include tower/block, flat number, and recipient phone for smooth security gate hand-off.'
+      },
+      {
+        q: 'Can I book a midnight birthday flower and cake delivery in Narsingi?',
+        a: 'Yes. Choose our Midnight Express slot (11:00 PM – 11:59 PM, ₹300) during checkout to surprise loved ones in Narsingi right at midnight.'
+      },
+      {
+        q: 'Are orders to Narsingi eligible for free standard delivery?',
+        a: 'Yes. First-time customers enjoy free standard delivery regardless of order value, and all orders of ₹999 or above qualify for free standard delivery.'
+      },
+      {
+        q: 'What flowers are best for housewarming gifts in Narsingi?',
+        a: 'Glass vase oriental lily arrangements, vibrant mixed flower baskets, and live indoor jade, money, or peace lily plants are favorite housewarming gifts across Narsingi.'
+      }
+    ],
+    nearbySlugs: ['gachibowli', 'tolichowki', 'attapur', 'jubilee-hills'],
+    relatedBlog: {
+      title: 'Best Flowers to Gift on Birthdays in Hyderabad',
+      href: '/blog/best-flowers-to-gift-on-birthdays-in-hyderabad'
+    }
+  },
+  {
+    slug: 'attapur',
+    route: '/flower-delivery-attapur',
+    cakeRoute: '/local/cake-delivery-attapur',
+    naturalAnchor: 'Fast flower delivery in Attapur',
+    name: 'Attapur',
+    cityLabel: 'Hyderabad',
+    pincodes: ['500048'],
+    landmarks: ['PVNR Expressway Pillars 110–160', 'Attapur Main Road & Pillar 143', 'Mantra Mall & Cinepolis Corridor', 'Hyderguda & Upperpally', 'Rambagh & Kishanbagh Edge'],
+    badge: 'Express Studio-Neighbor Corridor — 500048',
+    title: 'Flower Delivery in Attapur, Hyderabad | Same-Day Florist | SB Florist',
+    metaDescription: 'Order fresh flowers, rose bouquets, birthday cakes & gift combos in Attapur & Hyderguda (500048), Hyderabad. Fast direct delivery from our nearby Mehdipatnam studio.',
+    h1: 'Flower Delivery in Attapur, Hyderabad',
+    heroSummary: 'Located just minutes down the PVNR Expressway from our Rethi Bowli Road, Mehdipatnam studio, Attapur receives some of our quickest farm-fresh bouquet, cake, and plant hand-deliveries across Hyderguda, Upperpally, and Pillar 143 (PIN 500048).',
+    dispatchNote: 'Immediate neighboring corridor along PVNR Expressway from our Mehdipatnam studio straight into Attapur & Hyderguda (PIN 500048).',
+    sections: [
+      {
+        heading: 'Direct Minutes-Away Freshness From Mehdipatnam Into Attapur',
+        body: 'Because Attapur sits directly alongside our Mehdipatnam headquarters along the PVNR Expressway, bouquets spend minimal time on the road. Whether sending a classic 20 red rose wrap to Upperpally, a Ferrero Rocher chocolate bouquet near Mantra Mall, or a joyful sunflower hand-tie to Hyderguda, every stem arrives hydrated and studio-fresh.'
+      },
+      {
+        heading: 'Family Birthdays, Anniversaries & Midnight Combos Across PIN 500048',
+        body: 'Attapur’s growing apartment communities and family homes love pairing hand-tied flowers with oven-fresh cakes for birthdays, Eid, Diwali, and wedding anniversaries. Order before 6:00 PM IST for same-day delivery (free on your 1st order and orders ₹999+) or book our 11:00 PM – 11:59 PM midnight surprise slot.'
+      }
+    ],
+    popularGifts: [
+      { label: 'Cake Delivery in Attapur', href: '/local/cake-delivery-attapur', note: 'Fresh chocolate, pineapple & red velvet cakes' },
+      { label: 'Birthday Flower & Cake Combos', href: '/birthday-combos', note: 'All-in-one birthday packages delivered together' },
+      { label: 'Rose Bouquets', href: '/roses', note: 'Red, blush pink, yellow & white Dutch roses' },
+      { label: 'Chocolate Bouquets', href: '/chocolate-bouquets', note: 'Ferrero Rocher & sweet floral gift wraps' }
+    ],
+    faqs: [
+      {
+        q: 'How close is Spring Blossoms Florist to Attapur?',
+        a: 'Our floral design studio at Pillar Number 32, Rethi Bowli Road, Mehdipatnam sits directly along the PVNR Expressway corridor leading into Attapur (500048), enabling rapid direct hand-delivery.'
+      },
+      {
+        q: 'Which parts of Attapur are covered under PIN 500048?',
+        a: 'We deliver across Attapur Main Road, Hyderguda, Upperpally, Rambagh, Pillar 110–160 residential layouts, and apartments near Mantra Mall in verified PIN code 500048.'
+      },
+      {
+        q: 'Can I order flowers and a birthday cake together to Attapur?',
+        a: 'Yes. Choose from our Flower & Cake Combos or add any bouquet and cake to your cart for coordinated single-drop delivery during daytime or midnight slots.'
+      },
+      {
+        q: 'What is the delivery fee for Attapur orders?',
+        a: 'Standard daytime delivery is free on your first order and on all orders ₹999+. Orders below ₹999 carry a ₹150 delivery fee, and midnight delivery (11:00 PM – 11:59 PM) is ₹300.'
+      }
+    ],
+    nearbySlugs: ['mehdipatnam', 'budvel', 'tolichowki', 'narsingi'],
+    relatedBlog: {
+      title: 'Best Anniversary Flowers in Hyderabad: Roses, Lilies & Cake Pairings',
+      href: '/blog/best-anniversary-flowers-in-hyderabad'
+    }
+  },
+  {
+    slug: 'budvel',
+    route: '/flower-delivery-budvel',
+    naturalAnchor: 'Send flowers & cakes to Budvel',
+    name: 'Budvel',
+    cityLabel: 'Hyderabad',
+    pincodes: ['500030'],
+    landmarks: ['Budvel Residential Enclaves', 'Rajendranagar & PVNR Expressway Corridor', 'PJTSAU Agricultural University Road', 'NIRD & Acharya NG Ranga Campus Approach', 'Kismatpur & Bandlaguda Edge'],
+    badge: 'PVNR South-West Corridor — 500030',
+    title: 'Flower & Cake Delivery in Budvel, Hyderabad | Rajendranagar 500030 | SB Florist',
+    metaDescription: 'Send fresh flower bouquets, roses, celebration cakes & gift combos to Budvel and Rajendranagar (500030), Hyderabad. Same-day & midnight delivery from SB Florist.',
+    h1: 'Flower & Cake Delivery in Budvel, Hyderabad',
+    heroSummary: 'Deliver handcrafted rose bouquets, cheerful birthday flowers, freshly baked celebration cakes, and curated gift combos across Budvel and the Rajendranagar – PVNR Expressway corridor (PIN 500030) directly from our nearby Mehdipatnam studio.',
+    dispatchNote: 'Direct south-west dispatch down PVNR Expressway from Mehdipatnam through Attapur into Budvel and Rajendranagar (PIN 500030).',
+    sections: [
+      {
+        heading: 'Fresh Flowers & Celebration Cakes for Budvel & Rajendranagar (500030)',
+        body: 'Budvel and Rajendranagar blend peaceful residential layouts, university campuses along Agricultural University Road, and expanding villa communities along the PVNR Expressway. Because we dispatch directly from our Mehdipatnam studio rather than distant city warehouses, bouquets, cakes, and gift combos reach PIN 500030 cool, upright, and ready to celebrate.'
+      },
+      {
+        heading: 'Same-Day & Midnight Gifting for Birthdays, Anniversaries & Family Gatherings',
+        body: 'From classic 10- and 20-stem red rose bouquets paired with Chocolate or Pineapple cakes to vibrant mixed flower baskets for housewarmings and family festivals, place orders before 6:00 PM IST for same-day delivery with complimentary standard delivery on first orders and orders ₹999+.'
+      }
+    ],
+    popularGifts: [
+      { label: 'Flower & Cake Combos', href: '/combos', note: 'Paired bouquets + cakes delivered in one trip' },
+      { label: 'Fresh Flower Bouquets', href: '/bouquets', note: 'Hand-tied seasonal roses, lilies & carnations' },
+      { label: 'Celebration Cakes Online', href: '/cakes', note: 'Chocolate, Black Forest, Butterscotch & Pineapple' },
+      { label: 'Budget-Friendly Gifts Under ₹1,000', href: '/shop/budget-friendly', note: 'Thoughtful bouquets & sweet treats' }
+    ],
+    faqs: [
+      {
+        q: 'Do you deliver both flowers and cakes to Budvel (500030)?',
+        a: 'Yes. Verified PIN code 500030 (Rajendranagar SO / Budvel corridor) is covered for both fresh flower bouquets, celebration cakes, combos, and indoor plants.'
+      },
+      {
+        q: 'What is the same-day delivery cutoff for Budvel orders?',
+        a: 'Order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM). Midnight surprise delivery (11:00 PM – 11:59 PM) is also available for ₹300.'
+      },
+      {
+        q: 'How are flowers and cakes kept fresh on the way to Budvel?',
+        a: 'Stems are hydration-wrapped immediately before leaving our Mehdipatnam studio, and cakes are transported upright in protective bakery boxes via direct local riders.'
+      },
+      {
+        q: 'Is delivery free for first-time customers in Budvel?',
+        a: 'Yes. First-time orders and all orders of ₹999 or above qualify for free standard delivery across Budvel and Rajendranagar.'
+      }
+    ],
+    nearbySlugs: ['attapur', 'mehdipatnam', 'narsingi', 'tolichowki'],
+    relatedBlog: {
+      title: 'Flower & Cake Delivery Across Hyderabad: Service Areas Guide',
+      href: '/blog/flower-delivery-across-hyderabad-service-areas'
+    }
+  },
+  {
+    slug: 'sainikpuri',
+    route: '/flower-delivery-sainikpuri',
+    naturalAnchor: 'Send fresh bouquets in Sainikpuri',
+    name: 'Sainikpuri',
+    cityLabel: 'Secunderabad',
+    pincodes: ['500094', '500103'],
+    landmarks: ['Sainikpuri X Roads & Vayupuri', 'Defence Colony & Yapral Approach', 'AS Rao Nagar & Dr. AS Rao Nagar Edge', 'Saket Residential Enclave', 'Kapra & Neredmet Corridor'],
+    badge: 'Secunderabad Premium Residential Hub — 500094 & 500103',
+    title: 'Flower Delivery in Sainikpuri, Secunderabad | Bouquets & Cakes | SB Florist',
+    metaDescription: 'Order fresh flower bouquets, Dutch roses, orchids, birthday cakes & indoor plants in Sainikpuri & Saket (500094, 500103), Secunderabad. Same-day & midnight delivery by SB Florist.',
+    h1: 'Flower Delivery in Sainikpuri, Secunderabad',
+    heroSummary: 'Send studio-crafted rose bouquets, fragrant lilies, exotic orchids, freshly baked celebration cakes, and indoor plants across Sainikpuri, Vayupuri, Defence Colony, and Saket (PINs 500094 & 500103) with dependable Secunderabad hand-delivery.',
+    dispatchNote: 'Verified Secunderabad coverage across Sainikpuri (500094) and Saket / Sainikpuri (500103) with same-day and 11 PM midnight slots.',
+    sections: [
+      {
+        heading: 'Handcrafted Bouquets & Cakes for Sainikpuri’s Tree-Lined Enclaves',
+        body: 'Sainikpuri, Defence Colony, Vayupuri, and Saket are among Secunderabad’s most beloved family neighborhoods, known for warm home gatherings, milestone wedding anniversaries, and vibrant cafe culture. Our florists style lush mixed flower baskets, pastel lily bouquets, exotic purple orchids, and flower-and-cake combos tailored for Sainikpuri doorsteps.'
+      },
+      {
+        heading: 'Same-Day & Midnight Secunderabad Delivery Across 500094 & 500103',
+        body: 'Whether sending a surprise midnight birthday cake to Vayupuri, a Mother’s Day carnation basket to Defence Colony, or an indoor jade plant to Saket, orders placed before 6:00 PM IST arrive the same day—with free standard delivery on first orders and orders ₹999+.'
+      }
+    ],
+    popularGifts: [
+      { label: 'Cake Delivery in Secunderabad', href: '/cake-delivery-secunderabad', note: 'Fresh celebration cakes across Secunderabad' },
+      { label: 'Anniversary Flower & Cake Combos', href: '/anniversary-combos', note: 'Long-stem roses paired with celebration cakes' },
+      { label: 'Exotic Orchid Bouquets', href: '/orchids', note: 'Long-lasting Dendrobium & pastel orchids' },
+      { label: 'Indoor Plants Collection', href: '/plants', note: 'Tabletop jade, money & peace lily planters' }
+    ],
+    faqs: [
+      {
+        q: 'Which Sainikpuri PIN codes does SBFlorist deliver to?',
+        a: 'We deliver across verified Secunderabad PIN codes 500094 (Sainikpuri SO) and 500103 (Saket / Sainikpuri), as well as neighboring 500062 (AS Rao Nagar / ECIL) and 500056 (Neredmet).'
+      },
+      {
+        q: 'Is midnight flower and cake delivery available in Sainikpuri?',
+        a: 'Yes. Select the Midnight Express slot (11:00 PM – 11:59 PM, ₹300) at checkout for punctual midnight doorstep surprises in Sainikpuri and Saket.'
+      },
+      {
+        q: 'Can I send a birthday bouquet and cake together to Sainikpuri?',
+        a: 'Yes. Choose from our Flower & Cake Combos or pair any bouquet with our Chocolate, Red Velvet, Black Forest, Butterscotch, Pineapple, or Strawberry cakes.'
+      },
+      {
+        q: 'What qualifies for free delivery in Sainikpuri?',
+        a: 'First-time customers receive free standard delivery on their first order, and all orders of ₹999 or above qualify for complimentary standard delivery.'
+      }
+    ],
+    nearbySlugs: ['begumpet', 'somajiguda', 'banjara-hills', 'kukatpally'],
+    relatedBlog: {
+      title: 'Complete Guide to Same-Day & Midnight Flower Delivery in Hyderabad',
+      href: '/blog/best-flower-delivery-guide-hyderabad-secunderabad'
     }
   }
 ];

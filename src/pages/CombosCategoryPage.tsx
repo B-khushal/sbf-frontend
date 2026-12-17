@@ -36,6 +36,7 @@ import { useCurrency } from "@/contexts/CurrencyContext";
 import { isComboProduct, extractComboComponents } from "@/utils/comboHelpers";
 import { formatCakeWeightLabel } from "@/utils/cakeHelpers";
 import ContextualFaq from "@/components/faq/ContextualFaq";
+import RelatedLinksStrip from "@/components/seo/RelatedLinksStrip";
 
 // Quick filter pills for combos
 const COMBO_PILLS = [
@@ -334,17 +335,15 @@ export const CombosCategoryPage: React.FC = () => {
     (egglessOnly ? 1 : 0) +
     (searchQuery.trim() ? 1 : 0);
 
-  const canonicalUrl = location.pathname.startsWith("/shop/combos")
-    ? "https://sbflorist.in/shop/combos"
-    : "https://sbflorist.in/combos";
+  const canonicalUrl = "https://sbflorist.in/combos";
 
   // SEO Schema
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Flowers, Cakes & Gift Combos | Spring Blossoms Florist",
+    name: "Flower and Cake Combos Delivery in Hyderabad | Spring Blossoms Florist",
     description:
-      "Order signature flower bouquet and cake combos online from Spring Blossoms Florist. Dutch red roses, oriental lilies paired with oven-fresh Red Velvet, Belgian Chocolate & Black Forest cakes.",
+      "Order signature flower bouquet and cake combos online in Hyderabad & Secunderabad from Spring Blossoms Florist. Dutch red roses and orchids paired with Chocolate, Red Velvet, Butterscotch, Pineapple & Strawberry cakes.",
     url: canonicalUrl,
     hasPart: filteredProducts.slice(0, 10).map((prod) => ({
       "@type": "Product",
@@ -363,8 +362,8 @@ export const CombosCategoryPage: React.FC = () => {
   return (
     <div className="bg-[#fcfaf7] min-h-screen">
       <SEOHead
-        title="Flowers, Cakes & Gift Combos | Spring Blossoms Florist"
-        description="Make celebrations memorable with flowers, cakes and gift combos from Spring Blossoms Florist. Explore curated gift combinations for birthdays, anniversaries and special moments."
+        title="Flower and Cake Delivery in Hyderabad | Gift Combos | Spring Blossoms Florist"
+        description="Order handcrafted flower and cake combos online in Hyderabad & Secunderabad. Pair fresh Dutch roses & orchids with Chocolate, Butterscotch, Pineapple & Strawberry cakes with same-day & midnight delivery."
         canonical={canonicalUrl}
         breadcrumbs={[
           { name: "Home", item: "/" },
@@ -374,7 +373,7 @@ export const CombosCategoryPage: React.FC = () => {
         jsonLd={[structuredData]}
       />
 
-      {/* Breadcrumbs */}
+      {/* Breadcrumbs & Primary H1 Header */}
       <div className="w-full max-w-7xl 2xl:max-w-9xl 3xl:max-w-11xl 4xl:max-w-qhd mx-auto px-4 sm:px-6 lg:px-8 2xl:px-10 pt-5">
         <nav className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
           <Link to="/" className="hover:text-slate-800 transition-colors">
@@ -391,6 +390,24 @@ export const CombosCategoryPage: React.FC = () => {
             </>
           )}
         </nav>
+        <div className="mt-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-black font-serif text-slate-900 tracking-tight">
+              Flower &amp; Cake Combos Delivery in Hyderabad
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">
+              Hand-tied Dutch rose and orchid bouquets paired with fresh celebration cakes for same-day and midnight delivery across Hyderabad &amp; Secunderabad.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 text-xs font-semibold">
+            <Link to="/flower-delivery-hyderabad" className="px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 transition-colors">
+              Hyderabad Flowers
+            </Link>
+            <Link to="/cake-delivery-hyderabad" className="px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition-colors">
+              Hyderabad Cakes
+            </Link>
+          </div>
+        </div>
       </div>
 
       {/* Quick Category / Pill Filter Bar */}
@@ -747,9 +764,9 @@ export const CombosCategoryPage: React.FC = () => {
               <span>SBF SIGNATURE CELEBRATION COMBOS</span>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl md:text-5xl 2xl:text-6xl font-black font-serif tracking-tight leading-tight">
-              Flowers, Cakes &amp; Gift Combos
-            </h1>
+            <h2 className="text-2xl sm:text-4xl md:text-5xl 2xl:text-6xl font-black font-serif tracking-tight leading-tight">
+              Curated Flowers, Cakes &amp; Gift Combos
+            </h2>
 
             <p className="text-xs sm:text-base 2xl:text-lg text-rose-100/90 font-light leading-relaxed">
               Make celebrations memorable with handcrafted flower and cake combos from Spring Blossoms Florist. Breathtaking Dutch flower bouquets paired seamlessly with freshly baked artisan cakes and imported chocolates.
@@ -815,6 +832,26 @@ export const CombosCategoryPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Internal Linking to Hyderabad & Secunderabad Flower + Cake Delivery */}
+      <div className="w-full max-w-7xl 2xl:max-w-9xl 3xl:max-w-11xl 4xl:max-w-qhd mx-auto px-4 sm:px-6 lg:px-8 2xl:px-10 pb-10">
+        <RelatedLinksStrip
+          heading="Flower & Cake Combo Delivery Across Hyderabad & Secunderabad"
+          mode="both"
+          categories={[
+            { label: "Birthday Combos", href: "/birthday-combos" },
+            { label: "Anniversary Combos", href: "/anniversary-combos" },
+            { label: "Rose Bouquets", href: "/roses" },
+            { label: "Celebration Cakes", href: "/cakes" },
+            { label: "Chocolate Bouquets", href: "/chocolate-bouquets" },
+          ]}
+          guides={[
+            { label: "Flower & Cake Combo Ideas for Midnight Surprises", href: "/blog/flower-and-cake-combo-ideas-for-midnight-surprises" },
+            { label: "Best Anniversary Flowers in Hyderabad", href: "/blog/best-anniversary-flowers-in-hyderabad" },
+            { label: "Hyderabad & Secunderabad Service Areas Guide", href: "/blog/flower-delivery-across-hyderabad-service-areas" },
+          ]}
+        />
+      </div>
 
       {/* Contextual FAQs for Combos */}
       <ContextualFaq

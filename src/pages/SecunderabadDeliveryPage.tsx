@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { 
   MapPin, 
   Clock, 
@@ -9,15 +8,22 @@ import {
   Heart, 
   Cake, 
   CheckCircle2, 
-  ChevronDown, 
   Search, 
   PhoneCall, 
   ArrowRight,
-  ShieldCheck
+  MessageCircle,
+  ShoppingCart,
 } from 'lucide-react';
-import PinCodeInput, { SERVICEABLE_PINCODES, ServiceablePinCode } from '@/components/ui/PinCodeInput';
-import { FLORIST_LOCAL_BUSINESS_SCHEMA } from '@/components/seo/floristSchema';
-import { cn } from '@/lib/utils';
+import SEOHead from '@/components/seo/SEOHead';
+import PinCodeInput, { ServiceablePinCode } from '@/components/ui/PinCodeInput';
+import { FLORIST_ORGANIZATION_NODE } from '@/components/seo/floristSchema';
+import api from '@/services/api';
+import { getImageUrl } from '@/config';
+import { useCurrency } from '@/contexts/CurrencyContext';
+import useCart from '@/hooks/use-cart';
+import { useAuth } from '@/hooks/use-auth';
+import { promptLoginForAddToCart } from '@/utils/cartAuthHelper';
+import { marketingTracker } from '@/services/marketingTracker';
 
 const SECUNDERABAD_AREAS = [
   "Begumpet Policelines", "Secunderabad HO / Station", "Bowenpally", "New Bowenpally",
@@ -56,83 +62,170 @@ const FAQS_SEC = [
 ];
 
 export const SecunderabadDeliveryPage: React.FC = () => {
+  const navigate = useNavigate();
+  const { addToCart } = useCart();
+  const { user } = useAuth();
+  const { formatPrice } = useCurrency();
   const [testPin, setTestPin] = useState('');
   const [pinResult, setPinResult] = useState<ServiceablePinCode | null>(null);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [areaFilter, setAreaFilter] = useState('');
+  const [featuredProducts, setFeaturedProducts] = useState<any[]>([]);
+
+  const whatsappUrl = `https://wa.me/919949683222?text=${encodeURIComponent(
+    'Hello Spring Blossoms Florist! I want to order fresh flowers for delivery in Secunderabad.'
+  )}`;
+
+  useEffect(() => {
+    let mounted = true;
+    api
+      .get('/products', { params: { limit: 8 } })
+      .then((res) => {
+        if (!mounted) return;
+        const list = Array.isArray(res.data)
+          ? res.data
+          : Array.isArray(res.data?.products)
+            ? res.data.products
+            : [];
+        setFeaturedProducts(list.slice(0, 8));
+      })
+      .catch(() => {});
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const handleQuickAdd = (prod: any) => {
+    const pid = String(prod._id || prod.id);
+    const title = String(prod.title || prod.name || 'Fresh Flower Arrangement');
+    const rawPrice = Number(prod.price || 0);
+    const discount = Number(prod.discount || 0);
+    const finalPrice = discount > 0 ? Math.round(rawPrice * (1 - discount / 100)) : rawPrice;
+    const rawImg =
+      Array.isArray(prod.images) && prod.images.length > 0
+        ? typeof prod.images[0] === 'string'
+          ? prod.images[0]
+          : prod.images[0]?.url
+        : prod.image || '';
+
+    marketingTracker.trackAddToCart({
+      id: pid,
+      title,
+      price: finalPrice,
+      quantity: 1,
+      category: typeof prod.category === 'string' ? prod.category : prod.category?.name || 'Flowers',
+    });
+
+    const cartItem = {
+      _id: pid,
+      id: pid,
+      productId: pid,
+      title,
+      price: finalPrice,
+      originalPrice: rawPrice,
+      image: rawImg,
+      images: Array.isArray(prod.images) ? prod.images : [rawImg],
+      quantity: 1,
+      category: typeof prod.category === 'string' ? prod.category : prod.category?.name || 'Flowers',
+      discount,
+      description: prod.description || '',
+    };
+
+    if (!user) {
+      promptLoginForAddToCart(navigate, cartItem, '/flower-delivery-secunderabad');
+      return;
+    }
+
+    addToCart(cartItem);
+  };
 
   const filteredAreas = SECUNDERABAD_AREAS.filter(area => 
     area.toLowerCase().includes(areaFilter.toLowerCase())
   );
 
+  const graphNodes: Record<string, any>[] = [
+    {
+      ...FLORIST_ORGANIZATION_NODE,
+      areaServed: {
+        '@type': 'City',
+        name: 'Secunderabad',
+      },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': 'https://sbflorist.in/flower-delivery-secunderabad#webpage',
+      url: 'https://sbflorist.in/flower-delivery-secunderabad',
+      name: 'Flower Delivery in Secunderabad | Same-Day & Midnight Florist | SB Florist',
+      description:
+        'Send fresh flowers, delicious cakes & gifts to Secunderabad with Spring Blossoms Florist. Free delivery on 1st order & orders ₹999+. Same-day & midnight flower delivery across Secunderabad.',
+      inLanguage: 'en-IN',
+      isPartOf: { '@id': 'https://sbflorist.in/#website' },
+      about: { '@id': 'https://sbflorist.in/#organization' },
+      breadcrumb: { '@id': 'https://sbflorist.in/flower-delivery-secunderabad#breadcrumb' },
+    },
+    {
+      '@type': 'Service',
+      '@id': 'https://sbflorist.in/flower-delivery-secunderabad#service',
+      name: 'Online Flower, Bouquet & Gift Delivery in Secunderabad',
+      serviceType: 'Flower, Bouquet, Cake & Plant Delivery',
+      provider: { '@id': 'https://sbflorist.in/#organization' },
+      areaServed: { '@type': 'City', name: 'Secunderabad' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': 'https://sbflorist.in/flower-delivery-secunderabad#breadcrumb',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://sbflorist.in/' },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Flower Delivery in Secunderabad',
+          item: 'https://sbflorist.in/flower-delivery-secunderabad',
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': 'https://sbflorist.in/flower-delivery-secunderabad#faq',
+      mainEntity: FAQS_SEC.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.a,
+        },
+      })),
+    },
+  ];
+
+  if (featuredProducts.length > 0) {
+    graphNodes.push({
+      '@type': 'ItemList',
+      '@id': 'https://sbflorist.in/flower-delivery-secunderabad#products',
+      name: 'Popular Flowers & Bouquets for Secunderabad Delivery',
+      numberOfItems: featuredProducts.length,
+      itemListElement: featuredProducts.map((prod, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        url: `https://sbflorist.in/product/${prod._id || prod.id}`,
+        name: prod.title || prod.name,
+      })),
+    });
+  }
+
   const schemaData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        ...FLORIST_LOCAL_BUSINESS_SCHEMA,
-        "areaServed": {
-          "@type": "City",
-          "name": "Secunderabad"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://sbflorist.in/flower-delivery-secunderabad#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://sbflorist.in/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Flower Delivery in Secunderabad",
-            "item": "https://sbflorist.in/flower-delivery-secunderabad"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://sbflorist.in/flower-delivery-secunderabad#faq",
-        "mainEntity": FAQS_SEC.map(faq => ({
-          "@type": "Question",
-          "name": faq.q,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": faq.a
-          }
-        }))
-      }
-    ]
+    '@context': 'https://schema.org',
+    '@graph': graphNodes,
   };
 
   return (
     <div className="min-h-screen bg-slate-50/50 pb-20">
-      <Helmet>
-        <title>Flower Delivery in Secunderabad | Send Flowers, Cakes & Gifts | SB Florist</title>
-        <meta 
-          name="description" 
-          content="Send fresh flowers, delicious cakes & gifts to Secunderabad with SB Florist. Free delivery on 1st order & orders ₹999+. Same-day & midnight flower delivery to Begumpet, Sainikpuri, Marredpally, ECIL & Bowenpally." 
-        />
-        <meta 
-          name="keywords" 
-          content="Flower Delivery in Secunderabad, Send Flowers to Secunderabad, Online Gifts Secunderabad, Same Day Flower Delivery Secunderabad, Fresh Flowers in Secunderabad, Cakes with Flowers Secunderabad, Birthday Gifts Secunderabad, Anniversary Gifts Secunderabad, Florist in Secunderabad, Online Flowers Secunderabad" 
-        />
-        <link rel="canonical" href="https://sbflorist.in/flower-delivery-secunderabad" />
-        <meta property="og:type" content="article" />
-        <meta property="og:title" content="Flower Delivery in Secunderabad | Send Flowers & Cakes Online | SB Florist" />
-        <meta property="og:description" content="Send fresh flowers, cakes, and gifts across Secunderabad. Enjoy Free Delivery on your 1st order and orders ₹999+. Same-day and midnight surprise delivery." />
-        <meta property="og:url" content="https://sbflorist.in/flower-delivery-secunderabad" />
-        <meta property="og:site_name" content="SB Florist" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Flower Delivery in Secunderabad | SB Florist" />
-        <meta name="twitter:description" content="Order flowers, cakes, and gift combos online with same-day and midnight delivery across Secunderabad." />
-        <script type="application/ld+json">
-          {JSON.stringify(schemaData)}
-        </script>
-      </Helmet>
+      <SEOHead
+        title="Flower Delivery in Secunderabad | Same-Day & Midnight Florist | SB Florist"
+        description="Send fresh flowers, bouquets, birthday cakes & gift combos to Secunderabad with Spring Blossoms Florist. Free delivery on 1st order & orders ₹999+. Same-day & midnight delivery to Sainikpuri, Begumpet, Marredpally, ECIL & Bowenpally."
+        keywords="Flower Delivery in Secunderabad, Online Flower Delivery Secunderabad, Best Florist in Secunderabad, Bouquet Delivery Secunderabad, Birthday Flowers Secunderabad, Flower and Cake Delivery Secunderabad"
+        canonical="/flower-delivery-secunderabad"
+        jsonLd={schemaData}
+      />
 
       {/* Breadcrumbs */}
       <div className="bg-white border-b border-slate-150">
@@ -177,20 +270,39 @@ export const SecunderabadDeliveryPage: React.FC = () => {
               </div>
 
               {/* CTA Buttons */}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   to="/shop"
                   className="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow-sm transition-colors flex items-center gap-2"
                 >
-                  <span>Order Flowers for Secunderabad</span>
+                  <span>Shop Flowers for Secunderabad</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
+                <Link
+                  to="/cake-delivery-secunderabad"
+                  className="px-5 py-3 rounded-xl bg-amber-800 hover:bg-amber-900 text-white text-sm font-semibold shadow-sm transition-colors flex items-center gap-2"
+                >
+                  <Cake className="w-4 h-4" />
+                  <span>Order Cakes in Secunderabad</span>
+                </Link>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    marketingTracker.trackWhatsAppEnquiry('/flower-delivery-secunderabad', 'Flower Delivery in Secunderabad')
+                  }
+                  className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors flex items-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>WhatsApp Order</span>
+                </a>
                 <a
                   href="tel:+919949683222"
                   className="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-sm font-semibold transition-colors flex items-center gap-2"
                 >
                   <PhoneCall className="w-4 h-4 text-sky-600" />
-                  <span>+91 9949683222</span>
+                  <span>+91 99496 83222</span>
                 </a>
               </div>
             </div>
@@ -275,8 +387,8 @@ export const SecunderabadDeliveryPage: React.FC = () => {
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Stunning Dutch red roses, exotic Asiatic and oriental lilies, carnations, and vibrant gerberas hand-arranged by master artisans for birthdays, anniversaries, and romantic surprises.
                 </p>
-                <Link to="/shop?category=Roses" className="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:text-rose-700 mt-3">
-                  Shop Roses <ArrowRight className="w-3.5 h-3.5" />
+                <Link to="/roses" className="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:text-rose-700 mt-3">
+                  Shop Rose Bouquets <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
 
@@ -286,10 +398,10 @@ export const SecunderabadDeliveryPage: React.FC = () => {
                 </div>
                 <h3 className="text-base font-bold text-slate-900 mb-2">Cakes with Flowers Combos</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Freshly baked eggless and regular cakes including Dutch Truffle, Belgian Chocolate, Red Velvet, Pineapple, and Butterscotch delivered alongside your floral surprise.
+                  Freshly prepared Chocolate, Red Velvet, Black Forest, Pineapple, Butterscotch, and Strawberry cakes delivered alongside your floral surprise.
                 </p>
-                <Link to="/cakes?category=combos" className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 hover:text-amber-700 mt-3">
-                  Shop Combos <ArrowRight className="w-3.5 h-3.5" />
+                <Link to="/combos" className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 hover:text-amber-700 mt-3">
+                  Shop Flower &amp; Cake Combos <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
 
@@ -319,6 +431,120 @@ export const SecunderabadDeliveryPage: React.FC = () => {
                 </span>
               </div>
             </div>
+
+            {/* Live Catalog Products for Secunderabad Same-Day Delivery */}
+            {featuredProducts.length > 0 && (
+              <div className="rounded-3xl p-6 sm:p-8 bg-white border border-slate-200 shadow-xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-sky-700">
+                      Available Today in Secunderabad
+                    </span>
+                    <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
+                      Popular Bouquets &amp; Combos for Secunderabad Delivery
+                    </h2>
+                  </div>
+                  <Link
+                    to="/shop"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-700 hover:text-sky-800"
+                  >
+                    <span>View All Products</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                  {featuredProducts.map((prod, idx) => {
+                    const pid = String(prod._id || prod.id);
+                    const title = prod.title || prod.name || 'Fresh Flower Arrangement';
+                    const rawImg =
+                      Array.isArray(prod.images) && prod.images.length > 0
+                        ? typeof prod.images[0] === 'string'
+                          ? prod.images[0]
+                          : prod.images[0]?.url
+                        : prod.image || '/images/placeholder.jpg';
+                    const price = Number(prod.price || 0);
+                    const discount = Number(prod.discount || 0);
+                    const finalPrice = discount > 0 ? Math.round(price * (1 - discount / 100)) : price;
+                    const isInStock = prod.isAvailable !== false && (prod.stock === undefined || Number(prod.stock) > 0);
+
+                    return (
+                      <div
+                        key={pid}
+                        className="group rounded-2xl border border-slate-200/80 hover:border-sky-300 bg-slate-50/50 hover:bg-white overflow-hidden transition-all flex flex-col shadow-2xs hover:shadow-md"
+                      >
+                        <Link
+                          to={`/product/${pid}`}
+                          onClick={() =>
+                            marketingTracker.trackLandingPageProductClick({
+                              id: pid,
+                              title,
+                              price: finalPrice,
+                              category: typeof prod.category === 'string' ? prod.category : prod.category?.name,
+                              listName: 'Secunderabad Flower Delivery Hub',
+                              position: idx,
+                            })
+                          }
+                          className="block aspect-square bg-slate-100 overflow-hidden relative"
+                        >
+                          <img
+                            src={getImageUrl(rawImg, { width: 400, height: 400, crop: 'fill' })}
+                            alt={`${title} — Same-Day Flower Delivery in Secunderabad`}
+                            width={400}
+                            height={400}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                          {discount > 0 && (
+                            <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-sky-600 text-white text-[10px] font-bold">
+                              {discount}% OFF
+                            </span>
+                          )}
+                        </Link>
+                        <div className="p-3 flex-1 flex flex-col justify-between gap-2">
+                          <div>
+                            <Link
+                              to={`/product/${pid}`}
+                              onClick={() =>
+                                marketingTracker.trackLandingPageProductClick({
+                                  id: pid,
+                                  title,
+                                  price: finalPrice,
+                                  category: typeof prod.category === 'string' ? prod.category : prod.category?.name,
+                                  listName: 'Secunderabad Flower Delivery Hub',
+                                  position: idx,
+                                })
+                              }
+                              className="text-xs font-bold text-slate-900 line-clamp-2 group-hover:text-sky-700 transition-colors"
+                            >
+                              {title}
+                            </Link>
+                            <div className="mt-1.5 flex items-center justify-between">
+                              <span className="text-sm font-extrabold text-slate-900">
+                                {formatPrice(finalPrice)}
+                              </span>
+                              <span className="text-[10px] font-semibold text-emerald-700">
+                                {isInStock ? 'In Stock' : 'Out of Stock'}
+                              </span>
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            disabled={!isInStock}
+                            onClick={() => handleQuickAdd(prod)}
+                            className="w-full inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 text-white text-[11px] font-bold transition-colors"
+                          >
+                            <ShoppingCart className="w-3 h-3" />
+                            <span>Add to Cart</span>
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {/* Secunderabad Localities Directory */}
             <div className="rounded-3xl p-6 sm:p-8 bg-white border border-slate-200">
@@ -375,18 +601,39 @@ export const SecunderabadDeliveryPage: React.FC = () => {
               </Link>
             </div>
 
+            {/* Cake Delivery Secunderabad Cross-link */}
+            <div className="rounded-3xl p-6 bg-white border border-amber-200 shadow-xs space-y-3">
+              <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold uppercase tracking-wider">
+                Fresh Bakery Cakes
+              </span>
+              <h4 className="text-base font-bold text-slate-900">
+                Cake Delivery in Secunderabad
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Order Chocolate, Red Velvet, Black Forest, Butterscotch, Pineapple, and Strawberry cakes across Sainikpuri, Begumpet, Marredpally, Bowenpally &amp; ECIL.
+              </p>
+              <Link
+                to="/cake-delivery-secunderabad"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:text-amber-900"
+              >
+                <span>Order Cakes in Secunderabad</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
             {/* Hyderabad Cross-link */}
             <div className="rounded-3xl p-6 bg-white border border-rose-200 shadow-xs">
               <span className="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold uppercase tracking-wider">
                 Twin City Hub
               </span>
               <h4 className="text-base font-bold text-slate-900 mt-3">
-                Sending Flowers to Hyderabad?
+                Explore Dedicated Neighborhood Pages
               </h4>
               <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                Explore our main Hyderabad delivery hub and nearby central areas including Begumpet, Somajiguda, Banjara Hills, Jubilee Hills, and Gachibowli.
+                Browse area-specific PIN codes and delivery hubs across Secunderabad and Hyderabad:
               </p>
               <div className="mt-3 flex flex-wrap gap-1.5">
+                <Link to="/flower-delivery-sainikpuri" className="px-2.5 py-1 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-800 text-[11px] font-semibold">Sainikpuri</Link>
                 <Link to="/flower-delivery-begumpet" className="px-2.5 py-1 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-800 text-[11px] font-semibold">Begumpet</Link>
                 <Link to="/flower-delivery-somajiguda" className="px-2.5 py-1 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-800 text-[11px] font-semibold">Somajiguda</Link>
                 <Link to="/flower-delivery-banjara-hills" className="px-2.5 py-1 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-800 text-[11px] font-semibold">Banjara Hills</Link>

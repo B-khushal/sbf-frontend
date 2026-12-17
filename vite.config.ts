@@ -55,9 +55,11 @@ const buildPrerenderedMainHtml = (seo: (typeof SEO_ROUTE_MAP)[string]): string =
           <a href="/carnation" style="color: #334155; text-decoration: none;">Carnations</a>
           <a href="/cakes" style="color: #334155; text-decoration: none;">Cakes</a>
           <a href="/combos" style="color: #334155; text-decoration: none;">Combos</a>
-          <a href="/shop/plants" style="color: #047857; text-decoration: none;">Buy Plants Online</a>
-          <a href="/flower-delivery-hyderabad" style="color: #be123c; text-decoration: none;">Hyderabad Delivery</a>
-          <a href="/flower-delivery-secunderabad" style="color: #0369a1; text-decoration: none;">Secunderabad Delivery</a>
+          <a href="/plants" style="color: #047857; text-decoration: none;">Buy Plants Online</a>
+          <a href="/flower-delivery-hyderabad" style="color: #be123c; text-decoration: none;">Hyderabad Flowers</a>
+          <a href="/cake-delivery-hyderabad" style="color: #92400e; text-decoration: none;">Hyderabad Cakes</a>
+          <a href="/flower-delivery-secunderabad" style="color: #0369a1; text-decoration: none;">Secunderabad Flowers</a>
+          <a href="/cake-delivery-secunderabad" style="color: #92400e; text-decoration: none;">Secunderabad Cakes</a>
           <a href="/blog" style="color: #334155; text-decoration: none;">Floral Blog</a>
           <a href="/faq" style="color: #334155; text-decoration: none;">FAQ</a>
           <a href="/terms" style="color: #334155; text-decoration: none;">Terms</a>
@@ -146,7 +148,11 @@ interface PrerenderProductRecord {
   seoSettings?: Record<string, any>;
 }
 
-const buildPrerenderedProductHtml = (baseHtml: string, prod: PrerenderProductRecord): string => {
+const buildPrerenderedProductHtml = (
+  baseHtml: string,
+  prod: PrerenderProductRecord,
+  seenTitles?: Set<string>
+): string => {
   const id = String(prod.id || '').trim();
   const title = String(prod.title || 'Handcrafted Floral Gift').trim();
   const categoryName = String(prod.category || 'Flowers').trim();
@@ -158,7 +164,16 @@ const buildPrerenderedProductHtml = (baseHtml: string, prod: PrerenderProductRec
     ? rawDesc
     : `${title} handcrafted fresh by Spring Blossoms Florist in Mehdipatnam, Hyderabad. Order online for same-day (before 6:00 PM IST) and midnight delivery across Hyderabad and Secunderabad.${rawDesc ? ` ${rawDesc}.` : ''}`;
   const metaDesc = richDesc.length > 158 ? `${richDesc.slice(0, 155).trim()}...` : richDesc;
-  const pageTitle = `${prod.seoSettings?.seoTitle || prod.seoSettings?.metaTitle || `${title} | Spring Blossoms Florist`}`;
+  let pageTitle = `${prod.seoSettings?.seoTitle || prod.seoSettings?.metaTitle || `${title} | Spring Blossoms Florist`}`.trim();
+  if (seenTitles && seenTitles.has(pageTitle.toLowerCase())) {
+    const fullTitleCandidate = `${title} | SBFlorist Hyderabad`;
+    if (!seenTitles.has(fullTitleCandidate.toLowerCase())) {
+      pageTitle = fullTitleCandidate;
+    } else {
+      pageTitle = `${title} (₹${finalPrice.toLocaleString('en-IN')}) | SBFlorist Hyderabad`;
+    }
+  }
+  seenTitles?.add(pageTitle.toLowerCase());
   const canonical = `https://sbflorist.in/product/${id}`;
   const rawPrimaryImg = (Array.isArray(prod.images) && prod.images[0]) || '/images/og-preview.jpg';
   const primaryImg = rawPrimaryImg.startsWith('/') ? `https://sbflorist.in${rawPrimaryImg}` : rawPrimaryImg;
@@ -184,6 +199,24 @@ const buildPrerenderedProductHtml = (baseHtml: string, prod: PrerenderProductRec
       priceValidUntil: '2026-12-31',
       itemCondition: 'https://schema.org/NewCondition',
       availability: availabilityUrl,
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'IN',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+      },
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: {
+          '@type': 'MonetaryAmount',
+          value: finalPrice >= 999 ? '0' : '150',
+          currency: 'INR',
+        },
+        shippingDestination: {
+          '@type': 'DefinedRegion',
+          addressCountry: 'IN',
+          addressRegion: 'Telangana',
+        },
+      },
       seller: {
         '@type': 'Florist',
         '@id': 'https://sbflorist.in/#organization',
@@ -207,7 +240,7 @@ const buildPrerenderedProductHtml = (baseHtml: string, prod: PrerenderProductRec
         </nav>
         <article style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: start; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.25rem; padding: 1.5rem;">
           <div>
-            <img src="${safeImg}" alt="${safeH1} — Spring Blossoms Florist Hyderabad" style="width: 100%; height: auto; border-radius: 1rem; object-fit: cover;" />
+            <img src="${safeImg}" alt="${safeH1} — Spring Blossoms Florist Hyderabad" width="600" height="600" decoding="async" style="width: 100%; height: auto; border-radius: 1rem; object-fit: cover;" />
           </div>
           <div>
             <p style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #be123c; margin: 0 0 0.5rem;">${safeCat}</p>
@@ -312,11 +345,27 @@ const applyRouteSeoToHtml = (html: string, routePath: string): string => {
 
   const webPageSchema = JSON.stringify({
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: seo.h1,
-    description: seo.description,
-    url: seo.canonical,
-    isPartOf: { "@id": "https://sbflorist.in/#website" },
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${seo.canonical}#webpage`,
+        name: seo.h1,
+        description: seo.description,
+        url: seo.canonical,
+        inLanguage: "en-IN",
+        isPartOf: { "@id": "https://sbflorist.in/#website" },
+        about: { "@id": "https://sbflorist.in/#organization" },
+        breadcrumb: { "@id": `${seo.canonical}#breadcrumb` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${seo.canonical}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://sbflorist.in/" },
+          { "@type": "ListItem", position: 2, name: seo.h1, item: seo.canonical },
+        ],
+      },
+    ],
   }).replace(/</g, "\\u003c");
 
   let updated = html;
@@ -493,12 +542,19 @@ export default defineConfig(({ mode }) => {
 
         // Prerender all active product pages (/product/<id>/index.html) for instant HTTP 200 crawlable HTML
         const activeProducts = await fetchActiveProductsForPrerender(backendTarget);
+        const seenProductTitles = new Set<string>(
+          Object.values(SEO_ROUTE_MAP).map((entry) => entry.title.trim().toLowerCase())
+        );
         let prerenderedProducts = 0;
         for (const prod of activeProducts) {
           if (!prod.id || /[\\/?#]/.test(prod.id)) continue;
           const prodDir = path.join(distDir, 'product', prod.id);
           fs.mkdirSync(prodDir, { recursive: true });
-          fs.writeFileSync(path.join(prodDir, 'index.html'), buildPrerenderedProductHtml(baseHtml, prod), 'utf-8');
+          fs.writeFileSync(
+            path.join(prodDir, 'index.html'),
+            buildPrerenderedProductHtml(baseHtml, prod, seenProductTitles),
+            'utf-8'
+          );
           prerenderedProducts++;
         }
         if (prerenderedProducts > 0) {

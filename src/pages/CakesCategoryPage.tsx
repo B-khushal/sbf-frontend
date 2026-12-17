@@ -24,6 +24,7 @@ import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import ContextualFaq from "@/components/faq/ContextualFaq";
+import RelatedLinksStrip from "@/components/seo/RelatedLinksStrip";
 import { cn } from "@/lib/utils";
 import { useCurrency } from "@/contexts/CurrencyContext";
 
@@ -252,17 +253,15 @@ export const CakesCategoryPage: React.FC = () => {
     (selectedPriceRange !== "all" ? 1 : 0) +
     (egglessOnly ? 1 : 0);
 
-  const canonicalUrl = location.pathname.startsWith("/shop/cakes")
-    ? "https://sbflorist.in/shop/cakes"
-    : "https://sbflorist.in/cakes";
+  const canonicalUrl = "https://sbflorist.in/cakes";
 
   // SEO Schema
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Order Cakes Online | Spring Blossoms Florist",
+    name: "Cake Delivery in Hyderabad | Order Cakes Online | Spring Blossoms Florist",
     description:
-      "Order freshly crafted cakes online from Spring Blossoms Florist. Choose from chocolate, red velvet, black forest, pineapple, butterscotch cakes and premium cake & flower combos.",
+      "Order freshly crafted Chocolate, Red Velvet, Black Forest, Pineapple, Butterscotch & Strawberry cakes online in Hyderabad & Secunderabad with same-day and midnight delivery.",
     url: canonicalUrl,
     hasPart: filteredProducts.slice(0, 10).map((prod) => ({
       "@type": "Product",
@@ -281,8 +280,8 @@ export const CakesCategoryPage: React.FC = () => {
   return (
     <div className="bg-[#fcfaf7] min-h-screen">
       <SEOHead
-        title="Order Cakes Online | Spring Blossoms Florist"
-        description="Order freshly crafted cakes online for birthdays, anniversaries and special celebrations. Discover chocolate, red velvet, black forest, fruit cakes and gift combinations at Spring Blossoms Florist."
+        title="Cake Delivery in Hyderabad | Order Fresh Cakes Online | Spring Blossoms Florist"
+        description="Order freshly crafted cakes online in Hyderabad & Secunderabad for birthdays, anniversaries & midnight surprises. Explore Chocolate, Red Velvet, Black Forest, Butterscotch, Pineapple & flower-cake combos."
         canonical={canonicalUrl}
         breadcrumbs={[
           { name: "Home", item: "/" },
@@ -292,7 +291,7 @@ export const CakesCategoryPage: React.FC = () => {
         jsonLd={[structuredData]}
       />
 
-      {/* Breadcrumbs */}
+      {/* Breadcrumbs & Primary H1 Header */}
       <div className="w-full max-w-7xl 2xl:max-w-9xl 3xl:max-w-11xl 4xl:max-w-qhd mx-auto px-4 sm:px-6 lg:px-8 2xl:px-10 pt-5">
         <nav className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
           <Link to="/" className="hover:text-slate-800 transition-colors">Home</Link>
@@ -305,6 +304,24 @@ export const CakesCategoryPage: React.FC = () => {
             </>
           )}
         </nav>
+        <div className="mt-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-black font-serif text-slate-900 tracking-tight">
+              Online Cake Delivery in Hyderabad
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">
+              Freshly prepared Chocolate, Red Velvet, Black Forest, Butterscotch, Pineapple &amp; Strawberry cakes with same-day &amp; midnight delivery across Hyderabad &amp; Secunderabad.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 text-xs font-semibold">
+            <Link to="/cake-delivery-hyderabad" className="px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition-colors">
+              Hyderabad Cake Delivery
+            </Link>
+            <Link to="/cake-delivery-secunderabad" className="px-3 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 transition-colors">
+              Secunderabad Cake Delivery
+            </Link>
+          </div>
+        </div>
       </div>
 
       {/* Quick Category / Flavor Filter Pills Bar */}
@@ -527,7 +544,7 @@ export const CakesCategoryPage: React.FC = () => {
                     </h2>
                   </div>
                   <Link
-                    to="/cakes?category=combos"
+                    to="/combos"
                     className="text-xs font-bold text-rose-700 hover:text-rose-800 flex items-center gap-1"
                   >
                     <span>View all</span>
@@ -559,9 +576,9 @@ export const CakesCategoryPage: React.FC = () => {
               <span>SBF ARTISAN PATISSERIE</span>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl md:text-5xl 2xl:text-6xl font-black font-serif tracking-tight leading-tight">
-              Order Cakes Online
-            </h1>
+            <h2 className="text-2xl sm:text-4xl md:text-5xl 2xl:text-6xl font-black font-serif tracking-tight leading-tight">
+              Artisan Celebration Cakes in Hyderabad
+            </h2>
 
             <p className="text-xs sm:text-base 2xl:text-lg text-amber-100/90 font-light leading-relaxed">
               Explore freshly crafted celebration cakes baked with European dark cocoa, farm-fresh cream, and hand-selected fruits to make every special moment memorable.
@@ -624,6 +641,27 @@ export const CakesCategoryPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Internal Linking to Hyderabad & Secunderabad Cake Hubs */}
+      <div className="w-full max-w-7xl 2xl:max-w-9xl 3xl:max-w-11xl 4xl:max-w-qhd mx-auto px-4 sm:px-6 lg:px-8 2xl:px-10 pb-10">
+        <RelatedLinksStrip
+          heading="Cake Delivery Across Hyderabad & Secunderabad"
+          mode="cakes"
+          categories={[
+            { label: "Birthday Cakes", href: "/birthday-cakes" },
+            { label: "Chocolate Cakes", href: "/chocolate-cakes" },
+            { label: "Red Velvet Cakes", href: "/red-velvet-cakes" },
+            { label: "Black Forest Cakes", href: "/black-forest-cakes" },
+            { label: "Fruit & Strawberry Cakes", href: "/fruit-cakes" },
+            { label: "Flower & Cake Combos", href: "/combos" },
+          ]}
+          guides={[
+            { label: "Flower & Cake Combo Ideas for Midnight Surprises", href: "/blog/flower-and-cake-combo-ideas-for-midnight-surprises" },
+            { label: "Best Flowers to Gift on Birthdays in Hyderabad", href: "/blog/best-flowers-to-gift-on-birthdays-in-hyderabad" },
+            { label: "Hyderabad & Secunderabad Service Areas Guide", href: "/blog/flower-delivery-across-hyderabad-service-areas" },
+          ]}
+        />
+      </div>
 
       {/* Contextual FAQs for Cakes */}
       <ContextualFaq

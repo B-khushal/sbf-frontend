@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { HOME_FAQS } from './floristSchema';
 import { HYDERABAD_LOCATIONS } from '@/data/hyderabadLocationsData';
+import { HYDERABAD_CAKE_LOCATIONS } from '@/data/hyderabadCakeLocationsData';
 
 const CATEGORY_GUIDE_ITEMS = [
   {
@@ -219,6 +220,12 @@ export const HomeSeoSection: React.FC = () => {
                 Flower Delivery in Hyderabad
               </Link>
               <Link
+                to="/cake-delivery-hyderabad"
+                className="px-4 py-2 rounded-full bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition-colors"
+              >
+                Cake Delivery in Hyderabad
+              </Link>
+              <Link
                 to="/plants"
                 className="px-4 py-2 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors"
               >
@@ -381,54 +388,73 @@ export const HomeSeoSection: React.FC = () => {
                       to={loc.route}
                       className="text-[11px] px-2.5 py-1 rounded-lg bg-[#FAF8F5] hover:bg-rose-50 border border-stone-200 hover:border-rose-300 text-slate-700 hover:text-rose-800 font-medium transition-colors"
                     >
-                      {loc.name}
+                      {loc.naturalAnchor || loc.name}
                     </Link>
                   ))}
                 </div>
               </div>
-              <Link
-                to="/flower-delivery-hyderabad"
-                className="inline-flex items-center justify-between w-full px-5 py-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 font-semibold text-sm transition-colors group"
-              >
-                <span>View Hyderabad Delivery Coverage</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <Link
+                  to="/flower-delivery-hyderabad"
+                  className="inline-flex items-center justify-between px-4 py-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 font-semibold text-xs sm:text-sm transition-colors group"
+                >
+                  <span>Hyderabad Flower Delivery</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <Link
+                  to="/cake-delivery-hyderabad"
+                  className="inline-flex items-center justify-between px-4 py-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-semibold text-xs sm:text-sm transition-colors group"
+                >
+                  <span>Hyderabad Cake Delivery</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
             </div>
 
             <div className="rounded-3xl p-6 sm:p-8 bg-white border border-sky-200/70 shadow-xs flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-800 inline-flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5" /> Secunderabad
+                    <MapPin className="w-3.5 h-3.5" /> Secunderabad &amp; Local Cake Hubs
                   </span>
                   <span className="text-xs font-medium text-slate-500">9 AM – 9 PM &amp; Midnight Slots</span>
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2">
-                  Flower &amp; Gift Delivery in Secunderabad
+                  Flower &amp; Cake Delivery in Secunderabad &amp; Key Localities
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                  Reliable doorstep delivery across Secunderabad HO, Begumpet, Marredpally, Bowenpally, Sainikpuri,
-                  ECIL, AS Rao Nagar, Neredmet, Kompally, Alwal, and surrounding Twin Cities pin codes, with free
-                  standard delivery on your first order and orders ₹999+.
+                  Reliable doorstep delivery across Secunderabad HO, Sainikpuri, Begumpet, Marredpally, Bowenpally,
+                  ECIL, AS Rao Nagar, Neredmet, Kompally, and dedicated neighborhood cake hubs across Hyderabad,
+                  with free standard delivery on your first order and orders ₹999+.
                 </p>
                 <div className="flex flex-wrap gap-1.5 mb-5">
-                  {POPULAR_LOCALITIES_SEC.slice(0, 12).map((area) => (
-                    <span
-                      key={area}
-                      className="text-[11px] px-2.5 py-1 rounded-lg bg-[#FAF8F5] border border-stone-200 text-slate-700 font-medium"
+                  {HYDERABAD_CAKE_LOCATIONS.map((loc) => (
+                    <Link
+                      key={loc.slug}
+                      to={loc.route}
+                      className="text-[11px] px-2.5 py-1 rounded-lg bg-[#FAF8F5] hover:bg-amber-50 border border-stone-200 hover:border-amber-300 text-slate-700 hover:text-amber-900 font-medium transition-colors"
                     >
-                      {area}
-                    </span>
+                      {loc.naturalAnchor}
+                    </Link>
                   ))}
                 </div>
               </div>
-              <Link
-                to="/flower-delivery-secunderabad"
-                className="inline-flex items-center justify-between w-full px-5 py-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-semibold text-sm transition-colors group"
-              >
-                <span>View Secunderabad Delivery Coverage</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <Link
+                  to="/flower-delivery-secunderabad"
+                  className="inline-flex items-center justify-between px-4 py-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-semibold text-xs sm:text-sm transition-colors group"
+                >
+                  <span>Secunderabad Flowers</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <Link
+                  to="/cake-delivery-secunderabad"
+                  className="inline-flex items-center justify-between px-4 py-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-semibold text-xs sm:text-sm transition-colors group"
+                >
+                  <span>Secunderabad Cakes</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { 
   MapPin, 
   Clock, 
@@ -10,35 +9,40 @@ import {
   Cake, 
   ShieldCheck, 
   CheckCircle2, 
-  ChevronDown, 
   Search, 
   PhoneCall, 
   ArrowRight,
-  Star,
   ShoppingBag,
-  BookOpen
+  BookOpen,
+  MessageCircle,
+  ShoppingCart,
 } from 'lucide-react';
+import SEOHead from '@/components/seo/SEOHead';
 import PinCodeInput, { SERVICEABLE_PINCODES, ServiceablePinCode } from '@/components/ui/PinCodeInput';
-import { FLORIST_LOCAL_BUSINESS_SCHEMA } from '@/components/seo/floristSchema';
+import { FLORIST_ORGANIZATION_NODE } from '@/components/seo/floristSchema';
 import { HYDERABAD_LOCATIONS } from '@/data/hyderabadLocationsData';
-import { cn } from '@/lib/utils';
+import { HYDERABAD_CAKE_LOCATIONS } from '@/data/hyderabadCakeLocationsData';
 import api from '@/services/api';
 import { getImageUrl } from '@/config';
 import { useCurrency } from '@/contexts/CurrencyContext';
+import useCart from '@/hooks/use-cart';
+import { useAuth } from '@/hooks/use-auth';
+import { promptLoginForAddToCart } from '@/utils/cartAuthHelper';
+import { marketingTracker } from '@/services/marketingTracker';
 
 const HYD_PINCODES = SERVICEABLE_PINCODES.filter(p => p.city === 'Hyderabad');
 
 const HYDERABAD_AREAS = [
   "Banjara Hills", "Jubilee Hills", "Gachibowli", "Madhapur", "Kondapur",
-  "Hitec City", "Mehdipatnam", "Somajiguda", "Himayatnagar", "Begumpet",
-  "Kukatpally", "Miyapur", "Chandanagar", "Manikonda", "Tolichowki",
-  "Attapur", "Masab Tank", "Khairatabad", "Ameerpet", "SR Nagar",
+  "HITEC City", "Mehdipatnam", "Somajiguda", "Himayatnagar", "Begumpet",
+  "Kukatpally", "Miyapur", "Chandanagar", "Manikonda", "Narsingi", "Tolichowki",
+  "Attapur", "Budvel", "Rajendranagar", "Masab Tank", "Khairatabad", "Ameerpet", "SR Nagar",
   "Panjagutta", "Dilsukhnagar", "Malakpet", "LB Nagar", "Saroornagar",
   "Amberpet", "Vidyanagar", "Barkatpura", "Narayanguda", "Abids",
   "Koti", "Charminar", "Bahadurpura", "Falaknuma", "Santoshnagar",
-  "Saidabad", "Vanasthalipuram", "Hayathnagar", "Nagole", "Uppal",
-  "Boduppal", "Peerzadiguda", "Nacharam", "Mallapur", "Tarnaka",
-  "Habsiguda", "Osmania University", "Gandhinagar", "Kavadiguda", "Musheerabad"
+  "Saidabad", "Vanasthalipuram", "Boduppal", "Peerzadiguda", "Nacharam",
+  "Nizampet", "Kompally", "Gandhinagar", "Srinagar Colony", "Film Nagar",
+  "Hydershakote", "Yousufguda"
 ];
 
 const FAQS = [
@@ -69,12 +73,62 @@ const FAQS = [
 ];
 
 export const HyderabadDeliveryPage: React.FC = () => {
+  const navigate = useNavigate();
+  const { addToCart } = useCart();
+  const { user } = useAuth();
   const [testPin, setTestPin] = useState('');
   const [pinResult, setPinResult] = useState<ServiceablePinCode | null>(null);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [areaFilter, setAreaFilter] = useState('');
   const [featuredProducts, setFeaturedProducts] = useState<any[]>([]);
   const { formatPrice } = useCurrency();
+
+  const whatsappUrl = `https://wa.me/919949683222?text=${encodeURIComponent(
+    'Hello Spring Blossoms Florist! I want to order fresh flowers for delivery in Hyderabad.'
+  )}`;
+
+  const handleQuickAdd = (prod: any) => {
+    const pid = String(prod._id || prod.id);
+    const title = String(prod.title || prod.name || 'Fresh Flower Arrangement');
+    const rawPrice = Number(prod.price || 0);
+    const discount = Number(prod.discount || 0);
+    const finalPrice = discount > 0 ? Math.round(rawPrice * (1 - discount / 100)) : rawPrice;
+    const rawImg =
+      Array.isArray(prod.images) && prod.images.length > 0
+        ? typeof prod.images[0] === 'string'
+          ? prod.images[0]
+          : prod.images[0]?.url
+        : prod.image || '';
+
+    marketingTracker.trackAddToCart({
+      id: pid,
+      title,
+      price: finalPrice,
+      quantity: 1,
+      category: typeof prod.category === 'string' ? prod.category : prod.category?.name || 'Flowers',
+    });
+
+    const cartItem = {
+      _id: pid,
+      id: pid,
+      productId: pid,
+      title,
+      price: finalPrice,
+      originalPrice: rawPrice,
+      image: rawImg,
+      images: Array.isArray(prod.images) ? prod.images : [rawImg],
+      quantity: 1,
+      category: typeof prod.category === 'string' ? prod.category : prod.category?.name || 'Flowers',
+      discount,
+      description: prod.description || '',
+    };
+
+    if (!user) {
+      promptLoginForAddToCart(navigate, cartItem, '/flower-delivery-hyderabad');
+      return;
+    }
+
+    addToCart(cartItem);
+  };
 
   useEffect(() => {
     let mounted = true;
@@ -99,74 +153,90 @@ export const HyderabadDeliveryPage: React.FC = () => {
     area.toLowerCase().includes(areaFilter.toLowerCase())
   );
 
+  const graphNodes: Record<string, any>[] = [
+    {
+      ...FLORIST_ORGANIZATION_NODE,
+      areaServed: {
+        '@type': 'City',
+        name: 'Hyderabad',
+      },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': 'https://sbflorist.in/flower-delivery-hyderabad#webpage',
+      url: 'https://sbflorist.in/flower-delivery-hyderabad',
+      name: 'Flower Delivery in Hyderabad | Same-Day & Midnight Florist | SB Florist',
+      description:
+        'Order fresh flowers, roses, bouquets, cakes & combos in Hyderabad with Spring Blossoms Florist. 1st Order Free Delivery, Free Delivery on ₹999+, Same-Day & Midnight Delivery across Hyderabad.',
+      inLanguage: 'en-IN',
+      isPartOf: { '@id': 'https://sbflorist.in/#website' },
+      about: { '@id': 'https://sbflorist.in/#organization' },
+      breadcrumb: { '@id': 'https://sbflorist.in/flower-delivery-hyderabad#breadcrumb' },
+    },
+    {
+      '@type': 'Service',
+      '@id': 'https://sbflorist.in/flower-delivery-hyderabad#service',
+      name: 'Online Flower, Bouquet & Gift Delivery in Hyderabad',
+      serviceType: 'Flower, Bouquet, Cake & Plant Delivery',
+      provider: { '@id': 'https://sbflorist.in/#organization' },
+      areaServed: { '@type': 'City', name: 'Hyderabad' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': 'https://sbflorist.in/flower-delivery-hyderabad#breadcrumb',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://sbflorist.in/' },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Flower Delivery in Hyderabad',
+          item: 'https://sbflorist.in/flower-delivery-hyderabad',
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': 'https://sbflorist.in/flower-delivery-hyderabad#faq',
+      mainEntity: FAQS.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.a,
+        },
+      })),
+    },
+  ];
+
+  if (featuredProducts.length > 0) {
+    graphNodes.push({
+      '@type': 'ItemList',
+      '@id': 'https://sbflorist.in/flower-delivery-hyderabad#products',
+      name: 'Popular Flowers & Bouquets for Hyderabad Delivery',
+      numberOfItems: featuredProducts.length,
+      itemListElement: featuredProducts.map((prod, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        url: `https://sbflorist.in/product/${prod._id || prod.id}`,
+        name: prod.title || prod.name,
+      })),
+    });
+  }
+
   const schemaData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        ...FLORIST_LOCAL_BUSINESS_SCHEMA,
-        "areaServed": {
-          "@type": "City",
-          "name": "Hyderabad"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://sbflorist.in/flower-delivery-hyderabad#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://sbflorist.in/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Flower Delivery in Hyderabad",
-            "item": "https://sbflorist.in/flower-delivery-hyderabad"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://sbflorist.in/flower-delivery-hyderabad#faq",
-        "mainEntity": FAQS.map(faq => ({
-          "@type": "Question",
-          "name": faq.q,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": faq.a
-          }
-        }))
-      }
-    ]
+    '@context': 'https://schema.org',
+    '@graph': graphNodes,
   };
 
   return (
     <div className="min-h-screen bg-slate-50/50 pb-20">
-      <Helmet>
-        <title>Flower Delivery in Hyderabad | Send Flowers, Cakes & Gifts Online | SB Florist</title>
-        <meta 
-          name="description" 
-          content="Best flower delivery in Hyderabad by SB Florist. Send fresh roses, bouquets, birthday flowers, anniversary cakes & combos. Free delivery on 1st order. Same-day & midnight delivery across Hyderabad." 
-        />
-        <meta 
-          name="keywords" 
-          content="Send Flowers to Hyderabad, Flower Delivery in Hyderabad, Online Flowers Hyderabad, Same Day Flower Delivery Hyderabad, Fresh Flowers Hyderabad, Online Cakes Hyderabad, Cakes with Flowers Hyderabad, Gifts to Hyderabad, Online Gifts Hyderabad, Birthday Flowers Hyderabad, Anniversary Flowers Hyderabad, Midnight Flower Delivery Hyderabad, Roses to Hyderabad, Bouquets to Hyderabad, Local Florist Hyderabad, Florist in Hyderabad, Hyderabad flower delivery" 
-        />
-        <link rel="canonical" href="https://sbflorist.in/flower-delivery-hyderabad" />
-        <meta property="og:type" content="article" />
-        <meta property="og:title" content="Flower Delivery in Hyderabad | Send Flowers & Cakes Online | SB Florist" />
-        <meta property="og:description" content="Send fresh flowers, cakes, and gifts across Hyderabad. Enjoy Free Delivery on your 1st order and orders ₹999+. Guaranteed same-day and midnight surprise delivery." />
-        <meta property="og:url" content="https://sbflorist.in/flower-delivery-hyderabad" />
-        <meta property="og:site_name" content="SB Florist" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Flower Delivery in Hyderabad | SB Florist" />
-        <meta name="twitter:description" content="Order flowers, cakes, and gift combos online with same-day and midnight delivery in Hyderabad." />
-        <script type="application/ld+json">
-          {JSON.stringify(schemaData)}
-        </script>
-      </Helmet>
+      <SEOHead
+        title="Flower Delivery in Hyderabad | Same-Day & Midnight Florist | SB Florist"
+        description="Best flower delivery in Hyderabad by Spring Blossoms Florist. Send fresh roses, bouquets, birthday flowers, anniversary cakes & combos. Free delivery on 1st order & ₹999+. Same-day & midnight delivery."
+        keywords="Flower Delivery in Hyderabad, Online Flower Delivery Hyderabad, Same Day Flower Delivery Hyderabad, Best Flower Shop in Hyderabad, Buy Flowers Online Hyderabad, Fresh Flower Delivery Hyderabad, Bouquet Delivery Hyderabad, Rose Delivery Hyderabad, Birthday Flowers Hyderabad, Anniversary Flowers Hyderabad, Flower and Cake Delivery Hyderabad"
+        canonical="/flower-delivery-hyderabad"
+        jsonLd={schemaData}
+      />
 
       {/* Breadcrumbs */}
       <div className="bg-white border-b border-slate-150">
@@ -211,20 +281,39 @@ export const HyderabadDeliveryPage: React.FC = () => {
               </div>
 
               {/* CTA Buttons */}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   to="/shop"
                   className="px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition-colors flex items-center gap-2"
                 >
-                  <span>Order Flowers Online</span>
+                  <span>Shop Flowers Online</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
+                <Link
+                  to="/cake-delivery-hyderabad"
+                  className="px-5 py-3 rounded-xl bg-amber-800 hover:bg-amber-900 text-white text-sm font-semibold shadow-sm transition-colors flex items-center gap-2"
+                >
+                  <Cake className="w-4 h-4" />
+                  <span>Order Cakes in Hyderabad</span>
+                </Link>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    marketingTracker.trackWhatsAppEnquiry('/flower-delivery-hyderabad', 'Flower Delivery in Hyderabad')
+                  }
+                  className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors flex items-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>WhatsApp Order</span>
+                </a>
                 <a
                   href="tel:+919949683222"
                   className="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-sm font-semibold transition-colors flex items-center gap-2"
                 >
                   <PhoneCall className="w-4 h-4 text-rose-600" />
-                  <span>+91 9949683222</span>
+                  <span>+91 99496 83222</span>
                 </a>
               </div>
             </div>
@@ -376,8 +465,8 @@ export const HyderabadDeliveryPage: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  {featuredProducts.map((prod) => {
-                    const idOrSlug = prod.slug || prod._id || prod.id;
+                  {featuredProducts.map((prod, idx) => {
+                    const pid = String(prod._id || prod.id);
                     const title = prod.title || prod.name || 'Fresh Flower Arrangement';
                     const rawImg = Array.isArray(prod.images) && prod.images.length > 0
                       ? typeof prod.images[0] === 'string'
@@ -387,18 +476,34 @@ export const HyderabadDeliveryPage: React.FC = () => {
                     const price = Number(prod.price || 0);
                     const discount = Number(prod.discount || 0);
                     const finalPrice = discount > 0 ? Math.round(price * (1 - discount / 100)) : price;
+                    const isInStock = prod.isAvailable !== false && (prod.stock === undefined || Number(prod.stock) > 0);
 
                     return (
-                      <Link
-                        key={prod._id || prod.id || idOrSlug}
-                        to={`/product/${idOrSlug}`}
-                        className="group rounded-2xl border border-slate-200/80 hover:border-rose-300 bg-slate-50/50 hover:bg-white overflow-hidden transition-all flex flex-col"
+                      <div
+                        key={pid}
+                        className="group rounded-2xl border border-slate-200/80 hover:border-rose-300 bg-slate-50/50 hover:bg-white overflow-hidden transition-all flex flex-col shadow-2xs hover:shadow-md"
                       >
-                        <div className="aspect-square bg-slate-100 overflow-hidden relative">
+                        <Link
+                          to={`/product/${pid}`}
+                          onClick={() =>
+                            marketingTracker.trackLandingPageProductClick({
+                              id: pid,
+                              title,
+                              price: finalPrice,
+                              category: typeof prod.category === 'string' ? prod.category : prod.category?.name,
+                              listName: 'Hyderabad Flower Delivery Hub',
+                              position: idx,
+                            })
+                          }
+                          className="block aspect-square bg-slate-100 overflow-hidden relative"
+                        >
                           <img
-                            src={getImageUrl(rawImg)}
-                            alt={`${title} - Flower Delivery in Hyderabad`}
+                            src={getImageUrl(rawImg, { width: 400, height: 400, crop: 'fill' })}
+                            alt={`${title} — Same-Day Flower Delivery in Hyderabad`}
+                            width={400}
+                            height={400}
                             loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                           {discount > 0 && (
@@ -406,21 +511,45 @@ export const HyderabadDeliveryPage: React.FC = () => {
                               {discount}% OFF
                             </span>
                           )}
-                        </div>
-                        <div className="p-3 flex-1 flex flex-col justify-between">
-                          <h3 className="text-xs font-bold text-slate-900 line-clamp-2 group-hover:text-rose-600 transition-colors">
-                            {title}
-                          </h3>
-                          <div className="mt-2 flex items-center justify-between">
-                            <span className="text-sm font-extrabold text-slate-900">
-                              {formatPrice(finalPrice)}
-                            </span>
-                            <span className="text-[11px] font-semibold text-rose-600 inline-flex items-center gap-0.5">
-                              Order <ArrowRight className="w-3 h-3" />
-                            </span>
+                        </Link>
+                        <div className="p-3 flex-1 flex flex-col justify-between gap-2">
+                          <div>
+                            <Link
+                              to={`/product/${pid}`}
+                              onClick={() =>
+                                marketingTracker.trackLandingPageProductClick({
+                                  id: pid,
+                                  title,
+                                  price: finalPrice,
+                                  category: typeof prod.category === 'string' ? prod.category : prod.category?.name,
+                                  listName: 'Hyderabad Flower Delivery Hub',
+                                  position: idx,
+                                })
+                              }
+                              className="text-xs font-bold text-slate-900 line-clamp-2 group-hover:text-rose-600 transition-colors"
+                            >
+                              {title}
+                            </Link>
+                            <div className="mt-1.5 flex items-center justify-between">
+                              <span className="text-sm font-extrabold text-slate-900">
+                                {formatPrice(finalPrice)}
+                              </span>
+                              <span className="text-[10px] font-semibold text-emerald-700">
+                                {isInStock ? 'In Stock' : 'Out of Stock'}
+                              </span>
+                            </div>
                           </div>
+                          <button
+                            type="button"
+                            disabled={!isInStock}
+                            onClick={() => handleQuickAdd(prod)}
+                            className="w-full inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:bg-slate-300 text-white text-[11px] font-bold transition-colors"
+                          >
+                            <ShoppingCart className="w-3 h-3" />
+                            <span>Add to Cart</span>
+                          </button>
                         </div>
-                      </Link>
+                      </div>
                     );
                   })}
                 </div>
@@ -447,8 +576,8 @@ export const HyderabadDeliveryPage: React.FC = () => {
                   <span>Premium Bouquets</span>
                   <ArrowRight className="w-3.5 h-3.5 text-rose-600" />
                 </Link>
-                <Link to="/tulips" className="p-3 rounded-xl bg-rose-50/70 hover:bg-rose-100/80 text-rose-900 border border-rose-200/60 flex items-center justify-between transition-colors">
-                  <span>Fresh Tulips</span>
+                <Link to="/sunflowers" className="p-3 rounded-xl bg-rose-50/70 hover:bg-rose-100/80 text-rose-900 border border-rose-200/60 flex items-center justify-between transition-colors">
+                  <span>Sunflower Bouquets</span>
                   <ArrowRight className="w-3.5 h-3.5 text-rose-600" />
                 </Link>
                 <Link to="/lilies" className="p-3 rounded-xl bg-rose-50/70 hover:bg-rose-100/80 text-rose-900 border border-rose-200/60 flex items-center justify-between transition-colors">
@@ -467,7 +596,7 @@ export const HyderabadDeliveryPage: React.FC = () => {
                   <span>Carnation Bouquets</span>
                   <ArrowRight className="w-3.5 h-3.5 text-rose-600" />
                 </Link>
-                <Link to="/eustoma" className="p-3 rounded-xl bg-rose-50/70 hover:bg-rose-100/80 text-rose-900 border border-rose-200/60 flex items-center justify-between transition-colors">
+                <Link to="/lavender-lisianthus" className="p-3 rounded-xl bg-rose-50/70 hover:bg-rose-100/80 text-rose-900 border border-rose-200/60 flex items-center justify-between transition-colors">
                   <span>Lisianthus (Eustoma)</span>
                   <ArrowRight className="w-3.5 h-3.5 text-rose-600" />
                 </Link>
@@ -560,6 +689,37 @@ export const HyderabadDeliveryPage: React.FC = () => {
                 className="mt-5 w-full py-3 rounded-xl bg-white text-rose-700 font-bold text-xs text-center block shadow-sm hover:bg-rose-50 transition-colors"
               >
                 Browse Best Sellers
+              </Link>
+            </div>
+
+            {/* Cake Delivery Hyderabad Cross-link */}
+            <div className="rounded-3xl p-6 bg-white border border-amber-200 shadow-xs space-y-3">
+              <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold uppercase tracking-wider">
+                Fresh Bakery Cakes
+              </span>
+              <h4 className="text-base font-bold text-slate-900">
+                Order Cakes Across Hyderabad
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Explore same-day and midnight cake delivery across Hyderabad localities—Chocolate, Red Velvet, Black Forest, Butterscotch, Pineapple &amp; Strawberry.
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {HYDERABAD_CAKE_LOCATIONS.slice(0, 6).map((loc) => (
+                  <Link
+                    key={loc.slug}
+                    to={loc.route}
+                    className="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-[11px] font-semibold transition-colors"
+                  >
+                    {loc.name} Cakes
+                  </Link>
+                ))}
+              </div>
+              <Link
+                to="/cake-delivery-hyderabad"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:text-amber-900"
+              >
+                <span>Visit Hyderabad Cake Delivery Hub</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 

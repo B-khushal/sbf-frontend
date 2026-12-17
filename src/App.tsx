@@ -40,7 +40,9 @@ import { OccasionProductsPage } from "./pages/OccasionProductsPage";
 import HyderabadDeliveryPage from "./pages/HyderabadDeliveryPage";
 import SecunderabadDeliveryPage from "./pages/SecunderabadDeliveryPage";
 import LocalDeliveryAreaPage from "./pages/LocalDeliveryAreaPage";
+import LocalCakeDeliveryPage from "./pages/LocalCakeDeliveryPage";
 import { HYDERABAD_LOCATIONS } from "./data/hyderabadLocationsData";
+import { HYDERABAD_CAKE_LOCATIONS } from "./data/hyderabadCakeLocationsData";
 
 // Lazy-loaded auth and consent pages
 const LoginPage = lazy(() => import("./pages/LoginPage"));
@@ -854,9 +856,9 @@ const App = () => {
                             <Route path="/" element={<HomePage />} />
                             <Route path="/shop" element={<ShopPage />} />
                             <Route path="/cakes" element={<CakesCategoryPage />} />
-                            <Route path="/shop/cakes" element={<CakesCategoryPage />} />
+                            <Route path="/shop/cakes" element={<Navigate to="/cakes" replace />} />
                             <Route path="/combos" element={<CombosCategoryPage />} />
-                            <Route path="/shop/combos" element={<CombosCategoryPage />} />
+                            <Route path="/shop/combos" element={<Navigate to="/combos" replace />} />
                             <Route path="/shop/plants" element={<Navigate to="/plants" replace />} />
                             <Route path="/shop/:category" element={<ShopPage />} />
                             <Route path="/product/:id" element={
@@ -962,11 +964,30 @@ const App = () => {
                             <Route path="/flower-delivery-hyderabad" element={<HyderabadDeliveryPage />} />
                             <Route path="/flower-delivery-secunderabad" element={<SecunderabadDeliveryPage />} />
                             <Route path="/flower-delivery-hyderabad/secunderabad" element={<Navigate to="/flower-delivery-secunderabad" replace />} />
+                            <Route path="/flower-delivery-hitec-city" element={<Navigate to="/flower-delivery-hitech-city" replace />} />
+                            <Route path="/cake-delivery-hyderabad" element={<LocalCakeDeliveryPage citySlug="hyderabad" />} />
+                            <Route path="/cake-delivery-secunderabad" element={<LocalCakeDeliveryPage citySlug="secunderabad" />} />
+                            <Route path="/local/cake-delivery-hitech-city" element={<Navigate to="/local/cake-delivery-hitec-city" replace />} />
                             {HYDERABAD_LOCATIONS.map((loc) => (
                               <Route
                                 key={loc.slug}
                                 path={loc.route}
                                 element={<LocalDeliveryAreaPage areaSlug={loc.slug} />}
+                              />
+                            ))}
+                            {HYDERABAD_LOCATIONS.map((loc) => (
+                              <Route
+                                key={`local-redirect-${loc.slug}`}
+                                path={`/local${loc.route}`}
+                                element={<Navigate to={loc.route} replace />}
+                              />
+                            ))}
+                            <Route path="/local/flower-delivery-hitec-city" element={<Navigate to="/flower-delivery-hitech-city" replace />} />
+                            {HYDERABAD_CAKE_LOCATIONS.map((loc) => (
+                              <Route
+                                key={`cake-${loc.slug}`}
+                                path={loc.route}
+                                element={<LocalCakeDeliveryPage areaSlug={loc.slug} />}
                               />
                             ))}
                             <Route path="/budget-friendly" element={<Navigate to="/shop/budget-friendly" replace />} />

@@ -477,6 +477,43 @@ class MarketingTracker {
     });
   }
 
+  public trackLandingPageProductClick(product: {
+    id: string;
+    title: string;
+    price?: number;
+    category?: string;
+    listName: string;
+    position?: number;
+  }) {
+    this.enqueueEvent({
+      eventType: 'landing_product_click',
+      eventCategory: 'SEO Landing',
+      productId: product.id,
+      productTitle: product.title,
+      productPrice: product.price,
+      productCategory: product.category,
+      metadata: {
+        listName: product.listName,
+        position: product.position,
+        landingPage: sessionStorage.getItem('sbf_landing_page') || window.location.pathname
+      }
+    });
+    this.flush();
+
+    this.fireGa4Event('select_item', {
+      item_list_name: product.listName,
+      items: [
+        {
+          item_id: product.id,
+          item_name: product.title,
+          item_category: product.category || 'Flowers',
+          price: product.price || 0,
+          index: product.position ?? 0
+        }
+      ]
+    });
+  }
+
   public trackInteraction(action: string, metadata?: Record<string, any>) {
     this.enqueueEvent({
       eventType: action,

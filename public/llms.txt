@@ -28,7 +28,7 @@
 - Flower Baskets: https://sbflorist.in/flower-baskets
 - Celebration Cakes: https://sbflorist.in/cakes
 - Flower & Cake Combos: https://sbflorist.in/combos
-- Buy Live Plants Online (Indoor & Outdoor): https://sbflorist.in/shop/plants
+- Buy Live Plants Online (Indoor & Outdoor): https://sbflorist.in/plants
 - Budget-Friendly Gifts Under ₹1,000: https://sbflorist.in/shop/budget-friendly
 
 ## Occasion Collections
@@ -43,20 +43,41 @@
 - Women's Day Flowers & Gifts: https://sbflorist.in/occasions/womens-day
 
 ## Hyderabad & Secunderabad Local Delivery Hubs
-- Hyderabad Delivery Hub: https://sbflorist.in/flower-delivery-hyderabad
-- Secunderabad Delivery Hub: https://sbflorist.in/flower-delivery-secunderabad
+### Flower Delivery Hubs
+- Hyderabad Flower Delivery Hub: https://sbflorist.in/flower-delivery-hyderabad
+- Secunderabad Flower Delivery Hub: https://sbflorist.in/flower-delivery-secunderabad
 - Mehdipatnam (Studio HQ): https://sbflorist.in/flower-delivery-mehdipatnam
 - Banjara Hills: https://sbflorist.in/flower-delivery-banjara-hills
 - Jubilee Hills: https://sbflorist.in/flower-delivery-jubilee-hills
 - Gachibowli: https://sbflorist.in/flower-delivery-gachibowli
 - HITEC City: https://sbflorist.in/flower-delivery-hitech-city
 - Madhapur: https://sbflorist.in/flower-delivery-madhapur
+- Abids: https://sbflorist.in/flower-delivery-abids
+- Narsingi: https://sbflorist.in/flower-delivery-narsingi
+- Attapur: https://sbflorist.in/flower-delivery-attapur
+- Budvel: https://sbflorist.in/flower-delivery-budvel
 - Tolichowki: https://sbflorist.in/flower-delivery-tolichowki
 - Malakpet: https://sbflorist.in/flower-delivery-malakpet
 - Kukatpally: https://sbflorist.in/flower-delivery-kukatpally
 - Kondapur: https://sbflorist.in/flower-delivery-kondapur
 - Begumpet: https://sbflorist.in/flower-delivery-begumpet
 - Somajiguda: https://sbflorist.in/flower-delivery-somajiguda
+- Sainikpuri (Secunderabad): https://sbflorist.in/flower-delivery-sainikpuri
+
+### Cake Delivery Hubs
+- Hyderabad Cake Delivery Hub: https://sbflorist.in/cake-delivery-hyderabad
+- Secunderabad Cake Delivery Hub: https://sbflorist.in/cake-delivery-secunderabad
+- Gachibowli Cakes: https://sbflorist.in/local/cake-delivery-gachibowli
+- Jubilee Hills Cakes: https://sbflorist.in/local/cake-delivery-jubilee-hills
+- Banjara Hills Cakes: https://sbflorist.in/local/cake-delivery-banjara-hills
+- Madhapur Cakes: https://sbflorist.in/local/cake-delivery-madhapur
+- HITEC City Cakes: https://sbflorist.in/local/cake-delivery-hitec-city
+- Abids Cakes: https://sbflorist.in/local/cake-delivery-abids
+- Narsingi Cakes: https://sbflorist.in/local/cake-delivery-narsingi
+- Attapur Cakes: https://sbflorist.in/local/cake-delivery-attapur
+- Mehdipatnam Cakes: https://sbflorist.in/local/cake-delivery-mehdipatnam
+- Kukatpally Cakes: https://sbflorist.in/local/cake-delivery-kukatpally
+- Kondapur Cakes: https://sbflorist.in/local/cake-delivery-kondapur
 
 ## Delivery, Payment & Policy Summary
 - Same-Day Standard Delivery (9:00 AM – 9:00 PM IST): Available on orders placed before 6:00 PM IST across eligible Hyderabad & Secunderabad PIN codes.

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { HYDERABAD_LOCATIONS } from '@/data/hyderabadLocationsData';
+import { HYDERABAD_CAKE_LOCATIONS } from '@/data/hyderabadCakeLocationsData';
+import { marketingTracker } from '@/services/marketingTracker';
 import {
   Mail,
   Phone,
@@ -179,6 +181,7 @@ const Footer = () => {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => marketingTracker.trackWhatsAppEnquiry(window.location.pathname, 'Footer Mobile WhatsApp')}
                 className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-secondary px-3 py-2 text-sm font-semibold text-white shadow-sm"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -231,9 +234,11 @@ const Footer = () => {
                 <span className="text-gray-400 group-open:rotate-180 transition-transform duration-300 text-xs">▼</span>
               </summary>
               <div className="mt-3 grid grid-cols-2 gap-2 text-xs font-semibold">
-                <Link to="/flower-delivery-hyderabad" className="col-span-2 rounded-xl bg-white border border-rose-150 px-3 py-2.5 text-rose-700 text-center hover:bg-rose-50/40">Flower Delivery in Hyderabad</Link>
-                <Link to="/flower-delivery-secunderabad" className="col-span-2 rounded-xl bg-white border border-sky-150 px-3 py-2.5 text-sky-700 text-center hover:bg-sky-50/40">Flower Delivery in Secunderabad</Link>
-                {HYDERABAD_LOCATIONS.slice(0, 6).map((loc) => (
+                <Link to="/flower-delivery-hyderabad" className="rounded-xl bg-white border border-rose-150 px-3 py-2.5 text-rose-700 text-center hover:bg-rose-50/40">Hyderabad Flowers</Link>
+                <Link to="/cake-delivery-hyderabad" className="rounded-xl bg-white border border-amber-200 px-3 py-2.5 text-amber-900 text-center hover:bg-amber-50/40">Hyderabad Cakes</Link>
+                <Link to="/flower-delivery-secunderabad" className="rounded-xl bg-white border border-sky-150 px-3 py-2.5 text-sky-700 text-center hover:bg-sky-50/40">Secunderabad Flowers</Link>
+                <Link to="/cake-delivery-secunderabad" className="rounded-xl bg-white border border-amber-200 px-3 py-2.5 text-amber-900 text-center hover:bg-amber-50/40">Secunderabad Cakes</Link>
+                {HYDERABAD_LOCATIONS.slice(0, 8).map((loc) => (
                   <Link
                     key={loc.slug}
                     to={loc.route}
@@ -335,6 +340,7 @@ const Footer = () => {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => marketingTracker.trackWhatsAppEnquiry(window.location.pathname, 'Footer Desktop WhatsApp')}
                 className="w-12 h-12 flex items-center justify-center rounded-full bg-green-500/10 text-green-600 hover:bg-green-500/20 transition-all duration-300 flex-shrink-0 shadow-sm hover:shadow-md"
                 aria-label="WhatsApp"
                 title="Chat with us on WhatsApp"
@@ -646,11 +652,13 @@ const Footer = () => {
           {/* Hyderabad & Secunderabad Neighborhood Delivery */}
           <div className="space-y-3">
             <p className="text-xs font-bold uppercase tracking-wider text-gray-900">
-              Hyderabad &amp; Secunderabad Delivery Areas
+              Hyderabad &amp; Secunderabad Service Areas
             </p>
             <div className="flex flex-wrap gap-1.5 text-xs">
-              <Link to="/flower-delivery-hyderabad" className="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-semibold border border-rose-200 hover:bg-rose-100 transition-colors">Hyderabad Hub</Link>
-              <Link to="/flower-delivery-secunderabad" className="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 font-semibold border border-sky-200 hover:bg-sky-100 transition-colors">Secunderabad Hub</Link>
+              <Link to="/flower-delivery-hyderabad" className="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-semibold border border-rose-200 hover:bg-rose-100 transition-colors">Hyderabad Flowers</Link>
+              <Link to="/cake-delivery-hyderabad" className="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 font-semibold border border-amber-200 hover:bg-amber-100 transition-colors">Hyderabad Cakes</Link>
+              <Link to="/flower-delivery-secunderabad" className="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 font-semibold border border-sky-200 hover:bg-sky-100 transition-colors">Secunderabad Flowers</Link>
+              <Link to="/cake-delivery-secunderabad" className="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 font-semibold border border-amber-200 hover:bg-amber-100 transition-colors">Secunderabad Cakes</Link>
               {HYDERABAD_LOCATIONS.map((loc) => (
                 <Link
                   key={loc.slug}
@@ -658,6 +666,17 @@ const Footer = () => {
                   className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors"
                 >
                   {loc.name}
+                </Link>
+              ))}
+            </div>
+            <div className="pt-2 border-t border-gray-100 flex flex-wrap gap-1.5 text-[11px]">
+              {HYDERABAD_CAKE_LOCATIONS.map((loc) => (
+                <Link
+                  key={`cake-${loc.slug}`}
+                  to={loc.route}
+                  className="px-2 py-0.5 rounded-md bg-amber-50/70 text-amber-900 border border-amber-200/70 hover:bg-amber-100 transition-colors"
+                >
+                  {loc.name} Cakes
                 </Link>
               ))}
             </div>

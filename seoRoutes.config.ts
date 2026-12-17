@@ -1,4 +1,5 @@
 import { HYDERABAD_LOCATIONS } from "./src/data/hyderabadLocationsData";
+import { CAKE_CITY_HUBS, HYDERABAD_CAKE_LOCATIONS } from "./src/data/hyderabadCakeLocationsData";
 
 export interface RouteSeoEntry {
   title: string;
@@ -127,12 +128,17 @@ export const SEO_ROUTE_MAP: Record<string, RouteSeoEntry> = {
       { label: "Flower Delivery in Gachibowli", href: "/flower-delivery-gachibowli" },
       { label: "Flower Delivery in HITEC City", href: "/flower-delivery-hitech-city" },
       { label: "Flower Delivery in Madhapur", href: "/flower-delivery-madhapur" },
+      { label: "Flower Delivery in Abids", href: "/flower-delivery-abids" },
+      { label: "Flower Delivery in Narsingi", href: "/flower-delivery-narsingi" },
+      { label: "Flower Delivery in Attapur", href: "/flower-delivery-attapur" },
+      { label: "Flower Delivery in Budvel", href: "/flower-delivery-budvel" },
       { label: "Flower Delivery in Tolichowki", href: "/flower-delivery-tolichowki" },
       { label: "Flower Delivery in Malakpet", href: "/flower-delivery-malakpet" },
       { label: "Flower Delivery in Kukatpally", href: "/flower-delivery-kukatpally" },
       { label: "Flower Delivery in Kondapur", href: "/flower-delivery-kondapur" },
       { label: "Flower Delivery in Begumpet", href: "/flower-delivery-begumpet" },
       { label: "Flower Delivery in Somajiguda", href: "/flower-delivery-somajiguda" },
+      { label: "Cake Delivery in Hyderabad", href: "/cake-delivery-hyderabad" },
       { label: "Flower Delivery in Secunderabad", href: "/flower-delivery-secunderabad" },
     ],
   },
@@ -146,39 +152,41 @@ export const SEO_ROUTE_MAP: Record<string, RouteSeoEntry> = {
       { h2: "Same-Day & Midnight Delivery Across Secunderabad", body: "Enjoy punctual doorstep hand-delivery across Secunderabad with complimentary standard delivery on first orders and orders ₹999+." },
     ],
     links: [
+      { label: "Flower Delivery in Sainikpuri", href: "/flower-delivery-sainikpuri" },
+      { label: "Cake Delivery in Secunderabad", href: "/cake-delivery-secunderabad" },
       { label: "Flower Delivery in Hyderabad", href: "/flower-delivery-hyderabad" },
       { label: "Flower Delivery in Begumpet", href: "/flower-delivery-begumpet" },
       { label: "Flower Delivery in Somajiguda", href: "/flower-delivery-somajiguda" },
       { label: "Flower Delivery in Banjara Hills", href: "/flower-delivery-banjara-hills" },
     ],
   },
-  "/shop/cakes": {
-    title: "Order Cakes Online | Spring Blossoms Florist",
-    description: "Order freshly crafted cakes online for birthdays, anniversaries and special celebrations. Discover chocolate, red velvet, black forest, fruit cakes and gift combinations at Spring Blossoms Florist.",
-    h1: "Order Cakes Online",
-    canonical: "https://sbflorist.in/shop/cakes",
-    intro: "Order freshly baked chocolate truffle, red velvet, black forest, butterscotch, and pineapple celebration cakes online with same-day and midnight delivery in Hyderabad.",
-  },
   "/cakes": {
-    title: "Order Cakes Online | Spring Blossoms Florist",
-    description: "Order freshly crafted cakes online for birthdays, anniversaries and special celebrations. Discover chocolate, red velvet, black forest, fruit cakes and gift combinations at Spring Blossoms Florist.",
-    h1: "Order Cakes Online",
+    title: "Cake Delivery in Hyderabad | Order Fresh Cakes Online | Spring Blossoms Florist",
+    description: "Order freshly crafted cakes online in Hyderabad & Secunderabad for birthdays, anniversaries & midnight surprises. Explore Chocolate, Red Velvet, Black Forest, Butterscotch, Pineapple & flower-cake combos.",
+    h1: "Online Cake Delivery in Hyderabad",
     canonical: "https://sbflorist.in/cakes",
     intro: "Discover freshly crafted birthday and anniversary cakes delivered across Hyderabad and Secunderabad with optional flower bouquets and personalized message cards.",
-  },
-  "/shop/combos": {
-    title: "Flowers, Cakes & Gift Combos | Spring Blossoms Florist",
-    description: "Make celebrations memorable with flowers, cakes and gift combos from Spring Blossoms Florist. Explore curated gift combinations for birthdays, anniversaries and special moments.",
-    h1: "Flowers, Cakes & Gift Combos",
-    canonical: "https://sbflorist.in/shop/combos",
-    intro: "Pair handcrafted rose and lily bouquets with freshly baked cakes, chocolates, and keepsakes for effortless birthday, anniversary, and midnight surprise gifting.",
+    links: [
+      { label: "Cake Delivery in Hyderabad", href: "/cake-delivery-hyderabad" },
+      { label: "Cake Delivery in Secunderabad", href: "/cake-delivery-secunderabad" },
+      { label: "Cake Delivery in Gachibowli", href: "/local/cake-delivery-gachibowli" },
+      { label: "Cake Delivery in Jubilee Hills", href: "/local/cake-delivery-jubilee-hills" },
+      { label: "Cake Delivery in Banjara Hills", href: "/local/cake-delivery-banjara-hills" },
+      { label: "Flower & Cake Combos", href: "/combos" },
+    ],
   },
   "/combos": {
-    title: "Flowers, Cakes & Gift Combos | Spring Blossoms Florist",
-    description: "Make celebrations memorable with flowers, cakes and gift combos from Spring Blossoms Florist. Explore curated gift combinations for birthdays, anniversaries and special moments.",
-    h1: "Flowers, Cakes & Gift Combos",
+    title: "Flower and Cake Delivery in Hyderabad | Gift Combos | Spring Blossoms Florist",
+    description: "Order handcrafted flower and cake combos online in Hyderabad & Secunderabad. Pair fresh Dutch roses & orchids with Chocolate, Butterscotch, Pineapple & Strawberry cakes with same-day & midnight delivery.",
+    h1: "Flower & Cake Combos Delivery in Hyderabad",
     canonical: "https://sbflorist.in/combos",
     intro: "Explore curated flower, cake, and chocolate combo packs crafted by Spring Blossoms Florist for celebrations across Hyderabad and Secunderabad.",
+    links: [
+      { label: "Flower Delivery in Hyderabad", href: "/flower-delivery-hyderabad" },
+      { label: "Cake Delivery in Hyderabad", href: "/cake-delivery-hyderabad" },
+      { label: "Flower Delivery in Secunderabad", href: "/flower-delivery-secunderabad" },
+      { label: "Cake Delivery in Secunderabad", href: "/cake-delivery-secunderabad" },
+    ],
   },
   "/plants": {
     title: "Plants Online | Indoor Plants & Green Collections – Spring Blossoms Florist",
@@ -704,6 +712,9 @@ export const SEO_ROUTE_MAP: Record<string, RouteSeoEntry> = {
       { label: "Famous Indian Flowers: Ketaki, Kanakambaram & Brahma Kamal", href: "/blog/famous-indian-flowers-ketaki-kanakambaram-brahma-kamal-jasmine" },
       { label: "Dahlia, Ranunculus, Chrysanthemum & Gerbera Guide", href: "/blog/dahlia-chrysanthemum-gerbera-ranunculus-flowers-india-guide" },
       { label: "Flower Meanings and Symbolism Gifting Guide", href: "/blog/flower-meanings-and-symbolism-gifting-guide" },
+      { label: "Best Flowers to Gift on Birthdays in Hyderabad", href: "/blog/best-flowers-to-gift-on-birthdays-in-hyderabad" },
+      { label: "Best Anniversary Flowers in Hyderabad", href: "/blog/best-anniversary-flowers-in-hyderabad" },
+      { label: "Flower & Cake Delivery Across Hyderabad: Service Areas", href: "/blog/flower-delivery-across-hyderabad-service-areas" },
     ],
   },
   "/blog/meaning-of-different-rose-colors-complete-guide": {
@@ -797,6 +808,27 @@ export const SEO_ROUTE_MAP: Record<string, RouteSeoEntry> = {
     canonical: "https://sbflorist.in/blog/flower-meanings-and-symbolism-gifting-guide",
     intro: "Use our complete floriography guide to match rose colors, tulips, lilies, orchids, and carnations to every occasion and relationship.",
   },
+  "/blog/best-flowers-to-gift-on-birthdays-in-hyderabad": {
+    title: "Best Flowers to Gift on Birthdays in Hyderabad | SBFlorist Guide",
+    description: "Discover the best birthday flower bouquets, roses, sunflowers, lilies & birthday cake combos in Hyderabad with same-day and midnight delivery from Spring Blossoms Florist.",
+    h1: "Best Flowers to Gift on Birthdays in Hyderabad: Roses, Sunflowers, Lilies & Cake Combos",
+    canonical: "https://sbflorist.in/blog/best-flowers-to-gift-on-birthdays-in-hyderabad",
+    intro: "Planning a birthday surprise in Gachibowli, Jubilee Hills, Madhapur, or Kukatpally? Match the right birthday blooms and cake pairings for friends, parents, colleagues, and partners.",
+  },
+  "/blog/best-anniversary-flowers-in-hyderabad": {
+    title: "Best Anniversary Flowers in Hyderabad | Roses, Lilies & Cakes | SBFlorist",
+    description: "Explore the best anniversary flower bouquets, long-stem Dutch roses, fragrant lilies & Red Velvet cake combos for wedding anniversaries in Hyderabad & Secunderabad.",
+    h1: "Best Anniversary Flowers in Hyderabad: Milestone Bouquets, Stem Counts & Cake Pairings",
+    canonical: "https://sbflorist.in/blog/best-anniversary-flowers-in-hyderabad",
+    intro: "From 1st anniversary crimson roses to 25th silver-jubilee lily and orchid arrangements, discover romantic flowers and midnight cake combos delivered across Hyderabad.",
+  },
+  "/blog/flower-delivery-across-hyderabad-service-areas": {
+    title: "Flower & Cake Delivery Across Hyderabad: Service Areas & PIN Codes | SBFlorist",
+    description: "Complete guide to Spring Blossoms Florist serviceable Hyderabad & Secunderabad localities, verified PIN codes, same-day 6 PM cutoff, free delivery rules & midnight slots.",
+    h1: "Flower & Cake Delivery Across Hyderabad: Service Areas, Verified PIN Codes & Delivery Guide",
+    canonical: "https://sbflorist.in/blog/flower-delivery-across-hyderabad-service-areas",
+    intro: "Explore verified flower and cake delivery coverage from our Mehdipatnam studio across Banjara Hills, Jubilee Hills, Gachibowli, HITEC City, Madhapur, Abids, Narsingi, Attapur, Budvel, and Secunderabad.",
+  },
   "/sitemap": {
     title: "XML Sitemap Index | Spring Blossoms Florist",
     description: "Explore the interactive sitemap directory for Spring Blossoms Florist, including pages, categories, products, and occasions across Hyderabad and Secunderabad.",
@@ -840,9 +872,31 @@ export const SEO_ROUTE_MAP: Record<string, RouteSeoEntry> = {
       ],
       links: [
         ...loc.popularGifts.map((g) => ({ label: g.label, href: g.href })),
+        ...(loc.cakeRoute ? [{ label: `Cake Delivery in ${loc.name}`, href: loc.cakeRoute }] : []),
         { label: loc.relatedBlog.title, href: loc.relatedBlog.href },
         { label: "Flower Delivery in Hyderabad", href: "/flower-delivery-hyderabad" },
         { label: "Flower Delivery in Secunderabad", href: "/flower-delivery-secunderabad" },
+      ],
+    };
+    return acc;
+  }, {}),
+  ...[CAKE_CITY_HUBS.hyderabad, CAKE_CITY_HUBS.secunderabad, ...HYDERABAD_CAKE_LOCATIONS].reduce<Record<string, RouteSeoEntry>>((acc, loc) => {
+    acc[loc.route] = {
+      title: loc.title,
+      description: loc.metaDescription,
+      h1: loc.h1,
+      canonical: `https://sbflorist.in${loc.route}`,
+      intro: loc.heroSummary,
+      highlights: [
+        ...loc.sections.map((s) => ({ h2: s.heading, body: s.body })),
+        ...loc.faqs.map((f) => ({ h2: f.q, body: f.a })),
+      ],
+      links: [
+        ...loc.popularLinks.map((g) => ({ label: g.label, href: g.href })),
+        { label: `Flower Delivery in ${loc.name}`, href: loc.flowerRoute },
+        { label: loc.relatedBlog.title, href: loc.relatedBlog.href },
+        { label: "Cake Delivery in Hyderabad", href: "/cake-delivery-hyderabad" },
+        { label: "Cake Delivery in Secunderabad", href: "/cake-delivery-secunderabad" },
       ],
     };
     return acc;

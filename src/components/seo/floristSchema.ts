@@ -46,7 +46,7 @@ export const HOME_FAQS: HomeFaqItem[] = [
   {
     question: 'Does Spring Blossoms Florist offer cakes and gift hampers?',
     answer:
-      'Yes. Alongside fresh flower bouquets, we offer freshly crafted celebration cakes including Chocolate Truffle, Red Velvet, Black Forest, Butterscotch, and Pineapple flavors, as well as paired flower-and-cake combos, chocolate bouquets, fruit baskets, and curated gift hampers.',
+      'Yes. Alongside fresh flower bouquets, we offer freshly crafted celebration cakes including Chocolate, Red Velvet, Black Forest, Butterscotch, Strawberry, and Pineapple flavors, as well as paired flower-and-cake combos, chocolate bouquets, and curated gift hampers.',
   },
   {
     question: 'Can I order indoor and outdoor plants online?',

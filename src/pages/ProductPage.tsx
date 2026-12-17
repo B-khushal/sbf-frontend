@@ -306,6 +306,39 @@ const ProductPage = () => {
       availability: (product.isAvailable === false || (product.stock !== undefined && product.stock <= 0))
         ? 'https://schema.org/OutOfStock'
         : 'https://schema.org/InStock',
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'IN',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+      },
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: {
+          '@type': 'MonetaryAmount',
+          value: finalPrice >= 999 ? '0' : '150',
+          currency: 'INR',
+        },
+        shippingDestination: {
+          '@type': 'DefinedRegion',
+          addressCountry: 'IN',
+          addressRegion: 'Telangana',
+        },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 0,
+            maxValue: 0,
+            unitCode: 'DAY',
+          },
+          transitTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 0,
+            maxValue: 1,
+            unitCode: 'DAY',
+          },
+        },
+      },
       seller: {
         '@type': 'Florist',
         '@id': 'https://sbflorist.in/#organization',
@@ -327,7 +360,7 @@ const ProductPage = () => {
   ]);
   const normalizedCategorySlug = normalizeCategoryKey(categoryName);
   const categoryCanonicalPath = productIntent.isPlant
-    ? (normalizedCategorySlug && normalizedCategorySlug !== 'plants' ? `/shop/${normalizedCategorySlug}` : '/shop/plants')
+    ? (normalizedCategorySlug && normalizedCategorySlug !== 'plants' ? `/shop/${normalizedCategorySlug}` : '/plants')
     : (normalizedCategorySlug
         ? (SHOP_PREFIX_CATEGORIES.has(normalizedCategorySlug) ? `/shop/${normalizedCategorySlug}` : `/${normalizedCategorySlug}`)
         : '/shop');
@@ -335,10 +368,10 @@ const ProductPage = () => {
   const breadcrumbs = [
     { name: 'Home', item: '/' },
     { name: 'Shop', item: '/shop' },
-    ...(productIntent.isPlant && categoryCanonicalPath !== '/shop/plants'
-      ? [{ name: 'Plants', item: '/shop/plants' }]
+    ...(productIntent.isPlant && categoryCanonicalPath !== '/plants'
+      ? [{ name: 'Plants', item: '/plants' }]
       : []),
-    { name: productIntent.isPlant && categoryCanonicalPath === '/shop/plants' ? 'Plants' : categoryName, item: categoryCanonicalPath },
+    { name: productIntent.isPlant && categoryCanonicalPath === '/plants' ? 'Plants' : categoryName, item: categoryCanonicalPath },
     { name: product.title, item: productCanonical }
   ];
 
@@ -381,21 +414,29 @@ const ProductPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <RelatedLinksStrip
             heading="Related Collections, Care Guides & Hyderabad Delivery"
+            mode={isCakeProduct(product) ? 'cakes' : isComboProduct(product) ? 'both' : 'flowers'}
             categories={[
               { label: categoryName, href: categoryCanonicalPath },
               ...(productIntent.isPlant
                 ? [
-                    { label: 'Buy Plants Online', href: '/shop/plants' },
+                    { label: 'Buy Plants Online', href: '/plants' },
                     { label: 'Indoor Plants', href: '/shop/indoor-plants' },
                     { label: 'Outdoor Plants', href: '/shop/outdoor-plants' },
                     { label: 'Housewarming Gifts', href: '/occasions/housewarming' },
                   ]
-                : [
-                    { label: 'Fresh Flower Bouquets', href: '/bouquets' },
-                    { label: 'Rose Bouquets', href: '/roses' },
-                    { label: 'Flower & Cake Combos', href: '/combos' },
-                    { label: 'Birthday Flowers', href: '/birthday' },
-                  ]),
+                : isCakeProduct(product)
+                  ? [
+                      { label: 'All Celebration Cakes', href: '/cakes' },
+                      { label: 'Birthday Cakes', href: '/birthday-cakes' },
+                      { label: 'Flower & Cake Combos', href: '/combos' },
+                      { label: 'Rose Bouquets', href: '/roses' },
+                    ]
+                  : [
+                      { label: 'Fresh Flower Bouquets', href: '/bouquets' },
+                      { label: 'Rose Bouquets', href: '/roses' },
+                      { label: 'Flower & Cake Combos', href: '/combos' },
+                      { label: 'Birthday Flowers', href: '/birthday' },
+                    ]),
             ]}
             guides={
               productIntent.isPlant

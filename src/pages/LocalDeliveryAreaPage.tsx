@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   MapPin,
   Clock,
@@ -11,6 +11,9 @@ import {
   BookOpen,
   ShieldCheck,
   Truck,
+  MessageCircle,
+  ShoppingCart,
+  Cake,
 } from 'lucide-react';
 import SEOHead from '@/components/seo/SEOHead';
 import PinCodeInput, { ServiceablePinCode } from '@/components/ui/PinCodeInput';
@@ -22,6 +25,10 @@ import {
 import api from '@/services/api';
 import { getImageUrl } from '@/config';
 import { useCurrency } from '@/contexts/CurrencyContext';
+import useCart from '@/hooks/use-cart';
+import { useAuth } from '@/hooks/use-auth';
+import { promptLoginForAddToCart } from '@/utils/cartAuthHelper';
+import { marketingTracker } from '@/services/marketingTracker';
 import NotFound from './NotFound';
 
 interface LocalDeliveryAreaPageProps {
@@ -30,6 +37,9 @@ interface LocalDeliveryAreaPageProps {
 
 export const LocalDeliveryAreaPage: React.FC<LocalDeliveryAreaPageProps> = ({ areaSlug }) => {
   const area: HyderabadLocationConfig | undefined = HYDERABAD_LOCATIONS_BY_SLUG[areaSlug];
+  const navigate = useNavigate();
+  const { addToCart } = useCart();
+  const { user } = useAuth();
   const [testPin, setTestPin] = useState('');
   const [pinResult, setPinResult] = useState<ServiceablePinCode | null>(null);
   const [featuredProducts, setFeaturedProducts] = useState<any[]>([]);
@@ -59,13 +69,58 @@ export const LocalDeliveryAreaPage: React.FC<LocalDeliveryAreaPageProps> = ({ ar
   }
 
   const canonicalUrl = `https://sbflorist.in${area.route}`;
+  const isSecunderabadArea = area.cityLabel.toLowerCase() === 'secunderabad';
+  const parentHubRoute = isSecunderabadArea ? '/flower-delivery-secunderabad' : '/flower-delivery-hyderabad';
+  const parentHubName = isSecunderabadArea ? 'Flower Delivery in Secunderabad' : 'Flower Delivery in Hyderabad';
+  const targetCakeRoute =
+    area.cakeRoute || (isSecunderabadArea ? '/cake-delivery-secunderabad' : '/cake-delivery-hyderabad');
+  const whatsappMessage = `Hello Spring Blossoms Florist! I want to order fresh flowers for delivery in ${area.name}, ${area.cityLabel}.`;
+  const whatsappUrl = `https://wa.me/919949683222?text=${encodeURIComponent(whatsappMessage)}`;
+
   const nearbyAreas = area.nearbySlugs
     .map((slug) => HYDERABAD_LOCATIONS_BY_SLUG[slug])
     .filter(Boolean);
 
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@graph': [
+  const handleQuickAdd = (product: any) => {
+    const pid = String(product._id || product.id);
+    const title = String(product.title || product.name || 'Fresh Flower Bouquet');
+    const rawPrice = Number(product.price || 0);
+    const discount = Number(product.discount || 0);
+    const finalPrice = discount > 0 ? Math.round(rawPrice * (1 - discount / 100)) : rawPrice;
+    const rawImg = Array.isArray(product.images) ? product.images[0] : product.image || '';
+
+    marketingTracker.trackAddToCart({
+      id: pid,
+      title,
+      price: finalPrice,
+      quantity: 1,
+      category: typeof product.category === 'string' ? product.category : product.category?.name || 'Flowers',
+    });
+
+    const cartItem = {
+      _id: pid,
+      id: pid,
+      productId: pid,
+      title,
+      price: finalPrice,
+      originalPrice: rawPrice,
+      image: rawImg,
+      images: Array.isArray(product.images) ? product.images : [rawImg],
+      quantity: 1,
+      category: typeof product.category === 'string' ? product.category : product.category?.name || 'Flowers',
+      discount,
+      description: product.description || '',
+    };
+
+    if (!user) {
+      promptLoginForAddToCart(navigate, cartItem, area.route);
+      return;
+    }
+
+    addToCart(cartItem);
+  };
+
+  const graphNodes: Record<string, any>[] = [
       {
         '@type': 'WebPage',
         '@id': `${canonicalUrl}#webpage`,
@@ -103,8 +158,8 @@ export const LocalDeliveryAreaPage: React.FC<LocalDeliveryAreaPageProps> = ({ ar
           {
             '@type': 'ListItem',
             position: 2,
-            name: 'Flower Delivery in Hyderabad',
-            item: 'https://sbflorist.in/flower-delivery-hyderabad',
+            name: parentHubName,
+            item: `https://sbflorist.in${parentHubRoute}`,
           },
           { '@type': 'ListItem', position: 3, name: area.name, item: canonicalUrl },
         ],
@@ -121,7 +176,26 @@ export const LocalDeliveryAreaPage: React.FC<LocalDeliveryAreaPageProps> = ({ ar
           },
         })),
       },
-    ],
+  ];
+
+  if (featuredProducts.length > 0) {
+    graphNodes.push({
+      '@type': 'ItemList',
+      '@id': `${canonicalUrl}#products`,
+      name: `Fresh Flowers & Gifts Available for Delivery in ${area.name}`,
+      numberOfItems: featuredProducts.length,
+      itemListElement: featuredProducts.map((prod, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        url: `https://sbflorist.in/product/${prod._id || prod.id}`,
+        name: prod.title || prod.name,
+      })),
+    });
+  }
+
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@graph': graphNodes,
   };
 
   return (
@@ -130,7 +204,7 @@ export const LocalDeliveryAreaPage: React.FC<LocalDeliveryAreaPageProps> = ({ ar
         title={area.title}
         description={area.metaDescription}
         canonical={area.route}
-        schema={schemaData}
+        jsonLd={schemaData}
       />
 
       {/* Breadcrumbs */}
@@ -139,8 +213,8 @@ export const LocalDeliveryAreaPage: React.FC<LocalDeliveryAreaPageProps> = ({ ar
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-slate-500 font-medium">
             <Link to="/" className="hover:text-rose-600 transition-colors">Home</Link>
             <span>/</span>
-            <Link to="/flower-delivery-hyderabad" className="hover:text-rose-600 transition-colors">
-              Flower Delivery in Hyderabad
+            <Link to={parentHubRoute} className="hover:text-rose-600 transition-colors">
+              {parentHubName}
             </Link>
             <span>/</span>
             <span className="text-slate-900 font-semibold">{area.name}</span>
@@ -180,14 +254,33 @@ export const LocalDeliveryAreaPage: React.FC<LocalDeliveryAreaPageProps> = ({ ar
                 </div>
               </div>
 
-              <div className="mt-7 flex flex-wrap items-center gap-4">
+              <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   to="/shop"
                   className="px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition-colors inline-flex items-center gap-2"
                 >
-                  <span>Order Flowers to {area.name}</span>
+                  <span>Shop Flowers for {area.name}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
+                <Link
+                  to={targetCakeRoute}
+                  className="px-5 py-3 rounded-xl bg-amber-800 hover:bg-amber-900 text-white text-sm font-semibold shadow-sm transition-colors inline-flex items-center gap-2"
+                >
+                  <Cake className="w-4 h-4" />
+                  <span>Order Cakes</span>
+                </Link>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    marketingTracker.trackWhatsAppEnquiry(area.route, `Flower Delivery in ${area.name}`)
+                  }
+                  className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors inline-flex items-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>WhatsApp Order</span>
+                </a>
                 <a
                   href="tel:+919949683222"
                   className="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-sm font-semibold transition-colors inline-flex items-center gap-2"
@@ -330,24 +423,40 @@ export const LocalDeliveryAreaPage: React.FC<LocalDeliveryAreaPageProps> = ({ ar
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  {featuredProducts.map((product) => {
-                    const pid = product._id || product.id;
+                  {featuredProducts.map((product, idx) => {
+                    const pid = String(product._id || product.id);
                     const rawImg = Array.isArray(product.images) ? product.images[0] : '';
                     const price = product.discount
                       ? Math.round(Number(product.price) * (1 - Number(product.discount) / 100))
                       : Number(product.price || 0);
+                    const isInStock = product.isAvailable !== false && (product.stock === undefined || Number(product.stock) > 0);
                     return (
-                      <Link
+                      <div
                         key={pid}
-                        to={`/product/${pid}`}
-                        className="group rounded-2xl bg-white border border-slate-200 hover:border-rose-300 overflow-hidden transition-all flex flex-col"
+                        className="group rounded-2xl bg-white border border-slate-200 hover:border-rose-300 overflow-hidden transition-all flex flex-col shadow-2xs hover:shadow-md"
                       >
-                        <div className="aspect-square bg-slate-100 overflow-hidden">
+                        <Link
+                          to={`/product/${pid}`}
+                          onClick={() =>
+                            marketingTracker.trackLandingPageProductClick({
+                              id: pid,
+                              title: product.title,
+                              price,
+                              category: typeof product.category === 'string' ? product.category : product.category?.name,
+                              listName: `Flower Delivery ${area.name}`,
+                              position: idx,
+                            })
+                          }
+                          className="block aspect-square bg-slate-100 overflow-hidden relative"
+                        >
                           {rawImg ? (
                             <img
-                              src={getImageUrl(rawImg)}
-                              alt={`${product.title} — Flower Delivery in ${area.name}`}
+                              src={getImageUrl(rawImg, { width: 400, height: 400, crop: 'fill' })}
+                              alt={`${product.title} — Fresh Flower Delivery in ${area.name}, ${area.cityLabel}`}
+                              width={400}
+                              height={400}
                               loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             />
                           ) : (
@@ -355,16 +464,47 @@ export const LocalDeliveryAreaPage: React.FC<LocalDeliveryAreaPageProps> = ({ ar
                               <ShoppingBag className="w-8 h-8" />
                             </div>
                           )}
+                          <span
+                            className={`absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                              isInStock ? 'bg-emerald-600/95 text-white' : 'bg-slate-700 text-white'
+                            }`}
+                          >
+                            {isInStock ? 'In Stock' : 'Out of Stock'}
+                          </span>
+                        </Link>
+                        <div className="p-3 flex-1 flex flex-col justify-between gap-2">
+                          <div>
+                            <Link
+                              to={`/product/${pid}`}
+                              onClick={() =>
+                                marketingTracker.trackLandingPageProductClick({
+                                  id: pid,
+                                  title: product.title,
+                                  price,
+                                  category: typeof product.category === 'string' ? product.category : product.category?.name,
+                                  listName: `Flower Delivery ${area.name}`,
+                                  position: idx,
+                                })
+                              }
+                              className="text-xs font-semibold text-slate-900 line-clamp-2 group-hover:text-rose-600 transition-colors"
+                            >
+                              {product.title}
+                            </Link>
+                            <p className="text-xs sm:text-sm font-extrabold text-slate-900 mt-1.5">
+                              {formatPrice(price)}
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            disabled={!isInStock}
+                            onClick={() => handleQuickAdd(product)}
+                            className="w-full inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:bg-slate-300 text-white text-[11px] font-bold transition-colors"
+                          >
+                            <ShoppingCart className="w-3 h-3" />
+                            <span>Add to Cart</span>
+                          </button>
                         </div>
-                        <div className="p-3 flex-1 flex flex-col justify-between">
-                          <h3 className="text-xs font-semibold text-slate-900 line-clamp-2 group-hover:text-rose-600 transition-colors">
-                            {product.title}
-                          </h3>
-                          <p className="text-xs font-bold text-slate-900 mt-2">
-                            {formatPrice(price)}
-                          </p>
-                        </div>
-                      </Link>
+                      </div>
                     );
                   })}
                 </div>
@@ -451,6 +591,27 @@ export const LocalDeliveryAreaPage: React.FC<LocalDeliveryAreaPageProps> = ({ ar
               </div>
             </div>
 
+            {/* Cross-link to Cake Delivery in Same Locality */}
+            <div className="rounded-3xl p-6 bg-gradient-to-br from-amber-800 to-stone-900 text-white shadow-md space-y-3">
+              <span className="px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
+                Celebration Cakes &amp; Combos
+              </span>
+              <h3 className="text-base font-bold leading-snug">
+                Order Cakes in {area.name}
+              </h3>
+              <p className="text-xs text-amber-100/90 leading-relaxed">
+                Send Chocolate, Red Velvet, Black Forest, Butterscotch, Pineapple, or Strawberry cakes paired with fresh flowers to {area.name}.
+              </p>
+              <Link
+                to={targetCakeRoute}
+                className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-white text-amber-950 font-bold text-xs hover:bg-amber-50 transition-colors"
+              >
+                <Cake className="w-3.5 h-3.5" />
+                <span>{area.cakeRoute ? `Cake Delivery in ${area.name}` : `Cake Delivery in ${area.cityLabel}`}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
             {/* Nearby Hyderabad Neighborhoods */}
             <div className="rounded-3xl p-6 bg-white border border-slate-200 shadow-xs space-y-3">
               <h3 className="text-sm font-bold text-slate-900">Nearby Delivery Neighborhoods</h3>
@@ -461,7 +622,7 @@ export const LocalDeliveryAreaPage: React.FC<LocalDeliveryAreaPageProps> = ({ ar
                       to={nearby.route}
                       className="flex items-center justify-between py-1.5 px-3 rounded-xl bg-slate-50 hover:bg-rose-50 text-slate-700 hover:text-rose-700 font-semibold transition-colors"
                     >
-                      <span>Flower Delivery in {nearby.name}</span>
+                      <span>{nearby.naturalAnchor || `Flower Delivery in ${nearby.name}`}</span>
                       <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                     </Link>
                   </li>

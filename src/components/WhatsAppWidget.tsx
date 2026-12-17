@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useSettings } from '../contexts/SettingsContext';
+import { marketingTracker } from '@/services/marketingTracker';
 
 export const WhatsAppWidget: React.FC = () => {
   const { pathname } = useLocation();
@@ -169,6 +170,7 @@ export const WhatsAppWidget: React.FC = () => {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => marketingTracker.trackWhatsAppEnquiry(pathname, 'Floating WhatsApp Hover Card')}
                 className="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 px-4 rounded-xl shadow-lg shadow-emerald-600/10 hover:shadow-emerald-600/20 transition-all duration-300"
               >
                 <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -188,6 +190,7 @@ export const WhatsAppWidget: React.FC = () => {
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
         onClick={(e) => {
+          marketingTracker.trackWhatsAppEnquiry(pathname, 'Floating WhatsApp Widget');
           // If custom hover card is enabled, we prevent direct link click on desktop to let user hover/interact
           // but on mobile or keyboard activation we directly open WhatsApp URL
           if (showHoverCard && window.innerWidth >= 1024) {
