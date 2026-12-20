@@ -24,6 +24,8 @@ import PwaInstallManager from '@/components/PwaInstallManager';
 import ScrollToTop from '@/components/ScrollToTop';
 import ActivityRouteTracker from '@/components/ActivityRouteTracker';
 import PendingReviewGate from '@/components/reviews/PendingReviewGate';
+import DynamicSeoOverride, { normalizeClientPath, usePublicStaticPages } from '@/components/DynamicSeoOverride';
+import CustomStaticPage from './pages/CustomStaticPage';
 
 // Core pages that should load immediately
 import HomePage from "./pages/HomePage";
@@ -220,6 +222,16 @@ const PrivateRouteNoIndex = () => {
   );
 };
 
+const CustomPageOrOccasionRoute = () => {
+  const { pathname } = useLocation();
+  const { data: pages } = usePublicStaticPages();
+  const cleanPath = normalizeClientPath(pathname);
+  const hasCustomPage = (pages || []).some(
+    (p) => !p.isBuiltin && p.isPublished !== false && normalizeClientPath(p.path) === cleanPath
+  );
+  return hasCustomPage ? <CustomStaticPage /> : <OccasionProductsPage />;
+};
+
 const handleGoogleScriptLoadError = () => {
   console.warn('Google OAuth script failed to load');
 };
@@ -261,6 +273,7 @@ const App = () => {
                     <Sonner />
                     <BrowserRouter>
                       <PrivateRouteNoIndex />
+                      <DynamicSeoOverride />
                       <PwaInstallManager />
                       <ScrollToTop />
                       <ActivityRouteTracker />
@@ -1040,15 +1053,16 @@ const App = () => {
 
                             <Route path="/occasions" element={<OccasionProductsPage />} />
                             <Route path="/occasions/:slug" element={<OccasionProductsPage />} />
-                            <Route path="/:slug" element={<OccasionProductsPage />} />
+                            <Route path="/:slug" element={<CustomPageOrOccasionRoute />} />
                             <Route path="/:parentCategory/:categorySlug" element={
                               <Suspense fallback={<LoadingFallback message="Loading category..." />}>
                                 <CategoryResolver />
                               </Suspense>
                             } />
+                            <Route path="*" element={<CustomStaticPage />} />
                           </Route>
 
-                          <Route path="*" element={<NotFound />} />
+                          <Route path="*" element={<CustomStaticPage />} />
                         </Routes>
                       </Suspense>
                       <MobileBottomNav />
