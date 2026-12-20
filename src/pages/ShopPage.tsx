@@ -2425,13 +2425,13 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
                         Order Plants via Studio (+91 99496 83222)
                       </a>
                       <Link
-                        to="/shop/combos"
+                        to="/combos"
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-stone-200 hover:border-emerald-300 text-slate-800 text-sm font-semibold transition-colors"
                       >
                         Explore Gift Combos
                       </Link>
                       <Link
-                        to="/shop/bouquets"
+                        to="/bouquets"
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-stone-200 hover:border-rose-300 text-slate-800 text-sm font-semibold transition-colors"
                       >
                         Explore Fresh Bouquets
@@ -2573,15 +2573,25 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
             <RelatedLinksStrip
               className="mt-10"
               categories={[
+                { label: 'Fresh Flowers Online', href: '/flowers' },
                 { label: 'Fresh Flower Bouquets', href: '/bouquets' },
                 { label: 'Rose Bouquets', href: '/roses' },
                 { label: 'Exotic Orchids', href: '/orchids' },
                 { label: 'Lily Bouquets', href: '/lilies' },
                 { label: 'Sunflowers', href: '/sunflowers' },
                 { label: 'Carnations', href: '/carnation' },
+                { label: 'Flower & Gift Baskets', href: '/baskets' },
+                { label: 'Chocolate Baskets', href: '/chocolate-baskets' },
+                { label: 'Premium Chocolates', href: '/premium-chocolates' },
                 { label: 'Celebration Cakes', href: '/cakes' },
                 { label: 'Flower & Cake Combos', href: '/combos' },
-                { label: 'Buy Plants Online', href: '/shop/plants' },
+                { label: 'Combo Packs', href: '/combo-packs' },
+                { label: 'Anniversary Gifts', href: '/anniversary-gifts' },
+                { label: 'Love Arrangements', href: '/love-arrangements' },
+                { label: 'Kids Birthday Gifts', href: '/kids-birthday' },
+                { label: 'Party Arrangements', href: '/party-arrangements' },
+                { label: "Valentine's Gift Shop", href: '/valentine-shop' },
+                { label: 'Buy Plants Online', href: '/plants' },
               ]}
               guides={[
                 { label: 'Meaning of Different Rose Colors: Complete Guide', href: '/blog/meaning-of-different-rose-colors-complete-guide' },

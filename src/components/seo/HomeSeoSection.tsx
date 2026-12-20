@@ -282,8 +282,41 @@ export const HomeSeoSection: React.FC = () => {
           </div>
 
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-medium">
+            <Link to="/flowers" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
+              Fresh Flowers Online
+            </Link>
             <Link to="/birthday" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
               Birthday Flowers
+            </Link>
+            <Link to="/kids-birthday" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
+              Kids Birthday Gifts
+            </Link>
+            <Link to="/party-arrangements" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
+              Party Arrangements
+            </Link>
+            <Link to="/anniversary-gifts" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
+              Anniversary Gifts
+            </Link>
+            <Link to="/love-arrangements" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
+              Love Arrangements
+            </Link>
+            <Link to="/valentine-shop" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
+              Valentine&apos;s Gift Shop
+            </Link>
+            <Link to="/baskets" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
+              Flower &amp; Gift Baskets
+            </Link>
+            <Link to="/chocolate-baskets" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
+              Chocolate Baskets
+            </Link>
+            <Link to="/shop/chocolates" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
+              Shop Chocolates
+            </Link>
+            <Link to="/premium-chocolates" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
+              Premium Chocolates
+            </Link>
+            <Link to="/combo-packs" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
+              Gift Combo Packs
             </Link>
             <Link to="/hydrangea" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
               Hydrangea Arrangements
@@ -308,6 +341,9 @@ export const HomeSeoSection: React.FC = () => {
             </Link>
             <Link to="/shop/outdoor-plants" className="px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100">
               Outdoor Plants
+            </Link>
+            <Link to="/shop/succulents" className="px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100">
+              Succulents &amp; Jade Plants
             </Link>
             <Link to="/shop/budget-friendly" className="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-slate-700 hover:border-rose-300 hover:text-rose-700">
               Budget Friendly Under ₹1,000

@@ -283,9 +283,9 @@ export const SitemapViewerPage: React.FC = () => {
               const isActive = tab.id === currentType;
               const targetPath = tab.uiPath || SECTION_UI_PATHS[tab.id] || '/sitemap';
               return (
-                <button
+                <Link
                   key={tab.id}
-                  onClick={() => navigate(targetPath)}
+                  to={targetPath}
                   className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap shadow-xs ${
                     isActive
                       ? 'bg-rose-700 text-white shadow-rose-200'
@@ -305,7 +305,7 @@ export const SitemapViewerPage: React.FC = () => {
                   >
                     {tab.count}
                   </span>
-                </button>
+                </Link>
               );
             })}
           </div>
@@ -371,10 +371,14 @@ export const SitemapViewerPage: React.FC = () => {
                       </p>
                     </div>
                     <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
-                      <span className="text-rose-700 flex items-center gap-1">
+                      <Link
+                        to={uiTarget}
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-rose-700 flex items-center gap-1 hover:underline"
+                      >
                         Browse Section
                         <ArrowRight className="w-3.5 h-3.5" />
-                      </span>
+                      </Link>
                       <a
                         href={`/${card.name}`}
                         target="_blank"

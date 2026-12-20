@@ -635,9 +635,16 @@ export const OccasionProductsPage: React.FC = () => {
             { label: 'Fresh Flower Bouquets', href: '/bouquets' },
             { label: 'Rose Bouquets', href: '/roses' },
             { label: 'Flower & Cake Combos', href: '/combos' },
+            { label: 'Combo Packs', href: '/combo-packs' },
             { label: 'Celebration Cakes', href: '/cakes' },
-            { label: 'Exotic Orchids', href: '/orchids' },
-            { label: 'Buy Live Plants', href: '/shop/plants' },
+            { label: 'Anniversary Gifts', href: '/anniversary-gifts' },
+            { label: 'Love Arrangements', href: '/love-arrangements' },
+            { label: 'Kids Birthday Gifts', href: '/kids-birthday' },
+            { label: 'Party Arrangements', href: '/party-arrangements' },
+            { label: "Valentine's Gift Shop", href: '/valentine-shop' },
+            { label: 'Chocolate Baskets', href: '/chocolate-baskets' },
+            { label: 'Premium Chocolates', href: '/premium-chocolates' },
+            { label: 'Buy Live Plants', href: '/plants' },
             { label: 'All Occasions', href: '/occasions' },
           ]}
           guides={[

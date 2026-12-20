@@ -9,6 +9,7 @@ import ProductGrid from '@/components/ProductGrid';
 import useCart from '@/hooks/use-cart';
 import api from '@/services/api';
 import productService, { ProductData } from '@/services/productService';
+import { getCachedProducts, peekCachedProducts } from '@/services/catalogCache';
 import { useAuth } from '@/hooks/use-auth';
 import { promptLoginForAddToCart } from '@/utils/cartAuthHelper';
 import { trackProductView } from '@/services/activityService';
@@ -30,6 +31,7 @@ const ProductPage = () => {
   const { id, productId } = useParams<{ id?: string; productId?: string }>();
   const navigate = useNavigate();
   const [product, setProduct] = useState<Product | null>(null);
+  const [relatedProducts, setRelatedProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState<'none' | 'not_found' | 'network'>('none');
   
@@ -172,6 +174,80 @@ const ProductPage = () => {
       throw error;
     }
   };
+
+  // Load deterministic related & sibling products for discovery and strong internal linking
+  useEffect(() => {
+    const currentId = String(product?._id || product?.id || '');
+    if (!currentId) {
+      setRelatedProducts([]);
+      return;
+    }
+
+    let isMounted = true;
+    const selectRelated = (allItems: any[]) => {
+      const visible = allItems.filter((item) => item && !item.hidden && String(item._id || item.id || '') !== '');
+      if (visible.length <= 1) return [];
+
+      const currentCategory = String(
+        typeof product?.category === 'string'
+          ? product.category
+          : (product?.category as any)?.name || ''
+      ).trim().toLowerCase();
+
+      const sameCategory = visible.filter((item) => {
+        const cat = String(typeof item.category === 'string' ? item.category : item.category?.name || '').trim().toLowerCase();
+        return cat === currentCategory;
+      });
+
+      const picked: any[] = [];
+      const seen = new Set<string>([currentId]);
+      const addItem = (item: any) => {
+        const itemId = String(item?._id || item?.id || '');
+        if (!itemId || seen.has(itemId)) return;
+        seen.add(itemId);
+        picked.push(item);
+      };
+
+      // Pick deterministic neighbors within the same category first
+      if (sameCategory.length > 1) {
+        const catIdx = Math.max(0, sameCategory.findIndex((item) => String(item._id || item.id) === currentId));
+        for (const offset of [1, 2, -1, 3, -2, 4]) {
+          if (picked.length >= 4) break;
+          const neighbor = sameCategory[(catIdx + offset + sameCategory.length) % sameCategory.length];
+          addItem(neighbor);
+        }
+      }
+
+      // Fill remaining slots with deterministic ring neighbors from the full catalog
+      const globalIdx = Math.max(0, visible.findIndex((item) => String(item._id || item.id) === currentId));
+      for (const offset of [1, 2, -1, 3, 5, -2, 7, 11]) {
+        if (picked.length >= 8) break;
+        const neighbor = visible[(globalIdx + offset + visible.length) % visible.length];
+        addItem(neighbor);
+      }
+
+      return picked.slice(0, 8);
+    };
+
+    const cached = peekCachedProducts();
+    if (Array.isArray(cached) && cached.length > 0) {
+      setRelatedProducts(selectRelated(cached));
+    }
+
+    getCachedProducts()
+      .then((items) => {
+        if (isMounted && Array.isArray(items)) {
+          setRelatedProducts(selectRelated(items));
+        }
+      })
+      .catch(() => {
+        // Non-blocking related product fetch
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [product?._id, product?.id, product?.category]);
 
   // Canonicalize legacy /products/:id or slug URLs to /product/:canonicalId when resolved
   useEffect(() => {
@@ -408,6 +484,17 @@ const ProductPage = () => {
             onAddToCart={handleAddToCart}
             onReviewSubmit={fetchProduct}
           />
+        )}
+
+        {/* Related Products for Discovery & Internal Link Equity */}
+        {relatedProducts.length > 0 && (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+            <ProductGrid
+              products={relatedProducts}
+              title="You May Also Like"
+              subtitle="More freshly handcrafted flowers, cakes & curated gifts delivered across Hyderabad & Secunderabad"
+            />
+          </div>
         )}
 
         {/* Contextual Internal Links for Crawl Depth & Related Guides */}

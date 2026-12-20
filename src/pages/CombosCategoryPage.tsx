@@ -839,11 +839,15 @@ export const CombosCategoryPage: React.FC = () => {
           heading="Flower & Cake Combo Delivery Across Hyderabad & Secunderabad"
           mode="both"
           categories={[
+            { label: "Combo Packs", href: "/combo-packs" },
             { label: "Birthday Combos", href: "/birthday-combos" },
             { label: "Anniversary Combos", href: "/anniversary-combos" },
+            { label: "Anniversary Gifts", href: "/anniversary-gifts" },
             { label: "Rose Bouquets", href: "/roses" },
             { label: "Celebration Cakes", href: "/cakes" },
             { label: "Chocolate Bouquets", href: "/chocolate-bouquets" },
+            { label: "Chocolate Baskets", href: "/chocolate-baskets" },
+            { label: "Premium Chocolates", href: "/premium-chocolates" },
           ]}
           guides={[
             { label: "Flower & Cake Combo Ideas for Midnight Surprises", href: "/blog/flower-and-cake-combo-ideas-for-midnight-surprises" },

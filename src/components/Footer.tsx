@@ -612,6 +612,7 @@ const Footer = () => {
               Shop Flowers, Cakes &amp; Plants
             </p>
             <div className="flex flex-wrap gap-1.5 text-xs">
+              <Link to="/flowers" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Fresh Flowers</Link>
               <Link to="/bouquets" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Flower Bouquets</Link>
               <Link to="/roses" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Rose Bouquets</Link>
               <Link to="/orchids" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Orchids</Link>
@@ -621,10 +622,18 @@ const Footer = () => {
               <Link to="/carnation" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Carnations</Link>
               <Link to="/lavender-lisianthus" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Lisianthus</Link>
               <Link to="/vase" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Glass Vase Florals</Link>
+              <Link to="/baskets" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Gift Baskets</Link>
               <Link to="/flower-baskets" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Flower Baskets</Link>
+              <Link to="/chocolate-baskets" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Chocolate Baskets</Link>
+              <Link to="/shop/chocolates" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Chocolates</Link>
+              <Link to="/premium-chocolates" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Premium Chocolates</Link>
+              <Link to="/chocolate-bouquets" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Chocolate Bouquets</Link>
+              <Link to="/gift-hampers" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Gift Hampers</Link>
               <Link to="/cakes" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Cakes</Link>
               <Link to="/combos" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Combos</Link>
+              <Link to="/combo-packs" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Combo Packs</Link>
               <Link to="/plants" className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200 hover:bg-emerald-100 transition-colors">Buy Live Plants</Link>
+              <Link to="/shop/succulents" className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors">Succulents</Link>
             </div>
           </div>
 
@@ -636,8 +645,15 @@ const Footer = () => {
             <div className="flex flex-wrap gap-1.5 text-xs">
               <Link to="/occasions" className="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-semibold border border-rose-200 hover:bg-rose-100 transition-colors">All Occasions</Link>
               <Link to="/birthday" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Birthday</Link>
+              <Link to="/kids-birthday" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Kids Birthday</Link>
+              <Link to="/party-arrangements" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Party Arrangements</Link>
               <Link to="/occasions/anniversary" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Anniversary</Link>
+              <Link to="/anniversary-gifts" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Anniversary Gifts</Link>
               <Link to="/occasions/romance" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Romance</Link>
+              <Link to="/occasions/love-romance" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Love &amp; Romance</Link>
+              <Link to="/love-arrangements" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Love Arrangements</Link>
+              <Link to="/valentine-special" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Valentine&apos;s Special</Link>
+              <Link to="/valentine-shop" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Valentine&apos;s Shop</Link>
               <Link to="/occasions/wedding" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Wedding</Link>
               <Link to="/occasions/congratulations" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Congratulations</Link>
               <Link to="/occasions/get-well-soon" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Get Well Soon</Link>
@@ -645,7 +661,11 @@ const Footer = () => {
               <Link to="/occasions/teachers-day" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Teacher&apos;s Day</Link>
               <Link to="/occasions/baby-shower" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Baby Shower</Link>
               <Link to="/occasions/womens-day" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Women&apos;s Day</Link>
+              <Link to="/occasions/fathers-day" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Father&apos;s Day</Link>
               <Link to="/occasions/housewarming" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Housewarming</Link>
+              <Link to="/occasions/diwali" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Diwali</Link>
+              <Link to="/occasions/christmas" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Christmas</Link>
+              <Link to="/occasions/new-year" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">New Year</Link>
             </div>
           </div>
 

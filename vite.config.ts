@@ -15,7 +15,10 @@ const escapeHtml = (str: string): string =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-const buildPrerenderedMainHtml = (seo: (typeof SEO_ROUTE_MAP)[string]): string => {
+const buildPrerenderedMainHtml = (
+  seo: (typeof SEO_ROUTE_MAP)[string],
+  matchedProducts: PrerenderProductRecord[] = []
+): string => {
   const safeH1 = escapeHtml(seo.h1);
   const safeIntro = escapeHtml(seo.intro || seo.description);
   const highlightsHtml = (seo.highlights || [])
@@ -27,6 +30,20 @@ const buildPrerenderedMainHtml = (seo: (typeof SEO_ROUTE_MAP)[string]): string =
         </section>`
     )
     .join("");
+
+  const productsHtml = matchedProducts.length > 0
+    ? `<section aria-label="Available Products" style="margin: 1.75rem 0; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 0.75rem; background: #ffffff;">
+          <h2 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-bottom: 0.85rem;">Featured Arrangements &amp; Gifts (${matchedProducts.length})</h2>
+          <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; font-size: 0.875rem;">
+            ${matchedProducts.map((prod) => {
+              const effectivePrice = prod.discount && Number(prod.discount) > 0
+                ? Math.round(Number(prod.price) * (1 - Number(prod.discount) / 100))
+                : Math.round(Number(prod.price) || 0);
+              return `<li style="border: 1px solid #f1f5f9; border-radius: 0.6rem; padding: 0.75rem; background: #faf8f5;"><a href="/product/${escapeHtml(prod.id)}" style="color: #0f172a; font-weight: 700; text-decoration: none; display: block; margin-bottom: 0.25rem;">${escapeHtml(prod.title)}</a><span style="color: #be123c; font-weight: 700;">₹${effectivePrice.toLocaleString('en-IN')}</span></li>`;
+            }).join("")}
+          </ul>
+        </section>`
+    : "";
 
   const customLinksHtml = (seo.links && seo.links.length > 0)
     ? `<section style="margin: 1.75rem 0; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 0.75rem; background: #ffffff;">
@@ -41,13 +58,17 @@ const buildPrerenderedMainHtml = (seo: (typeof SEO_ROUTE_MAP)[string]): string =
         <section style="text-align: center; margin-bottom: 2.5rem;">
           <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a; line-height: 1.25; margin-bottom: 1rem;">${safeH1}</h1>
           <p style="font-size: 1.05rem; color: #475569; max-width: 780px; margin: 0 auto 1.5rem; line-height: 1.65;">${safeIntro}</p>
-        </section>${highlightsHtml}${customLinksHtml}
+        </section>${highlightsHtml}${productsHtml}${customLinksHtml}
         <nav aria-label="Related Collections" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 2rem 0; font-size: 0.875rem; font-weight: 600;">
           <a href="/shop" style="color: #e11d48; text-decoration: none;">Shop All</a>
+          <a href="/flowers" style="color: #334155; text-decoration: none;">Fresh Flowers</a>
           <a href="/occasions" style="color: #334155; text-decoration: none;">Occasions</a>
           <a href="/birthday" style="color: #334155; text-decoration: none;">Birthday Flowers</a>
           <a href="/roses" style="color: #334155; text-decoration: none;">Rose Bouquets</a>
           <a href="/bouquets" style="color: #334155; text-decoration: none;">Flower Bouquets</a>
+          <a href="/baskets" style="color: #334155; text-decoration: none;">Gift Baskets</a>
+          <a href="/chocolate-baskets" style="color: #334155; text-decoration: none;">Chocolate Baskets</a>
+          <a href="/premium-chocolates" style="color: #334155; text-decoration: none;">Premium Chocolates</a>
           <a href="/orchids" style="color: #334155; text-decoration: none;">Orchids</a>
           <a href="/lilies" style="color: #334155; text-decoration: none;">Lilies</a>
           <a href="/sunflowers" style="color: #334155; text-decoration: none;">Sunflowers</a>
@@ -55,6 +76,12 @@ const buildPrerenderedMainHtml = (seo: (typeof SEO_ROUTE_MAP)[string]): string =
           <a href="/carnation" style="color: #334155; text-decoration: none;">Carnations</a>
           <a href="/cakes" style="color: #334155; text-decoration: none;">Cakes</a>
           <a href="/combos" style="color: #334155; text-decoration: none;">Combos</a>
+          <a href="/combo-packs" style="color: #334155; text-decoration: none;">Combo Packs</a>
+          <a href="/anniversary-gifts" style="color: #334155; text-decoration: none;">Anniversary Gifts</a>
+          <a href="/love-arrangements" style="color: #334155; text-decoration: none;">Love Arrangements</a>
+          <a href="/kids-birthday" style="color: #334155; text-decoration: none;">Kids Birthday</a>
+          <a href="/party-arrangements" style="color: #334155; text-decoration: none;">Party Arrangements</a>
+          <a href="/valentine-shop" style="color: #334155; text-decoration: none;">Valentine&apos;s Shop</a>
           <a href="/plants" style="color: #047857; text-decoration: none;">Buy Plants Online</a>
           <a href="/flower-delivery-hyderabad" style="color: #be123c; text-decoration: none;">Hyderabad Flowers</a>
           <a href="/cake-delivery-hyderabad" style="color: #92400e; text-decoration: none;">Hyderabad Cakes</a>
@@ -62,6 +89,7 @@ const buildPrerenderedMainHtml = (seo: (typeof SEO_ROUTE_MAP)[string]): string =
           <a href="/cake-delivery-secunderabad" style="color: #92400e; text-decoration: none;">Secunderabad Cakes</a>
           <a href="/blog" style="color: #334155; text-decoration: none;">Floral Blog</a>
           <a href="/faq" style="color: #334155; text-decoration: none;">FAQ</a>
+          <a href="/sitemap" style="color: #334155; text-decoration: none;">Sitemap</a>
           <a href="/terms" style="color: #334155; text-decoration: none;">Terms</a>
         </nav>
         <footer style="border-top: 1px solid #e2e8f0; padding-top: 1.5rem; text-align: center; font-size: 0.85rem; color: #64748b;">
@@ -148,10 +176,125 @@ interface PrerenderProductRecord {
   seoSettings?: Record<string, any>;
 }
 
+const getPrerenderCategoryHref = (categoryName: string): string => {
+  const c = categoryName.trim().toLowerCase();
+  if (c.includes('cake')) return '/cakes';
+  if (c.includes('combo')) return '/combos';
+  if (c.includes('chocolate')) return '/chocolate-bouquets';
+  if (c.includes('basket')) return '/baskets';
+  if (c.includes('sympathy')) return '/sympathy';
+  if (c.includes('anniversary')) return '/anniversary-gifts';
+  if (c.includes('birthday')) return '/birthday';
+  if (c.includes('vase')) return '/vase';
+  if (c.includes('bouquet')) return '/bouquets';
+  if (c.includes('plant')) return '/plants';
+  return '/flowers';
+};
+
+const getPrerenderProductsForRoute = (
+  routePath: string,
+  allProducts: PrerenderProductRecord[]
+): PrerenderProductRecord[] => {
+  if (!allProducts.length) return [];
+  const p = routePath.replace(/\/+$/, '') || '/';
+  if (p === '/shop' || p === '/sitemap/products') return allProducts;
+
+  const text = (prod: PrerenderProductRecord) =>
+    `${prod.title || ''} ${prod.category || ''} ${prod.description || ''}`.toLowerCase();
+
+  if (p === '/flowers') {
+    return allProducts.filter((prod) => (prod.category || '').toLowerCase() === 'flowers');
+  }
+  if (p === '/baskets' || p === '/flower-baskets' || p === '/mixed-baskets') {
+    return allProducts.filter((prod) => (prod.category || '').toLowerCase().includes('basket') || (prod.title || '').toLowerCase().includes('basket'));
+  }
+  if (p === '/chocolate-baskets' || p === '/chocolate-bouquets' || p === '/chocolate-gift-sets' || p === '/premium-chocolates' || p === '/shop/chocolates') {
+    return allProducts.filter((prod) => /chocolate|ferrero|rocher|truffle|sweet/.test(text(prod)));
+  }
+  if (p === '/combos' || p === '/combo-packs' || p === '/birthday-combos' || p === '/anniversary-combos') {
+    const combos = allProducts.filter((prod) => (prod.category || '').toLowerCase().includes('combo') || (prod.title || '').toLowerCase().includes('combo'));
+    if (p === '/birthday-combos') {
+      const b = combos.filter((prod) => text(prod).includes('birthday'));
+      return b.length > 0 ? b : combos;
+    }
+    if (p === '/anniversary-combos') {
+      const a = combos.filter((prod) => /anniversary|romance|love|rose/.test(text(prod)));
+      return a.length > 0 ? a : combos;
+    }
+    return combos;
+  }
+  if (p === '/cakes' || p === '/celebration-cakes' || p === '/chocolate-cakes' || p === '/red-velvet-cakes' || p === '/black-forest-cakes' || p === '/fruit-cakes' || p === '/birthday-cakes' || p.startsWith('/cake-delivery-') || p.startsWith('/local/cake-delivery-')) {
+    const cakes = allProducts.filter((prod) => (prod.category || '').toLowerCase().includes('cake') || (prod.title || '').toLowerCase().includes('cake'));
+    return cakes.slice(0, 24);
+  }
+  if (p === '/roses' || p === '/premium-roses') {
+    return allProducts.filter((prod) => text(prod).includes('rose')).slice(0, 36);
+  }
+  if (p === '/bouquets' || p === '/birthday-bouquets' || p === '/romantic-bouquets') {
+    return allProducts.filter((prod) => text(prod).includes('bouquet')).slice(0, 36);
+  }
+  if (p === '/orchids') return allProducts.filter((prod) => text(prod).includes('orchid')).slice(0, 24);
+  if (p === '/lilies') return allProducts.filter((prod) => /lily|lilies/.test(text(prod))).slice(0, 24);
+  if (p === '/sunflowers') return allProducts.filter((prod) => text(prod).includes('sunflower')).slice(0, 24);
+  if (p === '/carnation') return allProducts.filter((prod) => text(prod).includes('carnation')).slice(0, 24);
+  if (p === '/vase') return allProducts.filter((prod) => text(prod).includes('vase')).slice(0, 24);
+  if (p === '/sympathy' || p === '/occasions/sympathy') {
+    return allProducts.filter((prod) => (prod.category || '').toLowerCase().includes('sympathy') || /sympathy|peace|tribute|wreath|white/.test(text(prod))).slice(0, 24);
+  }
+  if (p === '/anniversary-gifts' || p === '/love-arrangements' || p === '/valentine-special' || p === '/valentine-shop' || p === '/occasions/anniversary' || p === '/occasions/romance' || p === '/occasions/love-romance' || p === '/occasions/valentines-day') {
+    return allProducts.filter((prod) => /anniversary|romance|love|red rose|heart|ferrero/.test(text(prod))).slice(0, 24);
+  }
+  if (p === '/birthday' || p === '/kids-birthday' || p === '/party-arrangements' || p === '/occasions/birthday') {
+    return allProducts.filter((prod) => /birthday|celebration|teddy|chocolate|cake|basket|bouquet/.test(text(prod))).slice(0, 24);
+  }
+  if (p === '/gift-hampers') {
+    return allProducts.filter((prod) => /hamper|basket|chocolate|teddy|combo/.test(text(prod))).slice(0, 24);
+  }
+  if (p === '/shop/budget-friendly') {
+    return allProducts.filter((prod) => Number(prod.price || 0) <= 1000).slice(0, 24);
+  }
+  if (p.startsWith('/flower-delivery-')) {
+    return allProducts.filter((prod) => !(prod.category || '').toLowerCase().includes('sympathy')).slice(0, 12);
+  }
+  return [];
+};
+
+const getRelatedProductsForPrerender = (
+  prod: PrerenderProductRecord,
+  index: number,
+  allProducts: PrerenderProductRecord[]
+): PrerenderProductRecord[] => {
+  if (allProducts.length <= 1) return [];
+  const sameCategory = allProducts.filter(
+    (item) => (item.category || '').toLowerCase() === (prod.category || '').toLowerCase()
+  );
+  const picked: PrerenderProductRecord[] = [];
+  const seen = new Set<string>([prod.id]);
+  const add = (item?: PrerenderProductRecord) => {
+    if (!item || !item.id || seen.has(item.id)) return;
+    seen.add(item.id);
+    picked.push(item);
+  };
+
+  if (sameCategory.length > 1) {
+    const catIdx = Math.max(0, sameCategory.findIndex((item) => item.id === prod.id));
+    for (const offset of [1, 2, -1, 3]) {
+      if (picked.length >= 4) break;
+      add(sameCategory[(catIdx + offset + sameCategory.length) % sameCategory.length]);
+    }
+  }
+  for (const offset of [1, 2, -1, 5, -2, 7]) {
+    if (picked.length >= 6) break;
+    add(allProducts[(index + offset + allProducts.length) % allProducts.length]);
+  }
+  return picked;
+};
+
 const buildPrerenderedProductHtml = (
   baseHtml: string,
   prod: PrerenderProductRecord,
-  seenTitles?: Set<string>
+  seenTitles?: Set<string>,
+  relatedProducts: PrerenderProductRecord[] = []
 ): string => {
   const id = String(prod.id || '').trim();
   const title = String(prod.title || 'Handcrafted Floral Gift').trim();
@@ -231,11 +374,27 @@ const buildPrerenderedProductHtml = (
   const safeH1 = escapeHtml(title);
   const safeImg = escapeHtml(primaryImg);
   const safeCat = escapeHtml(categoryName);
+  const categoryHref = getPrerenderCategoryHref(categoryName);
+
+  const relatedHtml = relatedProducts.length > 0
+    ? `<section aria-label="You May Also Like" style="margin-top: 2rem; padding: 1.5rem; border: 1px solid #e2e8f0; border-radius: 1.25rem; background: #ffffff;">
+          <h2 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin: 0 0 1rem;">You May Also Like</h2>
+          <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; font-size: 0.875rem;">
+            ${relatedProducts.map((rel) => {
+              const relPrice = rel.discount && Number(rel.discount) > 0
+                ? Math.round(Number(rel.price) * (1 - Number(rel.discount) / 100))
+                : Math.round(Number(rel.price) || 0);
+              return `<li style="border: 1px solid #f1f5f9; border-radius: 0.75rem; padding: 0.75rem; background: #faf8f5;"><a href="/product/${escapeHtml(rel.id)}" style="color: #0f172a; font-weight: 700; text-decoration: none; display: block; margin-bottom: 0.25rem;">${escapeHtml(rel.title)}</a><span style="color: #be123c; font-weight: 700;">₹${relPrice.toLocaleString('en-IN')}</span></li>`;
+            }).join("")}
+          </ul>
+        </section>`
+    : "";
 
   const productMainHtml = `<main style="max-width: 1080px; margin: 0 auto; padding: 2rem 1rem; font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;">
         <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: #64748b; margin-bottom: 1.25rem;">
           <a href="/" style="color: #64748b; text-decoration: none;">Home</a> &rsaquo;
           <a href="/shop" style="color: #64748b; text-decoration: none;">Shop</a> &rsaquo;
+          <a href="${escapeHtml(categoryHref)}" style="color: #64748b; text-decoration: none;">${safeCat}</a> &rsaquo;
           <span>${safeH1}</span>
         </nav>
         <article style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: start; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.25rem; padding: 1.5rem;">
@@ -243,7 +402,7 @@ const buildPrerenderedProductHtml = (
             <img src="${safeImg}" alt="${safeH1} — Spring Blossoms Florist Hyderabad" width="600" height="600" decoding="async" style="width: 100%; height: auto; border-radius: 1rem; object-fit: cover;" />
           </div>
           <div>
-            <p style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #be123c; margin: 0 0 0.5rem;">${safeCat}</p>
+            <p style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #be123c; margin: 0 0 0.5rem;"><a href="${escapeHtml(categoryHref)}" style="color: #be123c; text-decoration: none;">${safeCat}</a></p>
             <h1 style="font-size: 1.9rem; font-weight: 800; color: #0f172a; line-height: 1.25; margin: 0 0 0.75rem;">${safeH1}</h1>
             <p style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin: 0 0 0.5rem;">₹${finalPrice.toLocaleString('en-IN')}</p>
             <p style="font-size: 0.875rem; font-weight: 600; color: ${inStock ? '#047857' : '#b91c1c'}; margin: 0 0 1rem;">${inStock ? 'In Stock — Available for Same-Day & Midnight Delivery in Hyderabad & Secunderabad' : 'Currently Out of Stock'}</p>
@@ -255,7 +414,7 @@ const buildPrerenderedProductHtml = (
             </ul>
             <a href="/shop" style="display: inline-block; background: #be123c; color: #ffffff; padding: 0.7rem 1.35rem; border-radius: 0.75rem; text-decoration: none; font-weight: 700; font-size: 0.9rem;">Explore More Flowers &amp; Gifts</a>
           </div>
-        </article>
+        </article>${relatedHtml}
       </main>`;
 
   let updated = baseHtml;
@@ -334,7 +493,11 @@ const buildCanonicalFreeSpaShell = (html: string): string => {
   return shell;
 };
 
-const applyRouteSeoToHtml = (html: string, routePath: string): string => {
+const applyRouteSeoToHtml = (
+  html: string,
+  routePath: string,
+  matchedProducts: PrerenderProductRecord[] = []
+): string => {
   const normalizedPath = routePath.split("?")[0].replace(/\/+$/, "") || "/";
   const seo = SEO_ROUTE_MAP[normalizedPath];
   if (!seo) return html;
@@ -408,7 +571,7 @@ const applyRouteSeoToHtml = (html: string, routePath: string): string => {
   );
   updated = updated.replace(
     /<main[\s\S]*?<\/main>/i,
-    buildPrerenderedMainHtml(seo)
+    buildPrerenderedMainHtml(seo, matchedProducts)
   );
 
   return updated;
@@ -531,28 +694,59 @@ export default defineConfig(({ mode }) => {
         fs.writeFileSync(path.join(distDir, '_not_found.html'), buildNotFoundSpaShell(baseHtml), 'utf-8');
         fs.writeFileSync(path.join(distDir, '_gone.html'), buildGoneHtml(), 'utf-8');
 
+        // Fetch active products BEFORE prerendering routes so /shop, category hubs, and product pages include real crawlable product links
+        const activeProducts = await fetchActiveProductsForPrerender(backendTarget);
+
+        // Inject a Featured Products strip into dist/index.html for crawl depth 1 discovery from homepage
+        if (activeProducts.length > 0 && baseHtml.includes('<!-- Section 3: Flowers for Every Occasion -->')) {
+          const featuredHomeProducts = activeProducts.slice(0, 12);
+          const homeFeaturedSection = `<!-- Featured Products for Crawlers -->
+        <section style="margin-bottom: 3rem;">
+          <h2 style="font-size: 1.65rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem;">
+            Popular Flower Bouquets, Baskets &amp; Gift Combos
+          </h2>
+          <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; font-size: 0.875rem;">
+            ${featuredHomeProducts.map((prod) => {
+              const effPrice = prod.discount && Number(prod.discount) > 0
+                ? Math.round(Number(prod.price) * (1 - Number(prod.discount) / 100))
+                : Math.round(Number(prod.price) || 0);
+              return `<li style="border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 0.85rem; background: #ffffff;"><a href="/product/${escapeHtml(prod.id)}" style="color: #0f172a; font-weight: 700; text-decoration: none; display: block; margin-bottom: 0.25rem;">${escapeHtml(prod.title)}</a><span style="color: #be123c; font-weight: 700;">₹${effPrice.toLocaleString('en-IN')}</span></li>`;
+            }).join("")}
+          </ul>
+        </section>
+
+        <!-- Section 3: Flowers for Every Occasion -->`;
+          fs.writeFileSync(
+            distIndex,
+            baseHtml.replace('<!-- Section 3: Flowers for Every Occasion -->', homeFeaturedSection),
+            'utf-8'
+          );
+        }
+
         for (const routePath of Object.keys(SEO_ROUTE_MAP)) {
           const relativeRoute = routePath.replace(/^\/+/, '');
           if (!relativeRoute) continue;
-          const routeHtml = applyRouteSeoToHtml(baseHtml, routePath);
+          const matchedProducts = getPrerenderProductsForRoute(routePath, activeProducts);
+          const routeHtml = applyRouteSeoToHtml(baseHtml, routePath, matchedProducts);
           const targetDir = path.join(distDir, relativeRoute);
           fs.mkdirSync(targetDir, { recursive: true });
           fs.writeFileSync(path.join(targetDir, 'index.html'), routeHtml, 'utf-8');
         }
 
-        // Prerender all active product pages (/product/<id>/index.html) for instant HTTP 200 crawlable HTML
-        const activeProducts = await fetchActiveProductsForPrerender(backendTarget);
+        // Prerender all active product pages (/product/<id>/index.html) with sibling & catalog-neighbor links
         const seenProductTitles = new Set<string>(
           Object.values(SEO_ROUTE_MAP).map((entry) => entry.title.trim().toLowerCase())
         );
         let prerenderedProducts = 0;
-        for (const prod of activeProducts) {
+        for (let idx = 0; idx < activeProducts.length; idx++) {
+          const prod = activeProducts[idx];
           if (!prod.id || /[\\/?#]/.test(prod.id)) continue;
+          const relatedProducts = getRelatedProductsForPrerender(prod, idx, activeProducts);
           const prodDir = path.join(distDir, 'product', prod.id);
           fs.mkdirSync(prodDir, { recursive: true });
           fs.writeFileSync(
             path.join(prodDir, 'index.html'),
-            buildPrerenderedProductHtml(baseHtml, prod, seenProductTitles),
+            buildPrerenderedProductHtml(baseHtml, prod, seenProductTitles, relatedProducts),
             'utf-8'
           );
           prerenderedProducts++;

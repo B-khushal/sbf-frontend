@@ -104,8 +104,14 @@ const ValentineSpecialPage: React.FC = () => {
             Celebrate timeless romance with farm-fresh Dutch roses, heart-shaped celebration cakes, and bespoke gift hampers handcrafted by Hyderabad's premier floral studio.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link to="/roses" className="px-6 py-3 rounded-xl bg-rose-600 text-white font-bold hover:bg-rose-700 transition-colors shadow-sm text-sm">
-              Explore Rose Bouquets &rarr;
+            <Link to="/valentine-shop" className="px-6 py-3 rounded-xl bg-rose-600 text-white font-bold hover:bg-rose-700 transition-colors shadow-sm text-sm">
+              Browse Valentine&apos;s Gift Shop &rarr;
+            </Link>
+            <Link to="/roses" className="px-6 py-3 rounded-xl bg-white border border-rose-200 text-rose-700 font-bold hover:bg-rose-50 transition-colors text-sm">
+              Explore Rose Bouquets
+            </Link>
+            <Link to="/love-arrangements" className="px-6 py-3 rounded-xl bg-white border border-slate-300 text-slate-800 font-bold hover:bg-slate-50 transition-colors text-sm">
+              Love Arrangements
             </Link>
             <Link to="/combos" className="px-6 py-3 rounded-xl bg-white border border-slate-300 text-slate-800 font-bold hover:bg-slate-50 transition-colors text-sm">
               Flower &amp; Cake Combos
