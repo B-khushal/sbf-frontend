@@ -273,7 +273,6 @@ const App = () => {
                     <Sonner />
                     <BrowserRouter>
                       <PrivateRouteNoIndex />
-                      <DynamicSeoOverride />
                       <PwaInstallManager />
                       <ScrollToTop />
                       <ActivityRouteTracker />
@@ -1065,6 +1064,7 @@ const App = () => {
                           <Route path="*" element={<CustomStaticPage />} />
                         </Routes>
                       </Suspense>
+                      <DynamicSeoOverride />
                       <MobileBottomNav />
                       <WhatsAppWidget />
                       <PendingReviewGate />

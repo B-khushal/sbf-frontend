@@ -44,7 +44,7 @@ export function usePublicStaticPages() {
         return [];
       }
     },
-    staleTime: 5 * 60 * 1000,
+    staleTime: 60 * 1000,
     retry: 1,
   });
 }

@@ -1,5 +1,7 @@
 import React, { useLayoutEffect, useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
+import { normalizeClientPath, usePublicStaticPages } from '@/components/DynamicSeoOverride';
 
 export interface BreadcrumbItem {
   name: string;
@@ -89,6 +91,18 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   breadcrumbs,
 }) => {
   const [globalSettings, setGlobalSettings] = useState<any>(cachedGlobalSeoSettings);
+  const { pathname } = useLocation();
+  const { data: staticPages } = usePublicStaticPages();
+
+  const liveOverride = React.useMemo(() => {
+    if (!staticPages || staticPages.length === 0) return null;
+    const cleanPath = normalizeClientPath(pathname);
+    return (
+      staticPages.find(
+        (p) => p.isPublished !== false && p.hasCustomOverride && normalizeClientPath(p.path) === cleanPath
+      ) || null
+    );
+  }, [staticPages, pathname]);
 
   useEffect(() => {
     if (cachedGlobalSeoSettings) {
@@ -112,20 +126,30 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   const defaultSiteTitle = globalSettings?.siteTitle || DEFAULT_TITLE;
   const defaultSiteDesc = globalSettings?.defaultMetaDescription || DEFAULT_DESCRIPTION;
 
-  const finalTitle = title
-    ? title.includes('Spring Blossoms') || title.includes('SB Florist') || title.includes('SBFlorist')
-      ? title
-      : `${title} | ${DEFAULT_BRAND}`
+  const effectiveTitle = liveOverride?.seoTitle?.trim() || title;
+  const effectiveDescription = liveOverride?.metaDescription?.trim() || description;
+  const effectiveCanonical = liveOverride?.canonicalUrl?.trim() || canonical;
+  const effectiveKeywords =
+    [liveOverride?.focusKeyword, ...(liveOverride?.secondaryKeywords || [])]
+      .filter((k): k is string => Boolean(k && k.trim()))
+      .join(', ') || keywords;
+  const effectiveOgImage = liveOverride?.ogImage?.trim() || ogImage;
+  const effectiveRobots = liveOverride?.robots?.trim() || robots;
+
+  const finalTitle = effectiveTitle
+    ? effectiveTitle.includes('Spring Blossoms') || effectiveTitle.includes('SB Florist') || effectiveTitle.includes('SBFlorist')
+      ? effectiveTitle
+      : `${effectiveTitle} | ${DEFAULT_BRAND}`
     : defaultSiteTitle;
-  const finalDesc = description || defaultSiteDesc;
-  const finalCanonical = cleanCanonicalUrl(canonical);
-  const rawOgImage = ogImage && !ogImage.includes('logo_final_tp7ymk.png') ? ogImage : (globalSettings?.defaultOgImage || DEFAULT_OG_IMAGE);
+  const finalDesc = effectiveDescription || defaultSiteDesc;
+  const finalCanonical = cleanCanonicalUrl(effectiveCanonical);
+  const rawOgImage = effectiveOgImage && !effectiveOgImage.includes('logo_final_tp7ymk.png') ? effectiveOgImage : (globalSettings?.defaultOgImage || DEFAULT_OG_IMAGE);
   const finalOgImage = rawOgImage.startsWith('/') ? `${SITE_ORIGIN}${rawOgImage}` : rawOgImage;
   const isDefaultPreview = finalOgImage === DEFAULT_OG_IMAGE;
   const finalOgImageWidth = ogImageWidth ?? (isDefaultPreview ? '1200' : undefined);
   const finalOgImageHeight = ogImageHeight ?? (isDefaultPreview ? '630' : undefined);
   const finalOgImageAlt = ogImageAlt || (isDefaultPreview ? DEFAULT_OG_IMAGE_ALT : finalTitle);
-  const shouldNoIndex = Boolean(noindex || noIndex);
+  const shouldNoIndex = Boolean(liveOverride?.noindex || noindex || noIndex);
 
   useLayoutEffect(() => {
     if (typeof document !== 'undefined') {
@@ -164,20 +188,23 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   if (breadcrumbSchema) {
     schemasToRender.push(breadcrumbSchema);
   }
+  if (liveOverride?.schemaJson) {
+    schemasToRender.push(liveOverride.schemaJson);
+  }
 
   return (
     <Helmet>
       <title>{finalTitle}</title>
       <meta name="description" content={finalDesc} />
-      {keywords && <meta name="keywords" content={keywords} />}
+      {effectiveKeywords && <meta name="keywords" content={effectiveKeywords} />}
       <link rel="canonical" href={finalCanonical} />
 
       {globalSettings?.googleSiteVerification && (
         <meta name="google-site-verification" content={globalSettings.googleSiteVerification} />
       )}
 
-      {robots ? (
-        <meta name="robots" content={robots} />
+      {effectiveRobots ? (
+        <meta name="robots" content={effectiveRobots} />
       ) : shouldNoIndex ? (
         <meta name="robots" content="noindex, nofollow" />
       ) : (

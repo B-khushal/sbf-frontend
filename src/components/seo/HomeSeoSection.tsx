@@ -18,6 +18,7 @@ import {
 import { HOME_FAQS } from './floristSchema';
 import { HYDERABAD_LOCATIONS } from '@/data/hyderabadLocationsData';
 import { HYDERABAD_CAKE_LOCATIONS } from '@/data/hyderabadCakeLocationsData';
+import { normalizeClientPath, usePublicStaticPages } from '@/components/DynamicSeoOverride';
 
 const CATEGORY_GUIDE_ITEMS = [
   {
@@ -182,6 +183,22 @@ const POPULAR_LOCALITIES_SEC = [
 ];
 
 export const HomeSeoSection: React.FC = () => {
+  const { data: staticPages } = usePublicStaticPages();
+  const homeOverride = React.useMemo(
+    () =>
+      (staticPages || []).find(
+        (p) => p.isPublished !== false && p.hasCustomOverride && normalizeClientPath(p.path) === '/'
+      ) || null,
+    [staticPages]
+  );
+
+  const mergedFaqs = React.useMemo(() => {
+    const customFaqs = (homeOverride?.faqs || []).filter((f) => f?.question && f?.answer);
+    if (customFaqs.length === 0) return HOME_FAQS;
+    const seen = new Set(customFaqs.map((f) => f.question.trim().toLowerCase()));
+    return [...customFaqs, ...HOME_FAQS.filter((f) => !seen.has(f.question.trim().toLowerCase()))];
+  }, [homeOverride]);
+
   return (
     <section
       aria-label="About Spring Blossoms Florist, Categories, Delivery and FAQs"
@@ -196,8 +213,13 @@ export const HomeSeoSection: React.FC = () => {
               Hyderabad Florist Since July 2006
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-slate-900 tracking-tight mb-4">
-              What Is Spring Blossoms Florist?
+              {homeOverride?.h1?.trim() || 'What Is Spring Blossoms Florist?'}
             </h2>
+            {homeOverride?.heroSubtitle?.trim() && (
+              <p className="text-base sm:text-lg font-medium text-rose-800/90 mb-3">
+                {homeOverride.heroSubtitle}
+              </p>
+            )}
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               <strong className="font-semibold text-slate-900">Spring Blossoms Florist (SBFlorist)</strong> is a
               Hyderabad-based florist offering fresh flower bouquets, floral arrangements, celebration cakes, gift
@@ -206,6 +228,18 @@ export const HomeSeoSection: React.FC = () => {
               flowers and gifts. Customers can order online with same-day delivery across eligible Hyderabad and
               Secunderabad neighborhoods, fixed-time slots, and midnight surprise delivery.
             </p>
+            {homeOverride?.bodySections && homeOverride.bodySections.length > 0 && (
+              <div className="mt-6 grid grid-cols-1 gap-4 text-left">
+                {homeOverride.bodySections.map((sec, idx) => (
+                  <div key={`${sec.heading}-${idx}`} className="rounded-2xl bg-[#FAF8F5] border border-rose-100/80 p-5">
+                    {sec.heading && (
+                      <h3 className="text-base sm:text-lg font-serif font-bold text-slate-900 mb-2">{sec.heading}</h3>
+                    )}
+                    <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">{sec.body}</p>
+                  </div>
+                ))}
+              </div>
+            )}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-semibold">
               <Link
                 to="/shop"
@@ -682,7 +716,7 @@ export const HomeSeoSection: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {HOME_FAQS.map((faq) => (
+            {mergedFaqs.map((faq) => (
               <article
                 key={faq.question}
                 className="rounded-2xl bg-white border border-stone-200/80 p-5 shadow-xs"
