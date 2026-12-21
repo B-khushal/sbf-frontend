@@ -213,7 +213,7 @@ export const HomeSeoSection: React.FC = () => {
               Hyderabad Florist Since July 2006
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-slate-900 tracking-tight mb-4">
-              {homeOverride?.h1?.trim() || 'What Is Spring Blossoms Florist?'}
+              {homeOverride?.h1?.trim() || 'Your Trusted Florist & Flower Shop in Hyderabad Since 2006'}
             </h2>
             {homeOverride?.heroSubtitle?.trim() && (
               <p className="text-base sm:text-lg font-medium text-rose-800/90 mb-3">
@@ -222,11 +222,12 @@ export const HomeSeoSection: React.FC = () => {
             )}
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               <strong className="font-semibold text-slate-900">Spring Blossoms Florist (SBFlorist)</strong> is a
-              Hyderabad-based florist offering fresh flower bouquets, floral arrangements, celebration cakes, gift
-              hampers, and live indoor and outdoor plants. Established in July 2006 at Mehdipatnam, Hyderabad, we help
-              customers celebrate birthdays, anniversaries, weddings, and everyday moments with thoughtfully crafted
-              flowers and gifts. Customers can order online with same-day delivery across eligible Hyderabad and
-              Secunderabad neighborhoods, fixed-time slots, and midnight surprise delivery.
+              dedicated local florist and online flower shop in Hyderabad, operating from our Mehdipatnam studio since
+              July 2006. Whether you are looking for a dependable online florist in Hyderabad for fresh flower
+              bouquets, long-stem Dutch roses, exotic orchids, freshly baked cakes, luxury gift hampers, or live indoor
+              and outdoor plants, every order is handcrafted fresh. Enjoy reliable same-day flower delivery (order
+              before 6:00 PM IST), fixed-time slots, and midnight delivery across Hyderabad and Secunderabad including
+              Gachibowli, Banjara Hills, Jubilee Hills, and Madhapur.
             </p>
             {homeOverride?.bodySections && homeOverride.bodySections.length > 0 && (
               <div className="mt-6 grid grid-cols-1 gap-4 text-left">
@@ -242,34 +243,46 @@ export const HomeSeoSection: React.FC = () => {
             )}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-semibold">
               <Link
-                to="/shop"
+                to="/flowers"
                 className="px-4 py-2 rounded-full bg-rose-700 text-white hover:bg-rose-800 transition-colors"
               >
-                Shop All Flowers &amp; Gifts
+                Buy Flowers Online
+              </Link>
+              <Link
+                to="/shop/flowers"
+                className="px-4 py-2 rounded-full bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition-colors"
+              >
+                Shop Flower Bouquets
+              </Link>
+              <Link
+                to="/flower-delivery-gachibowli"
+                className="px-4 py-2 rounded-full bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition-colors"
+              >
+                Florist in Gachibowli
+              </Link>
+              <Link
+                to="/occasions"
+                className="px-4 py-2 rounded-full bg-white text-slate-700 border border-slate-200 hover:border-rose-300 hover:text-rose-700 transition-colors"
+              >
+                Flowers for All Occasions
+              </Link>
+              <Link
+                to="/gift-hampers"
+                className="px-4 py-2 rounded-full bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition-colors"
+              >
+                Gift Hampers Hyderabad
               </Link>
               <Link
                 to="/flower-delivery-hyderabad"
-                className="px-4 py-2 rounded-full bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition-colors"
+                className="px-4 py-2 rounded-full bg-white text-rose-800 border border-rose-200 hover:bg-rose-50 transition-colors"
               >
-                Flower Delivery in Hyderabad
-              </Link>
-              <Link
-                to="/cake-delivery-hyderabad"
-                className="px-4 py-2 rounded-full bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition-colors"
-              >
-                Cake Delivery in Hyderabad
+                Hyderabad Service Areas
               </Link>
               <Link
                 to="/plants"
                 className="px-4 py-2 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors"
               >
                 Buy Live Plants Online
-              </Link>
-              <Link
-                to="/about"
-                className="px-4 py-2 rounded-full bg-white text-slate-700 border border-slate-200 hover:border-slate-300 transition-colors"
-              >
-                About Our Studio
               </Link>
             </div>
           </div>

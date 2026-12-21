@@ -416,40 +416,170 @@ export const OccasionProductsPage: React.FC = () => {
 
   // Handle /occasions index hub when no slug is provided
   if (!normalizedSlug) {
+    const occasionHubFaqs = [
+      {
+        q: 'Which flowers are best for birthdays and anniversaries in Hyderabad?',
+        a: 'For birthdays in Hyderabad, cheerful mixed bouquets, golden sunflowers, pink lilies, and rose-and-cake combos are the most popular choices. For anniversaries and romantic milestones, 12 to 100 long-stem red Dutch roses, pastel Oriental lilies, and luxury chocolate gift hampers make timeless expressions.',
+      },
+      {
+        q: 'Can I order same-day occasion flowers in Hyderabad and Secunderabad?',
+        a: 'Yes. Place your order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM) across eligible Hyderabad and Secunderabad PIN codes, including Gachibowli, Banjara Hills, Jubilee Hills, and Madhapur. First-time orders and orders ₹999+ qualify for free standard delivery.',
+      },
+      {
+        q: 'Do you offer midnight flower delivery for birthdays and anniversaries?',
+        a: 'Yes. Select our Midnight Surprise slot (11:00 PM – 11:59 PM, ₹300) during checkout to send fresh bouquets, cakes, or combos right at midnight.',
+      },
+      {
+        q: 'Can I include a personal message card with occasion flower gifts?',
+        a: 'Yes. Every order includes a complimentary printed message card—simply add your birthday, anniversary, romantic, or sympathy note at checkout.',
+      },
+    ];
+
+    const occasionsHubSchema = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        '@id': 'https://sbflorist.in/occasions#webpage',
+        url: 'https://sbflorist.in/occasions',
+        name: 'Flowers for All Occasions Hyderabad | Spring Blossoms Florist',
+        description:
+          'Send flowers for all occasions in Hyderabad — birthday flowers, anniversary roses, romantic bouquets & wedding gifts with same-day delivery. Shop now.',
+        isPartOf: { '@id': 'https://sbflorist.in/#website' },
+        about: { '@id': 'https://sbflorist.in/#organization' },
+        mainEntity: {
+          '@type': 'ItemList',
+          name: 'Flower Gifting Occasions in Hyderabad',
+          numberOfItems: Object.keys(OCCASION_SEO_MAP).length,
+          itemListElement: Object.entries(OCCASION_SEO_MAP).map(([occSlug, cfg], idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: cfg.h1,
+            url: `https://sbflorist.in/occasions/${occSlug}`,
+          })),
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        '@id': 'https://sbflorist.in/occasions#faq',
+        mainEntity: occasionHubFaqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: { '@type': 'Answer', text: faq.a },
+        })),
+      },
+    ];
+
     return (
-      <div className="bg-slate-50/30 min-h-screen py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div className="bg-slate-50/30 min-h-screen py-10 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <SEOHead
-          title="Shop Flowers & Gifts by Occasion | Spring Blossoms Florist"
-          description="Explore handcrafted flower bouquets, cakes, and gift hampers for every occasion including birthdays, anniversaries, romance, sympathy, and congratulations."
+          title="Flowers for All Occasions Hyderabad | Spring Blossoms Florist"
+          description="Send flowers for all occasions in Hyderabad — birthday flowers, anniversary roses, romantic bouquets & wedding gifts with same-day delivery. Shop now."
+          keywords="flowers for all occasions hyderabad, birthday flowers hyderabad, anniversary flowers hyderabad, romantic flowers hyderabad, flower gifts hyderabad"
           canonical="/occasions"
+          jsonLd={occasionsHubSchema}
+          breadcrumbs={[
+            { name: 'Home', item: '/' },
+            { name: 'Flowers for All Occasions', item: '/occasions' },
+          ]}
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {Object.entries(OCCASION_SEO_MAP).map(([occSlug, cfg]) => (
-            <Link
-              key={occSlug}
-              to={`/occasions/${occSlug}`}
-              className="group bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
-            >
-              <div>
-                <h2 className="text-xl font-bold text-slate-900 group-hover:text-rose-600 transition-colors mb-2">
-                  {cfg.h1}
-                </h2>
-                <p className="text-sm text-slate-600 leading-relaxed">{cfg.description}</p>
-              </div>
-              <span className="mt-4 inline-flex items-center text-xs font-bold text-rose-600">
-                Explore {cfg.name} Collection <ChevronRight className="w-4 h-4 ml-1" />
-              </span>
-            </Link>
-          ))}
-        </div>
-        <div className="text-center max-w-3xl mx-auto mt-14 pt-10 border-t border-slate-200/80">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight mb-4">
-            Shop Flowers &amp; Gifts by Occasion
+
+        {/* Breadcrumb */}
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 mb-6">
+          <Link to="/" className="hover:text-rose-700 transition-colors">Home</Link>
+          <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+          <span className="text-slate-900">Flowers for All Occasions</span>
+        </nav>
+
+        {/* Primary H1 & Occasion Overview */}
+        <header className="text-center max-w-3xl mx-auto mb-10">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold uppercase tracking-wider mb-3">
+            <Sparkles className="w-3.5 h-3.5" /> Handcrafted in Hyderabad Since 2006
+          </span>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-slate-900 tracking-tight mb-4">
+            Flowers for All Occasions in Hyderabad
           </h1>
-          <p className="text-base sm:text-lg text-slate-600">
-            Celebrate life&apos;s meaningful moments with fresh flowers, artisan cakes, and thoughtful gifts curated for every occasion.
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Whether you are sending joyful birthday flowers, milestone anniversary roses, romantic bouquets, festive
+            flower gifts, or peaceful sympathy tributes across Hyderabad and Secunderabad, Spring Blossoms Florist
+            handcrafts every arrangement fresh at our Mehdipatnam studio.
           </p>
-        </div>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm font-semibold">
+            <Link to="/occasions/birthday" className="px-4 py-2 rounded-full bg-rose-700 text-white hover:bg-rose-800 transition-colors">
+              Birthday Flowers Hyderabad
+            </Link>
+            <Link to="/occasions/anniversary" className="px-4 py-2 rounded-full bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition-colors">
+              Anniversary Flowers
+            </Link>
+            <Link to="/occasions/romance" className="px-4 py-2 rounded-full bg-white text-slate-800 border border-slate-200 hover:border-rose-300 transition-colors">
+              Romantic Flowers
+            </Link>
+            <Link to="/flowers" className="px-4 py-2 rounded-full bg-white text-slate-800 border border-slate-200 hover:border-rose-300 transition-colors">
+              Buy Flowers Online
+            </Link>
+            <Link to="/gift-hampers" className="px-4 py-2 rounded-full bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition-colors">
+              Gift Hampers Hyderabad
+            </Link>
+          </div>
+        </header>
+
+        {/* Occasion Cards Grid */}
+        <section aria-label="Browse Flower Collections by Occasion">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Object.entries(OCCASION_SEO_MAP).map(([occSlug, cfg]) => (
+              <Link
+                key={occSlug}
+                to={`/occasions/${occSlug}`}
+                className="group bg-white rounded-2xl border border-slate-200/80 hover:border-rose-300 p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <h2 className="text-xl font-bold text-slate-900 group-hover:text-rose-700 transition-colors mb-2">
+                    {cfg.h1}
+                  </h2>
+                  <p className="text-sm text-slate-600 leading-relaxed">{cfg.description}</p>
+                </div>
+                <span className="mt-4 inline-flex items-center text-xs font-bold text-rose-700">
+                  Explore {cfg.name} Collection <ChevronRight className="w-4 h-4 ml-1" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Occasion Flower Shopping FAQs (Visible DOM matching FAQPage JSON-LD) */}
+        <section className="mt-14 bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-10 shadow-xs">
+          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mb-6">
+            Occasion Flower Gifting FAQs in Hyderabad
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {occasionHubFaqs.map((faq) => (
+              <article key={faq.q} className="rounded-2xl bg-[#FAF8F5] border border-stone-200/70 p-5">
+                <h3 className="text-base font-bold text-slate-900 mb-2">{faq.q}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{faq.a}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <RelatedLinksStrip
+          className="mt-10"
+          heading="Shop Popular Flower Collections & Hyderabad Delivery"
+          categories={[
+            { label: 'Buy Flowers Online Hyderabad', href: '/flowers' },
+            { label: 'Shop Flower Bouquets Online', href: '/shop/flowers' },
+            { label: 'Birthday Flowers', href: '/birthday' },
+            { label: 'Anniversary Gifts', href: '/anniversary-gifts' },
+            { label: 'Love Arrangements', href: '/love-arrangements' },
+            { label: 'Gift Hampers Hyderabad', href: '/gift-hampers' },
+            { label: 'Flower & Cake Combos', href: '/combos' },
+            { label: 'Buy Live Plants', href: '/plants' },
+          ]}
+          guides={[
+            { label: 'Best Flowers to Gift on Birthdays in Hyderabad', href: '/blog/best-flowers-to-gift-on-birthdays-in-hyderabad' },
+            { label: 'Best Anniversary Flowers in Hyderabad', href: '/blog/best-anniversary-flowers-in-hyderabad' },
+            { label: 'Flower Meanings & Symbolism Gifting Guide', href: '/blog/flower-meanings-and-symbolism-gifting-guide' },
+          ]}
+        />
       </div>
     );
   }

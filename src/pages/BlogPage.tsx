@@ -277,11 +277,11 @@ const BlogPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-stone-900 pb-20">
       <SEOHead
-        title="Flower & Gifting Blog | Floral Care, Meaning & Guides – SBFlorist"
-        description="Read expert floral guides from Spring Blossoms Florist. Learn the meaning of rose colors, tulip & orchid care tips, Indian floral heritage, and birthday or anniversary gifting ideas."
-        keywords="flower blog india, meaning of rose colors, how to care for tulips in india, orchid flower care, birthday flower gifting guide, lisianthus eustoma flowers, hydrangea bouquets, spring blossoms florist blog"
+        title="Florist Blog Hyderabad | Flower Care & Gifting Guides | SBFlorist"
+        description="Explore the Spring Blossoms Florist blog in Hyderabad for flower care tips, rose meanings, bouquet gifting ideas & Hyderabad delivery guides. Read now."
+        keywords="florist blog hyderabad, flower care tips, flower meanings, bouquet gifting ideas, flower delivery guide hyderabad, spring blossoms florist blog"
         canonical="https://sbflorist.in/blog"
-        structuredData={blogSchema}
+        jsonLd={blogSchema}
       />
 
       {/* Breadcrumb & Hero Header */}
@@ -290,7 +290,7 @@ const BlogPage: React.FC = () => {
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm text-stone-500 mb-6">
             <Link to="/" className="hover:text-rose-700 transition-colors">Home</Link>
             <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
-            <span className="text-stone-900 font-medium">Flower & Gifting Blog</span>
+            <span className="text-stone-900 font-medium">Florist Blog Hyderabad</span>
           </nav>
 
           <div className="max-w-3xl">
@@ -299,10 +299,10 @@ const BlogPage: React.FC = () => {
               Spring Blossoms Floral Journal
             </span>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-stone-900 tracking-tight leading-tight mb-4">
-              Flower Meanings, Care Guides & Thoughtful Gifting Inspiration
+              Florist Blog Hyderabad &mdash; Flower Care, Meanings &amp; Gifting Guides
             </h1>
             <p className="text-base sm:text-lg text-stone-600 leading-relaxed">
-              Curated by the master florists at Spring Blossoms Florist since 2006. Explore in-depth guides on rose color symbolism, exotic tulips, orchids, lisianthus, hydrangeas, vase care secrets for Indian homes, and memorable celebration gifting.
+              Written by the florists at Spring Blossoms Florist in Mehdipatnam, Hyderabad since 2006. Discover practical flower care tips for warm Indian weather, rose color meanings, bouquet gifting ideas, and our Hyderabad &amp; Secunderabad delivery guides.
             </p>
           </div>
 
@@ -523,21 +523,21 @@ const BlogPage: React.FC = () => {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
             {[
+              { label: 'Buy Flowers Online', to: '/flowers', sub: 'Fresh Hyderabad Flower Shop' },
+              { label: 'Shop Flower Bouquets', to: '/shop/flowers', sub: 'Filter Roses, Lilies & Mixed' },
               { label: 'Fresh Roses', to: '/roses', sub: 'Red, Pink, Yellow & White' },
-              { label: 'Premium Roses', to: '/premium-roses', sub: 'Long-Stem Luxury Blooms' },
-              { label: 'Tulip Bouquets', to: '/tulips', sub: 'Red, Pink, Yellow & Purple' },
               { label: 'Exotic Orchids', to: '/orchids', sub: 'Purple, Blue & White Orchids' },
               { label: 'Lilies Collection', to: '/lilies', sub: 'Oriental Pink & White Lilies' },
               { label: 'Lavender Lisianthus', to: '/lavender-lisianthus', sub: 'Pastel Eustoma Arrangements' },
-              { label: 'Lush Hydrangeas', to: '/hydrangea', sub: 'Blue, Pink & White Hydrangea' },
+              { label: 'Lush Hydrangeas', to: '/hydrangea', sub: 'Pastel Couture Arrangements' },
               { label: 'Fresh Carnations', to: '/carnation', sub: 'Ruffled Pastel & Red Stems' },
               { label: 'Bright Sunflowers', to: '/sunflowers', sub: 'Cheerful Golden Bouquets' },
-              { label: 'Glass Vase Florals', to: '/vase', sub: 'Tabletop & Office Vases' },
-              { label: 'Flower Baskets', to: '/flower-baskets', sub: 'Grand Table Arrangements' },
+              { label: 'Gift Hampers Hyderabad', to: '/gift-hampers', sub: 'Luxury Baskets & Chocolates' },
+              { label: 'Flowers by Occasion', to: '/occasions', sub: 'Birthday, Anniversary & More' },
               { label: 'Artisanal Cakes', to: '/cakes', sub: 'Truffle, Red Velvet & Fruit' },
               { label: 'Flowers & Combos', to: '/combos', sub: 'Flowers, Cakes & Chocolates' },
-              { label: 'Hyderabad Delivery', to: '/flower-delivery-hyderabad', sub: 'Same-Day & Midnight' },
-              { label: 'Secunderabad Delivery', to: '/flower-delivery-secunderabad', sub: 'Express Local Florist' },
+              { label: 'Florist in Gachibowli', to: '/flower-delivery-gachibowli', sub: 'Same-Day & Midnight 500046' },
+              { label: 'Hyderabad Delivery', to: '/flower-delivery-hyderabad', sub: 'Same-Day & Midnight Hubs' },
             ].map((item) => (
               <Link
                 key={item.to}

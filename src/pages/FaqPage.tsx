@@ -287,13 +287,14 @@ export const FaqPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#faf8f5] flex flex-col selection:bg-rose-100 selection:text-rose-900">
       <SEOHead
-        title="Frequently Asked Questions | Spring Blossoms Florist Hyderabad"
-        description="Find genuine answers about same-day and midnight flower delivery in Hyderabad & Secunderabad, cakes, live plants, gift combos, order tracking, payments, cancellations, and refunds."
+        title="Spring Blossoms Florist Reviews & Delivery FAQ | Hyderabad"
+        description="Read Spring Blossoms Florist reviews guidance & Hyderabad flower delivery FAQs covering same-day slots, online ordering, payments, refunds & cancellations."
+        keywords="spring blossoms florist reviews, flower delivery faq hyderabad, same day flower delivery hyderabad, online flower ordering hyderabad"
         canonical="/faq"
         jsonLd={faqSchema}
         breadcrumbs={[
           { name: 'Home', item: '/' },
-          { name: 'Frequently Asked Questions', item: '/faq' },
+          { name: 'Reviews & Delivery FAQ', item: '/faq' },
         ]}
       />
 
@@ -319,11 +320,11 @@ export const FaqPage: React.FC = () => {
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">
-            Frequently Asked Questions
+            Spring Blossoms Florist Reviews &amp; Flower Delivery FAQ
           </h1>
 
           <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed mb-8">
-            Everything you need to know about ordering flowers, cakes, and gifts with Spring Blossoms Florist in Hyderabad &amp; Secunderabad.
+            Verified customer review links and genuine answers on online flower ordering, same-day delivery in Hyderabad &amp; Secunderabad, payments, refunds, and cancellations.
           </p>
 
           {/* Interactive Search Bar */}
@@ -614,6 +615,56 @@ export const FaqPage: React.FC = () => {
                   <ArrowRight className="w-3.5 h-3.5 text-gray-400 group-hover:text-rose-700 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Verified Customer Reviews & Helpful Store/Policy Links */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="bg-white rounded-3xl border border-stone-200/80 p-6 sm:p-8 shadow-xs">
+              <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900 mb-3">
+                Verified Spring Blossoms Florist Reviews
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                Serving Hyderabad from our Mehdipatnam studio since July 2006, we publish only genuine customer feedback—verified product reviews directly on individual product pages and public customer reviews on our official Google Business Profile.
+              </p>
+              <div className="flex flex-wrap gap-3 text-xs sm:text-sm font-semibold">
+                <a
+                  href="https://www.google.com/maps?cid=8660521669298042697"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-700 text-white hover:bg-rose-800 transition-colors"
+                >
+                  Read Verified Google Reviews <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <Link
+                  to="/about"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-100 text-slate-800 hover:bg-stone-200 transition-colors"
+                >
+                  About Our Mehdipatnam Studio <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-3xl border border-stone-200/80 p-6 sm:p-8 shadow-xs">
+              <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900 mb-3">
+                Quick Shopping &amp; Store Policy Links
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                Explore live flower collections or review our official Hyderabad delivery, refund, and cancellation policies before ordering online.
+              </p>
+              <div className="flex flex-wrap gap-2 text-xs font-semibold">
+                <Link to="/flowers" className="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-800 hover:bg-rose-100">Buy Flowers Online</Link>
+                <Link to="/shop/flowers" className="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-800 hover:bg-rose-100">Shop Flower Bouquets</Link>
+                <Link to="/flower-delivery-gachibowli" className="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-800 hover:bg-rose-100">Florist in Gachibowli</Link>
+                <Link to="/occasions" className="px-3 py-1.5 rounded-lg bg-stone-100 text-slate-800 hover:bg-stone-200">Flowers by Occasion</Link>
+                <Link to="/gift-hampers" className="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-900 hover:bg-amber-100">Gift Hampers Hyderabad</Link>
+                <Link to="/shipping" className="px-3 py-1.5 rounded-lg bg-stone-100 text-slate-700 hover:bg-stone-200">Shipping Policy</Link>
+                <Link to="/refund-policy" className="px-3 py-1.5 rounded-lg bg-stone-100 text-slate-700 hover:bg-stone-200">Refund Policy</Link>
+                <Link to="/cancellation-policy" className="px-3 py-1.5 rounded-lg bg-stone-100 text-slate-700 hover:bg-stone-200">Cancellation Policy</Link>
+                <Link to="/terms" className="px-3 py-1.5 rounded-lg bg-stone-100 text-slate-700 hover:bg-stone-200">Terms &amp; Conditions</Link>
+              </div>
             </div>
           </div>
         </section>

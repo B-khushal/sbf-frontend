@@ -16,6 +16,7 @@ import {
   Cake,
 } from 'lucide-react';
 import SEOHead from '@/components/seo/SEOHead';
+import { FLORIST_LOGO_NODE, FLORIST_ORGANIZATION_NODE } from '@/components/seo/floristSchema';
 import PinCodeInput, { ServiceablePinCode } from '@/components/ui/PinCodeInput';
 import {
   HYDERABAD_LOCATIONS,
@@ -121,6 +122,8 @@ export const LocalDeliveryAreaPage: React.FC<LocalDeliveryAreaPageProps> = ({ ar
   };
 
   const graphNodes: Record<string, any>[] = [
+      FLORIST_LOGO_NODE,
+      FLORIST_ORGANIZATION_NODE,
       {
         '@type': 'WebPage',
         '@id': `${canonicalUrl}#webpage`,

@@ -28,9 +28,9 @@ export interface SEOHeadProps {
 
 export const SITE_ORIGIN = 'https://sbflorist.in';
 export const DEFAULT_BRAND = 'Spring Blossoms Florist';
-export const DEFAULT_TITLE = 'Flowers & Cakes Delivery in Hyderabad | Spring Blossoms Florist';
+export const DEFAULT_TITLE = 'Florist in Hyderabad | Fresh Flowers & Delivery | SBFlorist';
 export const DEFAULT_DESCRIPTION =
-  'Order fresh flowers, celebration cakes and gifts in Hyderabad & Secunderabad. Free delivery on orders ₹999+ with same-day and midnight delivery options.';
+  'Trusted florist in Hyderabad since 2006. Shop fresh flower bouquets, roses, cakes & gift hampers from Spring Blossoms Florist with same-day delivery.';
 export const DEFAULT_OG_IMAGE = 'https://sbflorist.in/images/og-preview.jpg?v=3';
 export const DEFAULT_OG_IMAGE_ALT =
   'Spring Blossoms Florist — Flowers, Cakes, Plants & Gifts Delivery in Hyderabad & Secunderabad';

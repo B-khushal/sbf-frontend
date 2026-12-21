@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import SEOHead from "@/components/seo/SEOHead";
-import { useParams, useNavigate, useSearchParams, Link } from "react-router-dom";
+import { useParams, useNavigate, useSearchParams, useLocation, Link } from "react-router-dom";
 import { PLANT_CATEGORY_SEO, isPlantCategoryKey } from "@/data/plantSeoData";
 import PlantsSeoGuide from "@/components/seo/PlantsSeoGuide";
 import RelatedLinksStrip from "@/components/seo/RelatedLinksStrip";
@@ -109,18 +109,42 @@ export const TARGET_CATEGORY_SEO: Record<string, {
   h2s?: Array<{ title: string; body: string }>;
 }> = {
   flowers: {
-    title: "Buy Flowers Online in Hyderabad | Fresh Bouquets & Delivery | Spring Blossoms Florist",
-    description: "Buy fresh flowers online in Hyderabad & Secunderabad from Spring Blossoms Florist. Shop Dutch roses, lilies, orchids, sunflowers, carnations & bouquets with same-day & midnight delivery.",
+    title: "Buy Flowers Online Hyderabad | Fresh Bouquets | SBFlorist",
+    description: "Buy flowers online in Hyderabad from Spring Blossoms Florist. Fresh Dutch roses, lilies, orchids & bouquets with same-day & midnight delivery. Order now.",
     h1: "Buy Flowers Online in Hyderabad",
     canonical: "/flowers",
     h2s: [
       {
-        title: "Fresh Farm-Picked Flowers Arranged Daily in Hyderabad",
-        body: "Every bouquet is hand-tied at our Mehdipatnam, Hyderabad studio (established July 2006) using fresh Dutch roses, fragrant oriental lilies, exotic orchids, sunflowers, and ruffled carnations."
+        title: "Fresh Flower Varieties Handcrafted Daily in Hyderabad",
+        body: "At our online flower shop in Hyderabad (Mehdipatnam studio, established July 2006), our florists condition and arrange farm-fresh Dutch roses, fragrant Oriental lilies, purple and white Dendrobium orchids, golden sunflowers, pastel hydrangeas, and ruffled carnations to order."
       },
       {
-        title: "Same-Day & Midnight Flower Delivery Across Hyderabad & Secunderabad",
-        body: "Order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM) or reserve our 11:00 PM – 11:59 PM midnight surprise slot. Enjoy free standard delivery on your first order and orders ₹999+."
+        title: "Bouquet Styles & Gifting Uses for Every Celebration",
+        body: "Choose hand-tied flower bouquets for birthdays and anniversaries, ready-to-display woven flower baskets for weddings and housewarmings, sleek glass vase arrangements for offices and hospitals, or serene white tributes for sympathy."
+      },
+      {
+        title: "Same-Day & Midnight Fresh Flower Delivery Across Hyderabad",
+        body: "Order before 6:00 PM IST for same-day standard flower delivery (9:00 AM – 9:00 PM) across Hyderabad and Secunderabad—including Gachibowli, Banjara Hills, Jubilee Hills, and Madhapur—or schedule our 11:00 PM – 11:59 PM midnight slot. Enjoy free standard delivery on your first order and orders ₹999+."
+      }
+    ]
+  },
+  "shop-flowers": {
+    title: "Flower Bouquets Online | Shop Fresh Roses & Blooms | SBFlorist",
+    description: "Shop flower bouquets online from Spring Blossoms Florist in Hyderabad. Filter fresh roses, lilies & mixed bouquets with same-day delivery. Order today.",
+    h1: "Shop Flower Bouquets Online",
+    canonical: "/shop/flowers",
+    h2s: [
+      {
+        title: "Filter Fresh Roses, Lilies & Bouquets by Price, Color & Occasion",
+        body: "Use our live storefront filters to sort handcrafted flower bouquets online by bloom type, shade, occasion, or budget—from affordable hand-ties under ₹1,000 to grand 50-stem and 100-stem Dutch rose presentations."
+      },
+      {
+        title: "Direct Online Ordering with Instant Price & Availability Transparency",
+        body: "Every floral arrangement displayed on this shopping page reflects live catalog pricing in INR, real-time stock status, and direct add-to-cart checkout with optional chocolate, cake, and complimentary printed message card add-ons."
+      },
+      {
+        title: "Same-Day Hand Delivery from Our Hyderabad Flower Shop",
+        body: "Skip third-party couriers—your bouquet is hand-tied at our Mehdipatnam studio, wrapped with moisture hydration packs, and hand-delivered across serviceable Hyderabad and Secunderabad PIN codes on your chosen date and time slot."
       }
     ]
   },
@@ -442,14 +466,22 @@ export const TARGET_CATEGORY_SEO: Record<string, {
     ]
   },
   "gift-hampers": {
-    title: "Luxury Gift Hampers & Baskets Online | Flowers, Chocolates & Gourmet Gifts – SBFlorist",
-    description: "Order curated gift hampers, gourmet chocolate baskets, and floral gift boxes online in Hyderabad from Spring Blossoms Florist for festive and corporate gifting.",
-    h1: "Curated Luxury Gift Hampers & Baskets",
+    title: "Gift Hampers Hyderabad | Luxury Baskets & Chocolates | SBFlorist",
+    description: "Order luxury gift hampers in Hyderabad from Spring Blossoms Florist. Curated flower & chocolate baskets, Ferrero bouquets & hampers with same-day delivery.",
+    h1: "Gift Hampers in Hyderabad — Luxury Baskets & Combos",
     canonical: "/gift-hampers",
     h2s: [
       {
-        title: "Artisanal Gift Hampers for Celebrations & Corporate Gifting",
-        body: "Thoughtfully assembled hampers combining fresh flowers, imported chocolates, gourmet treats, and keepsake baskets for birthdays, anniversaries, festivals, and appreciation."
+        title: "Luxury Gift Baskets & Gourmet Chocolate Bouquets in Hyderabad",
+        body: "Explore curated gift hampers combining Ferrero Rocher chocolate bouquets, imported assorted chocolates, keepsake teddy accents, and farm-fresh Dutch roses or orchids styled in sturdy woven baskets."
+      },
+      {
+        title: "Flower and Gift Hampers for Birthdays, Anniversaries & Corporate Gifting",
+        body: "Whether celebrating a milestone birthday, wedding anniversary, festive gathering, or client appreciation in Hyderabad or Secunderabad, our flower-and-chocolate hampers include a complimentary printed greeting card."
+      },
+      {
+        title: "Reliable Same-Day & Midnight Online Gift Delivery in Hyderabad",
+        body: "Place your order before 6:00 PM IST for same-day hand delivery across Gachibowli, Jubilee Hills, Banjara Hills, Madhapur, and Secunderabad, with free standard delivery on your first order and orders ₹999+."
       }
     ]
   },
@@ -995,9 +1027,11 @@ interface ShopPageProps {
 
 const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
   const { category: pathCategory } = useParams<{ category: string }>();
+  const location = useLocation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { convertPrice, formatPrice } = useCurrency();
+  const isShopFlowersRoute = location.pathname.replace(/\/+$/, "").toLowerCase() === "/shop/flowers";
   
   // Get category from both path params and query params
   const queryCategory = searchParams.get('category');
@@ -1397,11 +1431,12 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
     setFilteredProducts(filtered);
   }, [products, selectedCategoryKey, isParentCategoryRoute, minPriceFilter, maxPriceFilter, sortBy, searchQuery, deliveryOption, occasionFilter, flowerTypeFilter, colorFilter, inStockOnly, bestsellerOnly, newArrivalOnly]);
 
-  // Target category SEO lookup
-  const targetCategoryKey = (selectedCategoryKey || normalizeCategoryKey(category) || (resolvedCategory && resolvedCategory.slug) || "").toLowerCase();
+  // Target category SEO lookup (keep /shop/flowers distinct from /flowers)
+  const rawCategoryKey = (selectedCategoryKey || normalizeCategoryKey(category) || (resolvedCategory && resolvedCategory.slug) || "").toLowerCase();
+  const targetCategoryKey = isShopFlowersRoute ? "shop-flowers" : rawCategoryKey;
   const targetSeo = TARGET_CATEGORY_SEO[targetCategoryKey];
-  const isPlantRoute = isPlantCategoryKey(targetCategoryKey);
-  const plantSeoConfig = isPlantRoute ? (PLANT_CATEGORY_SEO[targetCategoryKey] || PLANT_CATEGORY_SEO.plants) : null;
+  const isPlantRoute = isPlantCategoryKey(rawCategoryKey);
+  const plantSeoConfig = isPlantRoute ? (PLANT_CATEGORY_SEO[rawCategoryKey] || PLANT_CATEGORY_SEO.plants) : null;
 
   // Exclude parameterized filter/sort URLs from indexation to prevent duplicate thin combinations
   const hasFilterQueryParams = [
@@ -1468,7 +1503,7 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
     });
   }
 
-  // Genuine ItemList structured data (only emitted when live products exist)
+  // Genuine ItemList + Product/Offer structured data (only emitted when live products exist)
   const categoryItemListSchema =
     !shouldNoindex && filteredProducts.length > 0
       ? {
@@ -1477,12 +1512,73 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
           name: targetSeo?.h1 || (category && category !== "All" ? category : "Spring Blossoms Florist Catalog"),
           url: `https://sbflorist.in${pageCanonical}`,
           numberOfItems: Math.min(filteredProducts.length, 24),
-          itemListElement: filteredProducts.slice(0, 24).map((prod, idx) => ({
-            "@type": "ListItem",
-            position: idx + 1,
-            url: `https://sbflorist.in/product/${prod._id}`,
-            name: prod.title,
-          })),
+          itemListElement: filteredProducts.slice(0, 24).map((prod, idx) => {
+            const prodId = String(prod._id || prod.id || "");
+            const prodTitle = String(prod.title || prod.name || "Handcrafted Floral Gift");
+            const prodPrice = Number(getProductSellingPrice(prod) || prod.price || 0);
+            const rawImg = (Array.isArray(prod.images) && prod.images[0]) || prod.image || "/images/og-preview.jpg";
+            const prodImg = rawImg.startsWith("http") ? rawImg : `https://sbflorist.in${rawImg.startsWith("/") ? rawImg : `/${rawImg}`}`;
+            const rawDesc = String(prod.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+            const prodDesc =
+              rawDesc.length >= 20
+                ? rawDesc.length > 260
+                  ? `${rawDesc.slice(0, 257).trim()}...`
+                  : rawDesc
+                : `${prodTitle} handcrafted fresh by Spring Blossoms Florist in Mehdipatnam, Hyderabad with same-day delivery.`;
+            const inStock = prod.isAvailable !== false && (prod.stock === undefined || Number(prod.stock) > 0);
+            return {
+              "@type": "ListItem",
+              position: idx + 1,
+              url: `https://sbflorist.in/product/${prodId}`,
+              item: {
+                "@type": "Product",
+                name: prodTitle,
+                description: prodDesc,
+                image: prodImg,
+                url: `https://sbflorist.in/product/${prodId}`,
+                sku: prodId,
+                brand: { "@type": "Brand", name: "Spring Blossoms Florist" },
+                offers: {
+                  "@type": "Offer",
+                  url: `https://sbflorist.in/product/${prodId}`,
+                  priceCurrency: "INR",
+                  price: prodPrice,
+                  priceValidUntil: "2026-12-31",
+                  itemCondition: "https://schema.org/NewCondition",
+                  availability: inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+                  hasMerchantReturnPolicy: {
+                    "@type": "MerchantReturnPolicy",
+                    applicableCountry: "IN",
+                    returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+                  },
+                  shippingDetails: {
+                    "@type": "OfferShippingDetails",
+                    shippingRate: {
+                      "@type": "MonetaryAmount",
+                      value: prodPrice >= 999 ? "0" : "150",
+                      currency: "INR",
+                    },
+                    shippingDestination: {
+                      "@type": "DefinedRegion",
+                      addressCountry: "IN",
+                      addressRegion: "Telangana",
+                    },
+                    deliveryTime: {
+                      "@type": "ShippingDeliveryTime",
+                      handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+                      transitTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
+                    },
+                  },
+                  seller: {
+                    "@type": "Organization",
+                    "@id": "https://sbflorist.in/#organization",
+                    name: "Spring Blossoms Florist",
+                    url: "https://sbflorist.in/",
+                  },
+                },
+              },
+            };
+          }),
         }
       : undefined;
 
@@ -2573,16 +2669,19 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
             <RelatedLinksStrip
               className="mt-10"
               categories={[
-                { label: 'Fresh Flowers Online', href: '/flowers' },
+                { label: 'Buy Flowers Online Hyderabad', href: '/flowers' },
+                { label: 'Shop Flower Bouquets Online', href: '/shop/flowers' },
                 { label: 'Fresh Flower Bouquets', href: '/bouquets' },
                 { label: 'Rose Bouquets', href: '/roses' },
                 { label: 'Exotic Orchids', href: '/orchids' },
                 { label: 'Lily Bouquets', href: '/lilies' },
                 { label: 'Sunflowers', href: '/sunflowers' },
                 { label: 'Carnations', href: '/carnation' },
+                { label: 'Gift Hampers Hyderabad', href: '/gift-hampers' },
                 { label: 'Flower & Gift Baskets', href: '/baskets' },
                 { label: 'Chocolate Baskets', href: '/chocolate-baskets' },
                 { label: 'Premium Chocolates', href: '/premium-chocolates' },
+                { label: 'Flowers for All Occasions', href: '/occasions' },
                 { label: 'Celebration Cakes', href: '/cakes' },
                 { label: 'Flower & Cake Combos', href: '/combos' },
                 { label: 'Combo Packs', href: '/combo-packs' },

@@ -61,8 +61,11 @@ const buildPrerenderedMainHtml = (
         </section>${highlightsHtml}${productsHtml}${customLinksHtml}
         <nav aria-label="Related Collections" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 2rem 0; font-size: 0.875rem; font-weight: 600;">
           <a href="/shop" style="color: #e11d48; text-decoration: none;">Shop All</a>
-          <a href="/flowers" style="color: #334155; text-decoration: none;">Fresh Flowers</a>
+          <a href="/flowers" style="color: #334155; text-decoration: none;">Buy Flowers Online</a>
+          <a href="/shop/flowers" style="color: #334155; text-decoration: none;">Shop Flower Bouquets</a>
           <a href="/occasions" style="color: #334155; text-decoration: none;">Occasions</a>
+          <a href="/gift-hampers" style="color: #334155; text-decoration: none;">Gift Hampers</a>
+          <a href="/flower-delivery-gachibowli" style="color: #be123c; text-decoration: none;">Florist in Gachibowli</a>
           <a href="/birthday" style="color: #334155; text-decoration: none;">Birthday Flowers</a>
           <a href="/roses" style="color: #334155; text-decoration: none;">Rose Bouquets</a>
           <a href="/bouquets" style="color: #334155; text-decoration: none;">Flower Bouquets</a>
@@ -202,7 +205,7 @@ const getPrerenderProductsForRoute = (
   const text = (prod: PrerenderProductRecord) =>
     `${prod.title || ''} ${prod.category || ''} ${prod.description || ''}`.toLowerCase();
 
-  if (p === '/flowers') {
+  if (p === '/flowers' || p === '/shop/flowers') {
     return allProducts.filter((prod) => (prod.category || '').toLowerCase() === 'flowers');
   }
   if (p === '/baskets' || p === '/flower-baskets' || p === '/mixed-baskets') {
@@ -521,6 +524,73 @@ const applyRouteSeoToHtml = (
   const safeDesc = escapeHtml(seo.description);
   const safeCanonical = escapeHtml(seo.canonical);
 
+  const extraGraphNodes: Record<string, any>[] = [];
+  if (['/flowers', '/shop/flowers', '/gift-hampers'].includes(normalizedPath) && matchedProducts.length > 0) {
+    extraGraphNodes.push({
+      "@type": "ItemList",
+      "@id": `${seo.canonical}#itemlist`,
+      name: seo.h1,
+      url: seo.canonical,
+      numberOfItems: Math.min(matchedProducts.length, 24),
+      itemListElement: matchedProducts.slice(0, 24).map((prod, idx) => {
+        const effPrice = prod.discount && Number(prod.discount) > 0
+          ? Math.round(Number(prod.price) * (1 - Number(prod.discount) / 100))
+          : Math.round(Number(prod.price) || 0);
+        const rawImg = (Array.isArray(prod.images) && prod.images[0]) || '/images/og-preview.jpg';
+        const prodImg = rawImg.startsWith('/') ? `https://sbflorist.in${rawImg}` : rawImg;
+        const rawDesc = String(prod.description || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        const prodDesc = rawDesc.length >= 20
+          ? (rawDesc.length > 260 ? `${rawDesc.slice(0, 257).trim()}...` : rawDesc)
+          : `${prod.title} handcrafted fresh by Spring Blossoms Florist in Mehdipatnam, Hyderabad.`;
+        const inStock = prod.isAvailable !== false && (prod.stock === undefined || Number(prod.stock) > 0);
+        return {
+          "@type": "ListItem",
+          position: idx + 1,
+          url: `https://sbflorist.in/product/${prod.id}`,
+          item: {
+            "@type": "Product",
+            name: prod.title,
+            description: prodDesc,
+            image: prodImg,
+            url: `https://sbflorist.in/product/${prod.id}`,
+            sku: prod.id,
+            brand: { "@type": "Brand", name: "Spring Blossoms Florist" },
+            offers: {
+              "@type": "Offer",
+              url: `https://sbflorist.in/product/${prod.id}`,
+              priceCurrency: "INR",
+              price: effPrice,
+              priceValidUntil: "2026-12-31",
+              itemCondition: "https://schema.org/NewCondition",
+              availability: inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+              hasMerchantReturnPolicy: {
+                "@type": "MerchantReturnPolicy",
+                applicableCountry: "IN",
+                returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+              },
+              shippingDetails: {
+                "@type": "OfferShippingDetails",
+                shippingRate: { "@type": "MonetaryAmount", value: effPrice >= 999 ? "0" : "150", currency: "INR" },
+                shippingDestination: { "@type": "DefinedRegion", addressCountry: "IN", addressRegion: "Telangana" },
+                deliveryTime: {
+                  "@type": "ShippingDeliveryTime",
+                  handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+                  transitTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
+                },
+              },
+              seller: {
+                "@type": "Organization",
+                "@id": "https://sbflorist.in/#organization",
+                name: "Spring Blossoms Florist",
+                url: "https://sbflorist.in/",
+              },
+            },
+          },
+        };
+      }),
+    });
+  }
+
   const webPageSchema = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
@@ -543,6 +613,7 @@ const applyRouteSeoToHtml = (
           { "@type": "ListItem", position: 2, name: seo.h1, item: seo.canonical },
         ],
       },
+      ...extraGraphNodes,
     ],
   }).replace(/</g, "\\u003c");
 

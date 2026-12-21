@@ -613,6 +613,7 @@ const Footer = () => {
             </p>
             <div className="flex flex-wrap gap-1.5 text-xs">
               <Link to="/flowers" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Fresh Flowers</Link>
+              <Link to="/shop/flowers" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Shop Flower Bouquets</Link>
               <Link to="/bouquets" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Flower Bouquets</Link>
               <Link to="/roses" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Rose Bouquets</Link>
               <Link to="/orchids" className="px-2.5 py-1 rounded-lg bg-white text-gray-700 border border-gray-200 hover:border-rose-300 hover:text-rose-700 transition-colors">Orchids</Link>

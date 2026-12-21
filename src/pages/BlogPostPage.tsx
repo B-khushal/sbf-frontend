@@ -185,23 +185,26 @@ const BlogPostPage: React.FC = () => {
   const structuredData: Record<string, any>[] = [
     {
       '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
+      '@type': ['BlogPosting', 'Article'],
       headline: post.h1 || post.title,
       description: post.metaDescription || post.excerpt,
-      image: post.featuredImage ? [post.featuredImage] : ['https://sbflorist.in/images/logosbf.png'],
+      image: post.featuredImage ? [post.featuredImage] : ['https://sbflorist.in/images/logo_final.png'],
       datePublished: post.publishedAt,
       dateModified: post.updatedAt || post.publishedAt,
       author: {
         '@type': 'Organization',
+        '@id': 'https://sbflorist.in/#organization',
         name: post.author || 'Spring Blossoms Florist',
-        url: 'https://sbflorist.in',
+        url: 'https://sbflorist.in/',
       },
       publisher: {
         '@type': 'Organization',
+        '@id': 'https://sbflorist.in/#organization',
         name: 'Spring Blossoms Florist',
+        url: 'https://sbflorist.in/',
         logo: {
           '@type': 'ImageObject',
-          url: 'https://sbflorist.in/images/logosbf.png',
+          url: 'https://sbflorist.in/images/logo_final.png',
         },
       },
       mainEntityOfPage: {

@@ -169,9 +169,9 @@ export const HOME_WEBPAGE_NODE = {
   '@type': 'WebPage',
   '@id': FLORIST_WEBPAGE_ID,
   url: FLORIST_BUSINESS_URL,
-  name: 'Flowers & Cakes Delivery in Hyderabad | Spring Blossoms Florist',
+  name: 'Florist in Hyderabad | Fresh Flowers & Delivery | SBFlorist',
   description:
-    'Order fresh flower bouquets, roses, celebration cakes, gift hampers, and live plants in Hyderabad & Secunderabad from Spring Blossoms Florist, established in 2006.',
+    'Trusted florist in Hyderabad since 2006. Shop fresh flower bouquets, roses, cakes & gift hampers from Spring Blossoms Florist with same-day delivery.',
   inLanguage: 'en-IN',
   isPartOf: { '@id': FLORIST_WEBSITE_ID },
   about: { '@id': FLORIST_ORGANIZATION_ID },

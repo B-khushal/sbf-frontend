@@ -346,16 +346,16 @@ const HomePage = () => {
     return (
       <div className="min-h-screen flex flex-col">
         <SEOHead
-          title="Flowers & Cakes Delivery in Hyderabad | Spring Blossoms Florist"
-          description="Order fresh flower bouquets, roses, celebration cakes, gift hampers, and live plants in Hyderabad & Secunderabad from Spring Blossoms Florist, established in 2006."
-          keywords="Florist in Hyderabad, Flower Delivery in Hyderabad, Buy Flowers Online, Fresh Flower Bouquets, Rose Bouquets, Birthday Flowers, Anniversary Flowers, Indoor Plants Hyderabad"
+          title="Florist in Hyderabad | Fresh Flowers & Delivery | SBFlorist"
+          description="Trusted florist in Hyderabad since 2006. Shop fresh flower bouquets, roses, cakes & gift hampers from Spring Blossoms Florist with same-day delivery."
+          keywords="florist in hyderabad, flowers shop in hyderabad, best florist in hyderabad, online florist hyderabad, flower shop in hyderabad, spring blossoms florist"
           canonical="/"
           ogType="website"
           jsonLd={HOME_PAGE_SCHEMAS}
         />
         <div className="text-center max-w-md mx-auto py-16 px-4">
           <AlertTriangle className="w-12 h-12 text-red-500 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">Flowers, Cakes &amp; Gifts Delivery in Hyderabad</h1>
+          <h1 className="text-2xl font-bold text-gray-900 mb-2">Florist in Hyderabad — Fresh Flowers, Bouquets &amp; Gifts</h1>
           <p className="text-gray-600">{error}</p>
         </div>
         <HomeSeoSection />
@@ -371,9 +371,9 @@ const HomePage = () => {
       className="min-h-screen relative"
     >
       <SEOHead
-        title="Flowers & Cakes Delivery in Hyderabad | Spring Blossoms Florist"
-        description="Order fresh flower bouquets, roses, celebration cakes, gift hampers, and live plants in Hyderabad & Secunderabad from Spring Blossoms Florist, established in 2006."
-        keywords="Florist in Hyderabad, Flower Delivery in Hyderabad, Buy Flowers Online, Fresh Flower Bouquets, Rose Bouquets, Birthday Flowers, Anniversary Flowers, Flower and Cake Combos, Online Gift Delivery, Indoor Plants, Outdoor Plants"
+        title="Florist in Hyderabad | Fresh Flowers & Delivery | SBFlorist"
+        description="Trusted florist in Hyderabad since 2006. Shop fresh flower bouquets, roses, cakes & gift hampers from Spring Blossoms Florist with same-day delivery."
+        keywords="florist in hyderabad, flowers shop in hyderabad, best florist in hyderabad, online florist hyderabad, flower shop in hyderabad, spring blossoms florist, flower delivery hyderabad"
         canonical="/"
         ogType="website"
         jsonLd={HOME_PAGE_SCHEMAS}
@@ -407,7 +407,7 @@ const HomePage = () => {
             return (
               <div key={`hero-${index}`} className="contents">
                 <SeasonalCampaignHomeSection />
-                <h1 className="sr-only">Flowers, Cakes &amp; Gifts Delivery in Hyderabad</h1>
+                <h1 className="sr-only">Florist in Hyderabad — Fresh Flowers, Bouquets &amp; Gifts</h1>
                 <motion.div
                   variants={itemVariants}
                   className="relative w-full overflow-hidden"

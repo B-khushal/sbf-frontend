@@ -203,49 +203,59 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
     slug: 'gachibowli',
     route: '/flower-delivery-gachibowli',
     cakeRoute: '/local/cake-delivery-gachibowli',
-    naturalAnchor: 'Order flowers in Gachibowli',
+    naturalAnchor: 'Florist in Gachibowli — order flowers online',
     name: 'Gachibowli',
     cityLabel: 'Hyderabad',
     pincodes: ['500046'],
     landmarks: ['University of Hyderabad (HCU)', 'Gachibowli Stadium & Telecom Nagar', 'DLF Cyber City Corridor', 'ISB & Financial District Approach', 'Gated Apartment Communities'],
-    badge: 'Same-Day & Midnight Delivery — 500046',
-    title: 'Flower Delivery in Gachibowli, Hyderabad | Same-Day & Midnight | SB Florist',
-    metaDescription: 'Send fresh flower bouquets, birthday cakes, indoor desk plants & gift combos to Gachibowli (500046) in Hyderabad. Free delivery on 1st order & orders ₹999+.',
-    h1: 'Flower Delivery in Gachibowli, Hyderabad',
-    heroSummary: 'Deliver crisp rose bouquets, celebratory flower-and-cake combos, and air-purifying desk plants across Gachibowli gated communities, corporate offices, and the University of Hyderabad campus with same-day and midnight delivery from Spring Blossoms Florist.',
-    dispatchNote: 'Hydration-wrapped bouquets and temperature-protected cakes dispatched directly to Gachibowli residences, hostels, and corporate campuses (PIN 500046).',
+    badge: 'Trusted Online Florist for Gachibowli — PIN 500046',
+    title: 'Florist in Gachibowli | Same-Day Flower Delivery | SBFlorist',
+    metaDescription: 'Order from a trusted florist in Gachibowli, Hyderabad. Fresh rose bouquets, cakes & gift combos with same-day & midnight flower delivery across 500046.',
+    h1: 'Florist in Gachibowli — Online Flower Delivery',
+    heroSummary: 'Looking for a dependable florist and flower shop serving Gachibowli (PIN 500046)? Spring Blossoms Florist handcrafts fresh Dutch rose bouquets, fragrant lilies, birthday flower-and-cake combos, luxury gift hampers, and air-purifying office plants at our Mehdipatnam, Hyderabad studio—with direct same-day and midnight flower delivery across Gachibowli gated communities, University of Hyderabad campus, and Telecom Nagar.',
+    dispatchNote: 'Hydration-wrapped bouquets and temperature-protected cakes dispatched directly from our Mehdipatnam studio to Gachibowli residences, hostels, and corporate campuses (verified PIN 500046).',
     sections: [
       {
-        heading: 'Birthday Combos & Midnight Surprises for Gachibowli Communities',
-        body: 'Gachibowli is home to vibrant high-rise residential societies and young working families who love effortless, all-in-one celebration gifting. Our birthday combos pair farm-fresh roses or sunflowers with freshly baked Chocolate Truffle, Red Velvet, or Black Forest cakes—delivered together in one punctual drop.'
+        heading: 'Fresh Flowers, Rose Bouquets & Midnight Combos Delivered in Gachibowli',
+        body: 'Gachibowli brings together high-rise residential societies, university campuses, and fast-paced corporate teams that expect crisp, punctual gifting. As an established online florist serving Gachibowli since 2006, we prepare every bouquet to order—never pre-packed in a warehouse. Choose 10 to 100 long-stem red or pink Dutch roses, golden sunflower wraps, fragrant Oriental lily bouquets, or birthday combos pairing fresh blooms with Chocolate Truffle, Red Velvet, or Black Forest cakes delivered together in a single drop.'
       },
       {
-        heading: 'Corporate Desk Plants & Milestone Bouquets Near Gachibowli',
-        body: 'Celebrating a promotion, work anniversary, or farewell at a Gachibowli corporate campus? Choose compact indoor jade plants, money plants in gold-tone planters, purple orchid bouquets, or gourmet chocolate bouquets that stay fresh in air-conditioned offices.'
+        heading: 'Corporate Gifting, Office Desk Plants & Verified Gachibowli Coverage',
+        body: 'Sending congratulations flowers, farewell bouquets, or desk greenery to an IT park or residential tower in Gachibowli? Our exotic purple Dendrobium orchids, Ferrero Rocher chocolate bouquets, and low-maintenance indoor jade and money plants are styled to stay vibrant indoors. We confirm active delivery coverage for Gachibowli (PIN 500046) as well as verified neighboring areas including HITEC City (500081), Madhapur (500081), Kondapur (500084), and Narsingi (500089).'
+      },
+      {
+        heading: 'How to Order Online Flower Delivery in Gachibowli in 3 Simple Steps',
+        body: '1) Browse our live bouquets, roses, gift hampers, or cakes and pick your preferred arrangement or stem count. 2) Enter the Gachibowli delivery PIN code (500046), recipient phone number, tower/flat or office reception details, and your complimentary greeting card message. 3) Choose Same-Day Standard Delivery (9:00 AM – 9:00 PM; place orders before 6:00 PM IST, free on your first order and orders ₹999+) or Midnight Delivery (11:00 PM – 11:59 PM, ₹300) and complete checkout securely via Razorpay.'
       }
     ],
     popularGifts: [
+      { label: 'Buy Flowers Online Hyderabad', href: '/flowers', note: 'Fresh seasonal flowers handcrafted daily' },
+      { label: 'Shop Flower Bouquets Online', href: '/shop/flowers', note: 'Filter roses, lilies, orchids & mixed wraps' },
+      { label: 'Rose Bouquets', href: '/roses', note: 'Red, pink, yellow & white Dutch rose bouquets' },
+      { label: 'Gift Hampers Hyderabad', href: '/gift-hampers', note: 'Luxury chocolate & floral gift baskets' },
       { label: 'Flower & Cake Combos', href: '/combos', note: 'Roses + fresh celebration cakes in one delivery' },
-      { label: 'Buy Live Plants Online', href: '/plants', note: 'Air-purifying office desk & apartment plants' },
-      { label: 'Birthday Combos', href: '/birthday-combos', note: 'Best-selling midnight birthday packages' },
-      { label: 'Chocolate Bouquets', href: '/chocolate-bouquets', note: 'Ferrero Rocher & gourmet sweet bouquets' }
+      { label: 'Buy Live Plants Online', href: '/plants', note: 'Air-purifying office desk & apartment plants' }
     ],
     faqs: [
       {
-        q: 'Do you deliver flowers and cakes to apartments and campuses in Gachibowli?',
-        a: 'Yes. We deliver across Gachibowli (PIN 500046) including gated communities, residential towers, corporate reception desks, and University of Hyderabad campus gates.'
+        q: 'Does Spring Blossoms Florist offer same-day flower delivery in Gachibowli?',
+        a: 'Yes. Place your online order before 6:00 PM IST for same-day standard flower delivery across Gachibowli (PIN 500046) during our 9:00 AM – 9:00 PM window. Standard delivery is free on your first order and on orders ₹999+ (₹150 for orders below ₹999).'
+      },
+      {
+        q: 'Do you deliver flowers and cakes to apartments, hostels, and offices in Gachibowli?',
+        a: 'Yes. Our delivery team hand-delivers bouquets, cakes, gift hampers, and plants across Gachibowli gated communities, residential towers, corporate reception desks, Telecom Nagar, and University of Hyderabad campus gates within PIN 500046.'
       },
       {
         q: 'How are flowers kept fresh during transit to Gachibowli?',
-        a: 'Stems are freshly cut, wrapped with moisture hydration packs right before dispatch from our Mehdipatnam studio, and hand-carried by our delivery team—never shipped via dry postal couriers.'
+        a: 'Stems are freshly cut, conditioned, and wrapped with moisture hydration packs right before dispatch from our Mehdipatnam studio (Rethi Bowli Road, Pillar 32), then hand-carried directly to Gachibowli—never shipped via dry postal couriers.'
       },
       {
-        q: 'Is midnight birthday delivery available in Gachibowli?',
+        q: 'Is midnight birthday flower delivery available in Gachibowli?',
         a: 'Yes. Select the Midnight Delivery slot (11:00 PM – 11:59 PM, ₹300) at checkout to surprise someone in Gachibowli right as their birthday or anniversary begins.'
       },
       {
-        q: 'Can I order office desk plants for Gachibowli corporate gifting?',
-        a: 'Yes. Our Indoor Plants collection features easy-care snake plants, jade plants, money plants, and aglaonema duos ideal for Gachibowli desks and corporate milestones.'
+        q: 'Which nearby localities around Gachibowli do you also cover?',
+        a: 'Alongside Gachibowli (500046), we provide verified local flower delivery in neighboring HITEC City (500081), Madhapur (500081), Kondapur (500084), and Narsingi (500089).'
       }
     ],
     nearbySlugs: ['hitech-city', 'narsingi', 'kondapur', 'madhapur'],
