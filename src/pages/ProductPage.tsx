@@ -416,7 +416,7 @@ const ProductPage = () => {
         },
       },
       seller: {
-        '@type': 'Florist',
+        '@type': 'Organization',
         '@id': 'https://sbflorist.in/#organization',
         name: 'Spring Blossoms Florist',
         url: 'https://sbflorist.in/'

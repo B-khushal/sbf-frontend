@@ -359,9 +359,24 @@ const buildPrerenderedProductHtml = (
           addressCountry: 'IN',
           addressRegion: 'Telangana',
         },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 0,
+            maxValue: 0,
+            unitCode: 'DAY',
+          },
+          transitTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 0,
+            maxValue: 1,
+            unitCode: 'DAY',
+          },
+        },
       },
       seller: {
-        '@type': 'Florist',
+        '@type': 'Organization',
         '@id': 'https://sbflorist.in/#organization',
         name: 'Spring Blossoms Florist',
         url: 'https://sbflorist.in/',

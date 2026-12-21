@@ -157,7 +157,6 @@ export const WEBSITE_NODE = {
     'Online flower, bouquet, cake, gift hamper, and plant delivery storefront for Hyderabad and Secunderabad by Spring Blossoms Florist.',
   inLanguage: 'en-IN',
   publisher: { '@id': FLORIST_ORGANIZATION_ID },
-  logo: { '@id': FLORIST_LOGO_ID },
   sameAs: VERIFIED_SAME_AS,
   potentialAction: {
     '@type': 'SearchAction',
