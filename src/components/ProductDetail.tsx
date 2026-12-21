@@ -1107,76 +1107,42 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
     );
   };
 
-  // Generate SEO schema markup dynamically
-  const schemaMarkup = React.useMemo(() => {
-    const currentOrigin = typeof window !== 'undefined' ? window.location.origin : '';
-    const isRenderOrLocal = !currentOrigin || currentOrigin.includes('onrender.com') || currentOrigin.includes('localhost') || currentOrigin.includes('127.0.0.1');
-    const baseUrl = isRenderOrLocal ? 'https://sbflorist.in' : currentOrigin;
-    const productUrl = `${baseUrl}/product/${(product as any).slug || product._id}`;
-    
-    const imageList = product.images ? product.images.map(img => getImageUrl(img)) : [];
-    
-    const offers = {
-      "@type": "Offer",
-      "priceCurrency": "INR",
-      "price": discountedPrice,
-      "availability": product.countInStock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-      "url": productUrl
-    };
+  // Emit VideoObject JSON-LD only when videos exist (Product JSON-LD is owned by ProductPage SEOHead)
+  const videoSchemaMarkup = React.useMemo(() => {
+    const rawVideos = Array.isArray(product.videos) ? product.videos : [];
+    if (rawVideos.length === 0) return null;
 
-    const reviews = product.numReviews ? {
-      "@type": "AggregateRating",
-      "ratingValue": product.rating || 0,
-      "reviewCount": product.numReviews || 0
-    } : undefined;
-
-    // Map videos to schema VideoObject
-    const videosSchema = (product.videos || []).map(vid => {
+    const videosSchema = rawVideos.map((vid) => {
       const durationSec = vid.duration || 30;
       const m = Math.floor(durationSec / 60);
       const s = durationSec % 60;
       const isoDuration = `PT${m}M${s}S`;
 
       return {
+        "@context": "https://schema.org",
         "@type": "VideoObject",
         "name": vid.title || product.title,
-        "description": vid.description || product.description || `Watch our premium arrangement ${product.title} in motion.`,
-        "thumbnailUrl": vid.thumbnailUrl || (product.images && getImageUrl(product.images[0])) || '',
+        "description": vid.description || product.description || `Watch our handcrafted arrangement ${product.title} in motion.`,
+        "thumbnailUrl": vid.thumbnailUrl || (product.images && getImageUrl(product.images[0])) || "https://sbflorist.in/images/og-preview.jpg",
         "uploadDate": product.createdAt || new Date().toISOString(),
         "duration": isoDuration,
         "contentUrl": vid.url,
-        "embedUrl": vid.source === 'youtube' || vid.source === 'vimeo' ? vid.url : undefined
+        "embedUrl": vid.source === "youtube" || vid.source === "vimeo" ? vid.url : undefined,
       };
     });
 
-    const schemaObj: Record<string, any> = {
-      "@context": "https://schema.org/",
-      "@type": "Product",
-      "name": product.title,
-      "image": imageList,
-      "description": product.description,
-      "sku": product._id,
-      "offers": offers
-    };
-
-    if (reviews) {
-      schemaObj.aggregateRating = reviews;
-    }
-
-    if (videosSchema.length > 0) {
-      schemaObj.subjectOf = videosSchema;
-    }
-
-    return JSON.stringify(schemaObj);
-  }, [product, discountedPrice]);
+    return JSON.stringify(videosSchema.length === 1 ? videosSchema[0] : videosSchema);
+  }, [product]);
 
   return (
     <section className="pt-12 sm:pt-16 pb-24 px-4 sm:px-6 md:px-8 bg-gradient-to-b from-[#FAF9F6] via-[#F5EFE6]/30 to-[#FAF8F5] dark:from-[#141517] dark:via-[#1B1C1F] dark:to-[#141517] relative overflow-visible lg:overflow-visible">
-      {/* Dynamic SEO Video and Product Schema Markup */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: schemaMarkup }}
-      />
+      {/* Dynamic SEO Video Schema Markup (only when product has videos) */}
+      {videoSchemaMarkup && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: videoSchemaMarkup }}
+        />
+      )}
 
       {/* Elegant low-opacity radial ambient glow behind main sections */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">

@@ -252,20 +252,34 @@ export const PlantsCollectionPage: React.FC = () => {
   // Dynamic JSON-LD structured data built strictly from real live plant products
   const structuredData = useMemo(() => {
     const itemListElements = plants.slice(0, 24).map((p, index) => {
-      const slugOrId = p.slug || p._id || p.id;
+      const canonicalId = String(p._id || p.id || p.slug || "");
+      const productName = p.title || p.name || "Indoor Plant";
       const rawImg = Array.isArray(p.images) && p.images[0] ? p.images[0] : p.image;
       const resolvedImg = rawImg ? getImageUrl(rawImg) : `${SITE_ORIGIN}/images/plants/plants-page-hero.webp`;
       const effectivePrice = getEffectivePlantPrice(p);
+      const rawDesc = String(p.description || "")
+        .replace(/<[^>]*>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      const plantDesc =
+        rawDesc.length >= 25
+          ? rawDesc.length > 300
+            ? `${rawDesc.slice(0, 297).trim()}...`
+            : rawDesc
+          : `${productName} — fresh live plant styled in a decorative planter by Spring Blossoms Florist in Mehdipatnam, Hyderabad. Available for same-day delivery across Hyderabad and Secunderabad.`;
 
       return {
         "@type": "ListItem",
         position: index + 1,
-        url: `${SITE_ORIGIN}/product/${slugOrId}`,
+        url: `${SITE_ORIGIN}/product/${canonicalId}`,
         item: {
           "@type": "Product",
-          name: p.title || p.name || "Indoor Plant",
+          name: productName,
+          description: plantDesc,
           image: resolvedImg,
-          url: `${SITE_ORIGIN}/product/${slugOrId}`,
+          url: `${SITE_ORIGIN}/product/${canonicalId}`,
+          sku: canonicalId,
+          category: "Live Plants",
           brand: {
             "@type": "Brand",
             name: "Spring Blossoms Florist",
@@ -274,10 +288,51 @@ export const PlantsCollectionPage: React.FC = () => {
             "@type": "Offer",
             priceCurrency: "INR",
             price: effectivePrice,
+            priceValidUntil: "2026-12-31",
+            itemCondition: "https://schema.org/NewCondition",
             availability: isProductAvailable(p)
               ? "https://schema.org/InStock"
               : "https://schema.org/OutOfStock",
-            url: `${SITE_ORIGIN}/product/${slugOrId}`,
+            url: `${SITE_ORIGIN}/product/${canonicalId}`,
+            hasMerchantReturnPolicy: {
+              "@type": "MerchantReturnPolicy",
+              applicableCountry: "IN",
+              returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+            },
+            shippingDetails: {
+              "@type": "OfferShippingDetails",
+              shippingRate: {
+                "@type": "MonetaryAmount",
+                value: effectivePrice >= 999 ? "0" : "150",
+                currency: "INR",
+              },
+              shippingDestination: {
+                "@type": "DefinedRegion",
+                addressCountry: "IN",
+                addressRegion: "Telangana",
+              },
+              deliveryTime: {
+                "@type": "ShippingDeliveryTime",
+                handlingTime: {
+                  "@type": "QuantitativeValue",
+                  minValue: 0,
+                  maxValue: 0,
+                  unitCode: "DAY",
+                },
+                transitTime: {
+                  "@type": "QuantitativeValue",
+                  minValue: 0,
+                  maxValue: 1,
+                  unitCode: "DAY",
+                },
+              },
+            },
+            seller: {
+              "@type": "Organization",
+              "@id": `${SITE_ORIGIN}/#organization`,
+              name: "Spring Blossoms Florist",
+              url: `${SITE_ORIGIN}/`,
+            },
           },
         },
       };

@@ -263,18 +263,68 @@ export const CakesCategoryPage: React.FC = () => {
     description:
       "Order freshly crafted Chocolate, Red Velvet, Black Forest, Pineapple, Butterscotch & Strawberry cakes online in Hyderabad & Secunderabad with same-day and midnight delivery.",
     url: canonicalUrl,
-    hasPart: filteredProducts.slice(0, 10).map((prod) => ({
-      "@type": "Product",
-      name: prod.name || prod.title,
-      description: prod.shortDescription || prod.description,
-      image: prod.images?.[0] || prod.image,
-      offers: {
-        "@type": "Offer",
-        priceCurrency: "INR",
-        price: prod.price,
-        availability: prod.isAvailable !== false ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
-      }
-    }))
+    hasPart: filteredProducts.slice(0, 10).map((prod) => {
+      const prodId = String(prod._id || prod.id || "");
+      const prodName = prod.name || prod.title || "Celebration Cake";
+      const rawDesc = String(prod.shortDescription || prod.description || "")
+        .replace(/<[^>]*>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      const prodDesc =
+        rawDesc.length >= 20
+          ? rawDesc.length > 300
+            ? `${rawDesc.slice(0, 297).trim()}...`
+            : rawDesc
+          : `${prodName} freshly prepared for birthdays and anniversaries with same-day and midnight delivery in Hyderabad & Secunderabad by Spring Blossoms Florist.`;
+      const prodPrice = Number(prod.price || 0);
+      return {
+        "@type": "Product",
+        name: prodName,
+        description: prodDesc,
+        image: prod.images?.[0] || prod.image || "https://sbflorist.in/images/og-preview.jpg",
+        url: `https://sbflorist.in/product/${prodId}`,
+        sku: prodId,
+        brand: { "@type": "Brand", name: "Spring Blossoms Florist" },
+        offers: {
+          "@type": "Offer",
+          url: `https://sbflorist.in/product/${prodId}`,
+          priceCurrency: "INR",
+          price: prodPrice,
+          priceValidUntil: "2026-12-31",
+          itemCondition: "https://schema.org/NewCondition",
+          availability: prod.isAvailable !== false ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+          hasMerchantReturnPolicy: {
+            "@type": "MerchantReturnPolicy",
+            applicableCountry: "IN",
+            returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+          },
+          shippingDetails: {
+            "@type": "OfferShippingDetails",
+            shippingRate: {
+              "@type": "MonetaryAmount",
+              value: prodPrice >= 999 ? "0" : "150",
+              currency: "INR",
+            },
+            shippingDestination: {
+              "@type": "DefinedRegion",
+              addressCountry: "IN",
+              addressRegion: "Telangana",
+            },
+            deliveryTime: {
+              "@type": "ShippingDeliveryTime",
+              handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+              transitTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
+            },
+          },
+          seller: {
+            "@type": "Organization",
+            "@id": "https://sbflorist.in/#organization",
+            name: "Spring Blossoms Florist",
+            url: "https://sbflorist.in/",
+          },
+        },
+      };
+    })
   };
 
   return (
