@@ -5,6 +5,12 @@ services:
     buildCommand: npm ci && npm run build && cp public/_redirects dist/_redirects
     staticPublishPath: ./dist
     headers:
+      - path: /robots.txt
+        name: Content-Type
+        value: text/plain; charset=utf-8
+      - path: /robots.txt
+        name: Cache-Control
+        value: public, max-age=3600
       - path: /*
         name: X-Frame-Options
         value: SAMEORIGIN
@@ -31,6 +37,15 @@ services:
       - key: VITE_RAZORPAY_KEY_SECRET
         sync: false
     routes:
+      - type: rewrite
+        source: /robots.txt
+        destination: /robots.txt
+      - type: rewrite
+        source: /llms.txt
+        destination: /llms.txt
+      - type: rewrite
+        source: /sitemap.xml
+        destination: /sitemap.xml
       - type: rewrite
         source: /*
         destination: /index.html

@@ -229,16 +229,16 @@ const handleRequest = (req, res) => {
     return;
   }
 
-  // 3. robots.txt
-  if (pathname === '/robots.txt') {
-    const fallbackRobots = () => {
-      if (serveFile(req, res, path.join(DIST_DIR, 'robots.txt'), 'text/plain; charset=utf-8', 'public, max-age=86400')) return;
-      if (serveFile(req, res, path.join(PUBLIC_DIR, 'robots.txt'), 'text/plain; charset=utf-8', 'public, max-age=86400')) return;
-      safeWriteHeaders(res, 200, { 'Content-Type': 'text/plain; charset=utf-8' });
-      safeEnd(res, 'User-agent: *\nAllow: /\nSitemap: https://sbflorist.in/sitemap.xml\n');
-    };
-
-    proxyToBackend(req, res, '/robots.txt', fallbackRobots, false);
+  // 3. robots.txt — ALWAYS serve storefront plain-text robots.txt directly (never HTML or API robots.txt)
+  if (/^\/robots\.txt$/i.test(pathname)) {
+    if (serveFile(req, res, path.join(DIST_DIR, 'robots.txt'), 'text/plain; charset=utf-8', 'public, max-age=3600')) return;
+    if (serveFile(req, res, path.join(PUBLIC_DIR, 'robots.txt'), 'text/plain; charset=utf-8', 'public, max-age=3600')) return;
+    safeWriteHeaders(res, 200, {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600',
+      'X-Content-Type-Options': 'nosniff'
+    });
+    safeEnd(res, 'User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://sbflorist.in/sitemap.xml\n');
     return;
   }
 
