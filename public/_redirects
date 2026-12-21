@@ -29,6 +29,7 @@
 /sitemap-categories.xml /sitemap-categories.xml 200
 /sitemap-products.xml  /sitemap-products.xml  200
 /sitemap-occasions.xml /sitemap-occasions.xml 200
+/sitemap-blog.xml      /sitemap-blog.xml      200
 
 # All other routes should be handled by React Router
 /*           /index.html       200
