@@ -129,10 +129,10 @@ const HomePage = () => {
         setLoading(true);
         setError("");
 
-        // Fetch products from API (capped for homepage showcase performance)
+        // Fetch all featured and new arrival products (uses backend 60s cache when limit is omitted)
         const [featuredResponse, newResponse] = await Promise.allSettled([
-          api.get('/products/featured', { params: { limit: 8 } }),
-          api.get('/products/new', { params: { limit: 8 } })
+          api.get('/products/featured'),
+          api.get('/products/new')
         ]);
 
         const processProducts = (products) => {
@@ -148,11 +148,11 @@ const HomePage = () => {
         };
 
         const featuredData = featuredResponse.status === 'fulfilled'
-          ? processProducts(featuredResponse.value.data.products || featuredResponse.value.data || []).slice(0, 8)
+          ? processProducts(featuredResponse.value.data.products || featuredResponse.value.data || [])
           : [];
 
         const newData = newResponse.status === 'fulfilled'
-          ? processProducts(newResponse.value.data.products || newResponse.value.data || []).slice(0, 8)
+          ? processProducts(newResponse.value.data.products || newResponse.value.data || [])
           : [];
 
         setFeaturedProducts(featuredData);
@@ -302,6 +302,36 @@ const HomePage = () => {
     // Inject SocialGallery at the bottom if not already configured
     if (!sections.some(s => s.type === 'social')) {
       sections.push({ id: 'social', type: 'social', enabled: true, order: 99, title: '', subtitle: '' });
+    }
+
+    // Ensure New Arrivals is positioned directly below Featured and above Visual Stories (video_section)
+    const existingNewIdx = sections.findIndex(s => s.type === 'new' || s.type === 'new_arrivals');
+    const isNewExplicitlyDisabled = homeSections.some(
+      s => (s.type === 'new' || s.type === 'new_arrivals') && !s.enabled
+    );
+    if (!isNewExplicitlyDisabled) {
+      let newSection = existingNewIdx !== -1
+        ? sections.splice(existingNewIdx, 1)[0]
+        : {
+            id: 'new',
+            type: 'new',
+            enabled: true,
+            order: 3.1,
+            title: 'Fresh New Arrivals',
+            subtitle: 'Handcrafted seasonal blooms and gifts freshly added to our studio collection',
+          };
+
+      const featuredIdx = sections.findIndex(s => s.type === 'featured');
+      const videoIdx = sections.findIndex(s => s.type === 'video_section');
+
+      if (featuredIdx !== -1) {
+        const targetIdx = videoIdx !== -1 && videoIdx <= featuredIdx ? videoIdx : featuredIdx + 1;
+        sections.splice(targetIdx, 0, newSection);
+      } else if (videoIdx !== -1) {
+        sections.splice(videoIdx, 0, newSection);
+      } else {
+        sections.push(newSection);
+      }
     }
 
     // On mobile: move categories before hero for better above-the-fold UX
@@ -546,6 +576,7 @@ const HomePage = () => {
             );
 
           case 'new':
+          case 'new_arrivals':
             return (
               <motion.section
                 key={`new-${index}`}
@@ -553,6 +584,8 @@ const HomePage = () => {
               >
                 <NewArrivals
                   products={newProducts}
+                  title={section.title}
+                  subtitle={section.subtitle}
                   loading={loading}
                   onAddToCart={handleAddToCart}
                 />

@@ -399,8 +399,8 @@ export const SettingsProvider = ({ children }: SettingsProviderProps) => {
           { id: 'categories', type: 'categories', enabled: true, order: 2, title: 'Explore Categories', subtitle: 'Curated floral collections for every moment' },
           { id: 'whychooseus', type: 'whychooseus', enabled: true, order: 2.5, title: '', subtitle: '' },
           { id: 'featured', type: 'featured', enabled: true, order: 3, title: 'Featured Collection', subtitle: 'Handpicked bestselling bouquets and floral gifts' },
+          { id: 'new', type: 'new', enabled: true, order: 3.1, title: 'Fresh New Arrivals', subtitle: 'Freshly designed floral arrangements added to our studio collection' },
           { id: 'occasions', type: 'occasions', enabled: true, order: 4, title: 'Shop by Occasion', subtitle: 'Celebrate birthdays, anniversaries, romance and milestones' },
-          { id: 'new_arrivals', type: 'new_arrivals', enabled: true, order: 5, title: 'New Arrivals', subtitle: 'Freshly designed floral arrangements added to our studio collection' },
           { id: 'social', type: 'social', enabled: true, order: 99, title: '', subtitle: '' },
         ]
   );
