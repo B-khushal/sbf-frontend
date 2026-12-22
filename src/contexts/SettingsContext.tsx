@@ -200,7 +200,7 @@ const defaultHeaderSettings: HeaderSettings = {
     text: 'Use code SBF10 to get an exclusive discount — only on your first order! 🌸',
     texts: ['Use code SBF10 to get an exclusive discount — only on your first order! 🌸'],
     link: '',
-    bgColor: 'linear-gradient(to right, #7dd3fc, #f9a8d4, #86efac)',
+    bgColor: 'linear-gradient(to right, #5B0F30, #3B124B, #14275E)',
     textColor: '#ffffff'
   },
   navigationItems: [

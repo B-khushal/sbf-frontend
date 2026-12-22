@@ -4398,6 +4398,7 @@ const AdminSettingsPage = () => {
                         <div>
                           <Label className="text-xs text-slate-400">Bar Background Color</Label>
                           <Input
+                            placeholder="linear-gradient(to right, #5B0F30, #3B124B, #14275E)"
                             value={localSettings.headerSettings?.announcementBar?.bgColor || ""}
                             onChange={(e) => {
                               const bar = { ...(localSettings.headerSettings?.announcementBar || {}), bgColor: e.target.value };
@@ -4410,6 +4411,7 @@ const AdminSettingsPage = () => {
                         <div>
                           <Label className="text-xs text-slate-400">Text Color</Label>
                           <Input
+                            placeholder="#ffffff"
                             value={localSettings.headerSettings?.announcementBar?.textColor || ""}
                             onChange={(e) => {
                               const bar = { ...(localSettings.headerSettings?.announcementBar || {}), textColor: e.target.value };

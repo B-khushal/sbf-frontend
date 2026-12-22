@@ -3,6 +3,20 @@ import { useSettings } from '../contexts/SettingsContext';
 import { useValentine } from '../contexts/ValentineContext';
 import { useSeasonalCampaign } from '../contexts/SeasonalCampaignContext';
 
+const NAVBAR_MATCHED_ANNOUNCEMENT_BG =
+  'linear-gradient(to right, #5B0F30, #3B124B, #14275E)';
+const NAVBAR_MATCHED_ANNOUNCEMENT_TEXT = '#ffffff';
+
+const isLegacyDefaultAnnouncementBg = (color?: string): boolean => {
+  if (!color || !color.trim()) return true;
+  const normalized = color.toLowerCase().replace(/\s+/g, '');
+  return (
+    normalized.includes('#7dd3fc') ||
+    normalized.includes('#f9a8d4') ||
+    normalized.includes('#86efac')
+  );
+};
+
 export const AnnouncementBar: React.FC = () => {
   const { headerSettings } = useSettings();
   const { isValentineEnabled } = useValentine();
@@ -22,8 +36,13 @@ export const AnnouncementBar: React.FC = () => {
   if (!isVisible) return null;
 
   const announcement = headerSettings?.announcementBar;
-  let bgColor = announcement?.bgColor || 'linear-gradient(to right, #7dd3fc, #f9a8d4, #86efac)';
-  let textColor = announcement?.textColor || '#ffffff';
+  const useNavbarMatchedTheme = isLegacyDefaultAnnouncementBg(announcement?.bgColor);
+  let bgColor = useNavbarMatchedTheme
+    ? NAVBAR_MATCHED_ANNOUNCEMENT_BG
+    : announcement!.bgColor;
+  let textColor = useNavbarMatchedTheme
+    ? NAVBAR_MATCHED_ANNOUNCEMENT_TEXT
+    : (announcement?.textColor || NAVBAR_MATCHED_ANNOUNCEMENT_TEXT);
 
   // Support list of announcements, falling back to single text, then default message
   let announcementsList = announcement?.texts && announcement.texts.length > 0
@@ -64,8 +83,8 @@ export const AnnouncementBar: React.FC = () => {
   }
 
   return (
-    <div 
-      className="relative w-full overflow-hidden border-b border-white/10 py-2.5 z-50 transition-all duration-300"
+    <div
+      className="relative w-full overflow-hidden border-b border-white/15 py-2 sm:py-2.5 z-50 transition-all duration-300"
       style={{ background: bgColor }}
     >
       <div className="flex w-full overflow-hidden whitespace-nowrap pr-12">
@@ -74,14 +93,14 @@ export const AnnouncementBar: React.FC = () => {
           {[...Array(2)].map((_, listIdx) => (
             <div key={listIdx} className="flex gap-12 items-center shrink-0">
               {announcementsList.map((text, textIdx) => (
-                <span 
-                  key={textIdx} 
-                  className="flex items-center text-sm font-semibold tracking-wide"
+                <span
+                  key={textIdx}
+                  className="flex items-center text-xs sm:text-sm font-semibold tracking-wide"
                   style={{ color: textColor }}
                 >
-                  <span className="text-rose-500 mr-2">🎉</span>
+                  <span className="mr-2" aria-hidden="true">🎉</span>
                   {text}
-                  <span className="mx-6 opacity-40">|</span>
+                  <span className="mx-6 text-pink-200/45" aria-hidden="true">|</span>
                 </span>
               ))}
             </div>
@@ -91,8 +110,9 @@ export const AnnouncementBar: React.FC = () => {
 
       {/* Dismiss Button */}
       <button
+        type="button"
         onClick={handleDismiss}
-        className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center p-1.5 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-sm border border-white/20 transition-all duration-200 z-10 hover:scale-105"
+        className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center p-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/20 transition-all duration-200 z-10 hover:scale-105"
         style={{ color: textColor }}
         aria-label="Dismiss announcement"
       >
