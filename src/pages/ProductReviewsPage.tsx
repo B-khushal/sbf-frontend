@@ -114,11 +114,69 @@ const ProductReviewsPage = () => {
     }
 
     const topReview = reviews[0];
+    const prodId = String(product._id || product.id || productId || '');
+    const prodPrice = Number(product.price || 0);
+    const rawDesc = String((product as any).description || '')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const prodDesc =
+      rawDesc.length >= 20
+        ? rawDesc.slice(0, 260)
+        : `Customer reviews for ${product.title} handcrafted by Spring Blossoms Florist in Hyderabad.`;
+    const canonicalProductUrl = `https://sbflorist.in/product/${prodId}`;
     const structured = {
       '@context': 'https://schema.org',
       '@type': 'Product',
       name: product.title,
-      image: product.images?.length ? product.images.map((image) => getImageUrl(image)) : undefined,
+      description: prodDesc,
+      sku: prodId,
+      mpn: prodId,
+      brand: {
+        '@type': 'Brand',
+        name: 'Spring Blossoms Florist',
+      },
+      image: product.images?.length ? product.images.map((image) => getImageUrl(image)) : ['https://sbflorist.in/images/og-preview.jpg'],
+      offers: {
+        '@type': 'Offer',
+        url: canonicalProductUrl,
+        priceCurrency: 'INR',
+        price: prodPrice,
+        validFrom: '2026-01-01',
+        priceValidUntil: '2027-12-31',
+        itemCondition: 'https://schema.org/NewCondition',
+        availability: 'https://schema.org/InStock',
+        hasMerchantReturnPolicy: {
+          '@type': 'MerchantReturnPolicy',
+          applicableCountry: 'IN',
+          returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+          merchantReturnLink: 'https://sbflorist.in/refund-policy',
+        },
+        shippingDetails: {
+          '@type': 'OfferShippingDetails',
+          shippingRate: {
+            '@type': 'MonetaryAmount',
+            value: prodPrice >= 999 ? '0' : '150',
+            currency: 'INR',
+          },
+          shippingDestination: {
+            '@type': 'DefinedRegion',
+            addressCountry: 'IN',
+            addressRegion: 'Telangana',
+          },
+          deliveryTime: {
+            '@type': 'ShippingDeliveryTime',
+            handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+            transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
+          },
+        },
+        seller: {
+          '@type': 'Organization',
+          '@id': 'https://sbflorist.in/#organization',
+          name: 'Spring Blossoms Florist',
+          url: 'https://sbflorist.in/',
+        },
+      },
       aggregateRating:
         stats.totalReviews > 0
           ? {

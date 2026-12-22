@@ -337,18 +337,21 @@ const buildPrerenderedProductHtml = (
       ? prod.images.map((img) => (img.startsWith('/') ? `https://sbflorist.in${img}` : img))
       : [primaryImg],
     sku: id,
+    mpn: id,
     offers: {
       '@type': 'Offer',
       url: canonical,
       priceCurrency: 'INR',
       price: finalPrice,
-      priceValidUntil: '2026-12-31',
+      validFrom: '2026-01-01',
+      priceValidUntil: '2027-12-31',
       itemCondition: 'https://schema.org/NewCondition',
       availability: availabilityUrl,
       hasMerchantReturnPolicy: {
         '@type': 'MerchantReturnPolicy',
         applicableCountry: 'IN',
         returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+        merchantReturnLink: 'https://sbflorist.in/refund-policy',
       },
       shippingDetails: {
         '@type': 'OfferShippingDetails',
@@ -554,19 +557,22 @@ const applyRouteSeoToHtml = (
             image: prodImg,
             url: `https://sbflorist.in/product/${prod.id}`,
             sku: prod.id,
+            mpn: prod.id,
             brand: { "@type": "Brand", name: "Spring Blossoms Florist" },
             offers: {
               "@type": "Offer",
               url: `https://sbflorist.in/product/${prod.id}`,
               priceCurrency: "INR",
               price: effPrice,
-              priceValidUntil: "2026-12-31",
+              validFrom: "2026-01-01",
+              priceValidUntil: "2027-12-31",
               itemCondition: "https://schema.org/NewCondition",
               availability: inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
               hasMerchantReturnPolicy: {
                 "@type": "MerchantReturnPolicy",
                 applicableCountry: "IN",
                 returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+                merchantReturnLink: "https://sbflorist.in/refund-policy",
               },
               shippingDetails: {
                 "@type": "OfferShippingDetails",

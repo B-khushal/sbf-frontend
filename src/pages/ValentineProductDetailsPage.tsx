@@ -728,8 +728,13 @@ const ValentineProductDetailsPage: React.FC = () => {
     '@type': 'Product',
     name: product.title,
     description: productSeoDesc,
+    brand: {
+      '@type': 'Brand',
+      name: 'Spring Blossoms Florist'
+    },
     image: galleryItems.map(item => item.type === 'image' ? getImageUrl(item.url) : ''),
     sku: String(product._id),
+    mpn: String(product._id),
     ...(product.rating && product.numReviews ? {
       aggregateRating: {
         '@type': 'AggregateRating',
@@ -744,13 +749,15 @@ const ValentineProductDetailsPage: React.FC = () => {
       url: `https://sbflorist.in/valentine-product/${product._id}`,
       priceCurrency: 'INR',
       price: activeUnitPrice,
-      priceValidUntil: '2026-02-15',
+      validFrom: '2026-01-01',
+      priceValidUntil: '2027-12-31',
       itemCondition: 'https://schema.org/NewCondition',
       availability: isOutOfStock ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
       hasMerchantReturnPolicy: {
         '@type': 'MerchantReturnPolicy',
         applicableCountry: 'IN',
         returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+        merchantReturnLink: 'https://sbflorist.in/refund-policy',
       },
       shippingDetails: {
         '@type': 'OfferShippingDetails',

@@ -284,19 +284,22 @@ export const CakesCategoryPage: React.FC = () => {
         image: prod.images?.[0] || prod.image || "https://sbflorist.in/images/og-preview.jpg",
         url: `https://sbflorist.in/product/${prodId}`,
         sku: prodId,
+        mpn: prodId,
         brand: { "@type": "Brand", name: "Spring Blossoms Florist" },
         offers: {
           "@type": "Offer",
           url: `https://sbflorist.in/product/${prodId}`,
           priceCurrency: "INR",
           price: prodPrice,
-          priceValidUntil: "2026-12-31",
+          validFrom: "2026-01-01",
+          priceValidUntil: "2027-12-31",
           itemCondition: "https://schema.org/NewCondition",
           availability: prod.isAvailable !== false ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
           hasMerchantReturnPolicy: {
             "@type": "MerchantReturnPolicy",
             applicableCountry: "IN",
             returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+            merchantReturnLink: "https://sbflorist.in/refund-policy",
           },
           shippingDetails: {
             "@type": "OfferShippingDetails",

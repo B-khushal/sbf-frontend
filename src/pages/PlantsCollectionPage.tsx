@@ -279,6 +279,7 @@ export const PlantsCollectionPage: React.FC = () => {
           image: resolvedImg,
           url: `${SITE_ORIGIN}/product/${canonicalId}`,
           sku: canonicalId,
+          mpn: canonicalId,
           category: "Live Plants",
           brand: {
             "@type": "Brand",
@@ -288,7 +289,8 @@ export const PlantsCollectionPage: React.FC = () => {
             "@type": "Offer",
             priceCurrency: "INR",
             price: effectivePrice,
-            priceValidUntil: "2026-12-31",
+            validFrom: "2026-01-01",
+            priceValidUntil: "2027-12-31",
             itemCondition: "https://schema.org/NewCondition",
             availability: isProductAvailable(p)
               ? "https://schema.org/InStock"
@@ -298,6 +300,7 @@ export const PlantsCollectionPage: React.FC = () => {
               "@type": "MerchantReturnPolicy",
               applicableCountry: "IN",
               returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+              merchantReturnLink: `${SITE_ORIGIN}/refund-policy`,
             },
             shippingDetails: {
               "@type": "OfferShippingDetails",

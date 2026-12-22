@@ -363,6 +363,7 @@ const ProductPage = () => {
       ? product.images.map(img => img.startsWith('/') ? `https://sbflorist.in${img}` : img)
       : ['https://sbflorist.in/images/logo_final.png'],
     sku: String(product._id || actualId),
+    mpn: String(product._id || actualId),
     ...(hasVerifiedRatings ? {
       aggregateRating: {
         '@type': 'AggregateRating',
@@ -377,7 +378,8 @@ const ProductPage = () => {
       url: `https://sbflorist.in/product/${canonicalProductId}`,
       priceCurrency: 'INR',
       price: finalPrice,
-      priceValidUntil: '2026-12-31',
+      validFrom: '2026-01-01',
+      priceValidUntil: '2027-12-31',
       itemCondition: 'https://schema.org/NewCondition',
       availability: (product.isAvailable === false || (product.stock !== undefined && product.stock <= 0))
         ? 'https://schema.org/OutOfStock'
@@ -386,6 +388,7 @@ const ProductPage = () => {
         '@type': 'MerchantReturnPolicy',
         applicableCountry: 'IN',
         returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+        merchantReturnLink: 'https://sbflorist.in/refund-policy',
       },
       shippingDetails: {
         '@type': 'OfferShippingDetails',
