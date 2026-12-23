@@ -312,7 +312,6 @@ export const PlantsCollectionPage: React.FC = () => {
               shippingDestination: {
                 "@type": "DefinedRegion",
                 addressCountry: "IN",
-                addressRegion: "Telangana",
               },
               deliveryTime: {
                 "@type": "ShippingDeliveryTime",

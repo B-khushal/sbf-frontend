@@ -1564,7 +1564,6 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
                     shippingDestination: {
                       "@type": "DefinedRegion",
                       addressCountry: "IN",
-                      addressRegion: "Telangana",
                     },
                     deliveryTime: {
                       "@type": "ShippingDeliveryTime",
