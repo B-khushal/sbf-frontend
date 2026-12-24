@@ -318,26 +318,34 @@ export const TARGET_CATEGORY_SEO: Record<string, {
     ]
   },
   lilies: {
-    title: "Lily Flowers and Bouquets in Hyderabad | Spring Blossoms Florist",
-    description: "Discover available lily flowers and bouquets for thoughtful gifts and special occasions. Explore lily arrangements at Spring Blossoms Florist.",
-    h1: "Lily Flowers and Bouquets",
+    title: "Lily Flowers & Bouquets in Hyderabad | Same-Day | SBFlorist",
+    description: "Order fragrant Oriental & Asiatic lily bouquets and glass vase arrangements in Hyderabad with same-day & midnight delivery from Spring Blossoms Florist.",
+    h1: "Lily Flowers & Bouquets in Hyderabad",
     canonical: "/lilies",
     h2s: [
       {
-        title: "Explore Lily Flowers and Bouquets",
-        body: "Exquisite oriental and Asiatic lilies known for their intoxicating fragrance and majestic star-shaped blooms. Hand-arranged in bouquets and celebration vases."
+        title: "Fragrant Oriental & Asiatic Lily Bouquets Handcrafted Daily",
+        body: "Explore pink Stargazer lilies, serene white Oriental lilies, and paired lily-and-rose bouquets conditioned fresh at our Mehdipatnam studio. Every bouquet includes a mix of open star-shaped blooms and fresh buds for longer vase life."
+      },
+      {
+        title: "Same-Day Lily Delivery Across Hyderabad & Secunderabad",
+        body: "Ideal for birthdays, anniversaries, housewarmings, and respectful sympathy gestures. Order before 6:00 PM IST for same-day delivery across Banjara Hills, Jubilee Hills, Gachibowli, Madhapur, and Secunderabad."
       }
     ]
   },
   "flower-baskets": {
-    title: "Flower Baskets in Hyderabad | Spring Blossoms Florist",
-    description: "Explore available flower baskets for birthdays, celebrations and thoughtful gifting. Find floral arrangements suited to your occasion.",
-    h1: "Flower Baskets for Special Occasions",
+    title: "Flower Baskets Delivery in Hyderabad | Luxury Arrangements | SBFlorist",
+    description: "Shop handcrafted flower baskets overflowing with Dutch roses, lilies, orchids & carnations in Hyderabad. Same-day & midnight delivery by Spring Blossoms Florist.",
+    h1: "Flower Baskets for Special Occasions in Hyderabad",
     canonical: "/flower-baskets",
     h2s: [
       {
-        title: "Artisanal Flower Baskets for Celebrations",
-        body: "Woven wicker and luxury handled baskets overflowing with Dutch roses, lilies, orchids, and carnations designed for centerpieces and celebratory greetings."
+        title: "Artisanal Woven Flower Baskets Ready to Display",
+        body: "Skip the vase—our woven wicker and designer handled baskets arrive pre-hydrated in floral foam with Dutch roses, Oriental lilies, purple orchids, carnations, and tropical foliage ready for instant centerpiece display."
+      },
+      {
+        title: "Perfect for Weddings, Anniversaries, Birthdays & Corporate Milestones",
+        body: "From 25-rose sunshine baskets to grand 50-rose anniversary and birthday balloon baskets, enjoy free standard delivery on your first order and orders ₹999+ across Hyderabad and Secunderabad."
       }
     ]
   },

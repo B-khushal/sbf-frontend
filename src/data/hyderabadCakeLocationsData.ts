@@ -732,7 +732,7 @@ export const HYDERABAD_CAKE_LOCATIONS: CakeLocationConfig[] = [
         a: 'Yes. First-time orders and all orders of ₹999 or more qualify for free standard delivery.',
       },
     ],
-    nearbyCakeSlugs: ['gachibowli', 'attapur', 'jubilee-hills', 'mehdipatnam'],
+    nearbyCakeSlugs: ['manikonda', 'gachibowli', 'attapur', 'jubilee-hills'],
     relatedBlog: {
       title: 'Best Flowers to Gift on Birthdays in Hyderabad',
       href: '/blog/best-flowers-to-gift-on-birthdays-in-hyderabad',
@@ -1033,6 +1033,74 @@ export const HYDERABAD_CAKE_LOCATIONS: CakeLocationConfig[] = [
       },
     ],
     nearbyCakeSlugs: ['hitec-city', 'gachibowli', 'madhapur', 'kukatpally'],
+    relatedBlog: {
+      title: 'Flower & Cake Combo Ideas for Midnight Surprises',
+      href: '/blog/flower-and-cake-combo-ideas-for-midnight-surprises',
+    },
+  },
+  {
+    slug: 'manikonda',
+    route: '/local/cake-delivery-manikonda',
+    flowerRoute: '/flower-delivery-manikonda',
+    naturalAnchor: 'Cakes delivered in Manikonda',
+    name: 'Manikonda',
+    cityLabel: 'Hyderabad',
+    pincodes: ['500089', '500104'],
+    landmarks: ['Lanco Hills', 'Chitrapuri Colony', 'Alkapoor Township', 'Puppalaguda', 'Manikonda Main Road'],
+    badge: 'Fresh Cake Delivery — Manikonda (500089 & 500104)',
+    title: 'Cake Delivery in Manikonda, Hyderabad | Birthday & Midnight Cakes | SB Florist',
+    metaDescription: 'Order fresh birthday, anniversary & midnight cakes in Manikonda & Chitrapuri Colony (500089, 500104), Hyderabad. Chocolate, Red Velvet, Black Forest & flower combos by SB Florist.',
+    h1: 'Cake Delivery in Manikonda, Hyderabad',
+    heroSummary: 'Send freshly baked Chocolate, Red Velvet, Black Forest, Butterscotch, Pineapple, and Strawberry cakes across Manikonda, Lanco Hills, Chitrapuri Colony, and Alkapoor Township (500089 & 500104) with direct same-day and midnight delivery.',
+    dispatchNote: 'Protective insulated cake delivery from our Mehdipatnam studio via Tolichowki–Shaikpet straight to Manikonda gated societies (PINs 500089 & 500104).',
+    occasions: [
+      {
+        title: 'Apartment Birthday Celebrations',
+        detail: '1 kg Chocolate, Pineapple, and Butterscotch cakes delivered fresh to Lanco Hills, Chitrapuri Colony, and Alkapoor Township.',
+        href: '/birthday-cakes',
+      },
+      {
+        title: 'Midnight Anniversary Cake & Rose Combos',
+        detail: 'Pair Red Velvet or Black Forest cakes with fresh Dutch red roses for 11 PM midnight surprises.',
+        href: '/anniversary-combos',
+      },
+      {
+        title: 'Family Gatherings & Housewarming Combos',
+        detail: 'Combine celebration cakes with fragrant lily bouquets and indoor plants in one single delivery.',
+        href: '/combos',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Celebration Cakes & Combos Delivered Across Manikonda & Chitrapuri Colony',
+        body: 'From children’s birthday parties in Alkapoor Township to intimate midnight anniversaries at Lanco Hills and Chitrapuri Colony, our freshly baked cakes and flower-and-cake combos are packed safely and hand-carried upright so every layer arrives intact.',
+      },
+      {
+        heading: 'Same-Day Before 6 PM IST & Midnight Delivery in 500089 & 500104',
+        body: 'Place orders before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM IST, free on first orders and orders ₹999+) or choose Midnight Express (11:00 PM – 11:59 PM, ₹300).',
+      },
+    ],
+    popularLinks: [
+      { label: 'Flower Delivery in Manikonda', href: '/flower-delivery-manikonda', note: 'Fresh roses, lilies & orchids in 500089 & 500104' },
+      { label: 'Chocolate Cakes Online', href: '/chocolate-cakes', note: 'Rich chocolate celebration cakes delivered fresh' },
+      { label: 'Flower & Cake Combos', href: '/combos', note: 'Curated bouquet + cake surprise packages' },
+      { label: 'Birthday Cakes Hyderabad', href: '/birthday-cakes', note: 'Browse all fresh birthday cake flavors' },
+    ],
+    faqs: [
+      {
+        q: 'Does SBFlorist deliver cakes to Lanco Hills and Chitrapuri Colony in Manikonda?',
+        a: 'Yes. Verified PIN codes 500089 (Manikonda / Narsingi) and 500104 (Chitrapuri Colony) are both covered for same-day and midnight cake delivery.',
+      },
+      {
+        q: 'What is the cutoff time for same-day cake delivery in Manikonda?',
+        a: 'Order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM), or choose the 11:00 PM – 11:59 PM Midnight Express slot (₹300).',
+      },
+      {
+        q: 'Do Manikonda cake orders qualify for free delivery?',
+        a: 'Yes. Standard delivery is free on your first order and on all orders ₹999+ (₹150 for orders below ₹999).',
+      },
+    ],
+    nearbyCakeSlugs: ['narsingi', 'gachibowli', 'attapur', 'jubilee-hills'],
     relatedBlog: {
       title: 'Flower & Cake Combo Ideas for Midnight Surprises',
       href: '/blog/flower-and-cake-combo-ideas-for-midnight-surprises',

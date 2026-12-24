@@ -804,7 +804,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
         a: 'Glass vase oriental lily arrangements, vibrant mixed flower baskets, and live indoor jade, money, or peace lily plants are favorite housewarming gifts across Narsingi.'
       }
     ],
-    nearbySlugs: ['gachibowli', 'tolichowki', 'attapur', 'jubilee-hills'],
+    nearbySlugs: ['manikonda', 'gachibowli', 'tolichowki', 'attapur'],
     relatedBlog: {
       title: 'Best Flowers to Gift on Birthdays in Hyderabad',
       href: '/blog/best-flowers-to-gift-on-birthdays-in-hyderabad'
@@ -971,6 +971,61 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
     relatedBlog: {
       title: 'Complete Guide to Same-Day & Midnight Flower Delivery in Hyderabad',
       href: '/blog/best-flower-delivery-guide-hyderabad-secunderabad'
+    }
+  },
+  {
+    slug: 'manikonda',
+    route: '/flower-delivery-manikonda',
+    cakeRoute: '/local/cake-delivery-manikonda',
+    naturalAnchor: 'Send fresh flowers to Manikonda',
+    name: 'Manikonda',
+    cityLabel: 'Hyderabad',
+    pincodes: ['500089', '500104'],
+    landmarks: ['Lanco Hills & Chitrapuri Colony', 'Alkapoor Township & Puppalaguda', 'Manikonda Jagir Main Road', 'OU Colony & Shaikpet Approach', 'Gated Residential Communities'],
+    badge: 'West Hyderabad Residential Hub — PINs 500089 & 500104',
+    title: 'Flower Delivery in Manikonda, Hyderabad | Fresh Bouquets & Cakes | SB Florist',
+    metaDescription: 'Order farm-fresh rose bouquets, lilies, orchids, celebration cakes & indoor plants in Manikonda & Chitrapuri Colony (500089, 500104). Same-day & midnight delivery by SB Florist.',
+    h1: 'Flower Delivery in Manikonda, Hyderabad',
+    heroSummary: 'Celebrate birthdays, anniversaries, housewarmings, and family milestones across Manikonda, Lanco Hills, Chitrapuri Colony, and Alkapoor Township (verified PINs 500089 & 500104) with studio-crafted bouquets, cakes, and potted indoor plants dispatched directly from our Mehdipatnam studio.',
+    dispatchNote: 'Quick 20–30 minute western dispatch from Mehdipatnam via Tolichowki and Shaikpet straight into Manikonda (500089) and Chitrapuri Colony (500104).',
+    sections: [
+      {
+        heading: 'Handcrafted Bouquets & Housewarming Plants for Manikonda Apartments',
+        body: 'Home to bustling IT families and film-fraternity residences around Lanco Hills, Chitrapuri Colony, Alkapoor Township, and OU Colony, Manikonda is one of our fastest-growing same-day delivery corridors. Every order—from 20-stem blush rose bouquets and purple Dendrobium orchids to auspicious indoor jade and peace lily planters—is styled fresh to order at our nearby Mehdipatnam studio.'
+      },
+      {
+        heading: 'Same-Day Before 6 PM & Midnight Surprise Combos Across 500089 & 500104',
+        body: 'Skip crowded traffic on Manikonda Main Road. Place your order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM, free on your first order and orders ₹999+) or book our 11:00 PM – 11:59 PM Midnight Express slot (₹300) for unforgettable birthday and anniversary cake-and-flower surprises.'
+      }
+    ],
+    popularGifts: [
+      { label: 'Cake Delivery in Manikonda', href: '/local/cake-delivery-manikonda', note: 'Fresh celebration cakes for Manikonda towers' },
+      { label: 'Rose Bouquets Online', href: '/roses', note: 'Red, blush pink, yellow & white Dutch roses' },
+      { label: 'Flower & Cake Combos', href: '/combos', note: 'Bouquets paired with Chocolate & Red Velvet cakes' },
+      { label: 'Indoor Plants for Apartments', href: '/plants', note: 'Jade, money & air-purifying balcony planters' }
+    ],
+    faqs: [
+      {
+        q: 'Which Manikonda PIN codes are covered for same-day flower delivery?',
+        a: 'We deliver directly across verified PIN codes 500089 (Manikonda / Manchirevula / Narsingi) and 500104 (Chitrapuri Colony), covering Lanco Hills, Alkapoor Township, Puppalaguda, and OU Colony.'
+      },
+      {
+        q: 'Can I schedule midnight flower and cake delivery to Lanco Hills or Manikonda?',
+        a: 'Yes. Choose our Midnight Express slot (11:00 PM – 11:59 PM, ₹300) at checkout and include tower, flat number, and recipient phone for smooth security gate hand-off.'
+      },
+      {
+        q: 'Are Manikonda orders eligible for free standard delivery?',
+        a: 'Yes. First-time orders enjoy free standard delivery at any value, and all orders of ₹999 or more qualify for complimentary standard delivery.'
+      },
+      {
+        q: 'How fast do flowers arrive in Manikonda from your studio?',
+        a: 'Because our physical florist studio is located nearby in Mehdipatnam (Rethi Bowli Road, Pillar 32), bouquets reach Manikonda via the Tolichowki–Shaikpet corridor fresh, cool, and hydration-wrapped the same day when ordered before 6:00 PM IST.'
+      }
+    ],
+    nearbySlugs: ['narsingi', 'gachibowli', 'tolichowki', 'jubilee-hills'],
+    relatedBlog: {
+      title: 'Flower Delivery Across Hyderabad: Service Areas & Timing Guide',
+      href: '/blog/flower-delivery-across-hyderabad-service-areas'
     }
   }
 ];
