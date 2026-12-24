@@ -12,6 +12,7 @@ const HomeHero = () => {
   const { activeCampaigns } = useSeasonalCampaign();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [mountSecondarySlides, setMountSecondarySlides] = useState(false);
   const [imagesLoaded, setImagesLoaded] = useState<boolean[]>([]);
   const [screenWidth, setScreenWidth] = useState(window.innerWidth);
   const navigate = useNavigate();
@@ -150,10 +151,17 @@ const HomeHero = () => {
     }
   }, [currentSlide, totalSlides]);
 
-  // Auto slide interval
+  // Defer downloading off-screen slides 1+ until after initial LCP settles
+  useEffect(() => {
+    if (totalSlides <= 1) return;
+    const t = setTimeout(() => setMountSecondarySlides(true), 2500);
+    return () => clearTimeout(t);
+  }, [totalSlides]);
+
+  // Auto slide interval (8.5s so Slide 0 stays visibly painted through initial load)
   useEffect(() => {
     if (totalSlides > 1) {
-      const interval = setInterval(goToNextSlide, 6000);
+      const interval = setInterval(goToNextSlide, 8500);
       return () => clearInterval(interval);
     }
   }, [goToNextSlide, totalSlides]);
@@ -218,34 +226,38 @@ const HomeHero = () => {
             const overlayOpacity = slide.overlayOpacity !== undefined ? slide.overlayOpacity : 0.35;
             const textCol = slide.textColor || '#ffffff';
             const isActiveSlide = index === currentSlide;
+            const shouldRenderSlideImage = index === 0 || isActiveSlide || mountSecondarySlides;
 
             return (
               <div
                 key={slide.id || index}
                 aria-hidden={!isActiveSlide}
                 className={cn(
-                  "absolute inset-0 w-full h-full transition-opacity duration-500 ease-in-out",
+                  "absolute inset-0 w-full h-full",
+                  isTransitioning && "transition-opacity duration-500 ease-in-out",
                   isActiveSlide ? "opacity-100 z-10 visible" : "opacity-0 z-0 invisible pointer-events-none"
                 )}
               >
-                {/* Slide Image — LCP image paints immediately without opacity-0 hide */}
-                <img
-                  src={slideImage}
-                  srcSet={slideSrcSet}
-                  sizes={hasSideContent ? "(max-width: 1024px) 100vw, 66vw" : "100vw"}
-                  alt={slide.title?.trim() || "Fresh flower bouquets and cakes delivery in Hyderabad"}
-                  width={isMobile ? 720 : 1200}
-                  height={isMobile ? 280 : 450}
-                  className={cn(
-                    "absolute inset-0 w-full h-full object-cover transition-opacity duration-300",
-                    index === 0 || imagesLoaded[index] ? "opacity-100" : "opacity-0"
-                  )}
-                  onLoad={() => handleImageLoad(index)}
-                  onError={(e) => handleImageError(e, index)}
-                  loading={index === 0 ? "eager" : "lazy"}
-                  decoding={index === 0 ? "sync" : "async"}
-                  {...(index === 0 ? { fetchPriority: "high" } : {})}
-                />
+                {/* Slide Image — Slide 0 paints immediately without opacity transition for deterministic LCP */}
+                {shouldRenderSlideImage && (
+                  <img
+                    src={slideImage}
+                    srcSet={slideSrcSet}
+                    sizes={hasSideContent ? "(max-width: 1024px) 100vw, 66vw" : "100vw"}
+                    alt={slide.title?.trim() || "Fresh flower bouquets and cakes delivery in Hyderabad"}
+                    width={isMobile ? 720 : 1200}
+                    height={isMobile ? 280 : 450}
+                    className={cn(
+                      "absolute inset-0 w-full h-full object-cover",
+                      index === 0 ? "opacity-100" : cn("transition-opacity duration-300", imagesLoaded[index] ? "opacity-100" : "opacity-0")
+                    )}
+                    onLoad={() => handleImageLoad(index)}
+                    onError={(e) => handleImageError(e, index)}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    decoding={index === 0 ? "sync" : "async"}
+                    {...(index === 0 ? { fetchPriority: "high" } : {})}
+                  />
+                )}
 
                 {/* Tint overlay */}
                 <div 
@@ -432,16 +444,16 @@ const HomeHero = () => {
               >
                 {banner.image && (
                   <img 
-                    src={getImageUrl(banner.image, { width: 640 })} 
+                    src={getImageUrl(banner.image, { width: 440, quality: 'auto:eco' })} 
                     alt={banner.title || "Promotional gift offer"} 
-                    width={640}
+                    width={440}
                     height={225}
                     loading="lazy"
                     decoding="async"
-                    className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700 ease-out"
+                    className="absolute inset-0 w-full h-full object-cover opacity-65 group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                 )}
-                <div className="absolute inset-0 bg-black/25" />
+                <div className="absolute inset-0 bg-black/45" />
                 
                 <div className="relative z-10 p-6 flex flex-col justify-between h-full text-white">
                   <div>
@@ -460,7 +472,7 @@ const HomeHero = () => {
                     <p className="text-xl font-bold mt-2.5 leading-tight group-hover:text-pink-100 transition-colors">
                       {banner.title}
                     </p>
-                    <p className="text-xs text-white/80 mt-1 leading-relaxed max-w-[220px]">
+                    <p className="text-xs text-white/95 mt-1 leading-relaxed max-w-[220px]">
                       {banner.subtitle}
                     </p>
                   </div>

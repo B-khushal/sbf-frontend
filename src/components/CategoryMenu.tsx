@@ -132,7 +132,6 @@ const CategoryMenu: React.FC = () => {
   const [popoverCoords, setPopoverCoords] = useState<PopoverCoords | null>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
-  const [isOverflowing, setIsOverflowing] = useState(false);
 
   // Mobile drawer state
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
@@ -160,37 +159,42 @@ const CategoryMenu: React.FC = () => {
     setMobileDrawerOpen(false);
   }, [pathname, search, closeDesktopPopover]);
 
-  // Measure horizontal scroll overflow so we center on 4K/ultrawide and show scroll arrows only when needed
+  // Measure horizontal scroll overflow asynchronously to avoid forced reflow on mount
   const updateScrollState = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return;
-    const overflow = el.scrollWidth - el.clientWidth > 4;
-    setIsOverflowing(overflow);
     setCanScrollLeft(el.scrollLeft > 4);
     setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
   }, []);
 
   useEffect(() => {
-    updateScrollState();
     const el = scrollRef.current;
     if (!el) return;
 
+    let rafId = requestAnimationFrame(updateScrollState);
+
+    const scheduleMeasure = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateScrollState);
+    };
+
     const handleScroll = () => {
-      updateScrollState();
+      scheduleMeasure();
       if (openCategoryId) closeDesktopPopover();
     };
 
     el.addEventListener("scroll", handleScroll, { passive: true });
     let resizeObserver: ResizeObserver | null = null;
     if (typeof ResizeObserver !== "undefined") {
-      resizeObserver = new ResizeObserver(updateScrollState);
+      resizeObserver = new ResizeObserver(scheduleMeasure);
       resizeObserver.observe(el);
     }
-    window.addEventListener("resize", updateScrollState);
+    window.addEventListener("resize", scheduleMeasure, { passive: true });
 
     return () => {
+      cancelAnimationFrame(rafId);
       el.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", updateScrollState);
+      window.removeEventListener("resize", scheduleMeasure);
       resizeObserver?.disconnect();
     };
   }, [categories.length, openCategoryId, closeDesktopPopover, updateScrollState]);
@@ -369,10 +373,7 @@ const CategoryMenu: React.FC = () => {
 
           <div
             ref={scrollRef}
-            className={cn(
-              "flex h-10 md:h-11 items-center gap-0.5 sm:gap-1 lg:gap-1.5 overflow-x-auto no-scrollbar scroll-smooth",
-              !isOverflowing && "md:justify-center"
-            )}
+            className="flex h-10 md:h-11 w-fit max-w-full mx-auto items-center gap-0.5 sm:gap-1 lg:gap-1.5 overflow-x-auto no-scrollbar scroll-smooth"
             style={{ scrollbarWidth: "none" }}
           >
             {categories.map((category) => {

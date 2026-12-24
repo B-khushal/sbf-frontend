@@ -11,4 +11,11 @@ import { initializePerformanceOptimizations } from './utils/performance'
 // Initialize performance optimizations
 initializePerformanceOptimizations();
 
+if (typeof window !== 'undefined') {
+  if ((window as any).__SBF_BOOT_FALLBACK__) {
+    clearTimeout((window as any).__SBF_BOOT_FALLBACK__);
+  }
+  document.documentElement.classList.remove('sbf-js-boot');
+}
+
 createRoot(document.getElementById("root")!).render(<App />);

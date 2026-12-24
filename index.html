@@ -25,7 +25,13 @@
           .then(function(r) { return r.ok ? r.json() : null; })
           .catch(function() { return null; });
       }
+      // Prevent flash of unstyled crawler fallback + font-swap CLS / NO_LCP race in JS browsers
+      document.documentElement.classList.add('sbf-js-boot');
+      window.__SBF_BOOT_FALLBACK__ = setTimeout(function() {
+        document.documentElement.classList.remove('sbf-js-boot');
+      }, 3000);
     </script>
+    <style>.sbf-js-boot #root>[data-ssr-shell]{display:none}</style>
     <link
       rel="preload"
       as="style"
@@ -397,6 +403,7 @@
 
     <!-- Search-Engine Accessible Initial Content (Replaced seamlessly by React SPA on mount) -->
     <div id="root">
+      <div data-ssr-shell="true">
       <header style="padding: 1.5rem; border-bottom: 1px solid #f1f5f9; max-width: 1200px; margin: 0 auto;">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
           <a href="/" style="font-size: 1.5rem; font-weight: 800; color: #e11d48; text-decoration: none;">Spring Blossoms Florist</a>
@@ -420,7 +427,7 @@
         </div>
       </header>
 
-      <main style="max-width: 1200px; margin: 0 auto; padding: 2rem 1rem; font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif; color: #0f172a;">
+      <main style="max-width: 1200px; margin: 0 auto; padding: 2rem 1rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
         <!-- Primary H1 & Brand Summary -->
         <section style="text-align: center; margin-bottom: 3rem;">
           <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a; line-height: 1.25; margin-bottom: 0.75rem;">
@@ -671,6 +678,7 @@
           </p>
         </footer>
       </main>
+      </div>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

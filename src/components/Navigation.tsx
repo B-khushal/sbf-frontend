@@ -194,7 +194,7 @@ const Navigation: React.FC<NavigationProps> = () => {
     headerSettings.logo.includes("logo_final_tp7ymk") ||
     headerSettings.logo.includes("logo_f_without_bg") ||
     headerSettings.logo.includes("logo-header")
-      ? "/images/logo-header.webp?v=5"
+      ? "/images/logo-header.webp?v=6"
       : getImageUrl(headerSettings.logo, { width: 280 });
 
   const curatedShopCollections = useMemo(
@@ -600,8 +600,8 @@ const Navigation: React.FC<NavigationProps> = () => {
                 <img
                   src={logoSrc}
                   alt="Spring Blossoms Florist"
-                  width={120}
-                  height={36}
+                  width={43}
+                  height={28}
                   loading="eager"
                   decoding="async"
                   className="h-7 w-auto max-w-[128px] object-contain"
@@ -706,8 +706,8 @@ const Navigation: React.FC<NavigationProps> = () => {
                 <img
                   src={logoSrc}
                   alt="Spring Blossoms Florist"
-                  width={136}
-                  height={48}
+                  width={62}
+                  height={40}
                   loading="eager"
                   decoding="async"
                   className="h-7 sm:h-8 md:h-9 lg:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"

@@ -4,7 +4,7 @@ import { useSettings } from '@/contexts/SettingsContext';
 import { ArrowUpRight, Flower2, Gift, Heart, Leaf, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
 import { CategorySkeleton } from './HomePageSkeleton';
 import { cn } from '@/lib/utils';
-import { getImageUrl } from '@/config';
+import { getImageUrl, getResponsiveImageSrcSet } from '@/config';
 import { prefetchShopCatalog } from '@/services/catalogCache';
 import { useIsMobile } from '@/hooks/use-mobile';
 
@@ -148,7 +148,9 @@ const CategoryCard = ({ category, index = 0, onCardClick }: CategoryCardProps) =
 
         {/* Category Image */}
         <img
-          src={getImageUrl(category.image, { width: 400, height: 500, crop: 'fill' })}
+          src={getImageUrl(category.image, { width: 220, height: 275, crop: 'fill', quality: 'auto:eco' })}
+          srcSet={getResponsiveImageSrcSet(category.image, [220, 400], { aspectRatio: 1.25, crop: 'fill', quality: 'auto:eco' })}
+          sizes="(max-width: 640px) 160px, 212px"
           alt={`${category.name} collection`}
           width={212}
           height={265}

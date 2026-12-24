@@ -192,7 +192,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => marketingTracker.trackWhatsAppEnquiry(window.location.pathname, 'Footer Mobile WhatsApp')}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-secondary px-3 py-2 text-sm font-semibold text-white shadow-sm"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#15803D] to-[#166534] px-3 py-2 text-sm font-semibold text-white shadow-sm"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
@@ -300,23 +300,23 @@ const Footer = () => {
         <div className="hidden md:block">
         {/* Newsletter Section */}
         <div className="mb-12">
-          <div className="bg-gradient-to-r from-primary/90 to-secondary/90 rounded-2xl p-5 sm:p-6 lg:p-8 shadow-xl backdrop-blur-sm">
+          <div className="bg-gradient-to-r from-[#9D174D] to-[#BE185D] rounded-2xl p-5 sm:p-6 lg:p-8 shadow-xl">
             <div className="flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-6">
               <div className="text-center lg:text-left w-full lg:w-auto">
                 <p className="text-xl sm:text-xl lg:text-2xl font-bold mb-3 text-white leading-tight">Subscribe to Our Newsletter</p>
-                <p className="text-white/90 text-sm lg:text-base max-w-md mx-auto lg:mx-0 leading-relaxed">Get updates on new arrivals and special offers!</p>
+                <p className="text-white/95 text-sm lg:text-base max-w-md mx-auto lg:mx-0 leading-relaxed">Get updates on new arrivals and special offers!</p>
               </div>
               <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row w-full lg:w-auto gap-3 min-w-0">
                 <Input
                   type="email"
                   placeholder="Enter your email"
-                  className="bg-white/10 border-white/20 text-white placeholder:text-white/60 w-full sm:w-[280px] lg:w-[300px] min-w-0 h-12 text-base"
+                  className="bg-white/15 border-white/30 text-white placeholder:text-white/80 w-full sm:w-[280px] lg:w-[300px] min-w-0 h-12 text-base"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   onBlur={(e) => setEmail(fixEmailTypo(e.target.value))}
                   required
                 />
-                <Button type="submit" variant="secondary" className="bg-white text-primary hover:bg-white/90 w-full sm:w-auto whitespace-nowrap px-6 py-3 h-12 text-base font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300">
+                <Button type="submit" variant="secondary" className="bg-white text-[#9D174D] hover:bg-rose-50 w-full sm:w-auto whitespace-nowrap px-6 py-3 h-12 text-base font-semibold rounded-lg shadow-lg transition-transform duration-200 hover:-translate-y-0.5">
                   <Send className="w-4 h-4 mr-2" />
                   Subscribe
                 </Button>
@@ -352,7 +352,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => marketingTracker.trackWhatsAppEnquiry(window.location.pathname, 'Footer Desktop WhatsApp')}
-                className="w-12 h-12 flex items-center justify-center rounded-full bg-green-500/10 text-green-600 hover:bg-green-500/20 transition-all duration-300 flex-shrink-0 shadow-sm hover:shadow-md"
+                className="w-12 h-12 flex items-center justify-center rounded-full bg-green-100 text-green-700 hover:bg-green-200 transition-transform duration-200 hover:-translate-y-0.5 flex-shrink-0 shadow-sm"
                 aria-label="WhatsApp"
                 title="Chat with us on WhatsApp"
               >
@@ -376,7 +376,7 @@ const Footer = () => {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-12 h-12 flex items-center justify-center rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-all duration-300 flex-shrink-0 shadow-sm hover:shadow-md"
+                      className="w-12 h-12 flex items-center justify-center rounded-full bg-rose-100 text-[#9D174D] hover:bg-rose-200 transition-transform duration-200 hover:-translate-y-0.5 flex-shrink-0 shadow-sm"
                       aria-label={link.platform}
                     >
                       <IconComponent className="w-6 h-6" />
@@ -540,9 +540,9 @@ const Footer = () => {
                   {renderPaymentBadge("Visa", (isMobile) => <svg viewBox="0 0 36 12" className={`${isMobile ? 'h-2.5' : 'h-3'} w-auto`} fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.6 0.2H9.8L6.1 9.6L5.3 1.8C5.2 0.7 4.2 0.2 3.1 0.2H0L0.1 0.5C1.9 1 3.5 1.7 4.7 2.4C5.4 2.8 5.6 3.2 5.8 4.1L8.3 11.8H12.2L18.1 0.2H13.6ZM24.6 8C24.6 5.1 20.6 4.9 20.6 3.5C20.6 3.1 21.0 2.6 22.0 2.5C22.5 2.4 23.9 2.4 25.4 3L26.1 0.5C24.8 0.1 23.3 0 21.6 0C19.0 0 17.1 1.4 17.1 3.4C17.1 6.3 21.1 6.4 21.1 7.9C21.1 8.3 20.7 8.8 19.7 8.9C19.1 9 17.7 8.9 16.1 8.2L15.4 10.8C16.9 11.4 18.7 11.8 20.5 11.8C23.2 11.8 24.6 10.4 24.6 8ZM32.3 0.2H29.3C28.4 0.2 27.7 0.7 27.3 1.6L22.8 11.8H26.7L27.5 9.6H32.3L32.8 11.8H36.2L32.3 0.2ZM28.4 7.2L30.5 2L31.7 7.2H28.4ZM18.2 0.2L14.4 11.8H18.2L22.0 0.2H18.2Z" fill="#1A1F71"/></svg>, "Visa Credit/Debit Card", false)}
                   {renderPaymentBadge("Mastercard", (isMobile) => <svg viewBox="0 0 24 16" className={`${isMobile ? 'h-3' : 'h-4'} w-auto`} fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="8" fill="#EB001B"/><circle cx="16" cy="8" r="8" fill="#F79E1B" fillOpacity="0.8"/><path d="M12 2.1C10.7 3.5 9.9 5.3 9.9 7.3C9.9 9.3 10.7 11.1 12 12.5C13.3 11.1 14.1 9.3 14.1 7.3C14.1 5.3 13.3 3.5 12 2.1Z" fill="#FF5F00"/></svg>, "Mastercard Credit/Debit Card", false)}
                   {renderPaymentBadge("RuPay", (isMobile) => <svg viewBox="0 0 45 12" className={`${isMobile ? 'h-2.5' : 'h-3'} w-auto`} fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.6 2.3C4.6 1 3.5 0 2.2 0H0V11.8H2.3V7.2H3.5L6.6 11.8H9.3L5.9 6.8C6.9 6.3 7.6 5.2 7.6 3.9C7.6 3.3 7.4 2.8 7.1 2.3H4.6ZM2.3 5.0H2.2V2.2H2.3C3.2 2.2 3.9 2.8 3.9 3.6C3.9 4.4 3.2 5.0 2.3 5.0Z" fill="#0B4D97"/><path d="M12.4 3.6C12.4 1.6 10.8 0 8.8 0H5.8V11.8H8.8C10.8 11.8 12.4 10.2 12.4 8.2V3.6ZM10.1 8.2C10.1 8.9 9.5 9.5 8.8 9.5H8.1V2.3H8.8C9.5 2.3 10.1 2.9 10.1 3.6V8.2Z" fill="#0B4D97"/><path d="M17.1 0.2H14.1L12.5 11.8H14.9L15.3 8.7H17.8L18.1 11.8H20.6L19 0.2ZM15.5 6.4L15.9 2.5L17.5 6.4H15.5Z" fill="#0B4D97"/><path d="M21.5 0L19.5 11.8H21.5L23.5 0H21.5Z" fill="#EA7623"/><path d="M24 0L22 11.8H24L26 0H24Z" fill="#A4C639"/><path d="M27.5 3.5V0.2H29.5V3.5C29.5 4.5 30.2 5.2 31.2 5.2C32.2 5.2 32.9 4.5 32.9 3.5V0.2H34.9V3.5C34.9 5.6 33.2 7.2 31.2 7.2C29.2 7.2 27.5 5.6 27.5 3.5Z" fill="#A4C639"/><path d="M36.5 0.2H38.5C39.8 0.2 40.8 1.2 40.8 2.5C40.8 3.8 39.8 4.8 38.5 4.8H38.2V7.2H36.5V0.2ZM38.5 3.1C38.9 3.1 39.1 2.8 39.1 2.5C39.1 2.2 38.9 1.9 38.5 1.9H38.2V3.1H38.5Z" fill="#A4C639"/></svg>, "RuPay Card", false)}
-                  {renderPaymentBadge("NetBanking", (isMobile) => <div className="flex items-center gap-1.5 text-gray-700"><svg viewBox="0 0 24 24" className="h-3.5 w-auto text-gray-600" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="22" width="20" height="2" /><path d="M12 2L2 7h20L12 2z" fill="currentColor" fillOpacity="0.1" /><path d="M4 22V11M20 22V11M8 22V11M16 22V11M12 22V11" /></svg><span className="text-[10px] font-bold tracking-tight text-gray-500">NET BANKING</span></div>, "Net Banking", false)}
-                  {renderPaymentBadge("Wallets", (isMobile) => <div className="flex items-center gap-1.5 text-gray-700"><svg viewBox="0 0 24 24" className="h-3.5 w-auto text-gray-600" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" /><path d="M3 5v14a2 2 0 0 0 2 2h16v-5" fill="currentColor" fillOpacity="0.1" /><path d="M18 12a2 2 0 0 0 0 4h4v-4Z" /></svg><span className="text-[10px] font-bold tracking-tight text-gray-500">WALLETS</span></div>, "Wallets", false)}
-                  {renderPaymentBadge("Emi", (isMobile) => <div className="flex items-center gap-1.5 text-gray-700"><svg viewBox="0 0 24 24" className="h-3.5 w-auto text-gray-600" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" fill="currentColor" fillOpacity="0.1" /><line x1="3" y1="10" x2="21" y2="10" /><path d="M7 15h2M12 15h4" /></svg><span className="text-[10px] font-bold tracking-tight text-gray-500">EMI AVAILABLE</span></div>, "EMI Options Available", false)}
+                  {renderPaymentBadge("NetBanking", (isMobile) => <div className="flex items-center gap-1.5 text-gray-700"><svg viewBox="0 0 24 24" className="h-3.5 w-auto text-gray-700" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="22" width="20" height="2" /><path d="M12 2L2 7h20L12 2z" fill="currentColor" fillOpacity="0.1" /><path d="M4 22V11M20 22V11M8 22V11M16 22V11M12 22V11" /></svg><span className="text-[10px] font-bold tracking-tight text-gray-700">NET BANKING</span></div>, "Net Banking", false)}
+                  {renderPaymentBadge("Wallets", (isMobile) => <div className="flex items-center gap-1.5 text-gray-700"><svg viewBox="0 0 24 24" className="h-3.5 w-auto text-gray-700" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" /><path d="M3 5v14a2 2 0 0 0 2 2h16v-5" fill="currentColor" fillOpacity="0.1" /><path d="M18 12a2 2 0 0 0 0 4h4v-4Z" /></svg><span className="text-[10px] font-bold tracking-tight text-gray-700">WALLETS</span></div>, "Wallets", false)}
+                  {renderPaymentBadge("Emi", (isMobile) => <div className="flex items-center gap-1.5 text-gray-700"><svg viewBox="0 0 24 24" className="h-3.5 w-auto text-gray-700" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" fill="currentColor" fillOpacity="0.1" /><line x1="3" y1="10" x2="21" y2="10" /><path d="M7 15h2M12 15h4" /></svg><span className="text-[10px] font-bold tracking-tight text-gray-700">EMI AVAILABLE</span></div>, "EMI Options Available", false)}
                 </div>
               </div>
             </div>
@@ -556,7 +556,7 @@ const Footer = () => {
               {footerSettings.copyright}
             </p>
             <Link to="/vendors-consent" rel="nofollow" className="inline-flex justify-center">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors text-xs font-bold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100 text-[#9D174D] hover:bg-rose-200 transition-transform duration-200 text-xs font-bold uppercase tracking-wider">
                 <Store className="w-3.5 h-3.5" /> Become a Vendor
               </span>
             </Link>
