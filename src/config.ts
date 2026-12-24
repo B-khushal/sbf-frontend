@@ -123,7 +123,8 @@ export const getImageUrl = (imagePath: string | undefined, options?: {
       if (options?.height) url.searchParams.set('h', String(options.height));
       if (options?.width || options?.height) url.searchParams.set('fit', 'crop');
       url.searchParams.set('auto', 'format');
-      url.searchParams.set('q', options?.quality === 'auto:eco' ? '65' : '75');
+      url.searchParams.set('fm', 'webp');
+      url.searchParams.set('q', options?.quality === 'auto:eco' ? '55' : '75');
       if (options?.bustCache) url.searchParams.set('_t', Date.now().toString());
       return url.toString();
     } catch {

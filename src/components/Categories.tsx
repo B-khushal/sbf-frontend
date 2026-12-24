@@ -247,16 +247,22 @@ const Categories = ({ title, subtitle }: CategoriesProps) => {
     const el = scrollContainerRef.current;
     if (!el) return;
 
-    checkScroll();
-    el.addEventListener('scroll', checkScroll, { passive: true });
-    window.addEventListener('resize', checkScroll);
+    let rafId = requestAnimationFrame(checkScroll);
+    const scheduleCheck = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(checkScroll);
+    };
 
-    // Initial check after rendering
-    const timer = setTimeout(checkScroll, 250);
+    el.addEventListener('scroll', scheduleCheck, { passive: true });
+    window.addEventListener('resize', scheduleCheck, { passive: true });
+
+    // Secondary check after initial images settle
+    const timer = setTimeout(scheduleCheck, 350);
 
     return () => {
-      el.removeEventListener('scroll', checkScroll);
-      window.removeEventListener('resize', checkScroll);
+      cancelAnimationFrame(rafId);
+      el.removeEventListener('scroll', scheduleCheck);
+      window.removeEventListener('resize', scheduleCheck);
       clearTimeout(timer);
     };
   }, [checkScroll, categories]);
@@ -389,8 +395,8 @@ const Categories = ({ title, subtitle }: CategoriesProps) => {
       </div>
 
       <div className="relative w-full max-w-7xl 2xl:max-w-9xl 3xl:max-w-11xl 4xl:max-w-qhd mx-auto">
-        {/* Mobile Banner (Show on mobile/max-width 768px, hide on tablet/desktop) */}
-        {activeBanners.length > 0 && (
+        {/* Mobile Banner (Mount only on mobile so desktop never downloads hidden banner images) */}
+        {isMobile && activeBanners.length > 0 && (
           <div className="block md:hidden mb-6 px-1">
             {activeBanners.map((banner, bannerIdx) => {
               const cleanTitle = banner.title?.trim() || "";

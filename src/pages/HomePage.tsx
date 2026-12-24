@@ -377,14 +377,9 @@ const HomePage = () => {
           ogType="website"
           jsonLd={HOME_PAGE_SCHEMAS}
         />
-        <div className="sr-only">
-          <h1>Florist in Hyderabad — Fresh Flowers, Bouquets &amp; Gifts</h1>
-          <p>
-            Spring Blossoms Florist is a Hyderabad-based florist established in July 2006 offering fresh flower bouquets,
-            floral arrangements, celebration cakes, gift hampers, and indoor and outdoor plants with same-day and midnight
-            delivery across Hyderabad and Secunderabad.
-          </p>
-        </div>
+        <h1 className="mx-3 sm:mx-4 md:mx-6 lg:mx-8 pt-2 sm:pt-3 pb-0.5 text-center text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#9D174D]">
+          Florist in Hyderabad — Fresh Flowers, Bouquets &amp; Gifts
+        </h1>
         <HomePageSkeleton />
         <Suspense fallback={null}>
           <HomeSeoSection />
@@ -459,11 +454,13 @@ const HomePage = () => {
         switch (section.type) {
           case 'hero':
             return (
-              <div key={`hero-${index}`} className="contents">
+              <section key={`hero-${index}`} className="relative w-full">
                 <Suspense fallback={null}>
                   <SeasonalCampaignHomeSection />
                 </Suspense>
-                <h1 className="sr-only">Florist in Hyderabad — Fresh Flowers, Bouquets &amp; Gifts</h1>
+                <h1 className="mx-3 sm:mx-4 md:mx-6 lg:mx-8 pt-2 sm:pt-3 pb-0.5 text-center text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#9D174D]">
+                  Florist in Hyderabad — Fresh Flowers, Bouquets &amp; Gifts
+                </h1>
                 <div className="relative w-full overflow-hidden">
                   <HomeHero />
                 </div>
@@ -472,7 +469,7 @@ const HomePage = () => {
                     <ValentineHomeSections settings={valentineSettings} offers={valentineOffers} />
                   </Suspense>
                 )}
-              </div>
+              </section>
             );
 
           case 'categories':

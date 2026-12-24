@@ -189,13 +189,19 @@ const Navigation: React.FC<NavigationProps> = () => {
       ].includes(user.role)
   );
 
-  const logoSrc =
+  const isDefaultLocalLogo =
     !headerSettings?.logo ||
     headerSettings.logo.includes("logo_final_tp7ymk") ||
     headerSettings.logo.includes("logo_f_without_bg") ||
-    headerSettings.logo.includes("logo-header")
-      ? "/images/logo-header.webp?v=6"
-      : getImageUrl(headerSettings.logo, { width: 280 });
+    headerSettings.logo.includes("logo-header");
+
+  const logoSrc = isDefaultLocalLogo
+    ? "/images/logo-header-1x.webp?v=6"
+    : getImageUrl(headerSettings.logo, { width: 280 });
+
+  const logoSrcSet = isDefaultLocalLogo
+    ? "/images/logo-header-1x.webp?v=6 1x, /images/logo-header.webp?v=6 2x"
+    : undefined;
 
   const curatedShopCollections = useMemo(
     () =>
@@ -599,6 +605,7 @@ const Navigation: React.FC<NavigationProps> = () => {
               <Link to="/" className="flex items-center shrink-0 rounded-xl bg-white/95 px-2 py-0.5 shadow-sm ring-1 ring-white/40">
                 <img
                   src={logoSrc}
+                  srcSet={logoSrcSet}
                   alt="Spring Blossoms Florist"
                   width={43}
                   height={28}
@@ -705,6 +712,7 @@ const Navigation: React.FC<NavigationProps> = () => {
               >
                 <img
                   src={logoSrc}
+                  srcSet={logoSrcSet}
                   alt="Spring Blossoms Florist"
                   width={62}
                   height={40}

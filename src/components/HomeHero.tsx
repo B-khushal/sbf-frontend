@@ -151,10 +151,10 @@ const HomeHero = () => {
     }
   }, [currentSlide, totalSlides]);
 
-  // Defer downloading off-screen slides 1+ until after initial LCP settles
+  // Defer downloading off-screen slides 1+ until well after initial LCP settles
   useEffect(() => {
     if (totalSlides <= 1) return;
-    const t = setTimeout(() => setMountSecondarySlides(true), 2500);
+    const t = setTimeout(() => setMountSecondarySlides(true), 5500);
     return () => clearTimeout(t);
   }, [totalSlides]);
 

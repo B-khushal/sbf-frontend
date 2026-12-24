@@ -85,9 +85,9 @@ export const AnnouncementBar: React.FC = () => {
   return (
     <div
       className="relative w-full h-9 sm:h-10 flex items-center overflow-hidden border-b border-white/15 z-50"
-      style={{ background: bgColor }}
+      style={{ background: bgColor, contain: 'layout style paint' }}
     >
-      <div className="flex w-full overflow-hidden whitespace-nowrap pr-12">
+      <div className="flex w-full overflow-hidden whitespace-nowrap pr-12" style={{ contain: 'layout style' }}>
         {/* Scrolling wrapper */}
         <div className="animate-marquee flex gap-12 select-none">
           {[...Array(2)].map((_, listIdx) => (
