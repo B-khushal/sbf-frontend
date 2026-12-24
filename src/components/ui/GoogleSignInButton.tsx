@@ -1,5 +1,9 @@
 import React, { useRef, useCallback, memo, useState, useEffect } from 'react';
-import { GoogleLogin } from '@react-oauth/google';
+import { GoogleLogin, GoogleOAuthProvider } from '@react-oauth/google';
+
+const GOOGLE_CLIENT_ID =
+  import.meta.env.VITE_GOOGLE_CLIENT_ID ||
+  '246004709667-1a33cbkt2b2hq2m1foav1b3j4fsvilef.apps.googleusercontent.com';
 
 interface GoogleSignInButtonProps {
   onSuccess: (credentialResponse: any) => void;
@@ -86,17 +90,19 @@ const GoogleSignInButton: React.FC<GoogleSignInButtonProps> = memo(({
             </p>
           </div>
         ) : (
-          <GoogleLogin
-            onSuccess={handleSuccess}
-            onError={handleError}
-            useOneTap={false}
-            theme="outline"
-            size="large"
-            text="continue_with"
-            shape="rectangular"
-            locale="en"
-            width={400}
-          />
+          <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
+            <GoogleLogin
+              onSuccess={handleSuccess}
+              onError={handleError}
+              useOneTap={false}
+              theme="outline"
+              size="large"
+              text="continue_with"
+              shape="rectangular"
+              locale="en"
+              width={400}
+            />
+          </GoogleOAuthProvider>
         )}
       </div>
     </div>

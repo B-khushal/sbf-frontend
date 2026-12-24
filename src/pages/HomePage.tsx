@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo, lazy, Suspense } from "react";
+import { useInView } from "react-intersection-observer";
 import SEOHead from "@/components/seo/SEOHead";
 import { HOME_PAGE_SCHEMAS } from "@/components/seo/floristSchema";
 import { useNavigate } from "react-router-dom";
@@ -74,6 +75,29 @@ const HomePlantsSection = lazy(() =>
     default: m.HomePlantsSection,
   }))
 );
+
+// Defers mounting and chunk downloading for below-the-fold sections until near viewport
+const LazyBelowFold: React.FC<{
+  minHeight?: string;
+  className?: string;
+  children: React.ReactNode;
+}> = ({ minHeight = "min-h-[360px]", className = "", children }) => {
+  const { ref, inView } = useInView({
+    triggerOnce: true,
+    rootMargin: "220px 0px",
+  });
+  return (
+    <div ref={ref} className={className}>
+      {inView ? (
+        <Suspense fallback={<div className={minHeight} aria-hidden="true" />}>
+          {children}
+        </Suspense>
+      ) : (
+        <div className={minHeight} aria-hidden="true" />
+      )}
+    </div>
+  );
+};
 
 const HomePage = () => {
   const navigate = useNavigate();
@@ -486,87 +510,71 @@ const HomePage = () => {
 
           case 'budget_friendly':
             return (
-              <div key={`budget_friendly-${index}`} className="relative">
-                <Suspense fallback={<div className="min-h-[380px]" aria-hidden="true" />}>
-                  <BudgetFriendlySection
-                    section={section as any}
-                    onAddToCart={handleAddToCart}
-                  />
-                </Suspense>
-              </div>
+              <LazyBelowFold key={`budget_friendly-${index}`} className="relative" minHeight="min-h-[380px]">
+                <BudgetFriendlySection
+                  section={section as any}
+                  onAddToCart={handleAddToCart}
+                />
+              </LazyBelowFold>
             );
 
           case 'cakes':
             return (
-              <div key={`cakes-${index}`} className="relative">
-                <Suspense fallback={<div className="min-h-[380px]" aria-hidden="true" />}>
-                  <CakesSection section={section as any} onAddToCart={handleAddToCart} />
-                </Suspense>
-              </div>
+              <LazyBelowFold key={`cakes-${index}`} className="relative" minHeight="min-h-[380px]">
+                <CakesSection section={section as any} onAddToCart={handleAddToCart} />
+              </LazyBelowFold>
             );
 
           case 'combos':
             return (
-              <div key={`combos-${index}`} className="relative">
-                <Suspense fallback={<div className="min-h-[380px]" aria-hidden="true" />}>
-                  <CombosSection section={section as any} onAddToCart={handleAddToCart} />
-                </Suspense>
-              </div>
+              <LazyBelowFold key={`combos-${index}`} className="relative" minHeight="min-h-[380px]">
+                <CombosSection section={section as any} onAddToCart={handleAddToCart} />
+              </LazyBelowFold>
             );
 
           case 'plants':
             return (
-              <div key={`plants-${index}`} className="relative">
-                <Suspense fallback={<div className="min-h-[420px]" aria-hidden="true" />}>
-                  <HomePlantsSection onAddToCart={handleAddToCart} />
-                </Suspense>
-              </div>
+              <LazyBelowFold key={`plants-${index}`} className="relative" minHeight="min-h-[420px]">
+                <HomePlantsSection onAddToCart={handleAddToCart} />
+              </LazyBelowFold>
             );
 
           case 'occasions':
             return (
-              <div key={`occasions-${index}`} className="relative">
-                <Suspense fallback={<div className="min-h-[380px]" aria-hidden="true" />}>
-                  <OccasionsSection
-                    section={section as any}
-                    onAddToCart={handleAddToCart}
-                  />
-                </Suspense>
-              </div>
+              <LazyBelowFold key={`occasions-${index}`} className="relative" minHeight="min-h-[380px]">
+                <OccasionsSection
+                  section={section as any}
+                  onAddToCart={handleAddToCart}
+                />
+              </LazyBelowFold>
             );
 
           case 'offers':
             return (
-              <div key={`offers-${index}`} className="relative">
-                <Suspense fallback={<div className="min-h-[360px]" aria-hidden="true" />}>
-                  <PromotionalBanners />
-                </Suspense>
-              </div>
+              <LazyBelowFold key={`offers-${index}`} className="relative" minHeight="min-h-[360px]">
+                <PromotionalBanners />
+              </LazyBelowFold>
             );
 
           case 'video_section':
             return (
-              <div key={`video_section-${index}`} className="relative">
-                <Suspense fallback={<div className="min-h-[480px] bg-slate-950" aria-hidden="true" />}>
-                  <VideoShowcase />
-                </Suspense>
-              </div>
+              <LazyBelowFold key={`video_section-${index}`} className="relative" minHeight="min-h-[480px] bg-slate-950">
+                <VideoShowcase />
+              </LazyBelowFold>
             );
 
           case 'new':
           case 'new_arrivals':
             return (
-              <div key={`new-${index}`}>
-                <Suspense fallback={<div className="min-h-[380px]" aria-hidden="true" />}>
-                  <NewArrivals
-                    products={newProducts}
-                    title={section.title}
-                    subtitle={section.subtitle}
-                    loading={loading}
-                    onAddToCart={handleAddToCart}
-                  />
-                </Suspense>
-              </div>
+              <LazyBelowFold key={`new-${index}`} minHeight="min-h-[380px]">
+                <NewArrivals
+                  products={newProducts}
+                  title={section.title}
+                  subtitle={section.subtitle}
+                  loading={loading}
+                  onAddToCart={handleAddToCart}
+                />
+              </LazyBelowFold>
             );
 
           case 'philosophy':
@@ -609,11 +617,9 @@ const HomePage = () => {
 
           case 'social':
             return (
-              <div key={`social-${index}`} className="relative">
-                <Suspense fallback={<div className="min-h-[320px]" aria-hidden="true" />}>
-                  <SocialFeed />
-                </Suspense>
-              </div>
+              <LazyBelowFold key={`social-${index}`} className="relative" minHeight="min-h-[320px]">
+                <SocialFeed />
+              </LazyBelowFold>
             );
 
           default:

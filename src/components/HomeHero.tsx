@@ -175,7 +175,7 @@ const HomeHero = () => {
           <div>
             <h2 className="text-lg sm:text-2xl font-bold mb-2">Premium Flower Delivery in Hyderabad</h2>
             <p className="mb-4 text-xs sm:text-sm text-gray-500">Send handcrafted bouquets online with Spring Blossoms Florist.</p>
-            <Button onClick={() => navigate('/shop')} className="bg-primary hover:bg-primary/95 text-white font-semibold rounded-xl">
+            <Button onClick={() => navigate('/shop')} className="bg-[#9D174D] hover:bg-[#831843] text-white font-semibold rounded-xl">
               Explore Our Collection
             </Button>
           </div>

@@ -434,9 +434,10 @@ export const GlassBotanicalSphereHero: React.FC<GlassBotanicalSphereHeroProps> =
           <motion.img
             src="/images/plants/hero-glass-botanical.webp"
             alt="Sculptural tropical indoor plant encased in a transparent glass botanical sphere"
-            width={800}
-            height={800}
-            loading="eager"
+            width={400}
+            height={400}
+            loading="lazy"
+            decoding="async"
             initial={prefersReducedMotion ? { opacity: 1, scale: 1 } : { opacity: 0.16, scale: 1.07 }}
             animate={
               stage === "revealed"
@@ -464,7 +465,7 @@ export const GlassBotanicalSphereHero: React.FC<GlassBotanicalSphereHeroProps> =
                   loop={false}
                   autoplay={isInView}
                   className="h-[88%] w-[88%]"
-                  aria-label="Animated botanical seed growing into an indoor plant inside a glass sphere"
+                  aria-hidden="true"
                 />
               </motion.div>
             )}

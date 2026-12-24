@@ -52,19 +52,15 @@
           fbq('track', 'PageView');
         }
 
-        // Initialize analytics after window load or on first user interaction
+        // Initialize analytics on first user interaction or well after initial paint/load
         if (document.readyState === 'complete') {
-          setTimeout(initAnalytics, 1500);
+          setTimeout(initAnalytics, 5000);
         } else {
           window.addEventListener('load', function() {
-            if ('requestIdleCallback' in window) {
-              requestIdleCallback(initAnalytics, { timeout: 2500 });
-            } else {
-              setTimeout(initAnalytics, 1500);
-            }
+            setTimeout(initAnalytics, 5000);
           });
         }
-        ['touchstart', 'scroll', 'click'].forEach(function(evt) {
+        ['touchstart', 'pointerdown', 'scroll', 'click', 'keydown'].forEach(function(evt) {
           window.addEventListener(evt, initAnalytics, { once: true, passive: true });
         });
       })();

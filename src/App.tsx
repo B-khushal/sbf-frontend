@@ -11,7 +11,6 @@ import { NotificationProvider } from '@/contexts/NotificationContext';
 import { ValentineProvider } from '@/contexts/ValentineContext';
 import { SeasonalCampaignProvider } from '@/contexts/SeasonalCampaignContext';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
-import { GoogleOAuthProvider } from '@react-oauth/google';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import MainLayout from './components/MainLayout';
 import CartAddAnimationOverlay from './components/CartAddAnimationOverlay';
@@ -235,10 +234,6 @@ const CustomPageOrOccasionRoute = () => {
   return hasCustomPage ? <CustomStaticPage /> : <OccasionProductsPage />;
 };
 
-const handleGoogleScriptLoadError = () => {
-  console.warn('Google OAuth script failed to load');
-};
-
 const App = () => {
   // Check for order data in sessionStorage and restore it
   useEffect(() => {
@@ -260,10 +255,6 @@ const App = () => {
     <ErrorBoundary>
       <HelmetProvider>
         <QueryClientProvider client={queryClient}>
-        <GoogleOAuthProvider
-          clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID || "246004709667-1a33cbkt2b2hq2m1foav1b3j4fsvilef.apps.googleusercontent.com"}
-          onScriptLoadError={handleGoogleScriptLoadError}
-        >
           <AuthProvider>
             <CartLoader />
             <CurrencyProvider>
@@ -1079,7 +1070,6 @@ const App = () => {
               </SettingsProvider>
             </CurrencyProvider>
           </AuthProvider>
-        </GoogleOAuthProvider>
       </QueryClientProvider>
       </HelmetProvider>
     </ErrorBoundary>

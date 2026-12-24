@@ -77,5 +77,4 @@ export const testNotificationSound = () => {
   playNotificationSound('test');
 };
 
-// Initialize on script load
-initAudio(); 
+// Lazy-initialized on first playNotificationSound() call so public storefront never downloads audio eagerly 

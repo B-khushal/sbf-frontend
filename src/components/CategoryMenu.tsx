@@ -448,7 +448,7 @@ const CategoryMenu: React.FC = () => {
                           }
                         }}
                         className={cn(
-                          "mr-1 inline-flex h-5 w-5 items-center justify-center rounded-full text-stone-400 transition-colors hover:bg-white/80 hover:text-stone-700",
+                          "ml-0.5 mr-0.5 inline-flex h-7 w-7 items-center justify-center rounded-full text-stone-500 transition-colors hover:bg-white/80 hover:text-stone-800",
                           (active || isOpen) && tone.activeText
                         )}
                       >
