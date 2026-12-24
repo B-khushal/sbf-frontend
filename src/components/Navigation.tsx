@@ -193,7 +193,7 @@ const Navigation: React.FC<NavigationProps> = () => {
     !headerSettings?.logo ||
     headerSettings.logo.includes("logo_final_tp7ymk") ||
     headerSettings.logo.includes("logo_f_without_bg") ||
-    headerSettings.logo === "/images/logo-header.png"
+    headerSettings.logo.includes("logo-header")
       ? "/images/logo-header.webp?v=3"
       : getImageUrl(headerSettings.logo, { width: 280 });
 
