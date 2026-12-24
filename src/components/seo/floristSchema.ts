@@ -1,3 +1,5 @@
+import { BUSINESS_NAP, DELIVERY_POLICY } from '@/constants/businessDeliveryPolicy';
+
 export const SITE_URL = 'https://sbflorist.in/';
 export const FLORIST_ORGANIZATION_ID = 'https://sbflorist.in/#organization';
 export const FLORIST_BUSINESS_ID = FLORIST_ORGANIZATION_ID;
@@ -26,17 +28,17 @@ export const HOME_FAQS: HomeFaqItem[] = [
   {
     question: 'Where is Spring Blossoms Florist located?',
     answer:
-      'Spring Blossoms Florist operates our floral design studio at Pillar Number 32, Najam Centre, A/B, Door No. 12-2, 786, Rethi Bowli Road, Mehdipatnam, Hyderabad, Telangana 500006. Established in July 2006, our studio is open daily from 8:00 AM to 11:00 PM and can be reached at +91 99496 83222.',
+      `Spring Blossoms Florist operates our floral design studio at ${BUSINESS_NAP.fullAddress}. Established in July 2006, our studio is open daily (${BUSINESS_NAP.hoursDisplay}) and can be reached at ${BUSINESS_NAP.phoneDisplay}.`,
   },
   {
     question: 'Does Spring Blossoms Florist offer same-day flower delivery in Hyderabad?',
     answer:
-      'Yes. We provide same-day hand delivery for fresh flower bouquets, cakes, gift hampers, and plants across eligible Hyderabad and Secunderabad pin codes, subject to availability. Standard daytime delivery operates between 9:00 AM and 9:00 PM, alongside fixed-time and midnight (11:00 PM – 11:59 PM) slots.',
+      `Yes. We provide same-day hand delivery for fresh flower bouquets, cakes, gift hampers, and plants across ${DELIVERY_POLICY.serviceablePincodesCount} eligible ${DELIVERY_POLICY.serviceAreaLabel} PIN codes, subject to availability. Standard daytime delivery operates ${DELIVERY_POLICY.standardWindow}, alongside fixed-time (Morning, Afternoon, Evening) and Midnight Express (${DELIVERY_POLICY.midnightWindow}) slots.`,
   },
   {
     question: 'What is the cutoff time for same-day flower delivery?',
     answer:
-      'For same-day standard delivery across Hyderabad and Secunderabad, place your order before 6:00 PM IST, subject to availability and serviceable delivery locations. First-time orders and orders of ₹999 or above qualify for complimentary standard delivery; orders under ₹999 carry a ₹150 delivery fee, and midnight delivery is ₹300.',
+      `For same-day standard delivery across ${DELIVERY_POLICY.serviceAreaLabel}, place your order before ${DELIVERY_POLICY.sameDayCutoffTime}; for Midnight Express (${DELIVERY_POLICY.midnightWindow}), place your order before ${DELIVERY_POLICY.midnightCutoffTime}. First-time orders qualify for free delivery; standard and fixed-time delivery is ₹${DELIVERY_POLICY.charges.standardAndFixedInr}, and Midnight Express is ₹${DELIVERY_POLICY.charges.midnightInr}.`,
   },
   {
     question: 'Can I send flowers with a personalized message?',

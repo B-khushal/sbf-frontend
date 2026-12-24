@@ -664,7 +664,7 @@ export const ComboProductDetail: React.FC<ComboProductDetailProps> = ({
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
                 {(() => {
                   const rawDesc = String(product.description || '').trim();
-                  const comboNote = `Handcrafted fresh at Spring Blossoms Florist (Mehdipatnam studio, Hyderabad 500006) with a complimentary greeting card, same-day delivery across Hyderabad & Secunderabad for orders placed before 6:00 PM IST, and midnight delivery (11:00 PM – 11:59 PM IST).`;
+                  const comboNote = `Handcrafted fresh at Spring Blossoms Florist (Mehdipatnam studio, Hyderabad 500006) with a complimentary greeting card, same-day delivery across Hyderabad & Secunderabad for orders placed before 6:00 PM IST, and Midnight Express delivery (10:00 PM – 12:00 AM IST, order before 8:00 PM IST).`;
                   if (rawDesc.length >= 100) return rawDesc;
                   return rawDesc ? `${rawDesc.replace(/\.+$/, '')}. ${comboNote}` : `${product.title} pairs fresh blooms and celebration treats in one curated gift. ${comboNote}`;
                 })()}
@@ -1005,7 +1005,7 @@ export const ComboProductDetail: React.FC<ComboProductDetailProps> = ({
                 </div>
                 <div className="flex items-center gap-1.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60">
                   <Flame className="w-3.5 h-3.5 text-rose-600 shrink-0" />
-                  <span>Midnight Delivery: <strong>11 PM–12 AM</strong></span>
+                  <span>Midnight Delivery: <strong>10 PM–12 AM</strong></span>
                 </div>
               </div>
             </div>

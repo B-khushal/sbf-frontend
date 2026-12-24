@@ -66,16 +66,23 @@ export const DynamicSeoOverride = () => {
 
   if (!match) return null;
 
+  // Prevent stale DB overrides on /shop/flowers from colliding with /flowers's primary keyword
+  const isConflictingShopFlowersOverride =
+    cleanPath === '/shop/flowers' &&
+    /buy flowers online hyderabad/i.test(String(match.seoTitle || ''));
+  const effectiveTitle = isConflictingShopFlowersOverride ? '' : match.seoTitle;
+  const effectiveDescription = isConflictingShopFlowersOverride ? '' : match.metaDescription;
+
   const robotsContent = match.noindex ? 'noindex, nofollow' : match.robots || '';
 
   return (
     <Helmet prioritizeSeoTags>
-      {match.seoTitle && <title>{match.seoTitle}</title>}
-      {match.metaDescription && <meta name="description" content={match.metaDescription} />}
+      {effectiveTitle && <title>{effectiveTitle}</title>}
+      {effectiveDescription && <meta name="description" content={effectiveDescription} />}
       {match.canonicalUrl && <link rel="canonical" href={match.canonicalUrl} />}
       {robotsContent && <meta name="robots" content={robotsContent} />}
-      {match.seoTitle && <meta property="og:title" content={match.seoTitle} />}
-      {match.metaDescription && <meta property="og:description" content={match.metaDescription} />}
+      {effectiveTitle && <meta property="og:title" content={effectiveTitle} />}
+      {effectiveDescription && <meta property="og:description" content={effectiveDescription} />}
       {match.canonicalUrl && <meta property="og:url" content={match.canonicalUrl} />}
       {match.ogImage && <meta property="og:image" content={match.ogImage} />}
       {match.schemaJson && (

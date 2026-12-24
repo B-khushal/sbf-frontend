@@ -711,7 +711,7 @@ export const FaqPage: React.FC = () => {
                       <Phone className="w-5 h-5" />
                     </div>
                     <h3 className="font-bold text-white text-base">Call Support</h3>
-                    <p className="text-xs text-rose-200 mt-1 mb-4">Mon–Sun: 09:00 AM to 11:00 PM IST.</p>
+                    <p className="text-xs text-rose-200 mt-1 mb-4">Mon–Sun: 8:00 AM to 11:00 PM IST.</p>
                   </div>
                   <Button
                     onClick={() => {

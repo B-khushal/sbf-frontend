@@ -1148,7 +1148,7 @@ export const CakeProductDetail: React.FC<CakeProductDetailProps> = ({
                 <p>
                   {(() => {
                     const rawDesc = String(product.description || '').trim();
-                    const cakeNote = `${product.title} is freshly prepared to order for birthdays, anniversaries, and celebrations across Hyderabad and Secunderabad by Spring Blossoms Florist (Mehdipatnam studio, PIN 500006). Order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM) or choose our 11:00 PM – 11:59 PM midnight surprise slot, complete with a complimentary printed message card.`;
+                    const cakeNote = `${product.title} is freshly prepared to order for birthdays, anniversaries, and celebrations across Hyderabad and Secunderabad by Spring Blossoms Florist (Mehdipatnam studio, PIN 500006). Order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM) or choose our Midnight Express slot (10:00 PM – 12:00 AM IST, order before 8:00 PM IST), complete with a complimentary printed message card.`;
                     if (rawDesc.length >= 100) return rawDesc;
                     return rawDesc ? `${rawDesc.replace(/\.+$/, '')}. ${cakeNote}` : cakeNote;
                   })()}

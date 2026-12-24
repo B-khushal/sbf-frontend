@@ -2140,8 +2140,8 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
                   .replace(/\*([^*\n]+)\*/g, '$1')
                   .trim();
                 const studioNote = productIntent.isPlant
-                  ? `${product.title} is hand-selected, groomed, and potted fresh at Spring Blossoms Florist (Mehdipatnam studio, Hyderabad 500006). Includes a complimentary printed message card and hand-delivery across Hyderabad & Secunderabad (order before 6:00 PM IST for same-day standard delivery; free on first orders and orders ₹999+).`
-                  : `${product.title} is freshly handcrafted to order at Spring Blossoms Florist's Mehdipatnam studio (Hyderabad 500006) using seasonal blooms and protective hydration wrapping. Includes a complimentary printed message card with same-day delivery across Hyderabad & Secunderabad (order before 6:00 PM IST) and midnight delivery (11:00 PM – 11:59 PM IST).`;
+                  ? `${product.title} is hand-selected, groomed, and potted fresh at Spring Blossoms Florist (Mehdipatnam studio, Hyderabad 500006). Includes a complimentary printed message card and hand-delivery across Hyderabad & Secunderabad (order before 6:00 PM IST for same-day standard delivery; free on your 1st order).`
+                  : `${product.title} is freshly handcrafted to order at Spring Blossoms Florist's Mehdipatnam studio (Hyderabad 500006) using seasonal blooms and protective hydration wrapping. Includes a complimentary printed message card with same-day delivery across Hyderabad & Secunderabad (order before 6:00 PM IST) and Midnight Express delivery (10:00 PM – 12:00 AM IST, order before 8:00 PM IST).`;
                 const fullDescription =
                   rawDesc.length >= 100
                     ? rawDesc

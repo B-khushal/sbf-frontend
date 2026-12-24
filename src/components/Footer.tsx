@@ -23,6 +23,7 @@ import {
   Lock
 } from 'lucide-react';
 import { useSettings } from '@/contexts/SettingsContext';
+import { normalizeStudioAddress } from '@/constants/businessDeliveryPolicy';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { toast } from 'sonner';
@@ -437,10 +438,7 @@ const Footer = () => {
                 <div className="min-w-0 text-left">
                   <p className="font-semibold mb-1 text-gray-900">Visit Us</p>
                   <p className="text-gray-600 text-sm leading-relaxed">
-                    {(footerSettings.contactInfo.address || '').replace(
-                      /(Mehdipatnam,\s*Hyderabad(?:,\s*Telangana)?\s*)500028/gi,
-                      '$1500006'
-                    )}
+                    {normalizeStudioAddress(footerSettings.contactInfo.address)}
                   </p>
                 </div>
               </li>

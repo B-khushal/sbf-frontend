@@ -28,6 +28,7 @@ import Footer from '@/components/Footer';
 import Navigation from '@/components/Navigation';
 import SEOHead from '@/components/seo/SEOHead';
 import { Button } from '@/components/ui/button';
+import { BUSINESS_NAP, DELIVERY_POLICY } from '@/constants/businessDeliveryPolicy';
 
 // Animation variants
 const containerVariants = {
@@ -234,9 +235,9 @@ const ShippingPage = () => {
                       </h3>
                       <ul className="list-disc pl-6 space-y-2 text-gray-700">
                         <li><strong>Delivery Timing:</strong> While we strive to deliver within the selected time window, delivery times may vary based on your location and the specific flowers ordered. Please allow some flexibility.</li>
-                        <li><strong>Same-Day Standard Delivery (9:00 AM – 9:00 PM IST):</strong> Place orders before <strong>6:00 PM IST</strong> for same-day delivery across Hyderabad and Secunderabad. Orders placed after 6:00 PM IST are scheduled for next-day delivery. Standard delivery is free on your first order and on orders ₹999+ (₹150 below ₹999).</li>
-                        <li><strong>Fixed-Time Delivery:</strong> Subject to a delivery window of ±30 minutes from the chosen slot.</li>
-                        <li><strong>Midnight Delivery (11:00 PM – 11:59 PM IST):</strong> Available nightly across serviceable Hyderabad and Secunderabad PIN codes for ₹300.</li>
+                        <li><strong>Same-Day Standard Delivery ({DELIVERY_POLICY.standardWindow}):</strong> Place orders before <strong>{DELIVERY_POLICY.sameDayCutoffTime}</strong> for same-day delivery across {DELIVERY_POLICY.serviceAreaLabel}. Orders placed after {DELIVERY_POLICY.sameDayCutoffTime} are scheduled for next-day delivery. Standard &amp; fixed-time delivery is ₹{DELIVERY_POLICY.charges.standardAndFixedInr} (free on your 1st order).</li>
+                        <li><strong>Fixed-Time Delivery Slots (₹{DELIVERY_POLICY.charges.standardAndFixedInr}):</strong> Morning (9:00 AM – 12:00 PM, order before 9:00 AM), Afternoon (1:00 PM – 4:00 PM, order before 1:00 PM), and Evening (5:00 PM – 8:00 PM, order before 5:00 PM), subject to a ±30 minute window.</li>
+                        <li><strong>Midnight Express Delivery ({DELIVERY_POLICY.midnightWindow}):</strong> Available nightly across serviceable Hyderabad and Secunderabad PIN codes for ₹{DELIVERY_POLICY.charges.midnightInr} (order before <strong>{DELIVERY_POLICY.midnightCutoffTime}</strong>; free on your 1st order).</li>
                       </ul>
                     </motion.div>
 
@@ -379,9 +380,9 @@ const ShippingPage = () => {
                         If you have questions regarding your delivery or would like assistance with your order, please contact our customer support team:
                       </p>
                       <div className="bg-white/50 p-4 rounded-xl border border-white/30">
-                        <p className="text-gray-700 mb-2"><strong>Address:</strong> Pillar Number 32, Najam Centre, A/B, Door No. 12-2, 786, Rethi Bowli Road, Mehdipatnam, Hyderabad, Telangana 500006</p>
-                        <p className="text-gray-700 mb-2"><strong>Email:</strong> contact@sbflorist.in</p>
-                        <p className="text-gray-700"><strong>Phone:</strong> +91 9949683222</p>
+                        <p className="text-gray-700 mb-2"><strong>Address:</strong> {BUSINESS_NAP.fullAddress}</p>
+                        <p className="text-gray-700 mb-2"><strong>Email:</strong> {BUSINESS_NAP.email}</p>
+                        <p className="text-gray-700"><strong>Phone:</strong> {BUSINESS_NAP.phoneDisplay} ({BUSINESS_NAP.hoursDisplay})</p>
                       </div>
                     </motion.div>
 
