@@ -2095,7 +2095,7 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
                 </div>
                 <div>
                   <h4 className="text-xs font-bold text-slate-800 dark:text-slate-250">Same Day</h4>
-                  <p className="text-[10px] text-slate-400 dark:text-slate-500">Order by 1 PM</p>
+                  <p className="text-[10px] text-slate-400 dark:text-slate-500">Order before 6 PM</p>
                 </div>
               </div>
             </div>
@@ -2134,20 +2134,35 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
                 </AccordionContent>
               </AccordionItem>
 
-              {/* 11. Product Description */}
-              {product.description && (
-                <AccordionItem value="description" className="border-none">
-                  <AccordionTrigger className="w-full flex items-center justify-between py-3 px-4 font-bold text-sm text-slate-850 dark:text-slate-200 bg-white/40 dark:bg-[#1E2024]/30 backdrop-blur-md hover:bg-white/60 dark:hover:bg-[#1E2024]/50 border border-slate-200/40 dark:border-slate-850/40 rounded-xl hover:no-underline transition-all">
-                    <span className="flex items-center gap-2.5">
-                      <Info className="h-4 w-4 text-slate-500 dark:text-slate-400" />
-                      Product Description
-                    </span>
-                  </AccordionTrigger>
-                  <AccordionContent className="p-4 bg-white/20 dark:bg-[#1E2024]/10 backdrop-blur-md border border-t-0 border-slate-200/40 dark:border-slate-850/40 rounded-b-xl -mt-1 shadow-inner text-xs text-slate-650 dark:text-slate-400">
-                    <p className="leading-relaxed font-medium text-slate-700 dark:text-slate-350">{product.description}</p>
-                  </AccordionContent>
-                </AccordionItem>
-              )}
+              {/* 11. Product Description (Always rendered consistently for every product) */}
+              {(() => {
+                const rawDesc = String(product.description || '')
+                  .replace(/\*([^*\n]+)\*/g, '$1')
+                  .trim();
+                const studioNote = productIntent.isPlant
+                  ? `${product.title} is hand-selected, groomed, and potted fresh at Spring Blossoms Florist (Mehdipatnam studio, Hyderabad 500006). Includes a complimentary printed message card and hand-delivery across Hyderabad & Secunderabad (order before 6:00 PM IST for same-day standard delivery; free on first orders and orders ₹999+).`
+                  : `${product.title} is freshly handcrafted to order at Spring Blossoms Florist's Mehdipatnam studio (Hyderabad 500006) using seasonal blooms and protective hydration wrapping. Includes a complimentary printed message card with same-day delivery across Hyderabad & Secunderabad (order before 6:00 PM IST) and midnight delivery (11:00 PM – 11:59 PM IST).`;
+                const fullDescription =
+                  rawDesc.length >= 100
+                    ? rawDesc
+                    : rawDesc
+                      ? `${rawDesc.replace(/\.+$/, '')}. ${studioNote}`
+                      : studioNote;
+
+                return (
+                  <AccordionItem value="description" className="border-none">
+                    <AccordionTrigger className="w-full flex items-center justify-between py-3 px-4 font-bold text-sm text-slate-850 dark:text-slate-200 bg-white/40 dark:bg-[#1E2024]/30 backdrop-blur-md hover:bg-white/60 dark:hover:bg-[#1E2024]/50 border border-slate-200/40 dark:border-slate-850/40 rounded-xl hover:no-underline transition-all">
+                      <span className="flex items-center gap-2.5">
+                        <Info className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+                        Product Description
+                      </span>
+                    </AccordionTrigger>
+                    <AccordionContent className="p-4 bg-white/20 dark:bg-[#1E2024]/10 backdrop-blur-md border border-t-0 border-slate-200/40 dark:border-slate-850/40 rounded-b-xl -mt-1 shadow-inner text-xs text-slate-650 dark:text-slate-400">
+                      <p className="leading-relaxed font-medium text-slate-700 dark:text-slate-350">{fullDescription}</p>
+                    </AccordionContent>
+                  </AccordionItem>
+                );
+              })()}
 
               {/* Combo Contents */}
               {product.category === "combos" && product.comboItems && product.comboItems.length > 0 && (

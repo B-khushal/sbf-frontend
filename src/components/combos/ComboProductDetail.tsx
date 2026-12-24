@@ -662,7 +662,12 @@ export const ComboProductDetail: React.FC<ComboProductDetailProps> = ({
               </h1>
 
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
-                {product.description || `Delight them with this signature celebration pairing. Features a gorgeous fresh flower bouquet beautifully hand-tied alongside an artisan freshly baked cake.`}
+                {(() => {
+                  const rawDesc = String(product.description || '').trim();
+                  const comboNote = `Handcrafted fresh at Spring Blossoms Florist (Mehdipatnam studio, Hyderabad 500006) with a complimentary greeting card, same-day delivery across Hyderabad & Secunderabad for orders placed before 6:00 PM IST, and midnight delivery (11:00 PM – 11:59 PM IST).`;
+                  if (rawDesc.length >= 100) return rawDesc;
+                  return rawDesc ? `${rawDesc.replace(/\.+$/, '')}. ${comboNote}` : `${product.title} pairs fresh blooms and celebration treats in one curated gift. ${comboNote}`;
+                })()}
               </p>
             </div>
 

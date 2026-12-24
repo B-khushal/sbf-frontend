@@ -408,7 +408,7 @@ const Invoice: React.FC<InvoiceProps> = ({ order, isAdmin = false }) => {
             <div className="company-tagline">A Reason to Express</div>
             <div className="company-info">
               Door No. 12-2-786/A & B, Najam Centre, Pillar No. 32,<br />
-              Rethi Bowli, Mehdipatnam, Hyderabad, Telangana 500028<br />
+              Rethi Bowli, Mehdipatnam, Hyderabad, Telangana 500006<br />
               <strong>Ph:</strong> +91 9949683222
             </div>
           </div>

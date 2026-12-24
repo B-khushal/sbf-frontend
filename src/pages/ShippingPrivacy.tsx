@@ -136,8 +136,8 @@ const ShippingPage = () => {
                 <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
                   <MapPin className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
                 </div>
-                <h3 className="text-base sm:text-lg lg:text-xl font-bold text-gray-800 mb-2">Hyderabad Only</h3>
-                <p className="text-sm sm:text-base text-gray-600">Delivery within Hyderabad, Telangana</p>
+                <h3 className="text-base sm:text-lg lg:text-xl font-bold text-gray-800 mb-2">Hyderabad &amp; Secunderabad</h3>
+                <p className="text-sm sm:text-base text-gray-600">Delivery across Hyderabad &amp; Secunderabad, Telangana</p>
               </motion.div>
 
               <motion.div
@@ -199,7 +199,7 @@ const ShippingPage = () => {
                         Serviceable Area
                       </h3>
                       <p className="text-gray-700 leading-relaxed">
-                        We currently <strong>only deliver within Hyderabad, Telangana</strong>. Orders outside this region are not accepted or fulfilled at this time.
+                        We currently <strong>deliver across Hyderabad and Secunderabad, Telangana</strong> (covering 94 verified serviceable PIN codes). Orders outside our serviceable Twin Cities coverage area are not accepted or fulfilled at this time.
                       </p>
                     </motion.div>
 
@@ -234,9 +234,9 @@ const ShippingPage = () => {
                       </h3>
                       <ul className="list-disc pl-6 space-y-2 text-gray-700">
                         <li><strong>Delivery Timing:</strong> While we strive to deliver within the selected time window, delivery times may vary based on your location and the specific flowers ordered. Please allow some flexibility.</li>
-                        <li><strong>Standard delivery:</strong> Place orders by <strong>4:00 PM IST</strong> for next day delivery.</li>
-                        <li><strong>Fixed time delivery:</strong> Subject to a delivery window of ±30 minutes from the chosen time.</li>
-                        <li><strong>Midnight delivery:</strong> Currently not available.</li>
+                        <li><strong>Same-Day Standard Delivery (9:00 AM – 9:00 PM IST):</strong> Place orders before <strong>6:00 PM IST</strong> for same-day delivery across Hyderabad and Secunderabad. Orders placed after 6:00 PM IST are scheduled for next-day delivery. Standard delivery is free on your first order and on orders ₹999+ (₹150 below ₹999).</li>
+                        <li><strong>Fixed-Time Delivery:</strong> Subject to a delivery window of ±30 minutes from the chosen slot.</li>
+                        <li><strong>Midnight Delivery (11:00 PM – 11:59 PM IST):</strong> Available nightly across serviceable Hyderabad and Secunderabad PIN codes for ₹300.</li>
                       </ul>
                     </motion.div>
 
@@ -379,7 +379,7 @@ const ShippingPage = () => {
                         If you have questions regarding your delivery or would like assistance with your order, please contact our customer support team:
                       </p>
                       <div className="bg-white/50 p-4 rounded-xl border border-white/30">
-                        <p className="text-gray-700 mb-2"><strong>Address:</strong> Door No. 12-2-786/A & B, Najam Centre, Pillar No. 32, Rethi Bowli, Mehdipatnam, Hyderabad, Telangana 500028</p>
+                        <p className="text-gray-700 mb-2"><strong>Address:</strong> Pillar Number 32, Najam Centre, A/B, Door No. 12-2, 786, Rethi Bowli Road, Mehdipatnam, Hyderabad, Telangana 500006</p>
                         <p className="text-gray-700 mb-2"><strong>Email:</strong> contact@sbflorist.in</p>
                         <p className="text-gray-700"><strong>Phone:</strong> +91 9949683222</p>
                       </div>

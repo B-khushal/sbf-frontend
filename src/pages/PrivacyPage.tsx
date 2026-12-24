@@ -360,8 +360,7 @@ const PrivacyPage: React.FC = () => {
                       </p>
                       <div className="bg-white/50 p-4 rounded-xl border border-white/30">
                         <p className="font-bold text-gray-800 mb-2"><strong>Name:</strong> B Deepak Kumar</p>
-                        <p className="text-gray-700 mb-2"><strong>Address:</strong> Door No. 12-2-786/A & B, Najam Centre,
-                        Pillar No. 32,Rethi Bowli, Mehdipatnam, Hyderabad, Telangana 500028</p>
+                        <p className="text-gray-700 mb-2"><strong>Address:</strong> Pillar Number 32, Najam Centre, A/B, Door No. 12-2, 786, Rethi Bowli Road, Mehdipatnam, Hyderabad, Telangana 500006</p>
                         <p className="text-gray-700 mb-2"><strong>Email:</strong> contact@sbflorist.in</p>
                         <p className="text-gray-700"><strong>Phone:</strong> +91 9949683222</p>
                       </div>

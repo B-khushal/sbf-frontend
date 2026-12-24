@@ -1146,7 +1146,12 @@ export const CakeProductDetail: React.FC<CakeProductDetailProps> = ({
             {activeTab === 'about' && (
               <div className="prose dark:prose-invert max-w-none text-stone-700 dark:text-stone-300 leading-relaxed text-sm sm:text-base space-y-4">
                 <p>
-                  {product.description || 'Artisanal cake handcrafted for your special celebration by Spring Blossoms Florist.'}
+                  {(() => {
+                    const rawDesc = String(product.description || '').trim();
+                    const cakeNote = `${product.title} is freshly prepared to order for birthdays, anniversaries, and celebrations across Hyderabad and Secunderabad by Spring Blossoms Florist (Mehdipatnam studio, PIN 500006). Order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM) or choose our 11:00 PM – 11:59 PM midnight surprise slot, complete with a complimentary printed message card.`;
+                    if (rawDesc.length >= 100) return rawDesc;
+                    return rawDesc ? `${rawDesc.replace(/\.+$/, '')}. ${cakeNote}` : cakeNote;
+                  })()}
                 </p>
               </div>
             )}

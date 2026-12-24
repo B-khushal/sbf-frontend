@@ -130,21 +130,17 @@ export const TARGET_CATEGORY_SEO: Record<string, {
   },
   "shop-flowers": {
     title: "Flower Bouquets Online | Shop Fresh Roses & Blooms | SBFlorist",
-    description: "Shop flower bouquets online from Spring Blossoms Florist in Hyderabad. Filter fresh roses, lilies & mixed bouquets with same-day delivery. Order today.",
+    description: "Filter and shop fresh flower bouquets online from Spring Blossoms Florist with live INR pricing and same-day delivery across Hyderabad & Secunderabad.",
     h1: "Shop Flower Bouquets Online",
     canonical: "/shop/flowers",
     h2s: [
       {
-        title: "Filter Fresh Roses, Lilies & Bouquets by Price, Color & Occasion",
-        body: "Use our live storefront filters to sort handcrafted flower bouquets online by bloom type, shade, occasion, or budget—from affordable hand-ties under ₹1,000 to grand 50-stem and 100-stem Dutch rose presentations."
+        title: "Filter Bouquets by Bloom, Color & Budget",
+        body: "Sort handcrafted roses, lilies, orchids, carnations, and mixed bouquets by price, shade, or occasion—from thoughtful wraps under ₹1,000 to grand 50- and 100-stem arrangements."
       },
       {
-        title: "Direct Online Ordering with Instant Price & Availability Transparency",
-        body: "Every floral arrangement displayed on this shopping page reflects live catalog pricing in INR, real-time stock status, and direct add-to-cart checkout with optional chocolate, cake, and complimentary printed message card add-ons."
-      },
-      {
-        title: "Same-Day Hand Delivery from Our Hyderabad Flower Shop",
-        body: "Skip third-party couriers—your bouquet is hand-tied at our Mehdipatnam studio, wrapped with moisture hydration packs, and hand-delivered across serviceable Hyderabad and Secunderabad PIN codes on your chosen date and time slot."
+        title: "Same-Day Before 6:00 PM & Midnight Delivery Across Hyderabad & Secunderabad",
+        body: "Every bouquet is prepared fresh at our Mehdipatnam studio (PIN 500006) with hydration packs and a complimentary printed message card. Free standard delivery applies on your first order and orders ₹999+."
       }
     ]
   },
@@ -2619,59 +2615,21 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
                 </div>
 
                 {targetSeo?.h2s && targetSeo.h2s.length > 0 && (
-                  <>
-                    <div className="border-b border-rose-100 pb-5">
-                      <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-serif">
-                        {targetSeo.h2s[0].title}
-                      </h2>
-                      <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                        {targetSeo.h2s[0].body}
-                      </p>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
-                      {targetSeo.h2s.slice(1).map((h2Item, i) => (
-                        <div key={i} className="space-y-2">
-                          <h2 className="text-base font-bold text-slate-900">
-                            {h2Item.title}
-                          </h2>
-                          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            {h2Item.body}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
+                    {targetSeo.h2s.map((h2Item, i) => (
+                      <div key={i} className="space-y-2">
+                        <h2 className="text-base sm:text-lg font-bold text-slate-900">
+                          {h2Item.title}
+                        </h2>
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                          {h2Item.body}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 )}
               </section>
             )
-          )}
-
-          {/* Fallback SEO Guide if searchQuery is active on a target category */}
-          {searchQuery && targetSeo?.h2s && targetSeo.h2s.length > 0 && (
-            <section className="mt-16 bg-white/95 backdrop-blur-sm rounded-3xl border border-rose-100/90 p-6 sm:p-10 shadow-xs space-y-8">
-              <div className="border-b border-rose-100 pb-5">
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-serif">
-                  {targetSeo.h2s[0].title}
-                </h2>
-                <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                  {targetSeo.h2s[0].body}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
-                {targetSeo.h2s.slice(1).map((h2Item, i) => (
-                  <div key={i} className="space-y-2">
-                    <h2 className="text-base font-bold text-slate-900">
-                      {h2Item.title}
-                    </h2>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {h2Item.body}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </section>
           )}
 
           {/* Contextual Related Collections, Floral Guides & Hyderabad Delivery */}
