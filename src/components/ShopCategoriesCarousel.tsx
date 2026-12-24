@@ -218,10 +218,10 @@ export const ShopCategoriesCarousel: React.FC<ShopCategoriesCarouselProps> = ({
 
                   {category.featured && (
                     <span
-                      aria-label="Featured collection"
                       className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full border border-white/40 bg-white/85 text-[#9D174D] backdrop-blur-sm shadow-2xs"
                     >
-                      <Sparkles className="h-2.5 w-2.5" />
+                      <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
+                      <span className="sr-only">Featured collection</span>
                     </span>
                   )}
 

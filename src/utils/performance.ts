@@ -328,38 +328,9 @@ export const preloadCriticalFonts = (): void => {
   });
 };
 
-// Preload critical images (only on homepage)
+// Preload critical images (only when truly visible above the fold)
 export const preloadCriticalImages = (): void => {
-  // Only preload images if we're on the homepage or likely to use them
-  const currentPath = window.location.pathname;
-  const isHomePage = currentPath === '/' || currentPath === '/home';
-  
-  if (!isHomePage) return;
-
-  // TODO: Add actual image paths when available
-  // Images must exist in public/images/ folder
-  const criticalImages: string[] = [
-    '/images/logosbf.png', // Logo
-  ];
-
-  if (criticalImages.length === 0) {
-    console.log('ℹ️ No critical images configured for preload');
-    return;
-  }
-
-  criticalImages.forEach(imageUrl => {
-    // Check if image actually exists before preloading
-    const img = new Image();
-    img.onload = () => {
-      preloadResource(imageUrl, {
-        as: 'image',
-        onload: () => console.log(`Preloaded: ${imageUrl}`),
-        onerror: () => console.warn(`Failed to preload: ${imageUrl}`)
-      });
-    };
-    img.onerror = () => console.warn(`Image not found, skipping preload: ${imageUrl}`);
-    img.src = imageUrl;
-  });
+  // Navbar logo is already loaded eagerly as WebP; avoid preloading unused assets
 };
 
 // Prefetch next page resources
@@ -398,9 +369,9 @@ export const setupDNSPrefetch = (): void => {
   externalDomains.forEach(dnsPrefetch);
 };
 
-// Performance monitoring
+// Performance monitoring (development only — avoids console overhead in production)
 export const measurePerformance = () => {
-  if (typeof window === 'undefined' || !window.performance) return;
+  if (import.meta.env.PROD || typeof window === 'undefined' || !window.performance) return;
 
   // Wait for page load
   window.addEventListener('load', () => {
@@ -488,38 +459,11 @@ export const optimizeResourceLoading = () => {
 
 // Optimize layout performance to reduce forced reflows
 export const optimizeLayoutPerformance = () => {
-  // Add critical CSS for above-the-fold content
-  const criticalCSS = `
-    /* Prevent layout shift for images */
-    img {
-      content-visibility: auto;
-      contain-intrinsic-size: 300px 200px;
-    }
-    
-    /* Optimize transform and opacity for animations */
-    .transform-gpu {
-      transform: translateZ(0);
-      will-change: transform, opacity;
-    }
-    
-    /* Optimize scrolling */
-    .scroll-smooth {
-      scroll-behavior: smooth;
-      overflow-scrolling: touch;
-    }
-  `;
-
-  // Inject critical CSS
-  const style = document.createElement('style');
-  style.textContent = criticalCSS;
-  document.head.appendChild(style);
-
   // Debounce resize events to prevent thrashing
   let resizeTimeout: number;
   const handleResize = () => {
     clearTimeout(resizeTimeout);
     resizeTimeout = window.setTimeout(() => {
-      // Handle resize logic here
       window.dispatchEvent(new Event('optimized-resize'));
     }, 250);
   };

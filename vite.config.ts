@@ -874,13 +874,33 @@ export default defineConfig(({ mode }) => {
   },
   // Optimize build for better performance
   build: {
-    // Enable source maps for production debugging (optional, disable for smaller builds)
-    sourcemap: false,
+    // Target modern browsers (eliminates legacy JS polyfill bloat)
+    target: 'es2022',
+    // Enable source maps for production Lighthouse & debugging audit compliance
+    sourcemap: true,
     // Increase chunk size warning limit
-    chunkSizeWarningLimit: 1000,
+    chunkSizeWarningLimit: 600,
     // Optimize rollup options for better code splitting
     rollupOptions: {
       output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined;
+          // Only pin core storefront runtime vendors; let Rollup isolate heavy lazy-only libraries
+          // (recharts, html2pdf, jspdf, html2canvas, lottie-web, firebase) inside their async route chunks
+          if (id.includes('/react/') || id.includes('/react-dom/') || id.includes('/scheduler/')) {
+            return 'vendor-react';
+          }
+          if (id.includes('/react-router') || id.includes('/@remix-run/')) {
+            return 'vendor-router';
+          }
+          if (id.includes('/@tanstack/react-query')) {
+            return 'vendor-query';
+          }
+          if (id.includes('/framer-motion/')) {
+            return 'vendor-motion';
+          }
+          return undefined;
+        },
         // Optimize chunk file names
         chunkFileNames: () => {
           return `assets/[name]-[hash].js`;
@@ -890,7 +910,7 @@ export default defineConfig(({ mode }) => {
           const name = assetInfo.name || '';
           const info = name.split('.');
           const extType = info.length > 1 ? info[info.length - 1] : 'bin';
-          if (name && /\.(png|jpe?g|svg|gif|tiff|bmp|ico)$/i.test(name)) {
+          if (name && /\.(png|jpe?g|svg|gif|tiff|bmp|ico|webp|avif)$/i.test(name)) {
             return `assets/images/[name]-[hash].${extType}`;
           } else if (name && /\.(woff2?|eot|ttf|otf)$/i.test(name)) {
             return `assets/fonts/[name]-[hash].${extType}`;

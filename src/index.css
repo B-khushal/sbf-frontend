@@ -1,5 +1,4 @@
-/* Import Inter font from Google Fonts instead of rsms.me */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+/* Fonts are loaded non-blockingly via index.html preload + swap */
 
 @tailwind base;
 @tailwind components;
@@ -580,13 +579,15 @@
   }
 }
 
-/* Custom keyframes for shop page animations */
+/* Custom GPU-composited keyframes for shop page animations */
 @keyframes gradient-shift {
   0%, 100% { 
-    background-position: 0% 50%; 
+    opacity: 0.92;
+    transform: translateZ(0);
   }
   50% { 
-    background-position: 100% 50%; 
+    opacity: 1;
+    transform: translateZ(0);
   }
 }
 
@@ -619,16 +620,17 @@
 
 @keyframes glow {
   0%, 100% {
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    opacity: 0.85;
+    transform: scale(1);
   }
   50% {
-    box-shadow: 0 0 40px rgba(59, 130, 246, 0.6);
+    opacity: 1;
+    transform: scale(1.02);
   }
 }
 
 /* Utility classes for shop page */
 .animate-gradient {
-  background-size: 200% 200%;
   animation: gradient-shift 3s ease infinite;
 }
 

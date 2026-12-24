@@ -266,16 +266,24 @@ const CartItem = ({
           {item.customizations?.photo ? (
             <img 
               src={item.customizations.photo} 
-              alt={item.title}
+              alt={item.title || "Customized gift photo"}
+              width={64}
+              height={64}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           ) : (
             <img 
-              src={item.images && item.images.length > 0 ? item.images[0] : '/api/placeholder/64/64'} 
-              alt={item.title}
+              src={item.images && item.images.length > 0 ? item.images[0] : '/placeholder.svg'} 
+              alt={item.title || "Cart product image"}
+              width={64}
+              height={64}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
               onError={(e) => {
-                e.currentTarget.src = '/api/placeholder/64/64';
+                e.currentTarget.src = '/placeholder.svg';
               }}
             />
           )}
@@ -284,10 +292,12 @@ const CartItem = ({
           <div className="flex items-start justify-between gap-2">
             <h4 className="text-sm font-medium text-gray-900 line-clamp-2">{item.title}</h4>
             <button
+              type="button"
               onClick={onRemove}
-              className="text-gray-400 hover:text-red-500 transition-colors"
+              aria-label={`Remove ${item.title} from cart`}
+              className="flex h-9 w-9 items-center justify-center rounded-full text-gray-500 hover:bg-red-50 hover:text-red-600 transition-colors"
             >
-              <Trash2 size={16} />
+              <Trash2 size={16} aria-hidden="true" />
             </button>
           </div>
 

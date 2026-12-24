@@ -1,9 +1,9 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useInView } from "react-intersection-observer";
-import { motion } from "framer-motion";
 import { Play, Pause, Volume2, VolumeX, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import api from "../services/api";
 import { cn } from "@/lib/utils";
+import { getImageUrl } from "@/config";
 
 interface VideoData {
   _id: string;
@@ -17,29 +17,30 @@ interface VideoData {
 }
 
 // Single Video Card Component
-const VideoCard = ({ video, index }: { video: VideoData; index: number }) => {
+const VideoCard = ({ video }: { video: VideoData; index: number }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [hasStarted, setHasStarted] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
-  // Autoplay video only when in view
+  // Only attach video src and play when card is actually scrolled into viewport
   const { ref: inViewRef, inView } = useInView({
-    threshold: 0.6, // Trigger play when 60% of card is visible
+    threshold: 0.55,
   });
 
-  // Combine refs
-  const setRefs = (node: HTMLDivElement) => {
-    inViewRef(node);
-  };
+  useEffect(() => {
+    if (inView && !shouldLoadVideo) {
+      setShouldLoadVideo(true);
+    }
+  }, [inView, shouldLoadVideo]);
 
   useEffect(() => {
     const videoEl = videoRef.current;
-    if (!videoEl) return;
+    if (!videoEl || !shouldLoadVideo) return;
 
     if (inView) {
-      // Play when in view
       const playPromise = videoEl.play();
       if (playPromise !== undefined) {
         playPromise
@@ -47,20 +48,22 @@ const VideoCard = ({ video, index }: { video: VideoData; index: number }) => {
             setIsPlaying(true);
             setHasStarted(true);
           })
-          .catch((error) => {
-            console.log("Autoplay was prevented:", error);
+          .catch(() => {
             setIsPlaying(false);
           });
       }
     } else {
-      // Pause when out of view
       videoEl.pause();
       setIsPlaying(false);
     }
-  }, [inView]);
+  }, [inView, shouldLoadVideo]);
 
   const togglePlay = (e: React.MouseEvent) => {
     e.stopPropagation();
+    if (!shouldLoadVideo) {
+      setShouldLoadVideo(true);
+      return;
+    }
     const videoEl = videoRef.current;
     if (!videoEl) return;
 
@@ -68,12 +71,13 @@ const VideoCard = ({ video, index }: { video: VideoData; index: number }) => {
       videoEl.pause();
       setIsPlaying(false);
     } else {
-      videoEl.play()
+      videoEl
+        .play()
         .then(() => {
           setIsPlaying(true);
           setHasStarted(true);
         })
-        .catch((err) => console.log(err));
+        .catch(() => {});
     }
   };
 
@@ -86,33 +90,43 @@ const VideoCard = ({ video, index }: { video: VideoData; index: number }) => {
     setIsMuted(videoEl.muted);
   };
 
+  const posterUrl = getImageUrl(video.thumbnailUrl, {
+    width: 360,
+    height: 640,
+    crop: "fill",
+  });
+
   return (
     <div
-      ref={setRefs}
+      ref={inViewRef}
       className={cn(
-        "relative flex-none w-[260px] sm:w-[300px] lg:w-[310px] 2xl:w-[330px] 3xl:w-[360px] 4xl:w-[400px] aspect-[9/16] rounded-2xl overflow-hidden group shadow-lg snap-start border border-white/10 bg-slate-950 transition-transform duration-500 hover:-translate-y-2 hover:shadow-2xl",
+        "relative flex-none w-[260px] sm:w-[300px] lg:w-[310px] 2xl:w-[330px] 3xl:w-[360px] 4xl:w-[400px] aspect-[9/16] rounded-2xl overflow-hidden group shadow-lg snap-start border border-white/10 bg-slate-950 transition-transform duration-300 hover:-translate-y-2 hover:shadow-2xl",
         video.isFeatured && "ring-2 ring-pink-400 ring-offset-2 ring-offset-slate-950"
       )}
     >
       {/* Thumbnail / Poster Image before playback starts */}
       {(!hasStarted || isLoading) && (
         <img
-          src={video.thumbnailUrl}
-          alt={video.title}
-          className="absolute inset-0 w-full h-full object-cover z-10 transition-opacity duration-500 filter brightness-95"
+          src={posterUrl}
+          alt={video.title || "Floral arrangement showcase"}
+          width={360}
+          height={640}
+          className="absolute inset-0 w-full h-full object-cover z-10 transition-opacity duration-300 brightness-95"
           loading="lazy"
+          decoding="async"
         />
       )}
 
-      {/* Actual HTML5 Video Element */}
+      {/* HTML5 Video Element — zero bytes downloaded until card enters viewport */}
       <video
         ref={videoRef}
-        src={video.videoUrl}
+        src={shouldLoadVideo ? video.videoUrl : undefined}
+        poster={posterUrl}
         className="w-full h-full object-cover"
         loop
         muted={isMuted}
         playsInline
-        preload={index === 0 ? "auto" : "metadata"}
+        preload="none"
         onLoadStart={() => setIsLoading(true)}
         onLoadedData={() => setIsLoading(false)}
         onClick={togglePlay}
@@ -121,31 +135,45 @@ const VideoCard = ({ video, index }: { video: VideoData; index: number }) => {
       {/* Premium Glassmorphic Gradient Overlay */}
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent pointer-events-none z-20" />
 
-      {/* Play/Pause Control State HUD in Center (appearing on hover) */}
+      {/* Play/Pause Control State HUD in Center */}
       <div
         onClick={togglePlay}
-        className="absolute inset-0 flex items-center justify-center bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30 cursor-pointer"
+        className="absolute inset-0 flex items-center justify-center bg-black/25 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-300 z-30 cursor-pointer"
       >
-        <button className="p-4 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white transform scale-90 group-hover:scale-100 transition-all duration-300 shadow-lg hover:bg-white/40">
-          {isPlaying ? <Pause className="h-8 w-8 fill-white" /> : <Play className="h-8 w-8 fill-white ml-0.5" />}
+        <button
+          type="button"
+          aria-label={isPlaying ? `Pause ${video.title}` : `Play ${video.title}`}
+          className="flex h-14 w-14 items-center justify-center rounded-full bg-white/25 backdrop-blur-md border border-white/30 text-white transform scale-90 group-hover:scale-100 transition-transform duration-300 shadow-lg hover:bg-white/40"
+        >
+          {isPlaying ? (
+            <Pause className="h-7 w-7 fill-white" aria-hidden="true" />
+          ) : (
+            <Play className="h-7 w-7 fill-white ml-0.5" aria-hidden="true" />
+          )}
         </button>
       </div>
 
       {/* Featured Badge */}
       {video.isFeatured && (
-        <div className="absolute top-4 left-4 z-20 flex items-center gap-1 bg-gradient-to-r from-pink-500 to-rose-500 text-white text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full shadow-md backdrop-blur-sm border border-white/20">
-          <Sparkles className="h-3 w-3 animate-pulse" />
+        <div className="absolute top-4 left-4 z-20 flex items-center gap-1 bg-gradient-to-r from-pink-600 to-rose-600 text-white text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full shadow-md backdrop-blur-sm border border-white/20">
+          <Sparkles className="h-3 w-3" aria-hidden="true" />
           Featured
         </div>
       )}
 
-      {/* Floating Mute/Unmute toggle (bottom-right) */}
+      {/* Floating Mute/Unmute toggle (44x44 touch target) */}
       <button
+        type="button"
         onClick={toggleMute}
-        className="absolute top-4 right-4 z-30 p-2 rounded-full bg-slate-900/60 backdrop-blur-md border border-white/10 text-white hover:bg-slate-800 transition-colors shadow-md"
+        aria-label={isMuted ? `Unmute ${video.title}` : `Mute ${video.title}`}
+        className="absolute top-3 right-3 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-slate-900/75 backdrop-blur-md border border-white/15 text-white hover:bg-slate-800 transition-colors shadow-md"
         title={isMuted ? "Unmute" : "Mute"}
       >
-        {isMuted ? <VolumeX className="h-4.5 w-4.5" /> : <Volume2 className="h-4.5 w-4.5" />}
+        {isMuted ? (
+          <VolumeX className="h-4.5 w-4.5" aria-hidden="true" />
+        ) : (
+          <Volume2 className="h-4.5 w-4.5" aria-hidden="true" />
+        )}
       </button>
 
       {/* Bottom Content Area (Glassmorphism Overlay) */}
@@ -155,7 +183,7 @@ const VideoCard = ({ video, index }: { video: VideoData; index: number }) => {
             {video.title}
           </h3>
           {video.description && (
-            <p className="text-slate-200/90 text-xs sm:text-sm line-clamp-2 leading-relaxed drop-shadow-sm font-medium">
+            <p className="text-slate-200 text-xs sm:text-sm line-clamp-2 leading-relaxed drop-shadow-sm font-medium">
               {video.description}
             </p>
           )}
@@ -165,7 +193,7 @@ const VideoCard = ({ video, index }: { video: VideoData; index: number }) => {
         {video.ctaText && video.ctaLink && (
           <a
             href={video.ctaLink}
-            className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-400 via-rose-400 to-pink-500 hover:from-pink-500 hover:to-rose-600 text-white text-center text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 shadow-md shadow-rose-950/20 active:scale-[0.98] border border-white/10 hover:shadow-lg hover:shadow-pink-500/20"
+            className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-600 via-rose-600 to-pink-600 hover:from-pink-700 hover:to-rose-700 text-white text-center text-xs sm:text-sm font-bold tracking-wide transition-colors duration-200 shadow-md shadow-rose-950/20 border border-white/15"
           >
             {video.ctaText}
           </a>
@@ -257,7 +285,6 @@ export const VideoShowcase = () => {
                 key={n}
                 className="flex-none w-[260px] sm:w-[300px] lg:w-[310px] 2xl:w-[330px] 3xl:w-[360px] 4xl:w-[400px] aspect-[9/16] rounded-2xl bg-slate-800/40 border border-slate-800/80 animate-pulse relative overflow-hidden"
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-slate-700/10 to-transparent -translate-x-full animate-[shimmer_2s_infinite]" />
                 <div className="absolute bottom-6 left-6 right-6 space-y-3">
                   <div className="h-6 w-3/4 bg-slate-800 rounded-md" />
                   <div className="h-4 w-full bg-slate-800 rounded-md" />
@@ -294,7 +321,7 @@ export const VideoShowcase = () => {
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl 3xl:text-[52px] font-black text-white leading-tight">
               Premium Floral Showcase
             </h2>
-            <p className="text-slate-400 text-xs sm:text-sm md:text-base 3xl:text-lg max-w-2xl leading-relaxed">
+            <p className="text-slate-300 text-xs sm:text-sm md:text-base 3xl:text-lg max-w-2xl leading-relaxed">
               Explore bouquet creation secrets, premium gifting experiences, and live client delivery smiles through our social-reels gallery.
             </p>
           </div>

@@ -591,23 +591,26 @@ export const CakeProductDetail: React.FC<CakeProductDetailProps> = ({
                   <button
                     type="button"
                     onClick={handleToggleWishlist}
+                    aria-label={isInWishlist ? 'Remove from wishlist' : 'Save to wishlist'}
+                    aria-pressed={isInWishlist}
                     className={cn(
-                      "p-2 rounded-full border transition-all",
+                      "flex h-10 w-10 items-center justify-center rounded-full border transition-colors",
                       isInWishlist
                         ? "bg-rose-50 border-rose-300 text-rose-600 dark:bg-rose-950/40 dark:border-rose-900"
                         : "border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:text-stone-900 hover:border-stone-400"
                     )}
                     title={isInWishlist ? 'Remove from wishlist' : 'Save to wishlist'}
                   >
-                    <Heart className={cn("w-4 h-4", isInWishlist && "fill-current")} />
+                    <Heart className={cn("w-4 h-4", isInWishlist && "fill-current")} aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     onClick={handleShare}
-                    className="p-2 rounded-full border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:text-stone-900 hover:border-stone-400 transition-all"
+                    aria-label="Share product"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:text-stone-900 hover:border-stone-400 transition-colors"
                     title="Share product"
                   >
-                    <Share2 className="w-4 h-4" />
+                    <Share2 className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
               </div>

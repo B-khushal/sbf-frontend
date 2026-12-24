@@ -25,26 +25,29 @@ import ScrollToTop from '@/components/ScrollToTop';
 import ActivityRouteTracker from '@/components/ActivityRouteTracker';
 import PendingReviewGate from '@/components/reviews/PendingReviewGate';
 import DynamicSeoOverride, { normalizeClientPath, usePublicStaticPages } from '@/components/DynamicSeoOverride';
-import CustomStaticPage from './pages/CustomStaticPage';
 
-// Core pages that should load immediately
+// Core homepage loads eagerly; all other routes are code-split via React.lazy
 import HomePage from "./pages/HomePage";
-import NotFound from "./pages/NotFound";
-import ShopPage from "./pages/ShopPage";
-import AboutPage from "./pages/AboutPage";
-import ContactPage from "./pages/ContactPage";
-import CakesCategoryPage from "./pages/CakesCategoryPage";
-import CombosCategoryPage from "./pages/CombosCategoryPage";
-import ShippingPage from "./pages/ShippingPrivacy";
-import RefundPolicyPage from "./pages/RefundPolicyPage";
-import CancellationPolicyPage from "./pages/CancellationPolicyPage";
-import { OccasionProductsPage } from "./pages/OccasionProductsPage";
-import HyderabadDeliveryPage from "./pages/HyderabadDeliveryPage";
-import SecunderabadDeliveryPage from "./pages/SecunderabadDeliveryPage";
-import LocalDeliveryAreaPage from "./pages/LocalDeliveryAreaPage";
-import LocalCakeDeliveryPage from "./pages/LocalCakeDeliveryPage";
 import { HYDERABAD_LOCATIONS } from "./data/hyderabadLocationsData";
 import { HYDERABAD_CAKE_LOCATIONS } from "./data/hyderabadCakeLocationsData";
+
+const NotFound = lazy(() => import("./pages/NotFound"));
+const ShopPage = lazy(() => import("./pages/ShopPage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
+const CakesCategoryPage = lazy(() => import("./pages/CakesCategoryPage"));
+const CombosCategoryPage = lazy(() => import("./pages/CombosCategoryPage"));
+const ShippingPage = lazy(() => import("./pages/ShippingPrivacy"));
+const RefundPolicyPage = lazy(() => import("./pages/RefundPolicyPage"));
+const CancellationPolicyPage = lazy(() => import("./pages/CancellationPolicyPage"));
+const OccasionProductsPage = lazy(() =>
+  import("./pages/OccasionProductsPage").then((m) => ({ default: m.OccasionProductsPage }))
+);
+const HyderabadDeliveryPage = lazy(() => import("./pages/HyderabadDeliveryPage"));
+const SecunderabadDeliveryPage = lazy(() => import("./pages/SecunderabadDeliveryPage"));
+const LocalDeliveryAreaPage = lazy(() => import("./pages/LocalDeliveryAreaPage"));
+const LocalCakeDeliveryPage = lazy(() => import("./pages/LocalCakeDeliveryPage"));
+const CustomStaticPage = lazy(() => import("./pages/CustomStaticPage"));
 
 // Lazy-loaded auth and consent pages
 const LoginPage = lazy(() => import("./pages/LoginPage"));

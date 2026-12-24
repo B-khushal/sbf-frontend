@@ -51,6 +51,10 @@ const Footer = () => {
         <img
           src={footerSettings.securePaymentCustomLogo}
           alt="Razorpay Logo"
+          width={84}
+          height={24}
+          loading="lazy"
+          decoding="async"
           className={`${isMobile ? 'h-5' : 'h-6'} w-auto object-contain`}
         />
       );
@@ -81,6 +85,10 @@ const Footer = () => {
           <img
             src={url}
             alt={titleText}
+            width={40}
+            height={20}
+            loading="lazy"
+            decoding="async"
             className={`${isMobile ? 'h-4' : 'h-5'} w-auto object-contain group-hover:scale-105 transition-transform`}
           />
         ) : (
@@ -262,11 +270,11 @@ const Footer = () => {
               </div>
               
               <div className="space-y-1">
-                <p className="text-[11px] text-emerald-600 font-bold flex items-center justify-center gap-1">
-                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <p className="text-[11px] text-emerald-700 font-bold flex items-center justify-center gap-1">
+                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-600" aria-hidden="true"></span>
                   {securePaymentHighlightText}
                 </p>
-                <p className="text-[10px] text-gray-500">
+                <p className="text-[10px] text-gray-600">
                   {securePaymentGatewayText} • {securePaymentTrustText}
                 </p>
               </div>
@@ -283,7 +291,7 @@ const Footer = () => {
             </div>
           )}
 
-          <p className="pt-1 text-center text-[12px] text-[#777]">
+          <p className="pt-1 text-center text-[12px] text-[#555555]">
             © 2026 SB Florist. All rights reserved.
           </p>
         </div>
@@ -509,22 +517,22 @@ const Footer = () => {
                     <span className="text-sm font-semibold text-gray-800 tracking-wide">{securePaymentHeaderText}</span>
                     {renderRazorpayLogo()}
                   </div>
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 text-xs text-gray-500">
-                    <span className="flex items-center gap-1 justify-center sm:justify-start text-emerald-600 font-medium">
-                      <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 text-xs text-gray-600">
+                    <span className="flex items-center gap-1 justify-center sm:justify-start text-emerald-700 font-medium">
+                      <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-600" aria-hidden="true"></span>
                       {securePaymentHighlightText}
                     </span>
                     <span className="hidden sm:inline text-gray-300">|</span>
                     <span className="font-medium">{securePaymentGatewayText}</span>
                     <span className="hidden sm:inline text-gray-300">|</span>
-                    <span className="text-gray-500">{securePaymentTrustText}</span>
+                    <span className="text-gray-600">{securePaymentTrustText}</span>
                   </div>
                 </div>
               </div>
 
               {/* Payment Method Badges */}
               <div className="flex flex-col items-center lg:items-end gap-2">
-                <span className="text-xs text-gray-400 font-semibold tracking-wider uppercase">Multiple Payment Options Available</span>
+                <span className="text-xs text-gray-600 font-semibold tracking-wider uppercase">Multiple Payment Options Available</span>
                 <div className="flex flex-wrap items-center justify-center gap-2">
                   {renderPaymentBadge("Upi", (isMobile) => <svg className={`${isMobile ? 'h-2.5' : 'h-3'} w-auto`} viewBox="0 0 38 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 10.5L13.8 4H12L11 7H8.8L9.5 4H7.5L6.1 10.5H7.8L8.5 7.5H10.5L9.8 10.5H12.5ZM17.8 4H14L12.5 10.5H14.2L15 7H16.8C17.8 7 18.5 6.3 18.8 5.3C19.1 4.3 18.5 4 17.8 4ZM16.8 5.8H15.2L15.6 4.8H16.8C17.1 4.8 17.3 4.9 17.2 5.2C17.1 5.5 16.9 5.8 16.8 5.8ZM21.8 4L20.4 10.5H22.1L23.5 4H21.8Z" fill="#0F3F94"/><path d="M25 4L24 8.5L23 7.5L22.2 8.2L24 10.5L25.8 4H25Z" fill="#0F8F49"/></svg>, "UPI (GPay, PhonePe, Paytm)", false)}
                   {renderPaymentBadge("Visa", (isMobile) => <svg viewBox="0 0 36 12" className={`${isMobile ? 'h-2.5' : 'h-3'} w-auto`} fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.6 0.2H9.8L6.1 9.6L5.3 1.8C5.2 0.7 4.2 0.2 3.1 0.2H0L0.1 0.5C1.9 1 3.5 1.7 4.7 2.4C5.4 2.8 5.6 3.2 5.8 4.1L8.3 11.8H12.2L18.1 0.2H13.6ZM24.6 8C24.6 5.1 20.6 4.9 20.6 3.5C20.6 3.1 21.0 2.6 22.0 2.5C22.5 2.4 23.9 2.4 25.4 3L26.1 0.5C24.8 0.1 23.3 0 21.6 0C19.0 0 17.1 1.4 17.1 3.4C17.1 6.3 21.1 6.4 21.1 7.9C21.1 8.3 20.7 8.8 19.7 8.9C19.1 9 17.7 8.9 16.1 8.2L15.4 10.8C16.9 11.4 18.7 11.8 20.5 11.8C23.2 11.8 24.6 10.4 24.6 8ZM32.3 0.2H29.3C28.4 0.2 27.7 0.7 27.3 1.6L22.8 11.8H26.7L27.5 9.6H32.3L32.8 11.8H36.2L32.3 0.2ZM28.4 7.2L30.5 2L31.7 7.2H28.4ZM18.2 0.2L14.4 11.8H18.2L22.0 0.2H18.2Z" fill="#1A1F71"/></svg>, "Visa Credit/Debit Card", false)}
@@ -711,6 +719,7 @@ const Footer = () => {
         <div className="mt-10 sm:mt-12">
           <iframe
             src={footerSettings.mapEmbedUrl}
+            title="Spring Blossoms Florist studio location in Mehdipatnam, Hyderabad on Google Maps"
             className="w-full h-[250px] sm:h-[300px] 2xl:h-[340px] 3xl:h-[380px] border-0 rounded-xl shadow-lg"
             allowFullScreen
             loading="lazy"

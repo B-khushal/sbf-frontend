@@ -1,7 +1,6 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { ArrowUpRight, Heart, Gift, Sparkles, Clock, Star, PhoneCall, HelpCircle, ShieldCheck, Truck } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useSettings } from '../contexts/SettingsContext';
 
 const ICON_MAP: Record<string, React.ComponentType<any>> = {
@@ -70,7 +69,6 @@ const bentoItems = [
 ];
 
 export const PromotionalBanners: React.FC = () => {
-  const navigate = useNavigate();
   const { homeSections } = useSettings();
 
   const section = homeSections?.find(s => s.type === 'offers');
@@ -86,37 +84,36 @@ export const PromotionalBanners: React.FC = () => {
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-12 md:mb-16">
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-[#fdf2f8] px-4 py-1.5 text-xs font-bold tracking-[0.2em] text-[#db2777] uppercase mb-4">
-            <Gift className="h-3 w-3" />
+          <p className="inline-flex items-center gap-1.5 rounded-full bg-[#fdf2f8] px-4 py-1.5 text-xs font-bold tracking-[0.2em] text-[#9d174d] uppercase mb-4">
+            <Gift className="h-3 w-3" aria-hidden="true" />
             Curated Gifting Banners
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-800 leading-tight">
             {sectionTitle}
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-gray-500 max-w-xl mx-auto leading-relaxed">
+          <p className="mt-4 text-sm sm:text-base text-gray-600 max-w-xl mx-auto leading-relaxed">
             {sectionSubtitle}
           </p>
         </div>
 
         {/* Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[280px]">
-          {items.map((item: any, idx: number) => {
+          {items.map((item: any) => {
             const Icon = typeof item.icon === 'string' ? (ICON_MAP[item.icon] || Gift) : (item.icon || Gift);
             return (
-              <motion.div
+              <Link
                 key={item.id}
-                initial={{ opacity: 0, scale: 0.98 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.08 }}
-                onClick={() => navigate(item.link)}
-                className={`${item.gridClass} group relative rounded-[28px] overflow-hidden cursor-pointer shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-gray-100 hover:shadow-xl transition-all duration-300`}
+                to={item.link || '/shop'}
+                className={`${item.gridClass} group relative block rounded-[28px] overflow-hidden cursor-pointer shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-gray-100 hover:shadow-xl transition-shadow duration-300`}
               >
                 {/* Background Image */}
                 <img
                   src={item.image}
                   alt={item.title}
+                  width={800}
+                  height={560}
                   loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
 
@@ -126,8 +123,8 @@ export const PromotionalBanners: React.FC = () => {
                 {/* Content Container */}
                 <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-between z-10 text-white">
                   {/* Badge */}
-                  <div className="self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold tracking-wide">
-                    <Icon size={12} className="stroke-[2px]" />
+                  <div className="self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/35 backdrop-blur-md border border-white/25 text-xs font-semibold tracking-wide">
+                    <Icon size={12} className="stroke-[2px]" aria-hidden="true" />
                     {item.badge}
                   </div>
 
@@ -136,20 +133,20 @@ export const PromotionalBanners: React.FC = () => {
                     <h3 className="text-xl md:text-2xl font-bold tracking-tight leading-tight group-hover:text-pink-200 transition-colors">
                       {item.title}
                     </h3>
-                    <p className="text-xs md:text-sm text-white/80 max-w-md line-clamp-2 leading-relaxed">
+                    <p className="text-xs md:text-sm text-white/90 max-w-md line-clamp-2 leading-relaxed">
                       {item.subtitle}
                     </p>
                     
-                    <div className="inline-flex items-center gap-1 text-xs font-semibold pt-2.5 text-white/90 group-hover:text-white transition-all">
+                    <div className="inline-flex items-center gap-1 text-xs font-semibold pt-2.5 text-white">
                       Shop Collection
-                      <ArrowUpRight size={14} className="transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      <ArrowUpRight size={14} className="transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
                     </div>
                   </div>
                 </div>
 
                 {/* Inner border decoration */}
                 <div className="pointer-events-none absolute inset-0 rounded-[28px] border border-white/10 group-hover:border-white/30 transition-colors duration-300" />
-              </motion.div>
+              </Link>
             );
           })}
         </div>

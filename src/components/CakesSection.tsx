@@ -163,6 +163,7 @@ export const CakesSection: React.FC<CakesSectionProps> = ({ onAddToCart, section
         {/* Single-Row Side-Scroll Cakes Carousel */}
         {loading ? (
           <div
+            role="status"
             className="flex flex-nowrap gap-3.5 sm:gap-5 overflow-x-hidden py-1"
             aria-busy="true"
             aria-label="Loading celebration cakes"

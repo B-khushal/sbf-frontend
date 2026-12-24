@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { useInView } from 'react-intersection-observer';
 import { Instagram, AlertCircle, ExternalLink } from 'lucide-react';
 import { useSettings } from '../contexts/SettingsContext';
 import api from '../services/api';
@@ -125,29 +125,27 @@ const InstagramEmbedCard: React.FC<{ embedUrl: string }> = ({ embedUrl }) => {
   if (hasFailed) {
     return (
       <div className="w-full max-w-[320px] md:max-w-none mx-auto mb-2">
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="w-full min-h-[350px] flex flex-col justify-center items-center p-6 bg-gradient-to-b from-[#FFF5F8] to-[#FFF0F4] border border-[#FBCFE8] rounded-2xl shadow-sm space-y-4 text-center transition-all duration-350 hover:shadow-md"
+        <div
+          className="w-full min-h-[350px] flex flex-col justify-center items-center p-6 bg-gradient-to-b from-[#FFF5F8] to-[#FFF0F4] border border-[#FBCFE8] rounded-2xl shadow-sm space-y-4 text-center transition-shadow duration-300 hover:shadow-md"
         >
-          <div className="w-12 h-12 rounded-full bg-pink-100 flex items-center justify-center text-pink-600">
-            <AlertCircle className="w-6 h-6" />
+          <div className="w-12 h-12 rounded-full bg-pink-100 flex items-center justify-center text-pink-700">
+            <AlertCircle className="w-6 h-6" aria-hidden="true" />
           </div>
           <div className="space-y-1">
-            <h4 className="text-sm font-bold text-gray-800 font-serif">Unable to load this Instagram post</h4>
-            <p className="text-xs text-gray-400 max-w-[220px]">This post may be private, deleted, or blocked by your browser extensions.</p>
+            <h3 className="text-sm font-bold text-gray-800 font-serif">Unable to load this Instagram post</h3>
+            <p className="text-xs text-gray-600 max-w-[220px]">This post may be private, deleted, or blocked by your browser extensions.</p>
           </div>
           <a
             href={cleanPostUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold bg-[#db2777] hover:bg-[#be185d] text-white rounded-full transition-all duration-200 shadow-sm hover:shadow"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold bg-[#be185d] hover:bg-[#9d174d] text-white rounded-full transition-colors duration-200 shadow-sm hover:shadow"
           >
-            <Instagram className="w-3.5 h-3.5" />
+            <Instagram className="w-3.5 h-3.5" aria-hidden="true" />
             View on Instagram
-            <ExternalLink className="w-3 h-3" />
+            <ExternalLink className="w-3 h-3" aria-hidden="true" />
           </a>
-        </motion.div>
+        </div>
       </div>
     );
   }
@@ -176,14 +174,11 @@ const InstagramEmbedCard: React.FC<{ embedUrl: string }> = ({ embedUrl }) => {
       )}
 
       {/* Embed Container */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: isLoaded ? 1 : 0 }}
-        transition={{ duration: 0.4 }}
+      <div
         ref={containerRef}
         className={cn(
-          "w-full overflow-hidden bg-white border border-[#FBCFE8]/30 rounded-2xl transition-all duration-300 shadow-sm hover:shadow-lg hover:-translate-y-0.5",
-          !isLoaded && "invisible h-0 min-h-0 py-0 overflow-hidden"
+          "w-full overflow-hidden bg-white border border-[#FBCFE8]/30 rounded-2xl transition-[opacity,transform,box-shadow] duration-300 shadow-sm hover:shadow-lg hover:-translate-y-0.5",
+          isLoaded ? "opacity-100" : "opacity-0 invisible h-0 min-h-0 py-0 overflow-hidden"
         )}
       >
         <blockquote
@@ -201,7 +196,7 @@ const InstagramEmbedCard: React.FC<{ embedUrl: string }> = ({ embedUrl }) => {
             display: 'block',
           }}
         />
-      </motion.div>
+      </div>
     </div>
   );
 };
@@ -210,7 +205,10 @@ export const SocialFeed: React.FC = () => {
   const { homeSections } = useSettings();
   const [posts, setPosts] = useState<SocialPost[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { ref: sectionRef, inView } = useInView({
+    triggerOnce: true,
+    rootMargin: '250px 0px',
+  });
 
   // Fetch settings variables
   const section = homeSections?.find((s) => s.type === 'social');
@@ -218,27 +216,30 @@ export const SocialFeed: React.FC = () => {
   const sectionSubtitle = section?.subtitle || "See how our customers celebrate life's moments. Follow us on Instagram for daily bouquet inspiration.";
   const instagramUrl = section?.content?.instagramUrl || 'https://www.instagram.com/sbf_india';
 
-  // Fetch active social feeds from database
+  // Defer social feed API call and Instagram embed script until scrolled near viewport
   useEffect(() => {
+    if (!inView) return;
+    let mounted = true;
     const getFeeds = async () => {
       try {
         setLoading(true);
-        setError(null);
         const res = await api.get('/social-feed?active=true');
-        setPosts(res.data || []);
-      } catch (err) {
-        console.error('Error fetching social feed posts:', err);
-        setError('Unable to load social feed.');
+        if (mounted) setPosts(res.data || []);
+      } catch {
+        // Non-blocking fallback
       } finally {
-        setLoading(false);
+        if (mounted) setLoading(false);
       }
     };
     getFeeds();
-  }, []);
+    return () => {
+      mounted = false;
+    };
+  }, [inView]);
 
-  // Process Instagram Embeds after component loading finishes
+  // Process Instagram Embeds only after section is near viewport and posts are fetched
   useEffect(() => {
-    if (loading || posts.length === 0) return;
+    if (!inView || loading || posts.length === 0) return;
 
     const timeoutId = setTimeout(() => {
       loadInstagramScript()
@@ -247,16 +248,17 @@ export const SocialFeed: React.FC = () => {
             window.instgrm.Embeds.process();
           }
         })
-        .catch((err) => {
-          console.error('Failed to load Instagram embeds:', err);
-        });
+        .catch(() => {});
     }, 150);
 
     return () => clearTimeout(timeoutId);
-  }, [posts, loading]);
+  }, [inView, posts, loading]);
 
   return (
-    <section className="py-16 md:py-24 3xl:py-28 px-4 sm:px-6 lg:px-8 2xl:px-12 3xl:px-16 bg-gradient-to-b from-[#FAF8FA] to-[#fff7fa]">
+    <section
+      ref={sectionRef}
+      className="py-16 md:py-24 3xl:py-28 px-4 sm:px-6 lg:px-8 2xl:px-12 3xl:px-16 bg-gradient-to-b from-[#FAF8FA] to-[#fff7fa]"
+    >
       <div className="w-full max-w-7xl 2xl:max-w-[1560px] 3xl:max-w-[1840px] 4xl:max-w-[2160px] mx-auto">
         
         {/* Section Header */}
@@ -265,15 +267,15 @@ export const SocialFeed: React.FC = () => {
             href={instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#fce7f3] hover:bg-[#fbcfe8] transition-colors px-4 py-1.5 text-xs font-bold tracking-[0.2em] text-[#db2777] uppercase mb-4 shadow-sm"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#fce7f3] hover:bg-[#fbcfe8] transition-colors px-4 py-1.5 text-xs font-bold tracking-[0.2em] text-[#9d174d] uppercase mb-4 shadow-sm"
           >
-            <Instagram className="h-3.5 w-3.5" />
+            <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
             Social Feed
           </a>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-800 leading-tight font-serif">
             {sectionTitle}
           </h2>
-          <p className="mt-4 text-sm sm:text-base 3xl:text-lg text-gray-500 max-w-xl 3xl:max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-4 text-sm sm:text-base 3xl:text-lg text-gray-600 max-w-xl 3xl:max-w-2xl mx-auto leading-relaxed">
             {sectionSubtitle}
           </p>
         </div>
@@ -284,16 +286,16 @@ export const SocialFeed: React.FC = () => {
             {[1, 2, 3, 4].map((n) => (
               <div key={n} className="w-full max-w-[340px] md:max-w-none mx-auto min-h-[450px] bg-white dark:bg-[#1E1E1E] border border-slate-100 dark:border-neutral-800 rounded-2xl p-4 flex flex-col space-y-4 shadow-sm">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full skeleton-shimmer" />
+                  <div className="w-9 h-9 rounded-full bg-gray-200 animate-pulse" />
                   <div className="flex-1 space-y-2">
-                    <div className="h-3 w-1/3 rounded skeleton-shimmer" />
-                    <div className="h-2 w-1/4 rounded skeleton-shimmer" />
+                    <div className="h-3 w-1/3 rounded bg-gray-200 animate-pulse" />
+                    <div className="h-2 w-1/4 rounded bg-gray-200 animate-pulse" />
                   </div>
                 </div>
-                <div className="aspect-[4/5] w-full rounded-xl skeleton-shimmer" />
+                <div className="aspect-[4/5] w-full rounded-xl bg-gray-200 animate-pulse" />
                 <div className="space-y-2 pt-1">
-                  <div className="h-2.5 w-full rounded skeleton-shimmer" />
-                  <div className="h-2.5 w-5/6 rounded skeleton-shimmer" />
+                  <div className="h-2.5 w-full rounded bg-gray-200 animate-pulse" />
+                  <div className="h-2.5 w-5/6 rounded bg-gray-200 animate-pulse" />
                 </div>
               </div>
             ))}
@@ -302,16 +304,12 @@ export const SocialFeed: React.FC = () => {
 
         {/* Empty state */}
         {!loading && posts.length === 0 && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="text-center py-16 px-6 border border-dashed border-[#FBCFE8] bg-white/50 backdrop-blur-sm rounded-3xl max-w-md mx-auto shadow-sm"
-          >
-            <Instagram className="w-10 h-10 text-pink-300 mx-auto mb-3" />
-            <p className="text-gray-500 font-serif italic text-sm sm:text-base">
+          <div className="text-center py-16 px-6 border border-dashed border-[#FBCFE8] bg-white/50 backdrop-blur-sm rounded-3xl max-w-md mx-auto shadow-sm">
+            <Instagram className="w-10 h-10 text-pink-400 mx-auto mb-3" aria-hidden="true" />
+            <p className="text-gray-600 font-serif italic text-sm sm:text-base">
               Instagram posts will appear here soon.
             </p>
-          </motion.div>
+          </div>
         )}
 
         {/* Responsive Grid Layout */}

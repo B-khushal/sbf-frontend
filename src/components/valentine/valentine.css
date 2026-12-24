@@ -244,11 +244,11 @@
 }
 
 /* ============================================================
-   Shimmer / Glow Effects
+   Shimmer / Glow Effects (GPU-composited transform/opacity)
    ============================================================ */
 @keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
 }
 
 .valentine-shimmer {
@@ -258,16 +258,16 @@
     rgba(251, 113, 133, 0.1) 50%,
     transparent 100%
   );
-  background-size: 200% 100%;
-  animation: shimmer 3s infinite;
+  animation: shimmer 3s ease-in-out infinite;
 }
 
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 20px rgba(190, 18, 60, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(190, 18, 60, 0.5), 0 0 80px rgba(190, 18, 60, 0.2); }
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.02); }
 }
 
 .valentine-glow {
+  box-shadow: 0 0 28px rgba(190, 18, 60, 0.35);
   animation: glow-pulse 3s ease-in-out infinite;
 }
 

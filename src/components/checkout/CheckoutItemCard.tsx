@@ -137,6 +137,7 @@ export const CheckoutItemCard: React.FC<CheckoutItemCardProps> = ({
         {/* Bottom Row: Touch-Friendly Quantity Stepper + Actions */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
           <div
+            role="group"
             className="inline-flex items-center rounded-xl border border-[#E5DDD5] bg-[#FAF8F5] p-0.5"
             aria-label={`Quantity for ${item.title}`}
           >

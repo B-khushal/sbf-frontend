@@ -1903,20 +1903,24 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
             {/* 9. Quantity Selector (Desktop/Mobile Non-sticky version) */}
             <div className="flex items-center gap-4 lg:hidden">
               <span className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Quantity</span>
-              <div className="flex items-center h-10 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-slate-50/50 dark:bg-slate-950/50 shadow-sm max-w-[130px]">
+              <div className="flex items-center h-11 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-slate-50/50 dark:bg-slate-950/50 shadow-sm max-w-[140px]">
                 <button
+                  type="button"
                   onClick={decrementQuantity}
                   disabled={quantity <= 1}
-                  className="w-10 h-full flex items-center justify-center text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors disabled:opacity-30 rounded-l-xl"
+                  aria-label="Decrease quantity"
+                  className="w-11 h-full flex items-center justify-center text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors disabled:opacity-30 rounded-l-xl"
                 >
-                  <Minus size={14} />
+                  <Minus size={14} aria-hidden="true" />
                 </button>
                 <span className="w-10 text-center font-bold text-sm text-slate-800 dark:text-slate-200">{quantity}</span>
                 <button
+                  type="button"
                   onClick={incrementQuantity}
-                  className="w-10 h-full flex items-center justify-center text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors rounded-r-xl"
+                  aria-label="Increase quantity"
+                  className="w-11 h-full flex items-center justify-center text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors rounded-r-xl"
                 >
-                  <Plus size={14} />
+                  <Plus size={14} aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -1956,19 +1960,22 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
               <button
                 type="button"
                 onClick={handleAddToWishlist}
-                className="h-12 w-12 border border-slate-200 dark:border-slate-800 flex items-center justify-center rounded-xl bg-white dark:bg-slate-950 hover:bg-slate-50 hover:scale-105 active:scale-95 transition-all duration-300 text-slate-700 dark:text-slate-350 shadow-sm"
+                aria-label={isInWishlist ? "Remove from wishlist" : "Add to wishlist"}
+                aria-pressed={isInWishlist}
+                className="h-12 w-12 border border-slate-200 dark:border-slate-800 flex items-center justify-center rounded-xl bg-white dark:bg-slate-950 hover:bg-slate-50 hover:scale-105 active:scale-95 transition-transform duration-200 text-slate-700 dark:text-slate-350 shadow-sm"
                 title={isInWishlist ? "Remove from wishlist" : "Add to wishlist"}
               >
-                <Heart size={18} className={cn("transition-colors", isInWishlist ? "fill-rose-500 text-rose-500" : "")} />
+                <Heart size={18} className={cn("transition-colors", isInWishlist ? "fill-rose-500 text-rose-500" : "")} aria-hidden="true" />
               </button>
 
               <button
                 type="button"
                 onClick={handleShare}
-                className="h-12 w-12 border border-slate-200 dark:border-slate-800 flex items-center justify-center rounded-xl bg-white dark:bg-slate-950 hover:bg-slate-50 hover:scale-105 active:scale-95 transition-all duration-300 text-slate-700 dark:text-slate-350 shadow-sm"
+                aria-label="Share product"
+                className="h-12 w-12 border border-slate-200 dark:border-slate-800 flex items-center justify-center rounded-xl bg-white dark:bg-slate-950 hover:bg-slate-50 hover:scale-105 active:scale-95 transition-transform duration-200 text-slate-700 dark:text-slate-350 shadow-sm"
                 title="Share product"
               >
-                <Share2 size={18} />
+                <Share2 size={18} aria-hidden="true" />
               </button>
             </div>
 
@@ -1982,17 +1989,19 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
                       onClick={decrementQuantity}
                       disabled={quantity <= 1}
                       type="button"
-                      className="w-8 h-full flex items-center justify-center text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors disabled:opacity-30 rounded-l-xl"
+                      aria-label="Decrease quantity"
+                      className="w-9 h-full flex items-center justify-center text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors disabled:opacity-30 rounded-l-xl"
                     >
-                      <Minus size={12} />
+                      <Minus size={12} aria-hidden="true" />
                     </button>
                     <span className="w-8 text-center font-bold text-xs text-slate-800 dark:text-slate-200">{quantity}</span>
                     <button
                       onClick={incrementQuantity}
                       type="button"
-                      className="w-8 h-full flex items-center justify-center text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors rounded-r-xl"
+                      aria-label="Increase quantity"
+                      className="w-9 h-full flex items-center justify-center text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors rounded-r-xl"
                     >
-                      <Plus size={12} />
+                      <Plus size={12} aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -2053,18 +2062,21 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
                 <button
                   type="button"
                   onClick={handleAddToWishlist}
-                  className="h-11 w-11 border border-slate-200 dark:border-slate-800 flex items-center justify-center rounded-xl bg-white dark:bg-slate-950 hover:bg-slate-50 hover:scale-105 active:scale-95 transition-all text-slate-700 dark:text-slate-350 shadow-sm"
+                  aria-label={isInWishlist ? "Remove from wishlist" : "Add to wishlist"}
+                  aria-pressed={isInWishlist}
+                  className="h-11 w-11 border border-slate-200 dark:border-slate-800 flex items-center justify-center rounded-xl bg-white dark:bg-slate-950 hover:bg-slate-50 hover:scale-105 active:scale-95 transition-transform text-slate-700 dark:text-slate-350 shadow-sm"
                   title={isInWishlist ? "Remove from wishlist" : "Add to wishlist"}
                 >
-                  <Heart size={16} className={cn("transition-colors", isInWishlist ? "fill-rose-500 text-rose-500" : "")} />
+                  <Heart size={16} className={cn("transition-colors", isInWishlist ? "fill-rose-500 text-rose-500" : "")} aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={handleShare}
-                  className="h-11 w-11 border border-slate-200 dark:border-slate-800 flex items-center justify-center rounded-xl bg-white dark:bg-slate-950 hover:bg-slate-50 hover:scale-105 active:scale-95 transition-all text-slate-700 dark:text-slate-350 shadow-sm"
+                  aria-label="Share product"
+                  className="h-11 w-11 border border-slate-200 dark:border-slate-800 flex items-center justify-center rounded-xl bg-white dark:bg-slate-950 hover:bg-slate-50 hover:scale-105 active:scale-95 transition-transform text-slate-700 dark:text-slate-350 shadow-sm"
                   title="Share product"
                 >
-                  <Share2 size={16} />
+                  <Share2 size={16} aria-hidden="true" />
                 </button>
               </div>
 

@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useSettings } from '../contexts/SettingsContext';
 import { useSeasonalCampaign } from '@/contexts/SeasonalCampaignContext';
-import { getImageUrl } from '@/config';
+import { getImageUrl, getResponsiveImageSrcSet } from '@/config';
 
 const HomeHero = () => {
   const { heroSlides, promoBanners, loading } = useSettings();
@@ -158,28 +158,6 @@ const HomeHero = () => {
     }
   }, [goToNextSlide, totalSlides]);
 
-  // Preload slides images
-  useEffect(() => {
-    if (enabledSlides.length > 0) {
-      const preloadImage = (src: string, index: number) => {
-        if (!src) return;
-        const img = new Image();
-        img.onload = () => handleImageLoad(index);
-        img.onerror = () => handleImageLoad(index);
-        img.src = src;
-      };
-
-      const rawCurrentSrc = isMobile && enabledSlides[currentSlide]?.mobileImage 
-        ? enabledSlides[currentSlide].mobileImage 
-        : enabledSlides[currentSlide]?.image;
-      const currentSlideSrc = getImageUrl(rawCurrentSrc, isMobile ? { width: 720 } : { width: 1400 });
-
-      if (currentSlideSrc) {
-        preloadImage(currentSlideSrc, currentSlide);
-      }
-    }
-  }, [enabledSlides, currentSlide, isMobile, handleImageLoad]);
-
   if (loading && enabledSlides.length === 0 && !hasSideContent) {
     return (
       <div className="relative overflow-hidden bg-gray-200 shadow-sm animate-pulse mx-3 sm:mx-4 md:mx-6 lg:mx-8 rounded-2xl sm:rounded-3xl h-[140px] sm:h-[320px] lg:h-[450px]">
@@ -231,7 +209,12 @@ const HomeHero = () => {
           ) : (
             enabledSlides.map((slide, index) => {
             const rawSlideImage = isMobile && slide.mobileImage ? slide.mobileImage : slide.image;
-            const slideImage = getImageUrl(rawSlideImage, isMobile ? { width: 720 } : { width: 1400 });
+            const slideImage = getImageUrl(rawSlideImage, isMobile ? { width: 720 } : { width: 1200 });
+            const slideSrcSet = getResponsiveImageSrcSet(
+              rawSlideImage,
+              isMobile ? [400, 640, 800] : [640, 960, 1280],
+              { crop: 'scale' }
+            );
             const overlayOpacity = slide.overlayOpacity !== undefined ? slide.overlayOpacity : 0.35;
             const textCol = slide.textColor || '#ffffff';
 
@@ -239,26 +222,26 @@ const HomeHero = () => {
               <div
                 key={slide.id || index}
                 className={cn(
-                  "absolute inset-0 w-full h-full transition-opacity duration-700 ease-in-out",
-                  index === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"
+                  "absolute inset-0 w-full h-full transition-opacity duration-500 ease-in-out",
+                  index === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
                 )}
               >
-                {/* Skeleton loading display */}
-                {!imagesLoaded[index] && (
-                  <div className="absolute inset-0 bg-gradient-to-br from-gray-100 to-gray-200 animate-pulse flex items-center justify-center" />
-                )}
-
-                {/* Slide Image */}
+                {/* Slide Image — LCP image paints immediately without opacity-0 hide */}
                 <img
                   src={slideImage}
+                  srcSet={slideSrcSet}
+                  sizes={hasSideContent ? "(max-width: 1024px) 100vw, 66vw" : "100vw"}
                   alt={slide.title?.trim() || "Fresh flower bouquets and cakes delivery in Hyderabad"}
+                  width={isMobile ? 720 : 1200}
+                  height={isMobile ? 280 : 450}
                   className={cn(
-                    "absolute inset-0 w-full h-full object-cover transition-all duration-700",
-                    imagesLoaded[index] ? "opacity-100 scale-100" : "opacity-0 scale-105"
+                    "absolute inset-0 w-full h-full object-cover transition-opacity duration-300",
+                    index === 0 || imagesLoaded[index] ? "opacity-100" : "opacity-0"
                   )}
                   onLoad={() => handleImageLoad(index)}
                   onError={(e) => handleImageError(e, index)}
                   loading={index === 0 ? "eager" : "lazy"}
+                  decoding={index === 0 ? "sync" : "async"}
                   {...(index === 0 ? { fetchPriority: "high" } : {})}
                 />
 
@@ -320,43 +303,45 @@ const HomeHero = () => {
           {totalSlides > 1 && (
             <>
               <button
+                type="button"
                 onClick={goToPrevSlide}
-                className="absolute left-2 sm:left-4 top-1/2 transform -translate-y-1/2 z-20 bg-white/25 hover:bg-white/40 backdrop-blur-md rounded-full p-1 sm:p-2.5 transition-all duration-200 hover:scale-115 hidden sm:flex"
+                className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 bg-white/25 hover:bg-white/40 backdrop-blur-md rounded-full h-10 w-10 items-center justify-center transition-transform duration-200 hover:scale-110 hidden sm:flex"
                 aria-label="Previous slide"
               >
-                <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
+                <ChevronLeft className="w-4 h-4 text-white" aria-hidden="true" />
               </button>
               <button
+                type="button"
                 onClick={goToNextSlide}
-                className="absolute right-2 sm:right-4 top-1/2 transform -translate-y-1/2 z-20 bg-white/25 hover:bg-white/40 backdrop-blur-md rounded-full p-1 sm:p-2.5 transition-all duration-200 hover:scale-115 hidden sm:flex"
+                className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 bg-white/25 hover:bg-white/40 backdrop-blur-md rounded-full h-10 w-10 items-center justify-center transition-transform duration-200 hover:scale-110 hidden sm:flex"
                 aria-label="Next slide"
               >
-                <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
+                <ChevronRight className="w-4 h-4 text-white" aria-hidden="true" />
               </button>
             </>
           )}
 
           {/* Slide progress indicators */}
           {totalSlides > 1 && (
-            <div className={cn(
-              "absolute left-1/2 transform -translate-x-1/2 z-20 flex",
-              // Mobile: bottom with tighter spacing | Desktop: standard
-              "bottom-1.5 sm:bottom-4 space-x-1 sm:space-x-2"
-            )}>
+            <div className="absolute left-1/2 -translate-x-1/2 z-20 flex bottom-1 sm:bottom-3 gap-0.5 sm:gap-1">
               {enabledSlides.map((_, index) => (
                 <button
                   key={index}
+                  type="button"
                   onClick={() => !isTransitioning && setCurrentSlide(index)}
-                  className={cn(
-                    "rounded-full transition-all duration-300",
-                    // Mobile: tiny dots | Desktop: standard dots
-                    "w-1 h-1 sm:w-2 sm:h-2",
-                    index === currentSlide
-                      ? "bg-white w-3 sm:w-5"
-                      : "bg-white/40 hover:bg-white/60 hover:scale-110"
-                  )}
+                  className="flex h-7 min-w-[28px] sm:h-8 sm:min-w-[32px] items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full"
                   aria-label={`Go to slide ${index + 1}`}
-                />
+                  aria-current={index === currentSlide ? "true" : undefined}
+                >
+                  <span
+                    className={cn(
+                      "block rounded-full transition-opacity duration-200 h-1.5 sm:h-2",
+                      index === currentSlide
+                        ? "bg-white w-4 sm:w-5 opacity-100"
+                        : "bg-white/60 w-1.5 sm:w-2 opacity-75"
+                    )}
+                  />
+                </button>
               ))}
             </div>
           )}
@@ -378,7 +363,10 @@ const HomeHero = () => {
                 <img 
                   src={singleFestivalDetails.bannerImage} 
                   alt={singleFestivalDetails.titleText} 
+                  width={640}
+                  height={450}
                   loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
 
@@ -446,7 +434,10 @@ const HomeHero = () => {
                   <img 
                     src={getImageUrl(banner.image, { width: 640 })} 
                     alt={banner.title || "Promotional gift offer"} 
+                    width={640}
+                    height={225}
                     loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                 )}
@@ -498,6 +489,10 @@ const HomeHero = () => {
           <img 
             src={singleFestivalDetails.bannerImage} 
             alt={singleFestivalDetails.titleText} 
+            width={640}
+            height={200}
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
           />
 

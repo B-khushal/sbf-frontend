@@ -10,29 +10,25 @@ const injectShimmerCSS = () => {
   style.id = id;
   style.innerHTML = `
     @keyframes skeleton-shimmer-anim {
-      0% {
-        background-position: -200% 0;
+      0%, 100% {
+        opacity: 0.55;
       }
-      100% {
-        background-position: 200% 0;
+      50% {
+        opacity: 1;
       }
     }
     .skeleton-shimmer {
-      background: linear-gradient(90deg, #F7F7F7 25%, #ECECEC 50%, #F7F7F7 75%);
-      background-size: 200% 100%;
-      animation: skeleton-shimmer-anim 1.5s infinite linear;
+      background-color: #efefef;
+      animation: skeleton-shimmer-anim 1.5s infinite ease-in-out;
+      will-change: opacity;
     }
     .dark .skeleton-shimmer {
-      background: linear-gradient(90deg, #2A2A2A 25%, #3B3B3B 50%, #2A2A2A 75%);
-      background-size: 200% 100%;
+      background-color: #2f2f2f;
     }
     @media (prefers-reduced-motion: reduce) {
       .skeleton-shimmer {
         animation: none !important;
-        background: #F7F7F7 !important;
-      }
-      .dark .skeleton-shimmer {
-        background: #2A2A2A !important;
+        opacity: 1 !important;
       }
     }
   `;
@@ -50,21 +46,12 @@ const ShimmerProvider: React.FC<{ children: React.ReactNode }> = ({ children }) 
 export const HeroSkeleton: React.FC = () => {
   return (
     <ShimmerProvider>
-      <div className="relative w-full overflow-hidden px-3 xs:px-4 sm:px-6 md:px-8 lg:px-12 my-4" aria-hidden="true">
-        <div className="skeleton-shimmer w-full h-[260px] md:h-[520px] rounded-[16px] md:rounded-[24px] relative flex flex-col justify-end p-6 md:p-12">
-          <div className="space-y-4 max-w-lg mb-8 md:mb-12">
-            <div className="h-8 md:h-12 w-3/4 bg-white/25 rounded-lg"></div>
-            <div className="h-4 md:h-6 w-1/2 bg-white/20 rounded-lg"></div>
-            <div className="h-10 md:h-12 w-full max-w-md bg-white/20 rounded-xl mt-4"></div>
-            <div className="flex gap-3 mt-4">
-              <div className="h-8 md:h-10 w-24 bg-white/20 rounded-lg"></div>
-              <div className="h-8 md:h-10 w-24 bg-white/20 rounded-lg"></div>
-            </div>
-          </div>
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-            <div className="h-2 w-8 bg-white/40 rounded-full"></div>
-            <div className="h-2 w-2 bg-white/20 rounded-full"></div>
-            <div className="h-2 w-2 bg-white/20 rounded-full"></div>
+      <div className="relative w-full overflow-hidden px-3 sm:px-4 md:px-6 lg:px-8 my-2 sm:my-4" aria-hidden="true">
+        <div className="skeleton-shimmer w-full h-[140px] xs:h-[160px] sm:h-[300px] md:h-[380px] lg:h-[450px] rounded-2xl sm:rounded-[28px] relative flex flex-col justify-end p-4 sm:p-10">
+          <div className="space-y-2 sm:space-y-3 max-w-lg">
+            <div className="h-5 sm:h-10 w-3/4 bg-white/30 rounded-lg"></div>
+            <div className="hidden sm:block h-5 w-1/2 bg-white/25 rounded-lg"></div>
+            <div className="h-7 sm:h-10 w-28 sm:w-36 bg-white/30 rounded-xl mt-2"></div>
           </div>
         </div>
       </div>

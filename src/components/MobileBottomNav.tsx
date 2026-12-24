@@ -413,26 +413,21 @@ export const MobileBottomNav = () => {
   };
 
   const content = (
-    <div 
+    <nav
+      aria-label="Mobile quick navigation"
       className={cn(
-        "mobile-bottom-nav lg:hidden border-t px-1 pt-1.5 pb-1 transition-all duration-300 rounded-t-[1.5rem]",
+        "mobile-bottom-nav lg:hidden border-t px-1 pt-1.5 pb-1 transition-colors duration-200 rounded-t-[1.5rem]",
         isGlass
-          ? "bg-white/70 dark:bg-slate-900/75 backdrop-blur-2xl border-white/30 dark:border-slate-800/40"
+          ? "bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border-white/30 dark:border-slate-800/40"
           : "bg-white dark:bg-slate-900 border-gray-100 dark:border-slate-800"
       )}
       style={containerStyle}
     >
-      {/* CSS Animations — optimized for 60fps */}
+      {/* GPU-composited transform/opacity animations only */}
       <style>{`
         @keyframes floatVertical {
-          0% { transform: translateY(0); }
+          0%, 100% { transform: translateY(0); }
           50% { transform: translateY(-3.5px); }
-          100% { transform: translateY(0); }
-        }
-        @keyframes floatPulse {
-          0% { box-shadow: 0 4px 12px -3px var(--glow-color); }
-          50% { box-shadow: 0 8px 20px 0px var(--glow-color); }
-          100% { box-shadow: 0 4px 12px -3px var(--glow-color); }
         }
         @keyframes particleRise {
           0% { transform: translate(0, 0) scale(1); opacity: 0.6; }
@@ -441,10 +436,6 @@ export const MobileBottomNav = () => {
         .animate-float-vertical {
           animation: floatVertical 3.5s ease-in-out infinite;
           will-change: transform;
-        }
-        .animate-glow-pulse {
-          animation: floatPulse 2.5s ease-in-out infinite;
-          will-change: box-shadow;
         }
       `}</style>
 
@@ -524,10 +515,10 @@ export const MobileBottomNav = () => {
               to={item.href}
               data-cart-target={item.id === 'cart' ? 'true' : undefined}
               className={cn(
-                "relative flex flex-col items-center justify-center h-full py-1 text-[10px] font-semibold transition-all duration-200 rounded-xl z-10 select-none",
+                "relative flex flex-col items-center justify-center min-h-[44px] h-full py-1 text-[10px] font-semibold transition-transform duration-200 rounded-xl z-10 select-none",
                 item.isActive 
-                  ? (activeColor ? "" : "text-primary font-bold")
-                  : "text-gray-500 hover:text-primary dark:text-gray-400",
+                  ? (activeColor ? "" : "text-[#9D174D] font-bold")
+                  : "text-gray-600 hover:text-[#9D174D] dark:text-gray-300",
                 item.id === 'cart' && cartPulsing && "scale-110 text-[#BE185D]"
               )}
               style={item.isActive && activeColor ? {
@@ -573,7 +564,7 @@ export const MobileBottomNav = () => {
           );
         })}
       </div>
-    </div>
+    </nav>
   );
 
   return createPortal(content, document.body);

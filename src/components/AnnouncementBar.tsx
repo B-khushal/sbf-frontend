@@ -84,7 +84,7 @@ export const AnnouncementBar: React.FC = () => {
 
   return (
     <div
-      className="relative w-full overflow-hidden border-b border-white/15 py-2 sm:py-2.5 z-50 transition-all duration-300"
+      className="relative w-full h-9 sm:h-10 flex items-center overflow-hidden border-b border-white/15 z-50"
       style={{ background: bgColor }}
     >
       <div className="flex w-full overflow-hidden whitespace-nowrap pr-12">
@@ -112,7 +112,7 @@ export const AnnouncementBar: React.FC = () => {
       <button
         type="button"
         onClick={handleDismiss}
-        className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center p-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/20 transition-all duration-200 z-10 hover:scale-105"
+        className="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/20 transition-colors duration-200 z-10"
         style={{ color: textColor }}
         aria-label="Dismiss announcement"
       >
@@ -123,6 +123,7 @@ export const AnnouncementBar: React.FC = () => {
           strokeWidth="2.5"
           stroke="currentColor"
           className="w-3.5 h-3.5"
+          aria-hidden="true"
         >
           <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>

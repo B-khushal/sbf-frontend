@@ -154,6 +154,29 @@ export const getImageUrl = (imagePath: string | undefined, options?: {
   return finalUrl;
 };
 
+// Generate responsive srcset for Cloudinary images to avoid serving oversized images on mobile
+export const getResponsiveImageSrcSet = (
+  imagePath: string | undefined,
+  widths: number[],
+  options?: {
+    aspectRatio?: number; // height / width (e.g. 1.25 for 4:5)
+    crop?: string;
+  }
+): string | undefined => {
+  if (!imagePath || !imagePath.startsWith('https://res.cloudinary.com')) {
+    return undefined;
+  }
+  const crop = options?.crop || 'fill';
+  const ratio = options?.aspectRatio;
+  return widths
+    .map((w) => {
+      const h = ratio ? Math.round(w * ratio) : undefined;
+      const url = getImageUrl(imagePath, { width: w, height: h, crop });
+      return `${url} ${w}w`;
+    })
+    .join(', ');
+};
+
 // Generate thumbnail URLs for product listings
 export const getThumbnailUrl = (imagePath: string | undefined, size: number = 300, bustCache: boolean = false): string => {
   return getImageUrl(imagePath, {

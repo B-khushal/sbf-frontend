@@ -194,7 +194,7 @@ const Navigation: React.FC<NavigationProps> = () => {
     headerSettings.logo.includes("logo_final_tp7ymk") ||
     headerSettings.logo.includes("logo_f_without_bg") ||
     headerSettings.logo === "/images/logo-header.png"
-      ? "/images/logo-header.png?v=3"
+      ? "/images/logo-header.webp?v=3"
       : getImageUrl(headerSettings.logo, { width: 280 });
 
   const curatedShopCollections = useMemo(
@@ -941,6 +941,7 @@ const Navigation: React.FC<NavigationProps> = () => {
                     }}
                     type="text"
                     role="combobox"
+                    aria-label="Search flowers, cakes, plants, and gifts"
                     aria-expanded={shouldShowSearchDropdown}
                     aria-autocomplete="list"
                     aria-controls="sbf-search-listbox"
@@ -1171,9 +1172,9 @@ const Navigation: React.FC<NavigationProps> = () => {
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open navigation menu"
                 aria-expanded={mobileMenuOpen}
-                className="xl:hidden flex h-9 w-9 items-center justify-center rounded-full text-white/95 transition-colors hover:bg-white/15 active:scale-95"
+                className="xl:hidden flex h-10 w-10 items-center justify-center rounded-full text-white/95 transition-colors hover:bg-white/15 active:scale-95"
               >
-                <Menu className="h-5 w-5" />
+                <Menu className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
           </div>

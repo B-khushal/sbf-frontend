@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navigation from './Navigation';
 import Footer from './Footer';
@@ -25,8 +25,6 @@ const MainLayout: React.FC = () => {
 
   const isAnnouncementEnabled = headerSettings?.announcementBar?.enabled ?? true;
   const [showAnnouncement, setShowAnnouncement] = useState(true);
-  const [measuredHeaderHeight, setMeasuredHeaderHeight] = useState<number | null>(null);
-  const headerStackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // Clear legacy permanent flag on layout mount so next refresh always shows announcement
@@ -44,54 +42,25 @@ const MainLayout: React.FC = () => {
 
   const isAnnouncementVisible = isAnnouncementEnabled && showAnnouncement;
 
-  // Dynamically match spacer height to the actual fixed header stack across mobile -> 4K
-  useEffect(() => {
-    const el = headerStackRef.current;
-    if (!el) return;
-
-    const updateHeight = () => {
-      const nextHeight = Math.ceil(el.getBoundingClientRect().height);
-      if (nextHeight > 0) {
-        setMeasuredHeaderHeight(nextHeight);
-      }
-    };
-
-    updateHeight();
-
-    let resizeObserver: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined') {
-      resizeObserver = new ResizeObserver(updateHeight);
-      resizeObserver.observe(el);
-    }
-    window.addEventListener('resize', updateHeight);
-
-    return () => {
-      window.removeEventListener('resize', updateHeight);
-      resizeObserver?.disconnect();
-    };
-  }, [isAnnouncementVisible, showCategoryMenu]);
-
-  const fallbackSpacerClass = showCategoryMenu
+  // Deterministic fixed-header spacer heights (Announcement: 36/40px, Nav: 56/60/64px, CategoryMenu: 40/44px)
+  // Eliminates mount-time getBoundingClientRect forced reflow and Cumulative Layout Shift
+  const spacerClass = showCategoryMenu
     ? (isAnnouncementVisible
-        ? 'h-[132px] md:h-[144px] lg:h-[156px]'
-        : 'h-[96px] md:h-[108px] lg:h-[120px]')
+        ? 'h-[132px] sm:h-[140px] md:h-[144px] lg:h-[148px]'
+        : 'h-[96px] sm:h-[100px] md:h-[104px] lg:h-[108px]')
     : (isAnnouncementVisible
-        ? 'h-[92px] md:h-[104px] lg:h-[116px]'
-        : 'h-[56px] md:h-[68px] lg:h-[80px]');
+        ? 'h-[92px] sm:h-[100px] lg:h-[104px]'
+        : 'h-[56px] sm:h-[60px] lg:h-[64px]');
 
   return (
     <div className="flex flex-col min-h-screen">
       <MixedCartModal />
-      <div ref={headerStackRef} className="fixed top-0 inset-x-0 z-50">
+      <div className="fixed top-0 inset-x-0 z-50">
         {isAnnouncementVisible && <AnnouncementBar />}
         <Navigation />
         {showCategoryMenu && <CategoryMenu />}
       </div>
-      <div
-        className={measuredHeaderHeight === null ? fallbackSpacerClass : undefined}
-        style={measuredHeaderHeight !== null ? { height: `${measuredHeaderHeight}px` } : undefined}
-        aria-hidden="true"
-      />
+      <div className={spacerClass} aria-hidden="true" />
       <main className="flex-grow pb-[120px] md:pb-0">
         <Outlet />
       </main>

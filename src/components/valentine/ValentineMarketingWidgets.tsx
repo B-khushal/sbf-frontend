@@ -70,11 +70,13 @@ export const ExitIntentPopup: React.FC<ExitIntentPopupProps> = ({
           className="relative bg-white rounded-3xl overflow-hidden shadow-2xl border border-rose-100 max-w-md w-full p-6 text-center space-y-6"
         >
           {/* Close button */}
-          <button 
+          <button
+            type="button"
+            aria-label="Close offer dialog"
             onClick={handleClose}
-            className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 bg-gray-50 hover:bg-gray-100 p-1.5 rounded-full transition-colors"
+            className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center text-gray-500 hover:text-gray-800 bg-gray-50 hover:bg-gray-100 rounded-full transition-colors"
           >
-            <X size={18} />
+            <X size={18} aria-hidden="true" />
           </button>
 
           <div className="w-16 h-16 bg-rose-50 rounded-2xl flex items-center justify-center mx-auto text-rose-500">

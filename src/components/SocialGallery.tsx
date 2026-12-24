@@ -136,7 +136,10 @@ export const SocialGallery: React.FC = () => {
               <img
                 src={item.image}
                 alt="Customer joy flowers"
+                width={400}
+                height={400}
                 loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
 
@@ -178,6 +181,7 @@ export const SocialGallery: React.FC = () => {
               <div className="relative w-full bg-white flex flex-col justify-center items-center min-h-[500px]">
                 <iframe
                   src={activePostEmbedUrl}
+                  title="Spring Blossoms Florist Instagram post"
                   className="w-full min-h-[500px] border-0"
                   scrolling="no"
                   allowTransparency={true}

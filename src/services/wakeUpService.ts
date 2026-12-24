@@ -33,8 +33,8 @@ const wakeUpBackend = async (): Promise<boolean> => {
       console.warn('⚠️ Backend wake-up returned non-OK status:', response.status);
       return false;
     }
-  } catch (error) {
-    console.error('❌ Failed to wake up backend:', error);
+  } catch {
+    // Non-blocking background keep-alive; avoid noisy console errors in production
     return false;
   }
 };
@@ -86,8 +86,8 @@ export const manualWakeUp = async (): Promise<boolean> => {
 // Auto-start the service when this module is imported
 // Only start in production or when backend is remote
 if (!BACKEND_URL.includes('localhost') && !BACKEND_URL.includes('127.0.0.1')) {
-  // Start after a short delay to allow app initialization
+  // Defer keep-alive ping well after initial page load so it never competes with critical requests
   setTimeout(() => {
     startWakeUpService();
-  }, 5000); // 5 seconds delay
+  }, 15000);
 } 

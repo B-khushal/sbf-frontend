@@ -186,6 +186,7 @@ export const BudgetFriendlySection: React.FC<BudgetFriendlySectionProps> = ({
         {/* Single-Row Side-Scroll Product Carousel */}
         {loading ? (
           <div
+            role="status"
             className="flex flex-nowrap gap-3.5 sm:gap-5 overflow-x-hidden py-1"
             aria-busy="true"
             aria-label="Loading budget-friendly gifts"

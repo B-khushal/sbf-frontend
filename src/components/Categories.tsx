@@ -97,7 +97,9 @@ const CategoryCircleItem = ({ category, index }: { category: any; index: number;
         <img
           src={getImageUrl(category.image, { width: 160, height: 160, crop: 'fill' })}
           alt={`${category.name} collection`}
-          loading={index < 6 ? 'eager' : 'lazy'}
+          width={72}
+          height={72}
+          loading={index < 5 ? 'eager' : 'lazy'}
           decoding="async"
           onLoad={() => setImageLoaded(true)}
           className="w-full h-full object-cover"
@@ -147,6 +149,8 @@ const CategoryCard = ({ category, index = 0, onCardClick }: CategoryCardProps) =
         <img
           src={getImageUrl(category.image, { width: 400, height: 500, crop: 'fill' })}
           alt={`${category.name} collection`}
+          width={212}
+          height={265}
           loading={index < 6 ? 'eager' : 'lazy'}
           decoding="async"
           onLoad={() => setImageLoaded(true)}
@@ -358,8 +362,12 @@ const Categories = ({ title, subtitle }: CategoriesProps) => {
               >
                 {banner.image && (
                   <img
-                    src={banner.image}
+                    src={getImageUrl(banner.image, { width: 640 })}
                     alt={banner.title}
+                    width={640}
+                    height={180}
+                    loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 w-full h-full object-cover"
                   />
                 )}
@@ -380,8 +388,8 @@ const Categories = ({ title, subtitle }: CategoriesProps) => {
         {/* Section Header */}
         <div className="text-center mb-4 sm:mb-6 md:mb-7">
           {/* Pill Badge */}
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF0F5] border border-[#f3d7e2]/80 px-3.5 py-1 text-[10px] font-bold tracking-[0.18em] text-[#b53d69] uppercase mb-3 shadow-sm">
-            <Sparkles className="h-3 w-3 animate-pulse text-[#b53d69]" />
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF0F5] border border-[#f3d7e2]/80 px-3.5 py-1 text-[10px] font-bold tracking-[0.18em] text-[#9d174d] uppercase mb-3 shadow-sm">
+            <Sparkles className="h-3 w-3 text-[#9d174d]" aria-hidden="true" />
             Curated Gifting Collections
           </div>
           {/* Heading */}
@@ -389,7 +397,7 @@ const Categories = ({ title, subtitle }: CategoriesProps) => {
             {title || "Shop By Category"}
           </h2>
           {/* Subtitle */}
-          <p className="mt-2 text-xs sm:text-sm text-gray-500 max-w-lg mx-auto leading-relaxed px-2">
+          <p className="mt-2 text-xs sm:text-sm text-gray-600 max-w-lg mx-auto leading-relaxed px-2">
             {subtitle || "Discover curated luxury floral arrangements, cakes and gifts for every occasion."}
           </p>
         </div>
@@ -478,15 +486,15 @@ const Categories = ({ title, subtitle }: CategoriesProps) => {
             ))}
           </div>
 
-          {/* Sleek Scroll Progress Bar at the Bottom */}
+          {/* Sleek Scroll Progress Bar at the Bottom — GPU-composited translateX */}
           {enabledCategories.length > 3 && (
             <div className="flex items-center justify-center mt-5 sm:mt-7">
               <div className="relative h-1 sm:h-1.5 w-28 sm:w-36 bg-pink-100/80 rounded-full overflow-hidden">
                 <div
-                  className="absolute top-0 bottom-0 bg-gradient-to-r from-pink-500 to-rose-500 rounded-full transition-all duration-150"
+                  className="absolute inset-y-0 left-0 bg-gradient-to-r from-pink-500 to-rose-500 rounded-full transition-transform duration-150 will-change-transform"
                   style={{
                     width: '35%',
-                    left: `${(scrollProgress / 100) * 65}%`,
+                    transform: `translateX(${(scrollProgress / 100) * 185}%)`,
                   }}
                 />
               </div>

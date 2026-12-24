@@ -25,6 +25,7 @@ const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
   '.mjs': 'application/javascript; charset=utf-8',
+  '.map': 'application/json; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
@@ -66,6 +67,22 @@ const safeEnd = (res, data = null) => {
   }
 };
 
+const CSP_HEADER = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'self'",
+  "script-src 'self' 'unsafe-inline' https://checkout.razorpay.com https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://accounts.google.com https://apis.google.com https://www.instagram.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https://res.cloudinary.com https://api.sbflorist.in https://images.unsplash.com https://www.facebook.com https://www.google-analytics.com https://www.googletagmanager.com https://lh3.googleusercontent.com https://placehold.co https://*.cdninstagram.com https://*.fbcdn.net",
+  "media-src 'self' blob: https://res.cloudinary.com https://api.sbflorist.in",
+  "connect-src 'self' https://api.sbflorist.in wss://api.sbflorist.in https://lumberjack.razorpay.com https://api.razorpay.com https://checkout.razorpay.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com https://accounts.google.com https://res.cloudinary.com",
+  "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com https://accounts.google.com https://www.google.com https://maps.google.com https://www.instagram.com",
+  "form-action 'self' https://api.razorpay.com https://checkout.razorpay.com",
+  "upgrade-insecure-requests"
+].join('; ') + ';';
+
 const serveFile = (req, res, filePath, contentTypeOverride = null, cacheControl = 'public, max-age=3600') => {
   try {
     if (!fs.existsSync(filePath)) {
@@ -79,15 +96,41 @@ const serveFile = (req, res, filePath, contentTypeOverride = null, cacheControl 
     const ext = path.extname(filePath).toLowerCase();
     const contentType = contentTypeOverride || MIME_TYPES[ext] || 'application/octet-stream';
 
-    const written = safeWriteHeaders(res, 200, {
+    // Serve pre-compressed Brotli or Gzip sibling file when supported by client
+    const acceptEncoding = String(req.headers['accept-encoding'] || '');
+    let actualPath = filePath;
+    let actualSize = stat.size;
+    let contentEncoding = null;
+    if (ext === '.js' || ext === '.css' || ext === '.svg' || ext === '.json' || ext === '.xml' || ext === '.html') {
+      if (acceptEncoding.includes('br') && fs.existsSync(`${filePath}.br`)) {
+        actualPath = `${filePath}.br`;
+        actualSize = fs.statSync(actualPath).size;
+        contentEncoding = 'br';
+      } else if (acceptEncoding.includes('gzip') && fs.existsSync(`${filePath}.gz`)) {
+        actualPath = `${filePath}.gz`;
+        actualSize = fs.statSync(actualPath).size;
+        contentEncoding = 'gzip';
+      }
+    }
+
+    const headers = {
       'Content-Type': contentType,
-      'Content-Length': stat.size,
+      'Content-Length': actualSize,
       'Cache-Control': cacheControl,
-      'Strict-Transport-Security': 'max-age=31536000',
+      'Vary': 'Accept-Encoding',
+      'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'SAMEORIGIN',
-      'Referrer-Policy': 'strict-origin-when-cross-origin'
-    });
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+      'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
+      'Content-Security-Policy': CSP_HEADER
+    };
+    if (contentEncoding) {
+      headers['Content-Encoding'] = contentEncoding;
+    }
+
+    const written = safeWriteHeaders(res, 200, headers);
 
     if (!written) return true;
 
@@ -97,7 +140,7 @@ const serveFile = (req, res, filePath, contentTypeOverride = null, cacheControl 
       return true;
     }
 
-    const stream = fs.createReadStream(filePath);
+    const stream = fs.createReadStream(actualPath);
     stream.on('error', (err) => {
       console.warn('[SBF Frontend Server] File stream read error:', err?.message);
       safeEnd(res);
@@ -242,6 +285,15 @@ const handleRequest = (req, res) => {
     return;
   }
 
+  // 3b. llms.txt — AI discovery manifest (plain text UTF-8)
+  if (/^\/llms\.txt$/i.test(pathname)) {
+    if (serveFile(req, res, path.join(DIST_DIR, 'llms.txt'), 'text/plain; charset=utf-8', 'public, max-age=86400')) return;
+    if (serveFile(req, res, path.join(PUBLIC_DIR, 'llms.txt'), 'text/plain; charset=utf-8', 'public, max-age=86400')) return;
+    safeWriteHeaders(res, 404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    safeEnd(res, 'Not Found');
+    return;
+  }
+
   // 4. Proxy /api/* requests to backend
   if (pathname.startsWith('/api/')) {
     proxyToBackend(req, res, rawUrl, () => {
@@ -255,8 +307,13 @@ const handleRequest = (req, res) => {
   const safeRelPath = path.normalize(pathname).replace(/^(\.\.(\/|\\|$))+/, '').replace(/^[/\\]+/, '');
   if (safeRelPath) {
     const candidateFile = path.join(DIST_DIR, safeRelPath);
-    const isHashedAsset = safeRelPath.startsWith('assets/');
-    const cacheHeader = isHashedAsset ? 'public, max-age=31536000, immutable' : 'public, max-age=3600';
+    const isLongCacheAsset =
+      safeRelPath.startsWith('assets/') ||
+      safeRelPath.startsWith('images/') ||
+      safeRelPath.startsWith('favicons/') ||
+      safeRelPath.startsWith('fonts/') ||
+      /\.(?:js|css|map|woff2?|ttf|eot|webp|avif|png|jpg|jpeg|svg|ico)$/i.test(safeRelPath);
+    const cacheHeader = isLongCacheAsset ? 'public, max-age=31536000, immutable' : 'public, max-age=3600';
     if (serveFile(req, res, candidateFile, null, cacheHeader)) {
       return;
     }

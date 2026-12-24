@@ -164,11 +164,13 @@ export const DeliveryLocationSelector: React.FC<DeliveryLocationSelectorProps> =
           <p className="text-[11px] text-slate-500 mt-0.5">Hyderabad & Secunderabad Twin Cities</p>
         </div>
         {isMobile && (
-          <button 
+          <button
+            type="button"
+            aria-label="Close delivery location selector"
             onClick={() => setIsOpen(false)} 
-            className="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full text-slate-400 hover:text-slate-650"
+            className="flex h-9 w-9 items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full text-slate-600 hover:text-slate-900"
           >
-            <X size={16} />
+            <X size={16} aria-hidden="true" />
           </button>
         )}
       </div>
@@ -280,36 +282,42 @@ export const DeliveryLocationSelector: React.FC<DeliveryLocationSelectorProps> =
     <div ref={containerRef} className={cn("relative inline-block", className)}>
       {/* Trigger Button */}
       {variant === 'mobile' ? (
-        <div 
+        <button
+          type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="w-full flex items-center justify-between bg-sky-50/70 dark:bg-sky-950/20 border border-sky-100/50 dark:border-sky-900/40 rounded-xl px-4 py-2.5 cursor-pointer hover:bg-sky-100/40 transition-colors select-none"
+          aria-expanded={isOpen}
+          aria-label={`Select delivery pincode, current: ${displayText}`}
+          className="w-full flex items-center justify-between bg-sky-50/70 dark:bg-sky-950/20 border border-sky-100/50 dark:border-sky-900/40 rounded-xl px-4 py-2.5 cursor-pointer hover:bg-sky-100/40 transition-colors select-none text-left"
         >
           <div className="flex items-center gap-2">
-            <span className="text-lg">🇮🇳</span>
+            <span className="text-lg" aria-hidden="true">🇮🇳</span>
             <span className="text-xs font-semibold text-sky-900 dark:text-sky-300 tracking-wide uppercase">
               {selectedLocation ? 'Deliver to:' : 'Deliver To ?'}
             </span>
-            <span className="text-xs font-medium text-sky-850 dark:text-sky-200 truncate max-w-[180px]">
+            <span className="text-xs font-medium text-sky-900 dark:text-sky-200 truncate max-w-[180px]">
               {selectedLocation ? displayText : 'Select Pincode'}
             </span>
           </div>
-          <Edit2 size={13} className="text-sky-500" />
-        </div>
+          <Edit2 size={13} className="text-sky-600" aria-hidden="true" />
+        </button>
       ) : (
-        <div 
+        <button
+          type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="flex items-center gap-2 px-3 py-1.5 bg-white/15 hover:bg-white/25 border border-white/25 rounded-full cursor-pointer backdrop-blur-md transition-all duration-200 group whitespace-nowrap select-none"
+          aria-expanded={isOpen}
+          aria-label={`Select delivery pincode, current: ${displayText}`}
+          className="flex items-center gap-2 px-3 py-1.5 bg-white/15 hover:bg-white/25 border border-white/25 rounded-full cursor-pointer backdrop-blur-md transition-colors duration-200 group whitespace-nowrap select-none"
         >
-          <span className="text-sm group-hover:scale-110 transition-transform hidden sm:inline">🇮🇳</span>
-          <MapPin size={14} className="text-pink-200 group-hover:scale-110 transition-transform sm:hidden" />
+          <span className="text-sm group-hover:scale-110 transition-transform hidden sm:inline" aria-hidden="true">🇮🇳</span>
+          <MapPin size={14} className="text-pink-200 group-hover:scale-110 transition-transform sm:hidden" aria-hidden="true" />
           <div className="flex flex-col text-left leading-tight">
-            <span className="text-[8px] sm:text-[9px] font-semibold text-pink-100/80 uppercase tracking-wider hidden sm:block">Deliver To</span>
+            <span className="text-[8px] sm:text-[9px] font-semibold text-pink-100/90 uppercase tracking-wider hidden sm:block">Deliver To</span>
             <span className="text-[11px] sm:text-[12px] font-semibold text-white max-w-[80px] sm:max-w-[125px] truncate">
               {selectedLocation ? displayText : 'Select Pincode'}
             </span>
           </div>
-          <Edit2 size={10} className="text-white/75 group-hover:text-white transition-colors ml-0.5 hidden sm:block" />
-        </div>
+          <Edit2 size={10} className="text-white/80 group-hover:text-white transition-colors ml-0.5 hidden sm:block" aria-hidden="true" />
+        </button>
       )}
 
       {/* Popover/Drawer */}

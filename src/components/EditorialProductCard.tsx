@@ -21,7 +21,7 @@ import { useCurrency } from "@/contexts/CurrencyContext";
 import useCart from "@/hooks/use-cart";
 import useWishlist from "@/hooks/use-wishlist";
 import { useAuth } from "@/hooks/use-auth";
-import { getImageUrl } from "@/config";
+import { getImageUrl, getResponsiveImageSrcSet } from "@/config";
 import ProtectedImage from "./ui/ProtectedImage";
 import { QuickViewModal } from "./ui/QuickViewModal";
 import { cn } from "@/lib/utils";
@@ -191,12 +191,17 @@ export const EditorialProductCard: React.FC<EditorialProductCardProps> = React.m
       Array.isArray(product.images) && product.images.length > 1 ? product.images[1] : null;
 
     const primaryImageUrl = getImageUrl(primaryImage, {
-      width: 600,
-      height: 750,
+      width: 480,
+      height: 600,
       crop: "fill",
     });
+    const primaryImageSrcSet = getResponsiveImageSrcSet(
+      primaryImage,
+      [240, 360, 480, 600],
+      { aspectRatio: 1.25, crop: "fill" }
+    );
     const secondaryImageUrl = secondaryImage
-      ? getImageUrl(secondaryImage, { width: 600, height: 750, crop: "fill" })
+      ? getImageUrl(secondaryImage, { width: 480, height: 600, crop: "fill" })
       : null;
 
     // Real category / product-type metadata
@@ -475,14 +480,15 @@ export const EditorialProductCard: React.FC<EditorialProductCardProps> = React.m
             >
               <ProtectedImage
                 src={primaryImageUrl}
+                srcSet={primaryImageSrcSet}
+                sizes="(max-width: 640px) 46vw, (max-width: 1024px) 31vw, 240px"
                 alt={title}
-                width={600}
-                height={750}
-                loading={index < 6 ? "eager" : "lazy"}
-                fetchPriority={index < 4 ? "high" : "auto"}
+                width={480}
+                height={600}
+                loading={index < 2 ? "eager" : "lazy"}
                 decoding="async"
                 className={cn(
-                  "h-full w-full object-cover object-center transition-all duration-500 ease-out md:group-hover:scale-[1.04]",
+                  "h-full w-full object-cover object-center transition-transform duration-500 ease-out md:group-hover:scale-[1.04]",
                   secondaryImageUrl && "md:group-hover:opacity-0",
                   isOutOfStock && "opacity-85 grayscale-[20%]"
                 )}
@@ -491,12 +497,12 @@ export const EditorialProductCard: React.FC<EditorialProductCardProps> = React.m
                 <ProtectedImage
                   src={secondaryImageUrl}
                   alt={`${title} alternate view`}
-                  width={600}
-                  height={750}
+                  width={480}
+                  height={600}
                   loading="lazy"
                   decoding="async"
                   className={cn(
-                    "hidden md:block absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-all duration-500 ease-out md:group-hover:opacity-100 md:group-hover:scale-[1.04]",
+                    "hidden md:block absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-[opacity,transform] duration-500 ease-out md:group-hover:opacity-100 md:group-hover:scale-[1.04]",
                     isOutOfStock && "grayscale-[20%]"
                   )}
                 />
@@ -575,7 +581,7 @@ export const EditorialProductCard: React.FC<EditorialProductCardProps> = React.m
             )}
 
             {/* Top-Right Actions: Wishlist + Desktop Quick View */}
-            <div className="absolute right-2.5 top-2.5 z-10 flex flex-col gap-1.5">
+            <div className="absolute right-2 top-2 z-10 flex flex-col gap-1.5">
               <button
                 type="button"
                 onClick={handleWishlistToggle}
@@ -587,10 +593,10 @@ export const EditorialProductCard: React.FC<EditorialProductCardProps> = React.m
                     : `Add ${title} to wishlist`
                 }
                 className={cn(
-                  "flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D]",
+                  "flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full border backdrop-blur-md transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D]",
                   isInWishlist
                     ? "border-[#F4C2D2] bg-white/95 text-[#BE185D] shadow-xs"
-                    : "border-white/60 bg-white/80 text-[#3B332F] hover:bg-white hover:text-[#BE185D]",
+                    : "border-white/60 bg-white/85 text-[#3B332F] hover:bg-white hover:text-[#BE185D]",
                   isWishlistPending && "opacity-60 cursor-wait"
                 )}
               >
@@ -611,7 +617,7 @@ export const EditorialProductCard: React.FC<EditorialProductCardProps> = React.m
                   setIsQuickViewOpen(true);
                 }}
                 aria-label={`Quick view ${title}`}
-                className="hidden md:flex h-8 w-8 items-center justify-center rounded-full border border-white/60 bg-white/85 text-[#3B332F] opacity-0 backdrop-blur-md transition-all duration-200 group-hover:opacity-100 hover:bg-white hover:text-[#BE185D] focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D]"
+                className="hidden md:flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-white/85 text-[#3B332F] opacity-0 backdrop-blur-md transition-[opacity,colors] duration-200 group-hover:opacity-100 hover:bg-white hover:text-[#BE185D] focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D]"
               >
                 <Eye className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -623,24 +629,24 @@ export const EditorialProductCard: React.FC<EditorialProductCardProps> = React.m
             <div className="space-y-1.5 min-w-0">
               {/* Top Meta: Real Category/Subcategory Label + Genuine Rating */}
               <div className="flex items-center justify-between gap-1.5 min-h-[18px] min-w-0">
-                <span className="truncate text-[9.5px] sm:text-[10.5px] font-medium uppercase tracking-[0.08em] text-[#7A7168]">
+                <span className="truncate text-[9.5px] sm:text-[10.5px] font-medium uppercase tracking-[0.08em] text-[#5C534B]">
                   {resolvedMetaLabel}
                 </span>
 
                 {hasGenuineRating && (
                   <div
                     className="inline-flex shrink-0 items-center gap-0.5 sm:gap-1 rounded-full bg-[#FBF7F0] px-1.5 py-0.5 border border-[#EFE3CE]"
-                    aria-label={`Rated ${ratingVal.toFixed(1)} out of 5`}
                   >
+                    <span className="sr-only">Rated {ratingVal.toFixed(1)} out of 5</span>
                     <Star
-                      className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-[#C6923A] text-[#C6923A]"
+                      className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-[#B07A22] text-[#B07A22]"
                       aria-hidden="true"
                     />
                     <span className="text-[10px] sm:text-[11px] font-semibold text-[#2E2824] tabular-nums">
                       {ratingVal.toFixed(1)}
                     </span>
                     {showReviews && reviewCount > 0 && (
-                      <span className="hidden min-[380px]:inline text-[9.5px] sm:text-[10px] text-[#857A6E] tabular-nums">
+                      <span className="hidden min-[380px]:inline text-[9.5px] sm:text-[10px] text-[#5C534B] tabular-nums">
                         ({reviewCount})
                       </span>
                     )}
@@ -782,7 +788,7 @@ export const EditorialProductCard: React.FC<EditorialProductCardProps> = React.m
                     {formatPrice(convertPrice(effectivePrice))}
                   </span>
                   {hasDiscount && (
-                    <span className="truncate text-[10.5px] sm:text-[11px] text-[#9A9086] line-through tabular-nums">
+                    <span className="truncate text-[10.5px] sm:text-[11px] text-[#6B6259] line-through tabular-nums">
                       {formatPrice(convertPrice(regularPrice))}
                     </span>
                   )}
