@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/use-auth";
@@ -77,6 +77,9 @@ type ProductGridProps = {
   shopView?: boolean;
 };
 
+const INITIAL_GRID_BATCH = 12;
+const GRID_BATCH_STEP = 16;
+
 const ProductGrid = ({
   products,
   title,
@@ -88,12 +91,47 @@ const ProductGrid = ({
   shopView = false,
 }: ProductGridProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const loadMoreRef = useRef<HTMLDivElement>(null);
   const { user } = useAuth();
 
   const visibleProducts =
     user?.role === "admin"
       ? products
       : products.filter((product) => !product.hidden);
+
+  // Progressively mount large homepage grids on scroll to keep initial DOM light (<1,500 nodes)
+  // while seamlessly displaying 100% of featured products as the visitor scrolls.
+  const [renderedCount, setRenderedCount] = useState<number>(INITIAL_GRID_BATCH);
+
+  useEffect(() => {
+    setRenderedCount(INITIAL_GRID_BATCH);
+  }, [visibleProducts.length]);
+
+  useEffect(() => {
+    if (horizontal || shopView || renderedCount >= visibleProducts.length) return;
+    const el = loadMoreRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setRenderedCount(visibleProducts.length);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setRenderedCount((prev) => Math.min(prev + GRID_BATCH_STEP, visibleProducts.length));
+        }
+      },
+      { rootMargin: "320px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [horizontal, shopView, renderedCount, visibleProducts.length]);
+
+  const displayedGridProducts =
+    shopView || horizontal
+      ? visibleProducts
+      : visibleProducts.slice(0, renderedCount);
+  const hasMoreGridProducts = !shopView && !horizontal && renderedCount < visibleProducts.length;
 
   const scrollBy = (direction: "left" | "right") => {
     const container = scrollRef.current;
@@ -187,24 +225,37 @@ const ProductGrid = ({
           )}
         </div>
       ) : (
-        <div
-          className={cn(
-            "grid items-stretch",
-            shopView
-              ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-4 3xl:grid-cols-5 gap-2.5 sm:gap-3.5 lg:gap-4"
-              : "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 3xl:grid-cols-6 gap-2.5 sm:gap-4 md:gap-5 lg:gap-6",
-            className
+        <>
+          <div
+            className={cn(
+              "grid items-stretch",
+              shopView
+                ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-4 3xl:grid-cols-5 gap-2.5 sm:gap-3.5 lg:gap-4"
+                : "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 3xl:grid-cols-6 gap-2.5 sm:gap-4 md:gap-5 lg:gap-6",
+              className
+            )}
+          >
+            {displayedGridProducts.map((product, index) => (
+              <EditorialProductCard
+                key={product._id || product.id || index}
+                product={product}
+                index={index}
+                onAddToCart={onAddToCart}
+              />
+            ))}
+          </div>
+          {hasMoreGridProducts && (
+            <div ref={loadMoreRef} className="mt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setRenderedCount(visibleProducts.length)}
+                className="inline-flex items-center justify-center rounded-full border border-[#DFB4C4] bg-white px-6 py-2.5 text-xs sm:text-sm font-semibold text-[#9D174D] shadow-xs transition-colors hover:bg-[#FFF5F8]"
+              >
+                Show All {visibleProducts.length} Products
+              </button>
+            </div>
           )}
-        >
-          {visibleProducts.map((product, index) => (
-            <EditorialProductCard
-              key={product._id || product.id || index}
-              product={product}
-              index={index}
-              onAddToCart={onAddToCart}
-            />
-          ))}
-        </div>
+        </>
       )}
     </section>
   );

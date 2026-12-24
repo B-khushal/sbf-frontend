@@ -102,8 +102,8 @@ export const getImageUrl = (imagePath: string | undefined, options?: {
       transformations.push('c_scale,w_800'); // Default width scaling (reduced from 1000)
     }
     
-    transformations.push('q_auto'); // Quality optimization
-    transformations.push('f_auto'); // Format optimization
+    transformations.push(options?.quality ? `q_${options.quality}` : 'q_auto'); // Quality optimization
+    transformations.push(options?.format ? `f_${options.format}` : 'f_auto'); // Format optimization
     
     let finalUrl = `${baseUrl}${transformations.join(',')}/${imagePart}`;
     
@@ -113,6 +113,22 @@ export const getImageUrl = (imagePath: string | undefined, options?: {
     }
     
     return finalUrl;
+  }
+
+  // Optimize Unsplash external images to exact requested dimensions & WebP format
+  if (imagePath.startsWith('https://images.unsplash.com/')) {
+    try {
+      const url = new URL(imagePath);
+      if (options?.width) url.searchParams.set('w', String(options.width));
+      if (options?.height) url.searchParams.set('h', String(options.height));
+      if (options?.width || options?.height) url.searchParams.set('fit', 'crop');
+      url.searchParams.set('auto', 'format');
+      url.searchParams.set('q', '75');
+      if (options?.bustCache) url.searchParams.set('_t', Date.now().toString());
+      return url.toString();
+    } catch {
+      return imagePath;
+    }
   }
   
   // If it's already a full URL (non-Cloudinary), return as is with optional cache busting

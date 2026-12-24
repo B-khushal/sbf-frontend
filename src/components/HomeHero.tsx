@@ -209,21 +209,23 @@ const HomeHero = () => {
           ) : (
             enabledSlides.map((slide, index) => {
             const rawSlideImage = isMobile && slide.mobileImage ? slide.mobileImage : slide.image;
-            const slideImage = getImageUrl(rawSlideImage, isMobile ? { width: 720 } : { width: 1200 });
+            const slideImage = getImageUrl(rawSlideImage, isMobile ? { width: 640, quality: 'auto:eco' } : { width: 1200 });
             const slideSrcSet = getResponsiveImageSrcSet(
               rawSlideImage,
-              isMobile ? [400, 640, 800] : [640, 960, 1280],
+              isMobile ? [360, 540, 720] : [640, 960, 1280],
               { crop: 'scale' }
             );
             const overlayOpacity = slide.overlayOpacity !== undefined ? slide.overlayOpacity : 0.35;
             const textCol = slide.textColor || '#ffffff';
+            const isActiveSlide = index === currentSlide;
 
             return (
               <div
                 key={slide.id || index}
+                aria-hidden={!isActiveSlide}
                 className={cn(
                   "absolute inset-0 w-full h-full transition-opacity duration-500 ease-in-out",
-                  index === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+                  isActiveSlide ? "opacity-100 z-10 visible" : "opacity-0 z-0 invisible pointer-events-none"
                 )}
               >
                 {/* Slide Image — LCP image paints immediately without opacity-0 hide */}
@@ -280,18 +282,16 @@ const HomeHero = () => {
                       {slide.subtitle}
                     </p>
                     <div className="flex sm:justify-center">
-                      <Button
+                      <button
+                        type="button"
+                        tabIndex={isActiveSlide ? 0 : -1}
                         onClick={() => navigate(slide.ctaLink)}
-                        size="default"
-                        className={cn(
-                          "bg-white text-gray-800 hover:bg-white/95 hover:scale-105 transition-all duration-300 font-bold rounded-xl shadow-md hover:shadow-lg",
-                          // Mobile: tiny pill button | Desktop: standard
-                          "text-[10px] px-3 py-1 h-7 sm:text-sm sm:px-6 sm:py-2.5 sm:h-auto"
-                        )}
+                        style={{ backgroundColor: '#ffffff', color: '#111827' }}
+                        className="inline-flex items-center justify-center gap-1 whitespace-nowrap font-bold rounded-xl shadow-md hover:shadow-lg hover:scale-105 transition-transform duration-200 text-[11px] px-3.5 py-1.5 h-8 sm:text-sm sm:px-6 sm:py-2.5 sm:h-10"
                       >
-                        {slide.ctaText}
-                        <ArrowRight className="ml-1 h-3 w-3 sm:h-4 sm:w-4" />
-                      </Button>
+                        <span>{slide.ctaText || "Shop Now"}</span>
+                        <ArrowRight className="ml-0.5 h-3 w-3 sm:h-4 sm:w-4" aria-hidden="true" />
+                      </button>
                     </div>
                   </div>
                 </div>

@@ -1,6 +1,7 @@
 import React, { useLayoutEffect, useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
+import { API_URL } from '@/config';
 import { normalizeClientPath, usePublicStaticPages } from '@/components/DynamicSeoOverride';
 
 export interface BreadcrumbItem {
@@ -110,7 +111,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       return;
     }
     if (!globalSeoSettingsPromise) {
-      globalSeoSettingsPromise = fetch('/api/seo/global-settings')
+      globalSeoSettingsPromise = fetch(`${API_URL}/seo/global-settings`)
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => {
           cachedGlobalSeoSettings = d?.settings || null;

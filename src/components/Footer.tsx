@@ -146,8 +146,9 @@ const Footer = () => {
           <div className="space-y-2">
             <Link to="/" className="inline-flex items-center gap-2 text-lg font-bold text-gray-900 group">
               <img
-                src="/images/logo_emblem.png?v=3"
-                alt={footerSettings.companyName || "Spring Blossoms Florist"}
+                src="/images/logo_emblem.webp?v=4"
+                alt=""
+                aria-hidden="true"
                 width={24}
                 height={24}
                 loading="lazy"
@@ -330,8 +331,9 @@ const Footer = () => {
           <div className="text-center sm:text-left space-y-5 sm:space-y-6">
             <Link to="/" className="inline-flex items-center gap-3 text-2xl font-bold text-gray-900 hover:text-primary transition-colors duration-300 group">
               <img
-                src="/images/logo_emblem.png?v=3"
-                alt={footerSettings.companyName || "Spring Blossoms Florist"}
+                src="/images/logo_emblem.webp?v=4"
+                alt=""
+                aria-hidden="true"
                 width={32}
                 height={32}
                 loading="lazy"

@@ -314,12 +314,46 @@ const Categories = ({ title, subtitle }: CategoriesProps) => {
     }).sort((a, b) => a.order - b.order);
   }, [mobileBanners]);
 
-  if (loading) {
-    return <CategorySkeleton />;
-  }
-
-  if (!categories || categories.length === 0) {
-    return null;
+  if (loading || !categories || categories.length === 0) {
+    return (
+      <section
+        className="relative overflow-hidden pt-6 sm:pt-8 md:pt-10 pb-5 sm:pb-7 md:pb-9 px-4 sm:px-6 md:px-8 bg-gradient-to-b from-[#fffafc] via-white to-white min-h-[374px] md:min-h-[360px]"
+        aria-label="Shop by category and occasion"
+        aria-busy="true"
+      >
+        <div className="relative w-full max-w-7xl mx-auto">
+          {/* Reserve exact mobile banner height so HomeHero below never shifts when settings arrive */}
+          <div className="block md:hidden mb-6 px-1">
+            <div className="w-full h-[90px] rounded-2xl bg-[#F5F0EA] animate-pulse" />
+          </div>
+          <div className="text-center mb-4 sm:mb-6 md:mb-7">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF0F5] border border-[#f3d7e2]/80 px-3.5 py-1 text-[10px] font-bold tracking-[0.18em] text-[#9d174d] uppercase mb-3 shadow-sm">
+              <Sparkles className="h-3 w-3 text-[#9d174d]" aria-hidden="true" />
+              Curated Gifting Collections
+            </div>
+            <h2 className="text-[24px] sm:text-[28px] md:text-[32px] font-extrabold text-gray-900 tracking-[-0.03em] leading-tight font-sans uppercase">
+              {title || "Shop By Category"}
+            </h2>
+            <p className="mt-2 text-xs sm:text-sm text-gray-600 max-w-lg mx-auto leading-relaxed px-2">
+              {subtitle || "Discover curated luxury floral arrangements, cakes and gifts for every occasion."}
+            </p>
+          </div>
+          <div className="md:hidden flex gap-4 py-2 px-1 overflow-hidden">
+            {[1, 2, 3, 4].map((n) => (
+              <div key={n} className="flex flex-col items-center shrink-0">
+                <div className="w-[68px] h-[68px] rounded-full bg-[#F5F0EA] animate-pulse" />
+                <div className="h-3 w-14 mt-2 rounded bg-[#F5F0EA] animate-pulse" />
+              </div>
+            ))}
+          </div>
+          <div className="hidden md:flex gap-4 py-2.5 overflow-hidden">
+            {[1, 2, 3, 4, 5, 6].map((n) => (
+              <div key={n} className="w-[178px] lg:w-[190px] aspect-[4/5] rounded-2xl bg-[#F5F0EA] animate-pulse shrink-0" />
+            ))}
+          </div>
+        </div>
+      </section>
+    );
   }
 
   // Pre-process categories to ensure clean sorting
@@ -330,7 +364,7 @@ const Categories = ({ title, subtitle }: CategoriesProps) => {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden pt-6 sm:pt-8 md:pt-10 pb-5 sm:pb-7 md:pb-9 px-4 sm:px-6 md:px-8 bg-gradient-to-b from-[#fffafc] via-white to-white"
+      className="relative overflow-hidden pt-6 sm:pt-8 md:pt-10 pb-5 sm:pb-7 md:pb-9 px-4 sm:px-6 md:px-8 bg-gradient-to-b from-[#fffafc] via-white to-white min-h-[374px] md:min-h-[360px]"
       aria-label="Shop by category and occasion"
     >
       {/* Scrollbar style injection */}
@@ -354,34 +388,48 @@ const Categories = ({ title, subtitle }: CategoriesProps) => {
         {/* Mobile Banner (Show on mobile/max-width 768px, hide on tablet/desktop) */}
         {activeBanners.length > 0 && (
           <div className="block md:hidden mb-6 px-1">
-            {activeBanners.map((banner) => (
-              <Link
-                key={banner.id}
-                to={banner.link || "#"}
-                className="relative block w-full h-[90px] rounded-2xl overflow-hidden shadow-[0_10px_25px_rgba(0,0,0,0.08)] bg-gradient-to-r from-pink-100 to-rose-200 border border-white/40 mb-3 last:mb-0 transition-transform active:scale-[0.98] duration-200"
-              >
-                {banner.image && (
-                  <img
-                    src={getImageUrl(banner.image, { width: 640 })}
-                    alt={banner.title}
-                    width={640}
-                    height={180}
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
-                )}
-                {/* Semi-transparent dark overlay to ensure text readability */}
-                <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/20 to-transparent p-4 flex flex-col justify-center text-white">
-                  <p className="text-sm font-extrabold tracking-wide uppercase leading-tight drop-shadow-sm">
-                    {banner.title}
-                  </p>
-                  <p className="text-xs text-white/95 mt-0.5 font-medium leading-tight drop-shadow-xs">
-                    {banner.subtitle}
-                  </p>
-                </div>
-              </Link>
-            ))}
+            {activeBanners.map((banner, bannerIdx) => {
+              const cleanTitle = banner.title?.trim() || "";
+              const cleanSubtitle = banner.subtitle?.trim() || "";
+              const bannerLabel =
+                cleanTitle ||
+                cleanSubtitle ||
+                `Shop featured Spring Blossoms Florist collection${activeBanners.length > 1 ? ` ${bannerIdx + 1}` : ""}`;
+              return (
+                <Link
+                  key={banner.id || bannerIdx}
+                  to={banner.link || "/shop"}
+                  aria-label={bannerLabel}
+                  className="relative block w-full h-[90px] rounded-2xl overflow-hidden shadow-[0_10px_25px_rgba(0,0,0,0.08)] bg-gradient-to-r from-pink-100 to-rose-200 border border-white/40 mb-3 last:mb-0 transition-transform active:scale-[0.98] duration-200"
+                >
+                  {banner.image && (
+                    <img
+                      src={getImageUrl(banner.image, { width: 480, quality: 'auto:eco' })}
+                      alt={bannerLabel}
+                      width={480}
+                      height={135}
+                      loading="eager"
+                      decoding="async"
+                      className="absolute inset-0 w-full h-full object-cover"
+                    />
+                  )}
+                  {(cleanTitle || cleanSubtitle) && (
+                    <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/25 to-transparent p-4 flex flex-col justify-center text-white">
+                      {cleanTitle && (
+                        <p className="text-sm font-extrabold tracking-wide uppercase leading-tight drop-shadow-sm">
+                          {cleanTitle}
+                        </p>
+                      )}
+                      {cleanSubtitle && (
+                        <p className="text-xs text-white/95 mt-0.5 font-medium leading-tight drop-shadow-xs">
+                          {cleanSubtitle}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </Link>
+              );
+            })}
           </div>
         )}
 

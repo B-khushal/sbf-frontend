@@ -75,9 +75,9 @@ const CSP_HEADER = [
   "script-src 'self' 'unsafe-inline' https://checkout.razorpay.com https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://accounts.google.com https://apis.google.com https://www.instagram.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "img-src 'self' data: blob: https://res.cloudinary.com https://api.sbflorist.in https://images.unsplash.com https://www.facebook.com https://www.google-analytics.com https://www.googletagmanager.com https://lh3.googleusercontent.com https://placehold.co https://*.cdninstagram.com https://*.fbcdn.net",
+  "img-src 'self' data: blob: https://res.cloudinary.com https://api.sbflorist.in https://images.unsplash.com https://www.facebook.com https://*.facebook.com https://www.google-analytics.com https://www.googletagmanager.com https://lh3.googleusercontent.com https://placehold.co https://*.cdninstagram.com https://*.fbcdn.net",
   "media-src 'self' blob: https://res.cloudinary.com https://api.sbflorist.in",
-  "connect-src 'self' https://api.sbflorist.in wss://api.sbflorist.in https://lumberjack.razorpay.com https://api.razorpay.com https://checkout.razorpay.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com https://accounts.google.com https://res.cloudinary.com",
+  "connect-src 'self' https://api.sbflorist.in wss://api.sbflorist.in https://lumberjack.razorpay.com https://api.razorpay.com https://checkout.razorpay.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://connect.facebook.net https://*.facebook.net https://www.facebook.com https://*.facebook.com https://*.a.run.app https://*.on.aws https://accounts.google.com https://res.cloudinary.com",
   "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com https://accounts.google.com https://www.google.com https://maps.google.com https://www.instagram.com",
   "form-action 'self' https://api.razorpay.com https://checkout.razorpay.com",
   "upgrade-insecure-requests"
@@ -101,7 +101,7 @@ const serveFile = (req, res, filePath, contentTypeOverride = null, cacheControl 
     let actualPath = filePath;
     let actualSize = stat.size;
     let contentEncoding = null;
-    if (ext === '.js' || ext === '.css' || ext === '.svg' || ext === '.json' || ext === '.xml' || ext === '.html') {
+    if (ext === '.js' || ext === '.css' || ext === '.map' || ext === '.svg' || ext === '.json' || ext === '.xml' || ext === '.html') {
       if (acceptEncoding.includes('br') && fs.existsSync(`${filePath}.br`)) {
         actualPath = `${filePath}.br`;
         actualSize = fs.statSync(actualPath).size;
@@ -118,7 +118,7 @@ const serveFile = (req, res, filePath, contentTypeOverride = null, cacheControl 
       'Content-Length': actualSize,
       'Cache-Control': cacheControl,
       'Vary': 'Accept-Encoding',
-      'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+      'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'SAMEORIGIN',
       'Referrer-Policy': 'strict-origin-when-cross-origin',

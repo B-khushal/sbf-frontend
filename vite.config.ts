@@ -849,17 +849,19 @@ export default defineConfig(({ mode }) => {
       },
     },
     mode === 'development' && componentTagger(),
-    // Add compression plugin for production builds
+    // Add compression plugin for production builds (include .map so source maps download fast via gzip_static)
     mode === 'production' && compression({
       algorithm: 'gzip',
       ext: '.gz',
-      threshold: 1024, // Only compress files larger than 1KB
+      filter: /\.(js|mjs|json|css|html|svg|map)$/i,
+      threshold: 1024,
       deleteOriginFile: false,
     }),
     // Add Brotli compression for better compression ratio
     mode === 'production' && compression({
       algorithm: 'brotliCompress',
       ext: '.br',
+      filter: /\.(js|mjs|json|css|html|svg|map)$/i,
       threshold: 1024,
       deleteOriginFile: false,
     }),

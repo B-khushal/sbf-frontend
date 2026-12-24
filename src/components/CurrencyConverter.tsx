@@ -44,8 +44,8 @@ const CurrencyConverter: React.FC<{ className?: string; darkSurface?: boolean }>
         aria-label={`Change currency, current ${currency}`}
         className={
           darkSurface
-            ? "flex items-center gap-1 h-9 md:h-9 rounded-full border-white/25 bg-white/15 text-white hover:bg-white/25 hover:text-white backdrop-blur-md"
-            : "flex items-center gap-1 h-9 md:h-9"
+            ? "flex items-center justify-center gap-1 h-9 min-w-[56px] md:min-w-[84px] md:h-9 rounded-full border-white/25 bg-white/15 text-white hover:bg-white/25 hover:text-white backdrop-blur-md"
+            : "flex items-center justify-center gap-1 h-9 min-w-[56px] md:h-9"
         }
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}

@@ -292,16 +292,22 @@ export const FooterSkeleton: React.FC = () => {
 
 export const HomePageSkeleton: React.FC = () => {
   return (
-    <div className="min-h-screen space-y-6 bg-slate-50/20 dark:bg-neutral-950/20" aria-busy="true">
-      <HeroSkeleton />
-      <CategorySkeleton />
-      <ProductCarouselSkeleton />
-      <OccasionSkeleton />
-      <BannerSkeleton />
-      <TestimonialsSkeleton />
-      <InstagramSkeleton />
-      <NewsletterSkeleton />
-      <FooterSkeleton />
+    <div className="min-h-screen flex flex-col gap-6 bg-slate-50/20 dark:bg-neutral-950/20" aria-busy="true">
+      <div className="order-2 md:order-1">
+        <HeroSkeleton />
+      </div>
+      <div className="order-1 md:order-2">
+        <CategorySkeleton />
+      </div>
+      <div className="order-3 space-y-6">
+        <ProductCarouselSkeleton />
+        <OccasionSkeleton />
+        <BannerSkeleton />
+        <TestimonialsSkeleton />
+        <InstagramSkeleton />
+        <NewsletterSkeleton />
+        <FooterSkeleton />
+      </div>
     </div>
   );
 };

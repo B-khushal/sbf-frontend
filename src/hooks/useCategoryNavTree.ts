@@ -97,7 +97,7 @@ const CANONICAL_PATH_OVERRIDES: Record<string, string> = {
   birthday: "/birthday",
   anniversary: "/occasions/anniversary",
   baskets: "/baskets",
-  sympathy: "/sympathy",
+  sympathy: "/occasions/sympathy",
   occasions: "/occasions",
 };
 
