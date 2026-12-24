@@ -13,11 +13,19 @@
     <meta name="p:domain_verify" content="68119e1887ed9f8f1c697fa6d99d4fc4"/>
 
     <!-- Performance: Preconnect to critical asset origins -->
-    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <link rel="preconnect" href="https://res.cloudinary.com" />
     <link rel="dns-prefetch" href="https://res.cloudinary.com" />
-    <link rel="preconnect" href="https://api.sbflorist.in" crossorigin />
+    <link rel="preconnect" href="https://api.sbflorist.in" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- SBF_LCP_PRELOAD -->
+    <script>
+      if (window.location.pathname === '/' || window.location.pathname === '') {
+        window.__SBF_SETTINGS_PROMISE__ = fetch('https://api.sbflorist.in/api/settings/all', { mode: 'cors', credentials: 'include' })
+          .then(function(r) { return r.ok ? r.json() : null; })
+          .catch(function() { return null; });
+      }
+    </script>
     <link
       rel="preload"
       as="style"

@@ -194,7 +194,7 @@ const Navigation: React.FC<NavigationProps> = () => {
     headerSettings.logo.includes("logo_final_tp7ymk") ||
     headerSettings.logo.includes("logo_f_without_bg") ||
     headerSettings.logo.includes("logo-header")
-      ? "/images/logo-header.webp?v=4"
+      ? "/images/logo-header.webp?v=5"
       : getImageUrl(headerSettings.logo, { width: 280 });
 
   const curatedShopCollections = useMemo(

@@ -380,6 +380,8 @@ const getCachedSettings = () => {
     if (typeof window !== 'undefined') {
       const raw = sessionStorage.getItem('sbf_settings_cache') || localStorage.getItem('sbf_settings_cache');
       if (raw) return JSON.parse(raw);
+      const bootstrap = (window as any).__SBF_INITIAL_SETTINGS__;
+      if (bootstrap && typeof bootstrap === 'object') return bootstrap;
     }
   } catch (_) {}
   return null;
@@ -458,8 +460,17 @@ export const SettingsProvider = ({ children }: SettingsProviderProps) => {
     try {
       setError(null);
 
-      const response = await api.get('/settings/all');
-      const data = response.data;
+      // Reuse early parallel fetch kicked off in index.html <head> when available
+      let data: any = null;
+      if (typeof window !== 'undefined' && (window as any).__SBF_SETTINGS_PROMISE__) {
+        const earlyPromise = (window as any).__SBF_SETTINGS_PROMISE__;
+        (window as any).__SBF_SETTINGS_PROMISE__ = null;
+        data = await earlyPromise;
+      }
+      if (!data) {
+        const response = await api.get('/settings/all');
+        data = response.data;
+      }
 
       if (data.heroSlides) setHeroSlides(data.heroSlides);
       if (data.mobileBanners) setMobileBanners(data.mobileBanners);

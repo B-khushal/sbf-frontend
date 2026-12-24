@@ -6,6 +6,7 @@ import path from "path";
 import fs from "fs";
 import http, { type IncomingMessage, type ServerResponse } from "http";
 import https from "https";
+import zlib from "zlib";
 import { SEO_ROUTE_MAP } from "./seoRoutes.config";
 
 const escapeHtml = (str: string): string =>
@@ -499,6 +500,174 @@ const fetchActiveProductsForPrerender = async (apiBaseUrl: string): Promise<Prer
   return [];
 };
 
+const fetchHomepageSettingsForBootstrap = async (apiBaseUrl: string): Promise<any | null> => {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    const res = await fetch(`${apiBaseUrl.replace(/\/+$/, '')}/api/settings/all`, {
+      signal: controller.signal,
+      headers: { Accept: 'application/json' },
+    });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const json: any = await res.json();
+    return json && typeof json === 'object' ? json : null;
+  } catch {
+    return null;
+  }
+};
+
+const buildBootstrapCloudinaryUrl = (imagePath: string, width: number, quality = 'auto'): string => {
+  if (!imagePath || typeof imagePath !== 'string') return '';
+  if (!imagePath.startsWith('https://res.cloudinary.com')) return imagePath;
+  if (imagePath.includes('/c_scale') || imagePath.includes('/q_auto') || imagePath.includes('/f_auto')) {
+    return imagePath;
+  }
+  const parts = imagePath.split('/upload/');
+  if (parts.length < 2) return imagePath;
+  return `${parts[0]}/upload/c_scale,w_${width},q_${quality},f_auto/${parts[1]}`;
+};
+
+const buildHomepageLcpPreloadAndBootstrap = (settings: any): string => {
+  if (!settings || typeof settings !== 'object') return '';
+
+  const now = new Date();
+  const enabledSlides = (Array.isArray(settings.heroSlides) ? settings.heroSlides : [])
+    .filter((slide: any) => {
+      if (!slide || !slide.enabled) return false;
+      if (slide.schedulePublishStart && now < new Date(slide.schedulePublishStart)) return false;
+      if (slide.schedulePublishEnd && now > new Date(slide.schedulePublishEnd)) return false;
+      return true;
+    })
+    .sort((a: any, b: any) => (a.order ?? 0) - (b.order ?? 0));
+
+  const enabledPromoBanners = (Array.isArray(settings.promoBanners) ? settings.promoBanners : [])
+    .filter((b: any) => b && b.enabled)
+    .sort((a: any, b: any) => (a.order ?? 0) - (b.order ?? 0));
+
+  const enabledMobileBanners = (Array.isArray(settings.mobileBanners) ? settings.mobileBanners : [])
+    .filter((b: any) => b && b.enabled)
+    .sort((a: any, b: any) => (a.order ?? 0) - (b.order ?? 0));
+
+  const enabledCategories = (Array.isArray(settings.categories) ? settings.categories : [])
+    .filter((c: any) => c && c.enabled !== false)
+    .sort((a: any, b: any) => (a.order ?? 0) - (b.order ?? 0));
+
+  const homeSections = Array.isArray(settings.homeSections)
+    ? settings.homeSections.map((s: any) => ({
+        id: s.id,
+        type: s.type,
+        enabled: s.enabled,
+        order: s.order,
+        title: s.title,
+        subtitle: s.subtitle,
+      }))
+    : undefined;
+
+  const hasSideContent = enabledPromoBanners.length > 0;
+  const heroSizes = hasSideContent ? '(max-width: 1024px) 100vw, 66vw' : '100vw';
+  const tags: string[] = [];
+
+  const firstSlide = enabledSlides[0];
+  if (firstSlide) {
+    const rawMobileImg = firstSlide.mobileImage || firstSlide.image || '';
+    const rawDesktopImg = firstSlide.image || '';
+
+    if (rawMobileImg && rawMobileImg.startsWith('http')) {
+      const mHref = buildBootstrapCloudinaryUrl(rawMobileImg, 720, 'auto:eco');
+      const mSrcSet = rawMobileImg.startsWith('https://res.cloudinary.com')
+        ? [360, 540, 720]
+            .map((w) => `${buildBootstrapCloudinaryUrl(rawMobileImg, w, 'auto:eco')} ${w}w`)
+            .join(', ')
+        : '';
+      tags.push(
+        `<link rel="preload" as="image" fetchpriority="high" href="${escapeHtml(mHref)}"${
+          mSrcSet ? ` imagesrcset="${escapeHtml(mSrcSet)}" imagesizes="${heroSizes}"` : ''
+        } media="(max-width: 639px)" />`
+      );
+    }
+
+    if (rawDesktopImg && rawDesktopImg.startsWith('http')) {
+      const dHref = buildBootstrapCloudinaryUrl(rawDesktopImg, 1200, 'auto');
+      const dSrcSet = rawDesktopImg.startsWith('https://res.cloudinary.com')
+        ? [640, 960, 1280]
+            .map((w) => `${buildBootstrapCloudinaryUrl(rawDesktopImg, w, 'auto')} ${w}w`)
+            .join(', ')
+        : '';
+      tags.push(
+        `<link rel="preload" as="image" fetchpriority="high" href="${escapeHtml(dHref)}"${
+          dSrcSet ? ` imagesrcset="${escapeHtml(dSrcSet)}" imagesizes="${heroSizes}"` : ''
+        } media="(min-width: 640px)" />`
+      );
+    }
+  }
+
+  const slimBootstrap = {
+    heroSlides: enabledSlides.map((s: any) => ({
+      id: s.id,
+      title: s.title,
+      subtitle: s.subtitle,
+      image: s.image,
+      mobileImage: s.mobileImage,
+      ctaText: s.ctaText,
+      ctaLink: s.ctaLink,
+      enabled: s.enabled,
+      order: s.order,
+      overlayOpacity: s.overlayOpacity,
+      textColor: s.textColor,
+      schedulePublishStart: s.schedulePublishStart,
+      schedulePublishEnd: s.schedulePublishEnd,
+    })),
+    mobileBanners: enabledMobileBanners.map((b: any) => ({
+      id: b.id,
+      title: b.title,
+      subtitle: b.subtitle,
+      image: b.image,
+      link: b.link,
+      ctaText: b.ctaText,
+      enabled: b.enabled,
+      order: b.order,
+    })),
+    promoBanners: enabledPromoBanners.map((b: any) => ({
+      id: b.id,
+      title: b.title,
+      subtitle: b.subtitle,
+      badge: b.badge,
+      image: b.image,
+      link: b.link,
+      ctaText: b.ctaText,
+      enabled: b.enabled,
+      order: b.order,
+    })),
+    categories: enabledCategories.map((c: any) => ({
+      id: c.id,
+      name: c.name,
+      description: c.description,
+      image: c.image,
+      link: c.link,
+      categoryUrl: c.categoryUrl,
+      enabled: c.enabled,
+      order: c.order,
+      slug: c.slug,
+      priority: c.priority,
+      featured: c.featured,
+      isFeatured: c.isFeatured,
+      showInShop: c.showInShop,
+      colorTheme: c.colorTheme,
+      parentId: c.parentId,
+      mobileOrder: c.mobileOrder,
+    })),
+    ...(homeSections && homeSections.length > 0 ? { homeSections } : {}),
+  };
+
+  if (slimBootstrap.heroSlides.length > 0 || slimBootstrap.categories.length > 0) {
+    const safeJson = JSON.stringify(slimBootstrap).replace(/</g, '\\u003c');
+    tags.push(`<script>window.__SBF_INITIAL_SETTINGS__=${safeJson};</script>`);
+  }
+
+  return tags.join('\n    ');
+};
+
 const buildCanonicalFreeSpaShell = (html: string): string => {
   let shell = html;
   shell = shell.replace(/<link\s+rel="canonical"\s+href="[^"]*"[^>]*>\s*/i, "");
@@ -778,7 +947,9 @@ export default defineConfig(({ mode }) => {
         const distIndex = path.join(distDir, 'index.html');
         if (!fs.existsSync(distIndex)) return;
 
-        const baseHtml = fs.readFileSync(distIndex, 'utf-8');
+        const rawBaseHtml = fs.readFileSync(distIndex, 'utf-8');
+        // Strip homepage-only LCP preload placeholder from shared baseHtml used for sub-routes & SPA shells
+        const baseHtml = rawBaseHtml.replace(/\s*<!-- SBF_LCP_PRELOAD -->\s*/g, '\n    ');
 
         // Emit canonical-free SPA shell, dedicated wishlist shell, noindex 404 SPA shell, and static 410 Gone page
         fs.writeFileSync(path.join(distDir, '_spa.html'), buildCanonicalFreeSpaShell(baseHtml), 'utf-8');
@@ -786,11 +957,24 @@ export default defineConfig(({ mode }) => {
         fs.writeFileSync(path.join(distDir, '_not_found.html'), buildNotFoundSpaShell(baseHtml), 'utf-8');
         fs.writeFileSync(path.join(distDir, '_gone.html'), buildGoneHtml(), 'utf-8');
 
-        // Fetch active products BEFORE prerendering routes so /shop, category hubs, and product pages include real crawlable product links
-        const activeProducts = await fetchActiveProductsForPrerender(backendTarget);
+        // Fetch active products & live homepage settings in parallel for prerendering + Frame-1 LCP preload
+        const [activeProducts, bootstrapSettings] = await Promise.all([
+          fetchActiveProductsForPrerender(backendTarget),
+          fetchHomepageSettingsForBootstrap(backendTarget),
+        ]);
+
+        // Build final dist/index.html with LCP hero image preload + Frame-1 settings bootstrap + crawler products strip
+        let homeHtml = rawBaseHtml;
+        const lcpPreloadHtml = buildHomepageLcpPreloadAndBootstrap(bootstrapSettings);
+        if (lcpPreloadHtml) {
+          homeHtml = homeHtml.replace('<!-- SBF_LCP_PRELOAD -->', lcpPreloadHtml);
+          console.log('[seo-prerender] Injected homepage LCP preload + Frame-1 settings bootstrap into dist/index.html');
+        } else {
+          homeHtml = homeHtml.replace(/\s*<!-- SBF_LCP_PRELOAD -->\s*/g, '\n    ');
+        }
 
         // Inject a Featured Products strip into dist/index.html for crawl depth 1 discovery from homepage
-        if (activeProducts.length > 0 && baseHtml.includes('<!-- Section 3: Flowers for Every Occasion -->')) {
+        if (activeProducts.length > 0 && homeHtml.includes('<!-- Section 3: Flowers for Every Occasion -->')) {
           const featuredHomeProducts = activeProducts.slice(0, 12);
           const homeFeaturedSection = `<!-- Featured Products for Crawlers -->
         <section style="margin-bottom: 3rem;">
@@ -808,12 +992,14 @@ export default defineConfig(({ mode }) => {
         </section>
 
         <!-- Section 3: Flowers for Every Occasion -->`;
-          fs.writeFileSync(
-            distIndex,
-            baseHtml.replace('<!-- Section 3: Flowers for Every Occasion -->', homeFeaturedSection),
-            'utf-8'
-          );
+          homeHtml = homeHtml.replace('<!-- Section 3: Flowers for Every Occasion -->', homeFeaturedSection);
         }
+
+        fs.writeFileSync(distIndex, homeHtml, 'utf-8');
+        // Keep pre-compressed siblings in sync with the updated dist/index.html for Nginx gzip_static
+        const homeHtmlBuf = Buffer.from(homeHtml, 'utf-8');
+        fs.writeFileSync(`${distIndex}.gz`, zlib.gzipSync(homeHtmlBuf, { level: 9 }));
+        fs.writeFileSync(`${distIndex}.br`, zlib.brotliCompressSync(homeHtmlBuf));
 
         for (const routePath of Object.keys(SEO_ROUTE_MAP)) {
           const relativeRoute = routePath.replace(/^\/+/, '');
@@ -849,11 +1035,11 @@ export default defineConfig(({ mode }) => {
       },
     },
     mode === 'development' && componentTagger(),
-    // Add compression plugin for production builds (include .map so source maps download fast via gzip_static)
+    // Add compression plugin for production builds (include .map; .html is compressed synchronously in closeBundle after SEO/LCP injection)
     mode === 'production' && compression({
       algorithm: 'gzip',
       ext: '.gz',
-      filter: /\.(js|mjs|json|css|html|svg|map)$/i,
+      filter: /\.(js|mjs|json|css|svg|map)$/i,
       threshold: 1024,
       deleteOriginFile: false,
     }),
@@ -861,7 +1047,7 @@ export default defineConfig(({ mode }) => {
     mode === 'production' && compression({
       algorithm: 'brotliCompress',
       ext: '.br',
-      filter: /\.(js|mjs|json|css|html|svg|map)$/i,
+      filter: /\.(js|mjs|json|css|svg|map)$/i,
       threshold: 1024,
       deleteOriginFile: false,
     }),

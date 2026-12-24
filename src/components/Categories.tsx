@@ -6,6 +6,7 @@ import { CategorySkeleton } from './HomePageSkeleton';
 import { cn } from '@/lib/utils';
 import { getImageUrl } from '@/config';
 import { prefetchShopCatalog } from '@/services/catalogCache';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 const CATEGORY_QUERY_ALIASES: Record<string, string> = {
   anivarsery: 'anniversary',
@@ -95,7 +96,7 @@ const CategoryCircleItem = ({ category, index }: { category: any; index: number;
           <div className="absolute inset-0 bg-[#F5F0EA] animate-pulse rounded-full" />
         )}
         <img
-          src={getImageUrl(category.image, { width: 160, height: 160, crop: 'fill' })}
+          src={getImageUrl(category.image, { width: 120, height: 120, crop: 'fill', quality: 'auto:eco' })}
           alt={`${category.name} collection`}
           width={72}
           height={72}
@@ -194,6 +195,7 @@ interface CategoriesProps {
 
 const Categories = ({ title, subtitle }: CategoriesProps) => {
   const { categories, mobileBanners, loading } = useSettings();
+  const isMobile = useIsMobile();
   const sectionRef = useRef<HTMLElement | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -450,20 +452,21 @@ const Categories = ({ title, subtitle }: CategoriesProps) => {
           </p>
         </div>
 
-        {/* MOBILE VIEW: Horizontal scroll of circular category items */}
-        <div className="md:hidden w-full overflow-x-auto snap-x snap-mandatory no-scrollbar flex gap-4 py-2 px-1">
-          {enabledCategories.map((category, index) => (
-            <CategoryCircleItem
-              key={category.id || category._id || index}
-              category={category}
-              index={index}
-              isVisible={isVisible}
-            />
-          ))}
-        </div>
-
-        {/* DESKTOP & TABLET VIEW: Single-Row Side-Scrolling Cards */}
-        <div className="hidden md:block relative group/carousel -mx-4 px-4 sm:mx-0 sm:px-0">
+        {/* MOBILE VIEW: Only mount circular category strip on mobile (avoids downloading hidden desktop 400x500 cards) */}
+        {isMobile ? (
+          <div className="w-full overflow-x-auto snap-x snap-mandatory no-scrollbar flex gap-4 py-2 px-1">
+            {enabledCategories.map((category, index) => (
+              <CategoryCircleItem
+                key={category.id || category._id || index}
+                category={category}
+                index={index}
+                isVisible={isVisible}
+              />
+            ))}
+          </div>
+        ) : (
+          /* DESKTOP & TABLET VIEW: Single-Row Side-Scrolling Cards */
+          <div className="relative group/carousel -mx-4 px-4 sm:mx-0 sm:px-0">
           {/* Floating Left Arrow Button */}
           <button
             type="button"
@@ -549,6 +552,7 @@ const Categories = ({ title, subtitle }: CategoriesProps) => {
             </div>
           )}
         </div>
+        )}
       </div>
     </section>
   );

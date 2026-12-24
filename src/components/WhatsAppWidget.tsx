@@ -198,12 +198,12 @@ export const WhatsAppWidget: React.FC = () => {
             window.open(whatsappUrl, '_blank');
           }
         }}
-        className={`flex items-center justify-center font-bold text-white transition-all duration-300 bg-[#25D366] hover:bg-[#20ba59] active:scale-95 ${shadowClasses} ${
+        className={`flex items-center justify-center font-bold text-white transition-transform duration-200 bg-[#25D366] hover:bg-[#20ba59] active:scale-95 ${shadowClasses} ${
           showFloatingAnimation ? 'wa-widget-breath' : ''
         } ${
           iconStyle === 'pill'
-            ? `rounded-full ${sizeClasses.pillGap} hover:scale-105 hover:shadow-lg hover:shadow-emerald-500/30`
-            : `rounded-full ${sizeClasses.btn} hover:rotate-6 hover:scale-110 hover:shadow-lg hover:shadow-emerald-500/30`
+            ? `rounded-full ${sizeClasses.pillGap} hover:scale-105`
+            : `rounded-full ${sizeClasses.btn} hover:rotate-6 hover:scale-110`
         }`}
         style={{ borderRadius: iconStyle === 'pill' ? '9999px' : `${borderRadius}px` }}
       >

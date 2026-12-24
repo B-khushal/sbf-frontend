@@ -209,11 +209,11 @@ const HomeHero = () => {
           ) : (
             enabledSlides.map((slide, index) => {
             const rawSlideImage = isMobile && slide.mobileImage ? slide.mobileImage : slide.image;
-            const slideImage = getImageUrl(rawSlideImage, isMobile ? { width: 640, quality: 'auto:eco' } : { width: 1200 });
+            const slideImage = getImageUrl(rawSlideImage, isMobile ? { width: 720, quality: 'auto:eco' } : { width: 1200 });
             const slideSrcSet = getResponsiveImageSrcSet(
               rawSlideImage,
               isMobile ? [360, 540, 720] : [640, 960, 1280],
-              { crop: 'scale' }
+              { crop: 'scale', quality: isMobile ? 'auto:eco' : undefined }
             );
             const overlayOpacity = slide.overlayOpacity !== undefined ? slide.overlayOpacity : 0.35;
             const textCol = slide.textColor || '#ffffff';

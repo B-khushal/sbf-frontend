@@ -1,0 +1,415 @@
+/* ==========================================================================
+   ADMIN, VENDOR & MARKETING PANEL STYLES (LAZY-LOADED ONLY ON PANEL ROUTES)
+   Split out of index.css so public storefront initial CSS stays lean.
+   ========================================================================== */
+
+:root {
+  /* ── SBF Neumorphic Design Tokens (Light Mode) ────────── */
+  --sbf-canvas: #edf1f7;
+  --sbf-card: #f3f6fa;
+  --sbf-surface-light: #f8fafe;
+  --sbf-surface-raised: #f4f7fb;
+
+  --sbf-rose: #e11d48;
+  --sbf-rose-light: #ffe4e6;
+  --sbf-rose-dark: #be123c;
+  --sbf-emerald: #059669;
+  --sbf-amber: #d97706;
+  --sbf-indigo: #4f46e5;
+
+  --sbf-shadow-raised: 8px 8px 18px rgba(166, 175, 195, 0.42), -8px -8px 18px rgba(255, 255, 255, 0.95);
+  --sbf-shadow-raised-sm: 4px 4px 10px rgba(166, 175, 195, 0.35), -4px -4px 10px rgba(255, 255, 255, 0.9);
+  --sbf-shadow-raised-lg: 14px 14px 28px rgba(166, 175, 195, 0.45), -14px -14px 28px rgba(255, 255, 255, 0.95);
+  --sbf-shadow-inset: inset 3px 3px 6px rgba(166, 175, 195, 0.42), inset -3px -3px 6px rgba(255, 255, 255, 0.92);
+  --sbf-shadow-inset-sm: inset 2px 2px 4px rgba(166, 175, 195, 0.35), inset -2px -2px 4px rgba(255, 255, 255, 0.85);
+  --sbf-shadow-pill: 5px 5px 12px rgba(166, 175, 195, 0.38), -5px -5px 12px rgba(255, 255, 255, 0.9);
+}
+
+.dark {
+  /* ── SBF Neumorphic Design Tokens (Dark Mode) ─────────── */
+  --sbf-canvas: #0e121a;
+  --sbf-card: #141923;
+  --sbf-surface-light: #1b212e;
+  --sbf-surface-raised: #181e2a;
+
+  --sbf-shadow-raised: 8px 8px 20px rgba(0, 0, 0, 0.65), -6px -6px 16px rgba(32, 40, 56, 0.4);
+  --sbf-shadow-raised-sm: 4px 4px 10px rgba(0, 0, 0, 0.55), -3px -3px 8px rgba(32, 40, 56, 0.35);
+  --sbf-shadow-raised-lg: 14px 14px 30px rgba(0, 0, 0, 0.75), -10px -10px 24px rgba(32, 40, 56, 0.45);
+  --sbf-shadow-inset: inset 3px 3px 6px rgba(0, 0, 0, 0.65), inset -3px -3px 6px rgba(32, 40, 56, 0.4);
+  --sbf-shadow-inset-sm: inset 2px 2px 4px rgba(0, 0, 0, 0.55), inset -2px -2px 4px rgba(32, 40, 56, 0.35);
+  --sbf-shadow-pill: 5px 5px 12px rgba(0, 0, 0, 0.6), -4px -4px 10px rgba(32, 40, 56, 0.4);
+}
+
+body.kitchen-mode-active {
+  overflow: hidden !important;
+}
+
+body.kitchen-mode-active .admin-desktop-sidebar,
+body.kitchen-mode-active .admin-mobile-sidebar,
+body.kitchen-mode-active .admin-mobile-topbar,
+body.kitchen-mode-active .admin-collapsed-topbar,
+body.kitchen-mode-active .admin-navbar-shell {
+  display: none !important;
+}
+
+body.kitchen-mode-active .panel-content {
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+}
+
+/* Kitchen Mode: full-screen, layout-independent worker display */
+.kitchen-mode-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #0b1220;
+  z-index: 999999;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.kitchen-mode-root * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.kitchen-mode-root .container {
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.kitchen-mode-root .sidebar,
+.kitchen-mode-root .header,
+.kitchen-mode-root nav {
+  display: none !important;
+}
+
+/* ============================================================
+   SBF NEUMORPHIC COMPONENT PRIMITIVES
+   ============================================================ */
+
+.sbf-dashboard-shell {
+  background-color: var(--sbf-canvas);
+  min-height: 100vh;
+  color: hsl(var(--foreground));
+}
+
+.sbf-neumo-raised {
+  background-color: var(--sbf-card);
+  box-shadow: var(--sbf-shadow-raised);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 1.25rem;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dark .sbf-neumo-raised {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sbf-neumo-raised-sm {
+  background-color: var(--sbf-card);
+  box-shadow: var(--sbf-shadow-raised-sm);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 0.875rem;
+  transition: all 0.2s ease-out;
+}
+.dark .sbf-neumo-raised-sm {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sbf-neumo-raised-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sbf-neumo-raised-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sbf-shadow-raised-lg);
+}
+
+.sbf-neumo-inset {
+  background-color: var(--sbf-card);
+  box-shadow: var(--sbf-shadow-inset);
+  border: 1px solid rgba(166, 175, 195, 0.25);
+  border-radius: 1rem;
+  transition: all 0.2s ease-out;
+}
+.dark .sbf-neumo-inset {
+  border: 1px solid rgba(0, 0, 0, 0.4);
+}
+
+.sbf-neumo-inset-sm {
+  background-color: var(--sbf-card);
+  box-shadow: var(--sbf-shadow-inset-sm);
+  border: 1px solid rgba(166, 175, 195, 0.2);
+  border-radius: 0.75rem;
+}
+.dark .sbf-neumo-inset-sm {
+  border: 1px solid rgba(0, 0, 0, 0.35);
+}
+
+.sbf-neumo-btn {
+  background-color: var(--sbf-card);
+  box-shadow: var(--sbf-shadow-raised-sm);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 0.875rem;
+  font-weight: 600;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+.dark .sbf-neumo-btn {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.sbf-neumo-btn:hover {
+  box-shadow: var(--sbf-shadow-raised);
+  transform: translateY(-1px);
+}
+.sbf-neumo-btn:active,
+.sbf-neumo-btn[data-state="active"] {
+  box-shadow: var(--sbf-shadow-inset-sm);
+  transform: translateY(1px);
+}
+
+.sbf-neumo-btn-primary {
+  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+  color: white !important;
+  box-shadow: 4px 4px 12px rgba(225, 29, 72, 0.35), -4px -4px 12px rgba(255, 255, 255, 0.8);
+  border: none;
+  border-radius: 0.875rem;
+  font-weight: 700;
+  transition: all 0.18s ease-out;
+}
+.sbf-neumo-btn-primary:hover {
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+  box-shadow: 6px 6px 16px rgba(225, 29, 72, 0.45), -4px -4px 12px rgba(255, 255, 255, 0.9);
+  transform: translateY(-1px);
+}
+.sbf-neumo-btn-primary:active {
+  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.3);
+  transform: translateY(1px);
+}
+
+.sbf-neumo-input {
+  background-color: var(--sbf-card);
+  box-shadow: var(--sbf-shadow-inset-sm);
+  border: 1px solid rgba(166, 175, 195, 0.25);
+  border-radius: 0.875rem;
+  transition: all 0.2s ease-out;
+}
+.sbf-neumo-input:focus,
+.sbf-neumo-input:focus-within {
+  border-color: rgba(225, 29, 72, 0.4);
+  box-shadow: var(--sbf-shadow-inset), 0 0 0 2px rgba(225, 29, 72, 0.12);
+}
+
+.sbf-nav-active {
+  background-color: var(--sbf-card) !important;
+  box-shadow: var(--sbf-shadow-inset-sm) !important;
+  color: #e11d48 !important;
+  font-weight: 700 !important;
+  border: 1px solid rgba(225, 29, 72, 0.25) !important;
+}
+
+.sbf-neumo-pill {
+  background-color: var(--sbf-card);
+  box-shadow: var(--sbf-shadow-raised-sm);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 9999px;
+}
+.dark .sbf-neumo-pill {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ==========================================================================
+   MARKETING INTELLIGENCE SUITE — PURE LIGHT THEME ARCHITECTURE
+   ========================================================================== */
+.marketing-panel-light {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  color-scheme: light !important;
+}
+
+.marketing-panel-light * {
+  border-color: #e2e8f0;
+}
+
+.marketing-panel-light .bg-slate-950,
+.marketing-panel-light div.bg-slate-950 {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+.marketing-panel-light .bg-slate-900,
+.marketing-panel-light .bg-slate-900\/90,
+.marketing-panel-light .bg-slate-900\/80,
+.marketing-panel-light .bg-slate-900\/70,
+.marketing-panel-light .bg-slate-900\/60,
+.marketing-panel-light .bg-slate-900\/50,
+.marketing-panel-light .bg-slate-900\/40 {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+.marketing-panel-light .bg-slate-800,
+.marketing-panel-light .bg-slate-800\/80,
+.marketing-panel-light .bg-slate-800\/70,
+.marketing-panel-light .bg-slate-800\/60,
+.marketing-panel-light .bg-slate-800\/50,
+.marketing-panel-light .bg-slate-800\/40,
+.marketing-panel-light .bg-slate-800\/30,
+.marketing-panel-light .bg-slate-800\/20 {
+  background-color: #f1f5f9 !important;
+  color: #1e293b !important;
+}
+
+.marketing-panel-light .from-slate-900,
+.marketing-panel-light .from-slate-950 {
+  --tw-gradient-from: #ffffff var(--tw-gradient-from-position) !important;
+}
+
+.marketing-panel-light .to-slate-900,
+.marketing-panel-light .to-slate-950 {
+  --tw-gradient-to: #f8fafc var(--tw-gradient-to-position) !important;
+}
+
+.marketing-panel-light .via-slate-900,
+.marketing-panel-light .via-slate-950 {
+  --tw-gradient-stops: var(--tw-gradient-from), #ffffff var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+}
+
+.marketing-panel-light .border-slate-900,
+.marketing-panel-light .border-slate-800,
+.marketing-panel-light .border-slate-800\/90,
+.marketing-panel-light .border-slate-800\/80,
+.marketing-panel-light .border-slate-800\/70,
+.marketing-panel-light .border-slate-800\/60,
+.marketing-panel-light .border-slate-800\/50,
+.marketing-panel-light .border-slate-800\/40,
+.marketing-panel-light .border-slate-700,
+.marketing-panel-light .border-slate-700\/80,
+.marketing-panel-light .border-slate-700\/60,
+.marketing-panel-light .border-slate-700\/50,
+.marketing-panel-light .border-slate-700\/40 {
+  border-color: #e2e8f0 !important;
+}
+
+.marketing-panel-light .text-slate-100,
+.marketing-panel-light .text-slate-200 {
+  color: #0f172a !important;
+}
+
+.marketing-panel-light .text-slate-300 {
+  color: #334155 !important;
+}
+
+.marketing-panel-light .text-slate-400 {
+  color: #475569 !important;
+}
+
+.marketing-panel-light .text-slate-500 {
+  color: #64748b !important;
+}
+
+.marketing-panel-light .hover\:bg-slate-800:hover,
+.marketing-panel-light .hover\:bg-slate-800\/80:hover,
+.marketing-panel-light .hover\:bg-slate-800\/70:hover,
+.marketing-panel-light .hover\:bg-slate-800\/60:hover,
+.marketing-panel-light .hover\:bg-slate-800\/50:hover,
+.marketing-panel-light .hover\:bg-slate-700:hover {
+  background-color: #f1f5f9 !important;
+}
+
+.marketing-panel-light .hover\:text-slate-100:hover,
+.marketing-panel-light .hover\:text-slate-200:hover,
+.marketing-panel-light .hover\:text-white:hover {
+  color: #0f172a !important;
+}
+
+.marketing-panel-light input,
+.marketing-panel-light select,
+.marketing-panel-light textarea {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+.marketing-panel-light input::placeholder,
+.marketing-panel-light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.marketing-panel-light select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+.marketing-panel-light table {
+  background-color: #ffffff !important;
+}
+
+.marketing-panel-light th {
+  background-color: #f8fafc !important;
+  color: #475569 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.marketing-panel-light td {
+  border-bottom: 1px solid #f1f5f9 !important;
+  color: #1e293b !important;
+}
+
+.marketing-panel-light tr:hover td {
+  background-color: #f8fafc !important;
+}
+
+.marketing-panel-light .bg-emerald-950\/30,
+.marketing-panel-light .bg-emerald-950\/40,
+.marketing-panel-light .bg-emerald-900\/20,
+.marketing-panel-light .bg-emerald-900\/30 {
+  background-color: #ecfdf5 !important;
+  border-color: #a7f3d0 !important;
+  color: #065f46 !important;
+}
+
+.marketing-panel-light .bg-amber-950\/30,
+.marketing-panel-light .bg-amber-950\/40,
+.marketing-panel-light .bg-amber-900\/20 {
+  background-color: #fffbeb !important;
+  border-color: #fde68a !important;
+  color: #92400e !important;
+}
+
+.marketing-panel-light .bg-purple-950\/30,
+.marketing-panel-light .bg-purple-950\/40,
+.marketing-panel-light .bg-purple-900\/20 {
+  background-color: #faf5ff !important;
+  border-color: #e9d5ff !important;
+  color: #6b21a8 !important;
+}
+
+.marketing-panel-light .bg-blue-950\/30,
+.marketing-panel-light .bg-blue-950\/40,
+.marketing-panel-light .bg-blue-900\/20 {
+  background-color: #eff6ff !important;
+  border-color: #bfdbfe !important;
+  color: #1e40af !important;
+}
+
+.marketing-panel-light .bg-rose-950\/30,
+.marketing-panel-light .bg-rose-950\/20,
+.marketing-panel-light .bg-rose-950\/40 {
+  background-color: #fff1f2 !important;
+  border-color: #fecdd3 !important;
+  color: #9f1239 !important;
+}
+
+.marketing-panel-light .recharts-default-tooltip {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+  border-radius: 8px !important;
+}

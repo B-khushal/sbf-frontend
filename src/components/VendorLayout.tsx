@@ -1,4 +1,5 @@
 import React from 'react';
+import '@/styles/panel-themes.css';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import {
   Home,

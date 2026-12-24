@@ -177,6 +177,7 @@ export const getResponsiveImageSrcSet = (
   options?: {
     aspectRatio?: number; // height / width (e.g. 1.25 for 4:5)
     crop?: string;
+    quality?: string;
   }
 ): string | undefined => {
   if (!imagePath || !imagePath.startsWith('https://res.cloudinary.com')) {
@@ -184,10 +185,11 @@ export const getResponsiveImageSrcSet = (
   }
   const crop = options?.crop || 'fill';
   const ratio = options?.aspectRatio;
+  const quality = options?.quality;
   return widths
     .map((w) => {
       const h = ratio ? Math.round(w * ratio) : undefined;
-      const url = getImageUrl(imagePath, { width: w, height: h, crop });
+      const url = getImageUrl(imagePath, { width: w, height: h, crop, quality });
       return `${url} ${w}w`;
     })
     .join(', ');

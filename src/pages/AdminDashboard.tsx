@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import '@/styles/panel-themes.css';
 import { useNavigate, Link, Outlet, useLocation } from 'react-router-dom';
 import { useToast } from '@/hooks/use-toast';
 import { 
