@@ -291,6 +291,8 @@ const OrderDetailsPage: React.FC = () => {
           title: 'Delivery Completed',
           description: emailInfo?.sent
             ? `Order marked delivered and email sent to ${emailInfo.recipient || 'customer'}.`
+            : emailInfo?.queuedForRetry
+            ? (emailInfo.error || `Order marked delivered. Delivery email to ${emailInfo.recipient || 'customer'} is queued for automatic retry.`)
             : emailInfo?.error
             ? `Order marked delivered, but email failed: ${emailInfo.error}`
             : 'Delivery marked as completed.'
@@ -478,6 +480,11 @@ const OrderDetailsPage: React.FC = () => {
             toast({
               title: "🎉 Order Delivered!",
               description: `Delivery confirmation & invoice email sent to ${emailInfo.recipient || 'the customer'}.`,
+            });
+          } else if (emailInfo?.queuedForRetry) {
+            toast({
+              title: "Order Delivered — Email Queued",
+              description: emailInfo.error || `Delivery email to ${emailInfo.recipient || 'the customer'} is queued for automatic retry.`,
             });
           } else if (emailInfo?.attempted && emailInfo?.error) {
             toast({

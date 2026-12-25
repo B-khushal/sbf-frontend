@@ -415,6 +415,11 @@ export const AdminOrders: React.FC = () => {
               title: '🎉 Order Marked Delivered',
               description: `Delivered email with invoice sent to ${emailInfo.recipient || 'customer'}.`
             });
+          } else if (emailInfo.queuedForRetry) {
+            toast({
+              title: 'Order Marked Delivered — Email Queued',
+              description: emailInfo.error || `Delivery email to ${emailInfo.recipient || 'customer'} is queued for automatic retry.`
+            });
           } else if (emailInfo.attempted && emailInfo.error) {
             toast({
               title: 'Marked Delivered — Email Failed',
@@ -1645,6 +1650,11 @@ export const AdminOrders: React.FC = () => {
                                     toast({
                                       title: 'Delivered Email Sent',
                                       description: `Delivery confirmation & invoice sent to ${emailInfo.recipient || 'customer'}.`,
+                                    });
+                                  } else if (emailInfo?.queuedForRetry) {
+                                    toast({
+                                      title: 'Delivery Email Queued for Retry',
+                                      description: emailInfo.error || `Email to ${emailInfo.recipient || 'customer'} will auto-retry shortly.`,
                                     });
                                   } else {
                                     toast({
