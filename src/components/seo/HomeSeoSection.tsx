@@ -398,6 +398,124 @@ export const HomeSeoSection: React.FC = () => {
           </div>
         </div>
 
+        {/* Section 2.5: Valentine's Day Flowers, Roses & Gifts in Hyderabad */}
+        <div className="rounded-3xl bg-gradient-to-br from-rose-50/70 via-white to-pink-50/40 border border-rose-200/80 p-6 sm:p-8 shadow-xs">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+            <div className="max-w-3xl">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-semibold uppercase tracking-wider mb-3">
+                <Heart className="w-3.5 h-3.5" />
+                Romantic Roses &amp; Gifting
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
+                Valentine Flowers in Hyderabad — Fresh Roses, Bouquets &amp; Gifts
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+                Celebrate love with handcrafted <strong className="font-semibold text-slate-900">Valentine bouquets in Hyderabad</strong> arranged
+                fresh at our Mehdipatnam studio. Whether you want to{' '}
+                <Link to="/valentine-special" className="font-semibold text-rose-700 hover:underline">
+                  buy Valentine flowers online
+                </Link>{' '}
+                for a signature <strong className="font-semibold text-slate-900">red roses bouquet Hyderabad</strong> loves,
+                premium long-stem <strong className="font-semibold text-slate-900">Valentine roses in Hyderabad</strong>,
+                or thoughtful <strong className="font-semibold text-slate-900">Valentines Day gifts Hyderabad</strong> shoppers
+                pair with chocolates and freshly baked cakes, every bouquet is crafted to order.
+              </p>
+            </div>
+            <Link
+              to="/valentine-special"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-rose-700 text-white hover:bg-rose-800 text-xs sm:text-sm font-semibold whitespace-nowrap self-start lg:self-auto transition-colors"
+            >
+              Buy Valentine Flowers Online <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+            <div className="rounded-2xl bg-white border border-rose-100 p-5">
+              <h3 className="text-base font-bold text-slate-900 mb-1.5">
+                Valentine Roses &amp; Red Roses Bouquet
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                Explore long-stem Dutch <strong className="font-semibold text-slate-800">Valentine day flowers Hyderabad</strong> couples
+                choose most—from 12-stem classics to grand 50-stem red rose bouquets, heart-shaped boxes, and luxury floral wraps.
+              </p>
+              <Link
+                to="/roses"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-rose-700 hover:text-rose-800"
+              >
+                Shop Red Roses Bouquet Hyderabad <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="rounded-2xl bg-white border border-rose-100 p-5">
+              <h3 className="text-base font-bold text-slate-900 mb-1.5">
+                Same-Day &amp; Midnight Valentine Delivery
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                Dependable <strong className="font-semibold text-slate-800">Valentine flower delivery Hyderabad</strong> and
+                Secunderabad wide. Order before 6:00 PM IST for{' '}
+                <strong className="font-semibold text-slate-800">same day Valentine flower delivery Hyderabad</strong> (9 AM – 9 PM)
+                or before 9:00 PM IST for Midnight Express surprises.
+              </p>
+              <Link
+                to="/valentine-shop"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-rose-700 hover:text-rose-800"
+              >
+                Explore Valentine&apos;s Gift Shop <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="rounded-2xl bg-white border border-rose-100 p-5">
+              <h3 className="text-base font-bold text-slate-900 mb-1.5">
+                Valentine Flowers in Gachibowli &amp; West Hyderabad
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                Dedicated doorstep dispatch for{' '}
+                <strong className="font-semibold text-slate-800">Valentine flowers in Gachibowli</strong>, HITEC City,
+                Madhapur, Jubilee Hills, Banjara Hills, Kondapur, and Mehdipatnam with personalized gift message cards.
+              </p>
+              <Link
+                to="/flower-delivery-gachibowli"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-rose-700 hover:text-rose-800"
+              >
+                Order Valentine Flowers in Gachibowli <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2 text-xs font-semibold">
+            <Link
+              to="/occasions/valentines-day"
+              className="px-3.5 py-1.5 rounded-full bg-white border border-rose-200 text-rose-800 hover:bg-rose-50 transition-colors"
+            >
+              Valentine&apos;s Day Flowers Collection
+            </Link>
+            <Link
+              to="/valentine-shop"
+              className="px-3.5 py-1.5 rounded-full bg-white border border-rose-200 text-rose-800 hover:bg-rose-50 transition-colors"
+            >
+              Valentines Day Gifts Hyderabad
+            </Link>
+            <Link
+              to="/roses"
+              className="px-3.5 py-1.5 rounded-full bg-white border border-rose-200 text-rose-800 hover:bg-rose-50 transition-colors"
+            >
+              Valentine Roses in Hyderabad
+            </Link>
+            <Link
+              to="/combos"
+              className="px-3.5 py-1.5 rounded-full bg-white border border-rose-200 text-rose-800 hover:bg-rose-50 transition-colors"
+            >
+              Flowers &amp; Cake Combos
+            </Link>
+            <Link
+              to="/flower-delivery-gachibowli"
+              className="px-3.5 py-1.5 rounded-full bg-white border border-rose-200 text-rose-800 hover:bg-rose-50 transition-colors"
+            >
+              Gachibowli Flower Delivery
+            </Link>
+          </div>
+        </div>
+
         {/* Section 3: Flowers for Every Occasion */}
         <div className="rounded-3xl bg-white border border-stone-200/80 p-6 sm:p-8 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">

@@ -371,8 +371,8 @@ const HomePage = () => {
       <div className="min-h-screen relative">
         <SEOHead
           title="Florist in Hyderabad | Fresh Flowers & Delivery | SBFlorist"
-          description="Trusted florist in Hyderabad since 2006. Shop fresh flower bouquets, roses, cakes & gift hampers from Spring Blossoms Florist with same-day delivery."
-          keywords="florist in hyderabad, flowers shop in hyderabad, best florist in hyderabad, online florist hyderabad, flower shop in hyderabad, spring blossoms florist, flower delivery hyderabad"
+          description="Trusted florist in Hyderabad since 2006. Shop fresh flower bouquets, Valentine flowers in Hyderabad, red roses, cakes & gifts with same-day delivery."
+          keywords="florist in hyderabad, flowers shop in hyderabad, best florist in hyderabad, online florist hyderabad, flower delivery hyderabad, valentine flowers in hyderabad, valentine bouquets in hyderabad, valentine day flowers hyderabad, valentine flower delivery hyderabad, valentine roses in hyderabad, red roses bouquet hyderabad, valentines day gifts hyderabad, valentine flowers in gachibowli, buy valentine flowers online, same day valentine flower delivery hyderabad"
           canonical="/"
           ogType="website"
           jsonLd={HOME_PAGE_SCHEMAS}
@@ -415,8 +415,8 @@ const HomePage = () => {
     <div className="min-h-screen relative">
       <SEOHead
         title="Florist in Hyderabad | Fresh Flowers & Delivery | SBFlorist"
-        description="Trusted florist in Hyderabad since 2006. Shop fresh flower bouquets, roses, cakes & gift hampers from Spring Blossoms Florist with same-day delivery."
-        keywords="florist in hyderabad, flowers shop in hyderabad, best florist in hyderabad, online florist hyderabad, flower shop in hyderabad, spring blossoms florist, flower delivery hyderabad"
+        description="Trusted florist in Hyderabad since 2006. Shop fresh flower bouquets, Valentine flowers in Hyderabad, red roses, cakes & gifts with same-day delivery."
+        keywords="florist in hyderabad, flowers shop in hyderabad, best florist in hyderabad, online florist hyderabad, flower delivery hyderabad, valentine flowers in hyderabad, valentine bouquets in hyderabad, valentine day flowers hyderabad, valentine flower delivery hyderabad, valentine roses in hyderabad, red roses bouquet hyderabad, valentines day gifts hyderabad, valentine flowers in gachibowli, buy valentine flowers online, same day valentine flower delivery hyderabad"
         canonical="/"
         ogType="website"
         jsonLd={HOME_PAGE_SCHEMAS}

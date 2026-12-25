@@ -65,6 +65,16 @@ export const HOME_FAQS: HomeFaqItem[] = [
     answer:
       'All online payments on sbflorist.in are processed securely via Razorpay with SSL encryption. Accepted payment methods include UPI (Google Pay, PhonePe, Paytm), Visa, Mastercard, and RuPay credit and debit cards, Net Banking, and supported digital wallets.',
   },
+  {
+    question: 'Do you offer same-day Valentine flower delivery in Hyderabad and Gachibowli?',
+    answer:
+      `Yes. Spring Blossoms Florist provides same day Valentine flower delivery Hyderabad and Secunderabad customers rely on, including fast dispatch for Valentine flowers in Gachibowli, Jubilee Hills, Banjara Hills, Madhapur, HITEC City, and Kondapur. Place orders before ${DELIVERY_POLICY.sameDayCutoffTime} for same-day Valentine flower delivery Hyderabad wide (${DELIVERY_POLICY.standardWindow}) or before ${DELIVERY_POLICY.midnightCutoffTime} for Midnight Express (${DELIVERY_POLICY.midnightWindow}).`,
+  },
+  {
+    question: 'Where can I buy Valentine flowers online and red roses bouquets in Hyderabad?',
+    answer:
+      'You can buy Valentine flowers online directly from Spring Blossoms Florist (sbflorist.in), handcrafted fresh at our Mehdipatnam studio since July 2006. Choose from Valentine flowers in Hyderabad, classic red roses bouquet Hyderabad arrangements, Valentine bouquets in Hyderabad, and Valentines Day gifts Hyderabad shoppers pair with cakes and chocolates.',
+  },
 ];
 
 export const FLORIST_LOGO_NODE = {
