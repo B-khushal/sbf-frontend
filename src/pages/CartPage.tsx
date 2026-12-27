@@ -117,12 +117,20 @@ const CartPage: React.FC = () => {
     }
   };
   
-  // Promo code state
+  // Promo code state (synced with localStorage so Cart <-> Checkout stay seamless)
   const [appliedPromoCode, setAppliedPromoCode] = useState<{
     code: string;
     discount: number;
     finalAmount: number;
-  } | null>(null);
+    promoCodeId?: string;
+  } | null>(() => {
+    try {
+      const saved = localStorage.getItem('appliedPromoCode');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
 
   // Edit personalization modal state
   const [editingItem, setEditingItem] = useState<any | null>(null);
@@ -235,16 +243,20 @@ const CartPage: React.FC = () => {
 
   const handlePromoCodeApplied = (validationResult: PromoCodeValidationResult) => {
     if (validationResult.success && validationResult.data) {
-      setAppliedPromoCode({
+      const promoData = {
         code: validationResult.data.promoCode.code,
         discount: validationResult.data.discount.amount,
-        finalAmount: validationResult.data.order.finalAmount
-      });
+        finalAmount: validationResult.data.order.finalAmount,
+        promoCodeId: validationResult.data.promoCode.id,
+      };
+      setAppliedPromoCode(promoData);
+      localStorage.setItem('appliedPromoCode', JSON.stringify(promoData));
     }
   };
 
   const handlePromoCodeRemoved = () => {
     setAppliedPromoCode(null);
+    localStorage.removeItem('appliedPromoCode');
   };
 
   // Order-Level Gifting & Delivery Options State

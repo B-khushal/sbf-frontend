@@ -99,6 +99,41 @@ export interface PromoCodeStats {
   topPerforming: PromoCode[];
 }
 
+export interface PublicActivePromoCode {
+  id: string;
+  code: string;
+  description: string;
+  discountType: 'percentage' | 'fixed';
+  discountValue: number;
+  minimumOrderAmount: number;
+  maximumDiscountAmount?: number | null;
+  validUntil?: string | null;
+  firstTimeUserOnly?: boolean;
+  campaignName?: string;
+  isNewYear?: boolean;
+  badge?: string;
+}
+
+let cachedActivePromos: PublicActivePromoCode[] | null = null;
+let cachedActivePromosAt = 0;
+const ACTIVE_PROMO_CACHE_TTL_MS = 60_000;
+
+// Get publicly available active promo codes for Cart & Checkout spotlight
+export const getActivePromoCodes = async (forceRefresh = false): Promise<PublicActivePromoCode[]> => {
+  if (!forceRefresh && cachedActivePromos && Date.now() - cachedActivePromosAt < ACTIVE_PROMO_CACHE_TTL_MS) {
+    return cachedActivePromos;
+  }
+  try {
+    const response = await api.get('/promocodes/active');
+    const list: PublicActivePromoCode[] = Array.isArray(response.data?.data) ? response.data.data : [];
+    cachedActivePromos = list;
+    cachedActivePromosAt = Date.now();
+    return list;
+  } catch (error) {
+    return cachedActivePromos || [];
+  }
+};
+
 // Get all promo codes (admin only)
 export const getAllPromoCodes = async (params?: {
   page?: number;
