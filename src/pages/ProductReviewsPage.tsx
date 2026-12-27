@@ -156,7 +156,7 @@ const ProductReviewsPage = () => {
           '@type': 'OfferShippingDetails',
           shippingRate: {
             '@type': 'MonetaryAmount',
-            value: prodPrice >= 999 ? '0' : '150',
+            value: '150',
             currency: 'INR',
           },
           shippingDestination: {

@@ -331,7 +331,19 @@ const ProductPage = () => {
     category: categoryName
   }, existingSeo);
 
-  const productSeoTitle = existingSeo.seoTitle || existingSeo.metaTitle || generatedSeo.seoTitle;
+  const isSympathyProduct = /sympathy|condolence|funeral|tribute|remembrance/i.test(
+    `${categoryName} ${product.title || ''}`
+  );
+  const rawExistingSeoTitle = String(existingSeo.seoTitle || existingSeo.metaTitle || '').trim();
+  const productTitleWords = String(product.title || '').toLowerCase().split(/\s+/).filter((w) => w.length > 3);
+  const existingTitleIncludesProduct = Boolean(
+    rawExistingSeoTitle &&
+      (productTitleWords.length === 0 ||
+        productTitleWords.some((w) => rawExistingSeoTitle.toLowerCase().includes(w)))
+  );
+  const productSeoTitle = existingTitleIncludesProduct
+    ? rawExistingSeoTitle
+    : (generatedSeo.seoTitle || `${product.title} | Florist in Hyderabad | SBFlorist`);
   const productSeoDesc = existingSeo.metaDescription || existingSeo.seoDescription || generatedSeo.metaDescription;
   const canonicalProductId = product._id || actualId;
   const productCanonical = existingSeo.isManual && existingSeo.canonicalUrl
@@ -394,7 +406,7 @@ const ProductPage = () => {
         '@type': 'OfferShippingDetails',
         shippingRate: {
           '@type': 'MonetaryAmount',
-          value: finalPrice >= 999 ? '0' : '150',
+          value: '150',
           currency: 'INR',
         },
         shippingDestination: {
@@ -498,6 +510,72 @@ const ProductPage = () => {
             />
           </div>
         )}
+
+        {/* Local Florist & Seasonal Delivery Coverage (Google Shopping Safe — keeps H1 & Product.name clean) */}
+        <section
+          aria-label="Local Florist & Delivery Coverage"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6"
+        >
+          <div className="rounded-2xl bg-[#FFFDF9] border border-rose-100 p-5 sm:p-6">
+            <h2 className="text-base sm:text-lg font-serif font-bold text-slate-900 mb-2">
+              Handcrafted by Your Trusted Florist in Hyderabad &amp; Gachibowli
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+              Prepared fresh to order by{' '}
+              <a href="/" className="font-semibold text-rose-700 hover:underline">
+                Spring Blossoms Florist — florist in Hyderabad
+              </a>{' '}
+              (Mehdipatnam studio, Est. July 2006) with direct hand delivery across{' '}
+              <a href="/flower-delivery-gachibowli" className="font-semibold text-rose-700 hover:underline">
+                Gachibowli (florist in Gachibowli)
+              </a>
+              , Jubilee Hills, Banjara Hills, Madhapur, HITEC City, Kondapur, and{' '}
+              <a href="/flower-delivery-secunderabad" className="font-semibold text-rose-700 hover:underline">
+                Secunderabad
+              </a>
+              . Place orders before 6:00 PM IST for same-day delivery (9:00 AM – 9:00 PM) or before 8:00 PM IST for
+              Midnight Express (10:00 PM – 12:00 AM).
+              {!isSympathyProduct && (
+                <>
+                  {' '}
+                  Celebrating the season? Send this arrangement for{' '}
+                  <a href="/occasions/new-year" className="font-semibold text-rose-700 hover:underline">
+                    New Year 2027 flower &amp; gift delivery in Hyderabad
+                  </a>
+                  , birthdays, anniversaries, or corporate gifting.
+                </>
+              )}
+            </p>
+            <div className="flex flex-wrap gap-2 text-xs font-semibold">
+              <a
+                href="/flower-delivery-hyderabad"
+                className="px-3 py-1 rounded-full bg-white border border-rose-200 text-rose-800 hover:bg-rose-50"
+              >
+                Flower Delivery in Hyderabad
+              </a>
+              <a
+                href="/flower-delivery-gachibowli"
+                className="px-3 py-1 rounded-full bg-white border border-rose-200 text-rose-800 hover:bg-rose-50"
+              >
+                Florist in Gachibowli
+              </a>
+              <a
+                href="/flower-delivery-secunderabad"
+                className="px-3 py-1 rounded-full bg-white border border-rose-200 text-rose-800 hover:bg-rose-50"
+              >
+                Secunderabad Delivery
+              </a>
+              {!isSympathyProduct && (
+                <a
+                  href="/occasions/new-year"
+                  className="px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-800 hover:bg-rose-100"
+                >
+                  New Year Flowers &amp; Gifts Hyderabad
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
 
         {/* Contextual Internal Links for Crawl Depth & Related Guides */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

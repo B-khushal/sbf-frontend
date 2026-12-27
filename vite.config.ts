@@ -307,11 +307,20 @@ const buildPrerenderedProductHtml = (
     ? Math.round(Number(prod.price) * (1 - Number(prod.discount) / 100))
     : Math.round(Number(prod.price) || 0);
   const rawDesc = String(prod.description || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  const isSympathy = /sympathy|condolence|funeral|tribute|remembrance/i.test(`${categoryName} ${title}`);
   const richDesc = rawDesc.length >= 60
     ? rawDesc
-    : `${title} handcrafted fresh by Spring Blossoms Florist in Mehdipatnam, Hyderabad. Order online for same-day (before 6:00 PM IST) and midnight delivery across Hyderabad and Secunderabad.${rawDesc ? ` ${rawDesc}.` : ''}`;
+    : `${title} handcrafted fresh by Spring Blossoms Florist, your trusted florist in Hyderabad (Mehdipatnam studio, Est. July 2006). Order online for same-day delivery before 6:00 PM IST and midnight surprises across Hyderabad, Gachibowli, and Secunderabad.${rawDesc ? ` ${rawDesc}.` : ''}`;
   const metaDesc = richDesc.length > 158 ? `${richDesc.slice(0, 155).trim()}...` : richDesc;
-  let pageTitle = `${prod.seoSettings?.seoTitle || prod.seoSettings?.metaTitle || `${title} | Spring Blossoms Florist`}`.trim();
+  const rawSeoTitle = String(prod.seoSettings?.seoTitle || prod.seoSettings?.metaTitle || '').trim();
+  const titleWords = title.toLowerCase().split(/\s+/).filter((w) => w.length > 3);
+  const seoTitleHasProductName = Boolean(
+    rawSeoTitle && (titleWords.length === 0 || titleWords.some((w) => rawSeoTitle.toLowerCase().includes(w)))
+  );
+  const defaultProductTitle = `${title} | Florist in Hyderabad | SBFlorist`.length <= 68
+    ? `${title} | Florist in Hyderabad | SBFlorist`
+    : `${title} | SBFlorist Hyderabad`;
+  let pageTitle = seoTitleHasProductName ? rawSeoTitle : defaultProductTitle;
   if (seenTitles && seenTitles.has(pageTitle.toLowerCase())) {
     const fullTitleCandidate = `${title} | SBFlorist Hyderabad`;
     if (!seenTitles.has(fullTitleCandidate.toLowerCase())) {
@@ -358,13 +367,12 @@ const buildPrerenderedProductHtml = (
         '@type': 'OfferShippingDetails',
         shippingRate: {
           '@type': 'MonetaryAmount',
-          value: finalPrice >= 999 ? '0' : '150',
+          value: '150',
           currency: 'INR',
         },
         shippingDestination: {
           '@type': 'DefinedRegion',
           addressCountry: 'IN',
-          addressRegion: 'Telangana',
         },
         deliveryTime: {
           '@type': 'ShippingDeliveryTime',
@@ -430,13 +438,20 @@ const buildPrerenderedProductHtml = (
             <p style="font-size: 0.875rem; font-weight: 600; color: ${inStock ? '#047857' : '#b91c1c'}; margin: 0 0 1rem;">${inStock ? 'In Stock — Available for Same-Day & Midnight Delivery in Hyderabad & Secunderabad' : 'Currently Out of Stock'}</p>
             <p style="font-size: 0.95rem; color: #475569; line-height: 1.65; margin: 0 0 1.25rem;">${escapeHtml(richDesc)}</p>
             <ul style="font-size: 0.875rem; color: #334155; padding-left: 1.25rem; line-height: 1.7; margin: 0 0 1.25rem;">
-              <li>Handcrafted fresh at our Mehdipatnam, Hyderabad studio (Est. July 2006)</li>
-              <li>Same-day delivery across eligible Hyderabad &amp; Secunderabad pin codes (order before 6:00 PM IST)</li>
+              <li>Handcrafted fresh by your trusted <a href="/" style="color: #be123c; text-decoration: none; font-weight: 600;">florist in Hyderabad</a> (Mehdipatnam studio, Est. July 2006)</li>
+              <li>Same-day delivery across <a href="/flower-delivery-hyderabad" style="color: #be123c; text-decoration: none; font-weight: 600;">Hyderabad</a>, <a href="/flower-delivery-gachibowli" style="color: #be123c; text-decoration: none; font-weight: 600;">Gachibowli</a>, Jubilee Hills, Banjara Hills, Madhapur, HITEC City &amp; <a href="/flower-delivery-secunderabad" style="color: #be123c; text-decoration: none; font-weight: 600;">Secunderabad</a> (order before 6:00 PM IST)</li>
+              ${isSympathy ? '' : '<li>Ideal for <a href="/occasions/new-year" style="color: #be123c; text-decoration: none; font-weight: 600;">New Year 2027 gifts &amp; celebrations</a>, birthdays, anniversaries, and midnight surprises (10:00 PM – 12:00 AM IST)</li>'}
               <li>Complimentary personalized gift message card included at checkout</li>
             </ul>
             <a href="/shop" style="display: inline-block; background: #be123c; color: #ffffff; padding: 0.7rem 1.35rem; border-radius: 0.75rem; text-decoration: none; font-weight: 700; font-size: 0.9rem;">Explore More Flowers &amp; Gifts</a>
           </div>
-        </article>${relatedHtml}
+        </article>
+        <section aria-label="Local Florist &amp; Delivery Coverage" style="margin-top: 1.5rem; padding: 1.25rem 1.5rem; border: 1px solid #ffe4e6; border-radius: 1.25rem; background: #fffdf9;">
+          <h2 style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0 0 0.5rem;">Local Delivery by Spring Blossoms Florist in Hyderabad &amp; Gachibowli</h2>
+          <p style="font-size: 0.875rem; color: #475569; line-height: 1.65; margin: 0 0 0.75rem;">
+            Looking for a reliable <a href="/" style="color: #be123c; font-weight: 600; text-decoration: none;">florist in Hyderabad</a> or <a href="/flower-delivery-gachibowli" style="color: #be123c; font-weight: 600; text-decoration: none;">florist in Gachibowli</a>? We hand-deliver ${safeH1} directly from our Mehdipatnam studio across 94 Hyderabad &amp; Secunderabad PIN codes including Gachibowli, Kondapur, Madhapur, HITEC City, Jubilee Hills, and Banjara Hills.${isSympathy ? '' : ' Pre-book or order same-day for <a href="/occasions/new-year" style="color: #be123c; font-weight: 600; text-decoration: none;">New Year 2027 flower &amp; gift delivery in Hyderabad</a>.'}
+          </p>
+        </section>${relatedHtml}
       </main>`;
 
   let updated = baseHtml;
@@ -745,8 +760,8 @@ const applyRouteSeoToHtml = (
               },
               shippingDetails: {
                 "@type": "OfferShippingDetails",
-                shippingRate: { "@type": "MonetaryAmount", value: effPrice >= 999 ? "0" : "150", currency: "INR" },
-                shippingDestination: { "@type": "DefinedRegion", addressCountry: "IN", addressRegion: "Telangana" },
+                shippingRate: { "@type": "MonetaryAmount", value: "150", currency: "INR" },
+                shippingDestination: { "@type": "DefinedRegion", addressCountry: "IN" },
                 deliveryTime: {
                   "@type": "ShippingDeliveryTime",
                   handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },

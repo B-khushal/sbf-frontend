@@ -763,7 +763,7 @@ const ValentineProductDetailsPage: React.FC = () => {
         '@type': 'OfferShippingDetails',
         shippingRate: {
           '@type': 'MonetaryAmount',
-          value: Number(activeUnitPrice) >= 999 ? '0' : '150',
+          value: '150',
           currency: 'INR',
         },
         shippingDestination: {
