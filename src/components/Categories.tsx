@@ -324,6 +324,66 @@ const Categories = ({ title, subtitle }: CategoriesProps) => {
     }).sort((a, b) => a.order - b.order);
   }, [mobileBanners]);
 
+  // Mobile banner auto-slider state & touch swipe handling
+  const [activeBannerIdx, setActiveBannerIdx] = useState(0);
+  const [isBannerPaused, setIsBannerPaused] = useState(false);
+  const bannerTouchStartXRef = useRef<number | null>(null);
+  const bannerTouchDeltaXRef = useRef(0);
+  const bannerSwipedRef = useRef(false);
+
+  // Keep index in bounds when activeBanners updates
+  useEffect(() => {
+    if (activeBannerIdx >= activeBanners.length && activeBanners.length > 0) {
+      setActiveBannerIdx(0);
+    }
+  }, [activeBanners.length, activeBannerIdx]);
+
+  // Auto-advance mobile banners every 3.8s (pauses on touch or reduced motion)
+  useEffect(() => {
+    if (!isMobile || activeBanners.length <= 1 || isBannerPaused) return;
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setActiveBannerIdx((prev) => (prev + 1) % activeBanners.length);
+    }, 3800);
+    return () => window.clearInterval(timer);
+  }, [isMobile, activeBanners.length, isBannerPaused]);
+
+  const handleBannerTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (activeBanners.length <= 1) return;
+    setIsBannerPaused(true);
+    bannerTouchStartXRef.current = e.touches[0].clientX;
+    bannerTouchDeltaXRef.current = 0;
+    bannerSwipedRef.current = false;
+  };
+
+  const handleBannerTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (bannerTouchStartXRef.current === null) return;
+    const delta = e.touches[0].clientX - bannerTouchStartXRef.current;
+    bannerTouchDeltaXRef.current = delta;
+    if (Math.abs(delta) > 12) {
+      bannerSwipedRef.current = true;
+    }
+  };
+
+  const handleBannerTouchEnd = () => {
+    if (bannerTouchStartXRef.current !== null && activeBanners.length > 1) {
+      const delta = bannerTouchDeltaXRef.current;
+      if (delta <= -35) {
+        setActiveBannerIdx((prev) => (prev + 1) % activeBanners.length);
+      } else if (delta >= 35) {
+        setActiveBannerIdx((prev) => (prev - 1 + activeBanners.length) % activeBanners.length);
+      }
+    }
+    bannerTouchStartXRef.current = null;
+    bannerTouchDeltaXRef.current = 0;
+    setIsBannerPaused(false);
+    window.setTimeout(() => {
+      bannerSwipedRef.current = false;
+    }, 80);
+  };
+
   if (loading || !categories || categories.length === 0) {
     return (
       <section
@@ -332,9 +392,10 @@ const Categories = ({ title, subtitle }: CategoriesProps) => {
         aria-busy="true"
       >
         <div className="relative w-full max-w-7xl mx-auto">
-          {/* Reserve exact mobile banner height so HomeHero below never shifts when settings arrive */}
+          {/* Reserve exact mobile banner + indicator height so HomeHero below never shifts when settings arrive */}
           <div className="block md:hidden mb-6 px-1">
-            <div className="w-full h-[90px] rounded-2xl bg-[#F5F0EA] animate-pulse" />
+            <div className="w-full h-[108px] sm:h-[120px] rounded-2xl bg-[#F5F0EA] animate-pulse" />
+            <div className="mt-2 h-3.5" aria-hidden="true" />
           </div>
           <div className="text-center mb-4 sm:mb-6 md:mb-7">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF0F5] border border-[#f3d7e2]/80 px-3.5 py-1 text-[10px] font-bold tracking-[0.18em] text-[#9d174d] uppercase mb-3 shadow-sm">
@@ -395,51 +456,104 @@ const Categories = ({ title, subtitle }: CategoriesProps) => {
       </div>
 
       <div className="relative w-full max-w-7xl 2xl:max-w-9xl 3xl:max-w-11xl 4xl:max-w-qhd mx-auto">
-        {/* Mobile Banner (Mount only on mobile so desktop never downloads hidden banner images) */}
+        {/* Mobile Banner Auto-Slider (Mount only on mobile so desktop never downloads hidden banner images) */}
         {isMobile && activeBanners.length > 0 && (
-          <div className="block md:hidden mb-6 px-1">
-            {activeBanners.map((banner, bannerIdx) => {
-              const cleanTitle = banner.title?.trim() || "";
-              const cleanSubtitle = banner.subtitle?.trim() || "";
-              const bannerLabel =
-                cleanTitle ||
-                cleanSubtitle ||
-                `Shop featured Spring Blossoms Florist collection${activeBanners.length > 1 ? ` ${bannerIdx + 1}` : ""}`;
-              return (
-                <Link
-                  key={banner.id || bannerIdx}
-                  to={banner.link || "/shop"}
-                  aria-label={bannerLabel}
-                  className="relative block w-full h-[90px] rounded-2xl overflow-hidden shadow-[0_10px_25px_rgba(0,0,0,0.08)] bg-gradient-to-r from-pink-100 to-rose-200 border border-white/40 mb-3 last:mb-0 transition-transform active:scale-[0.98] duration-200"
-                >
-                  {banner.image && (
-                    <img
-                      src={getImageUrl(banner.image, { width: 480, quality: 'auto:eco' })}
-                      alt={bannerLabel}
-                      width={480}
-                      height={135}
-                      loading="eager"
-                      decoding="async"
-                      className="absolute inset-0 w-full h-full object-cover"
-                    />
-                  )}
-                  {(cleanTitle || cleanSubtitle) && (
-                    <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/25 to-transparent p-4 flex flex-col justify-center text-white">
-                      {cleanTitle && (
-                        <p className="text-sm font-extrabold tracking-wide uppercase leading-tight drop-shadow-sm">
-                          {cleanTitle}
-                        </p>
+          <div
+            className="block md:hidden mb-6 px-1"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Promotional offers"
+          >
+            <div
+              className="relative w-full h-[108px] sm:h-[120px] rounded-2xl overflow-hidden shadow-[0_10px_25px_rgba(0,0,0,0.08)] bg-gradient-to-r from-pink-100 to-rose-200 border border-white/40"
+              onTouchStart={handleBannerTouchStart}
+              onTouchMove={handleBannerTouchMove}
+              onTouchEnd={handleBannerTouchEnd}
+              onTouchCancel={handleBannerTouchEnd}
+            >
+              <div
+                className="flex h-full w-full transition-transform duration-500 will-change-transform"
+                style={{
+                  transform: `translate3d(-${activeBannerIdx * 100}%, 0, 0)`,
+                  transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
+              >
+                {activeBanners.map((banner, bannerIdx) => {
+                  const cleanTitle = banner.title?.trim() || "";
+                  const cleanSubtitle = banner.subtitle?.trim() || "";
+                  const bannerLabel =
+                    cleanTitle ||
+                    cleanSubtitle ||
+                    `Shop featured Spring Blossoms Florist collection${activeBanners.length > 1 ? ` ${bannerIdx + 1}` : ""}`;
+                  return (
+                    <Link
+                      key={banner.id || bannerIdx}
+                      to={banner.link || "/shop"}
+                      aria-label={bannerLabel}
+                      tabIndex={bannerIdx === activeBannerIdx ? 0 : -1}
+                      onClick={(e) => {
+                        if (bannerSwipedRef.current) {
+                          e.preventDefault();
+                        }
+                      }}
+                      className="relative block h-full w-full shrink-0"
+                    >
+                      {banner.image && (
+                        <img
+                          src={getImageUrl(banner.image, { width: 480, quality: 'auto:eco' })}
+                          alt={bannerLabel}
+                          width={480}
+                          height={135}
+                          loading={bannerIdx === 0 ? "eager" : "lazy"}
+                          decoding="async"
+                          className="absolute inset-0 w-full h-full object-cover"
+                        />
                       )}
-                      {cleanSubtitle && (
-                        <p className="text-xs text-white/95 mt-0.5 font-medium leading-tight drop-shadow-xs">
-                          {cleanSubtitle}
-                        </p>
+                      {(cleanTitle || cleanSubtitle) && (
+                        <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/25 to-transparent p-4 flex flex-col justify-center text-white">
+                          {cleanTitle && (
+                            <p className="text-sm font-extrabold tracking-wide uppercase leading-tight drop-shadow-sm">
+                              {cleanTitle}
+                            </p>
+                          )}
+                          {cleanSubtitle && (
+                            <p className="text-xs text-white/95 mt-0.5 font-medium leading-tight drop-shadow-xs">
+                              {cleanSubtitle}
+                            </p>
+                          )}
+                        </div>
                       )}
-                    </div>
-                  )}
-                </Link>
-              );
-            })}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Compact slide indicators when multiple banners are active */}
+            {activeBanners.length > 1 && (
+              <div className="mt-2 h-3.5 flex items-center justify-center gap-1.5" role="tablist" aria-label="Banner slides">
+                {activeBanners.map((banner, idx) => {
+                  const isActive = idx === activeBannerIdx;
+                  return (
+                    <button
+                      key={banner.id || idx}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={`Show banner ${idx + 1} of ${activeBanners.length}`}
+                      onClick={() => setActiveBannerIdx(idx)}
+                      className="flex items-center justify-center py-1 px-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9d174d] rounded-full"
+                    >
+                      <span
+                        className={`block h-1.5 rounded-full transition-colors duration-300 ${
+                          isActive ? 'w-5 bg-[#9d174d]' : 'w-1.5 bg-[#9d174d]/30'
+                        }`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
 
