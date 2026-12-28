@@ -35,7 +35,187 @@ class MarketingTracker {
     if (typeof window !== 'undefined') {
       this.initSession();
       this.initScrollTracker();
+      window.addEventListener('pagehide', () => this.flush());
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') this.flush();
+      });
     }
+  }
+
+  private detectClientBrowserAndOs() {
+    const ua = navigator.userAgent || '';
+    const s = ua.toLowerCase();
+    let browser = 'Other';
+    if (s.includes('whatsapp') || s.includes('wa4a')) browser = 'WhatsApp In-App';
+    else if (s.includes('instagram')) browser = 'Instagram App';
+    else if (s.includes('fbav') || s.includes('fban') || s.includes('fb_iab')) browser = 'Facebook App';
+    else if (s.includes('pinterest')) browser = 'Pinterest App';
+    else if (s.includes('edg/')) browser = 'Edge';
+    else if (s.includes('opr/') || s.includes('opera')) browser = 'Opera';
+    else if (s.includes('samsungbrowser')) browser = 'Samsung Internet';
+    else if (s.includes('crios') || (s.includes('chrome') && !s.includes('edg'))) browser = 'Chrome';
+    else if (s.includes('firefox') || s.includes('fxios')) browser = 'Firefox';
+    else if (s.includes('safari') && !s.includes('chrome')) browser = 'Safari';
+
+    let os = 'Unknown';
+    if (s.includes('android')) os = 'Android';
+    else if (s.includes('iphone') || s.includes('ipad') || s.includes('ipod')) os = 'iOS';
+    else if (s.includes('windows')) os = 'Windows';
+    else if (s.includes('mac os x') || s.includes('macintosh')) os = 'macOS';
+    else if (s.includes('linux')) os = 'Linux';
+
+    return { browser, os };
+  }
+
+  private captureAttributionFromCurrentUrl() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const utmSource = urlParams.get('utm_source');
+    const utmMedium = urlParams.get('utm_medium');
+    const utmCampaign = urlParams.get('utm_campaign');
+    const utmContent = urlParams.get('utm_content');
+    const utmTerm = urlParams.get('utm_term');
+    const gclid = urlParams.get('gclid');
+    const gbraid = urlParams.get('gbraid');
+    const wbraid = urlParams.get('wbraid');
+    const gadSource = urlParams.get('gad_source');
+    const fbclid = urlParams.get('fbclid');
+    const msclkid = urlParams.get('msclkid');
+
+    const saveIfPresent = (key: string, value: string | null) => {
+      if (value && value.trim()) {
+        sessionStorage.setItem(key, value.trim());
+      }
+    };
+
+    saveIfPresent('sbf_utm_source', utmSource);
+    saveIfPresent('sbf_utm_medium', utmMedium);
+    saveIfPresent('sbf_utm_campaign', utmCampaign);
+    saveIfPresent('sbf_utm_content', utmContent);
+    saveIfPresent('sbf_utm_term', utmTerm);
+    saveIfPresent('sbf_gclid', gclid);
+    saveIfPresent('sbf_gbraid', gbraid);
+    saveIfPresent('sbf_wbraid', wbraid);
+    saveIfPresent('sbf_gad_source', gadSource);
+    saveIfPresent('sbf_fbclid', fbclid);
+    saveIfPresent('sbf_msclkid', msclkid);
+
+    const rawReferrer = document.referrer || '';
+    if (rawReferrer) {
+      try {
+        const refHost = new URL(rawReferrer).hostname.toLowerCase();
+        if (refHost && refHost !== window.location.hostname.toLowerCase()) {
+          sessionStorage.setItem('sbf_referrer', rawReferrer);
+        }
+      } catch {
+        // Ignore invalid referrer
+      }
+    }
+
+    const effUtmSource = utmSource || sessionStorage.getItem('sbf_utm_source') || '';
+    const effUtmMedium = utmMedium || sessionStorage.getItem('sbf_utm_medium') || '';
+    const effUtmCampaign = utmCampaign || sessionStorage.getItem('sbf_utm_campaign') || '';
+    const effGclid = gclid || sessionStorage.getItem('sbf_gclid') || '';
+    const effGbraid = gbraid || sessionStorage.getItem('sbf_gbraid') || '';
+    const effWbraid = wbraid || sessionStorage.getItem('sbf_wbraid') || '';
+    const effGadSource = gadSource || sessionStorage.getItem('sbf_gad_source') || '';
+    const effFbclid = fbclid || sessionStorage.getItem('sbf_fbclid') || '';
+    const effMsclkid = msclkid || sessionStorage.getItem('sbf_msclkid') || '';
+    const effReferrer = sessionStorage.getItem('sbf_referrer') || rawReferrer || '';
+
+    const ref = effReferrer.toLowerCase();
+    const srcLower = effUtmSource.toLowerCase();
+    const medLower = effUtmMedium.toLowerCase();
+    const uaLower = (navigator.userAgent || '').toLowerCase();
+    const isPaid = /\b(cpc|ppc|paid|paid_social|paidsocial|display|shopping|pmax|ads)\b/i.test(medLower);
+
+    let trafficSource = 'Direct';
+    let trafficMedium = 'direct';
+
+    if (effGclid || effGbraid || effWbraid || effGadSource || ref.includes('googleadservices.com') || (srcLower.includes('google') && isPaid)) {
+      trafficSource = 'Google Ads';
+      trafficMedium = medLower || 'cpc';
+    } else if ((srcLower === 'ig' || srcLower.includes('instagram') || uaLower.includes('instagram')) && (isPaid || Boolean(effFbclid))) {
+      trafficSource = 'Instagram Ads';
+      trafficMedium = medLower || 'paid_social';
+    } else if (effFbclid || ((srcLower === 'fb' || srcLower.includes('facebook') || srcLower.includes('meta')) && isPaid)) {
+      trafficSource = 'Meta / Facebook Ads';
+      trafficMedium = medLower || 'paid_social';
+    } else if (effMsclkid) {
+      trafficSource = 'Microsoft Ads';
+      trafficMedium = medLower || 'cpc';
+    } else if (ref.includes('chatgpt.com') || ref.includes('chat.openai.com') || ref.includes('openai.com') || srcLower.includes('chatgpt')) {
+      trafficSource = 'ChatGPT';
+      trafficMedium = 'ai_search';
+    } else if (ref.includes('perplexity.ai') || srcLower.includes('perplexity')) {
+      trafficSource = 'Perplexity';
+      trafficMedium = 'ai_search';
+    } else if (ref.includes('claude.ai') || srcLower.includes('claude')) {
+      trafficSource = 'Claude';
+      trafficMedium = 'ai_search';
+    } else if (ref.includes('gemini.google.com') || srcLower.includes('gemini')) {
+      trafficSource = 'Google Gemini';
+      trafficMedium = 'ai_search';
+    } else if (ref.includes('google.com') || ref.includes('google.co.in') || srcLower === 'google') {
+      trafficSource = 'Google Organic';
+      trafficMedium = 'organic';
+    } else if (ref.includes('bing.com') || srcLower === 'bing') {
+      trafficSource = 'Bing Organic';
+      trafficMedium = 'organic';
+    } else if (ref.includes('instagram.com') || srcLower === 'ig' || srcLower.includes('instagram') || uaLower.includes('instagram')) {
+      trafficSource = 'Instagram';
+      trafficMedium = 'social';
+    } else if (ref.includes('facebook.com') || ref.includes('fb.com') || srcLower === 'fb' || srcLower.includes('facebook') || uaLower.includes('fban') || uaLower.includes('fbav')) {
+      trafficSource = 'Facebook';
+      trafficMedium = 'social';
+    } else if (ref.includes('pinterest.') || ref.includes('pin.it') || srcLower.includes('pinterest')) {
+      trafficSource = 'Pinterest';
+      trafficMedium = 'social';
+    } else if (ref.includes('whatsapp') || ref.includes('wa.me') || srcLower.includes('whatsapp') || uaLower.includes('whatsapp')) {
+      trafficSource = 'WhatsApp';
+      trafficMedium = 'messaging';
+    } else if (effUtmSource) {
+      trafficSource = effUtmSource.charAt(0).toUpperCase() + effUtmSource.slice(1);
+      trafficMedium = medLower || 'utm';
+    } else if (ref && !ref.includes(window.location.hostname.toLowerCase())) {
+      trafficSource = 'Referral';
+      trafficMedium = 'referral';
+    }
+
+    sessionStorage.setItem('sbf_traffic_source', trafficSource);
+    sessionStorage.setItem('sbf_traffic_medium', trafficMedium);
+
+    if (!sessionStorage.getItem('sbf_landing_page')) {
+      sessionStorage.setItem('sbf_landing_page', window.location.pathname);
+    }
+    if (!sessionStorage.getItem('sbf_landing_url') || utmSource || gclid || fbclid || gbraid || wbraid) {
+      sessionStorage.setItem('sbf_landing_url', window.location.href);
+    }
+
+    const width = window.innerWidth;
+    const device = width < 768 ? 'Mobile' : width < 1024 ? 'Tablet' : 'Desktop';
+    const { browser, os } = this.detectClientBrowserAndOs();
+
+    this.sessionData = {
+      device,
+      browser,
+      os,
+      trafficSource,
+      trafficMedium,
+      referrer: effReferrer || undefined,
+      utmSource: effUtmSource || undefined,
+      utmMedium: effUtmMedium || undefined,
+      utmCampaign: effUtmCampaign || undefined,
+      utmContent: utmContent || sessionStorage.getItem('sbf_utm_content') || undefined,
+      utmTerm: utmTerm || sessionStorage.getItem('sbf_utm_term') || undefined,
+      gclid: effGclid || undefined,
+      gbraid: effGbraid || undefined,
+      wbraid: effWbraid || undefined,
+      gadSource: effGadSource || undefined,
+      fbclid: effFbclid || undefined,
+      msclkid: effMsclkid || undefined,
+      landingPage: sessionStorage.getItem('sbf_landing_page') || window.location.pathname,
+      landingUrl: sessionStorage.getItem('sbf_landing_url') || window.location.href,
+    };
   }
 
   private initSession() {
@@ -56,62 +236,8 @@ class MarketingTracker {
       }
       this.sessionId = sid;
 
-      // 3. Extract & cache UTM parameters
-      const urlParams = new URLSearchParams(window.location.search);
-      const utmSource = urlParams.get('utm_source');
-      const utmMedium = urlParams.get('utm_medium');
-      const utmCampaign = urlParams.get('utm_campaign');
-      const utmContent = urlParams.get('utm_content');
-      const utmTerm = urlParams.get('utm_term');
-
-      if (utmCampaign) {
-        sessionStorage.setItem('sbf_utm_campaign', utmCampaign);
-        if (utmSource) sessionStorage.setItem('sbf_utm_source', utmSource);
-        if (utmMedium) sessionStorage.setItem('sbf_utm_medium', utmMedium);
-        if (utmContent) sessionStorage.setItem('sbf_utm_content', utmContent);
-        if (utmTerm) sessionStorage.setItem('sbf_utm_term', utmTerm);
-      }
-
-      // 4. Traffic source detection
-      let trafficSource = sessionStorage.getItem('sbf_traffic_source');
-      if (!trafficSource) {
-        const ref = document.referrer.toLowerCase();
-        if (utmSource) {
-          trafficSource = utmSource.charAt(0).toUpperCase() + utmSource.slice(1);
-        } else if (ref.includes('instagram.com')) {
-          trafficSource = 'Instagram';
-        } else if (ref.includes('facebook.com')) {
-          trafficSource = 'Facebook';
-        } else if (ref.includes('google.com') || ref.includes('google.co.in')) {
-          trafficSource = 'Google';
-        } else if (ref.includes('whatsapp') || ref.includes('wa.me')) {
-          trafficSource = 'WhatsApp';
-        } else if (ref && !ref.includes(window.location.hostname)) {
-          trafficSource = 'Referral';
-        } else {
-          trafficSource = 'Direct';
-        }
-        sessionStorage.setItem('sbf_traffic_source', trafficSource);
-      }
-
-      // 5. Device detection
-      const width = window.innerWidth;
-      const device = width < 768 ? 'Mobile' : width < 1024 ? 'Tablet' : 'Desktop';
-
-      this.sessionData = {
-        device,
-        trafficSource,
-        utmSource: utmSource || sessionStorage.getItem('sbf_utm_source') || undefined,
-        utmMedium: utmMedium || sessionStorage.getItem('sbf_utm_medium') || undefined,
-        utmCampaign: utmCampaign || sessionStorage.getItem('sbf_utm_campaign') || undefined,
-        utmContent: utmContent || sessionStorage.getItem('sbf_utm_content') || undefined,
-        utmTerm: utmTerm || sessionStorage.getItem('sbf_utm_term') || undefined,
-        landingPage: sessionStorage.getItem('sbf_landing_page') || window.location.pathname
-      };
-
-      if (!sessionStorage.getItem('sbf_landing_page')) {
-        sessionStorage.setItem('sbf_landing_page', window.location.pathname);
-      }
+      // 3. Capture full attribution (UTM, Ads click IDs, AI search, Social, Referrer)
+      this.captureAttributionFromCurrentUrl();
     } catch (e) {
       // Non-blocking fallback
     }
@@ -203,7 +329,7 @@ class MarketingTracker {
       if (!this.flushTimer) {
         this.flushTimer = setTimeout(() => {
           this.flush();
-        }, 1500);
+        }, 800);
       }
     } catch (e) {
       // Fail silently
@@ -282,6 +408,9 @@ class MarketingTracker {
   public trackPageView(path: string, title?: string) {
     this.currentPath = path;
     this.trackedMilestones.clear(); // Reset scroll milestones for new page
+    try {
+      this.captureAttributionFromCurrentUrl();
+    } catch {}
 
     this.enqueueEvent({
       eventType: 'page_view',

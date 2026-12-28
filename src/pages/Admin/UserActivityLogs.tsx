@@ -1,6 +1,7 @@
 import { PageHeader } from '@/components/dashboard/PageHeader';
 import { SoftButton } from '@/components/dashboard/SoftButton';
 import React, { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -27,12 +28,15 @@ import {
   ChevronsRight,
   Download,
   FileSpreadsheet,
+  MousePointerClick,
   RefreshCw,
+  ScrollText,
   Search,
 } from 'lucide-react';
 import api from '@/services/api';
 import { useToast } from '@/hooks/use-toast';
 import { useSettings } from '@/contexts/SettingsContext';
+import ClickTrafficAnalyticsTab from '@/components/Admin/ClickTrafficAnalyticsTab';
 
 type ActivityLogRow = {
   id: string;
@@ -68,6 +72,14 @@ const PAGE_SIZE_OPTIONS = ['10', '25', '50', '100', '250', '500', '1000'];
 
 const UserActivityLogs: React.FC = () => {
   const { toast } = useToast();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeTab: 'logs' | 'clicks' = searchParams.get('tab') === 'clicks' ? 'clicks' : 'logs';
+
+  const switchTab = (nextTab: 'logs' | 'clicks') => {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set('tab', nextTab);
+    setSearchParams(nextParams, { replace: true });
+  };
 
   const { globalSettings } = useSettings();
   const showAdminLogsInUserActivity = globalSettings?.showAdminLogsInUserActivity ?? false;
@@ -382,6 +394,43 @@ const UserActivityLogs: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      {/* 2-Page Bar Controller: Page 1 (Logs) | Page 2 (Clicks & Traffic Sources by IP) */}
+      <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-1.5 shadow-sm">
+        <div className="grid grid-cols-2 gap-1.5" role="tablist" aria-label="Logs and Clicks sections">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'logs'}
+            onClick={() => switchTab('logs')}
+            className={`flex items-center justify-center gap-2.5 rounded-xl px-4 py-3 text-sm font-bold transition-all ${
+              activeTab === 'logs'
+                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+            }`}
+          >
+            <ScrollText className="h-4 w-4 shrink-0" />
+            <span>1. Activity &amp; Audit Logs</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'clicks'}
+            onClick={() => switchTab('clicks')}
+            className={`flex items-center justify-center gap-2.5 rounded-xl px-4 py-3 text-sm font-bold transition-all ${
+              activeTab === 'clicks'
+                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+            }`}
+          >
+            <MousePointerClick className="h-4 w-4 shrink-0" />
+            <span>2. Clicks &amp; Traffic Sources (IP)</span>
+          </button>
+        </div>
+      </div>
+
+      {activeTab === 'clicks' ? (
+        <ClickTrafficAnalyticsTab />
+      ) : (
       <Card className="rounded-2xl border border-slate-200/60 dark:border-slate-800 bg-[#edf1f7] dark:bg-slate-900 shadow-[6px_6px_14px_rgba(163,177,198,0.25),-6px_-6px_14px_rgba(255,255,255,0.7)] dark:shadow-[6px_6px_14px_rgba(0,0,0,0.4),-6px_-6px_14px_rgba(30,41,59,0.3)]">
         <CardHeader className="pb-4">
           <PageHeader
@@ -655,6 +704,7 @@ const UserActivityLogs: React.FC = () => {
           </div>
         </CardContent>
       </Card>
+      )}
     </div>
   );
 };
