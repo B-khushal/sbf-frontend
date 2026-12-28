@@ -106,16 +106,18 @@ const HomePage = () => {
   const { currentOffer, isOpen: isOfferOpen, closeOffer, trackCtaClick, trackCouponCopy } = useOfferPopup();
   const isMobile = useIsMobile();
   const { isValentineEnabled, settings: valentineSettings, offers: valentineOffers } = useValentine();
-  const normalizedOffer = currentOffer
-    ? {
-        ...currentOffer,
-        backgroundColor: currentOffer.backgroundColor || currentOffer.background || "#ffffff",
-        textColor: currentOffer.textColor || "#111827",
-        buttonText: currentOffer.buttonText || "Shop Now",
-        buttonLink: currentOffer.buttonLink || "/shop",
-        theme: currentOffer.theme || "general",
-      }
-    : null;
+  const normalizedOffer = useMemo(
+    () =>
+      currentOffer
+        ? {
+            ...currentOffer,
+            buttonText: currentOffer.buttonText || "Shop Now",
+            buttonLink: currentOffer.buttonLink || "/shop",
+            theme: currentOffer.theme || "general",
+          }
+        : null,
+    [currentOffer]
+  );
 
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [newProducts, setNewProducts] = useState([]);
@@ -422,11 +424,11 @@ const HomePage = () => {
         jsonLd={HOME_PAGE_SCHEMAS}
       />
 
-      {/* Offer Popup — lazy loaded only when open */}
-      {isOfferOpen && currentOffer !== null && (
+      {/* Offer Popup — preloaded when offer resolves, stays mounted for smooth exit animation */}
+      {normalizedOffer !== null && (
         <Suspense fallback={null}>
           <OfferPopup
-            isOpen={true}
+            isOpen={isOfferOpen}
             onClose={closeOffer}
             offer={normalizedOffer}
             trackCtaClick={trackCtaClick}
@@ -440,8 +442,16 @@ const HomePage = () => {
         <button
           type="button"
           onClick={() => {
-            sessionStorage.removeItem('offerShownThisSession');
-            localStorage.removeItem('seenOffers');
+            Object.keys(sessionStorage).forEach((k) => {
+              if (k.startsWith('offer_shown_') || k === 'sbf_offer_popup_closed') {
+                sessionStorage.removeItem(k);
+              }
+            });
+            Object.keys(localStorage).forEach((k) => {
+              if (k.startsWith('offer_shown_')) {
+                localStorage.removeItem(k);
+              }
+            });
             window.location.reload();
           }}
           className="fixed bottom-4 right-4 bg-red-500 text-white px-4 py-2 rounded-lg z-50"
