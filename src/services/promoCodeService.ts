@@ -118,6 +118,15 @@ let cachedActivePromos: PublicActivePromoCode[] | null = null;
 let cachedActivePromosAt = 0;
 const ACTIVE_PROMO_CACHE_TTL_MS = 60_000;
 
+const TEST_PROMO_CODE_RE = /(?:^|[_-])(?:test|dummy|sample)|validtest/i;
+const LEGACY_TEST_PROMO_IDS = new Set([
+  '68582af4ce4a8de25287f3b3',
+  '68582b7fce4a8de25287f406',
+  '6a35492930c584432d3c9ade',
+  '68582b49ce4a8de25287f3e7',
+  'promo_1785414049508_mcanm',
+]);
+
 // Get publicly available active promo codes for Cart & Checkout spotlight
 export const getActivePromoCodes = async (forceRefresh = false): Promise<PublicActivePromoCode[]> => {
   if (!forceRefresh && cachedActivePromos && Date.now() - cachedActivePromosAt < ACTIVE_PROMO_CACHE_TTL_MS) {
@@ -125,7 +134,14 @@ export const getActivePromoCodes = async (forceRefresh = false): Promise<PublicA
   }
   try {
     const response = await api.get('/promocodes/active');
-    const list: PublicActivePromoCode[] = Array.isArray(response.data?.data) ? response.data.data : [];
+    const rawList: PublicActivePromoCode[] = Array.isArray(response.data?.data) ? response.data.data : [];
+    const list = rawList.filter((promo) => {
+      if (!promo || !promo.code) return false;
+      if (Number(promo.discountValue || 0) <= 0) return false;
+      if (TEST_PROMO_CODE_RE.test(promo.code)) return false;
+      if (LEGACY_TEST_PROMO_IDS.has(String(promo.id))) return false;
+      return true;
+    });
     cachedActivePromos = list;
     cachedActivePromosAt = Date.now();
     return list;

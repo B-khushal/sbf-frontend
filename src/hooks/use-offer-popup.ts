@@ -72,8 +72,8 @@ export interface Offer {
   priority?: number;
 }
 
-const VALID_OBJECT_ID_RE = /^[0-9a-fA-F]{24}$/;
-const isTrackableOfferId = (id?: string): boolean => Boolean(id && VALID_OBJECT_ID_RE.test(id));
+const SYNTHETIC_OFFER_ID_RE = /^(?:promo_|campaign_offer_|val_offer_|default_)/;
+const isTrackableOfferId = (id?: string): boolean => Boolean(id && !SYNTHETIC_OFFER_ID_RE.test(id));
 
 // In-memory session cache so repeated visits to Home resolve in 0ms
 let cachedOffers: Offer[] | null = null;
