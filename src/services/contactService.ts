@@ -27,6 +27,9 @@ export interface ContactInfo {
   socialMedia: {
     website: string;
     whatsapp: string;
+    instagram?: string;
+    facebook?: string;
+    pinterest?: string;
   };
 }
 
@@ -95,7 +98,10 @@ export const getContactInfo = async (): Promise<ContactInfo> => {
       },
       socialMedia: {
         website: 'https://sbflorist.in/',
-        whatsapp: 'https://wa.me/9949683222'
+        whatsapp: 'https://wa.me/9949683222',
+        instagram: 'https://www.instagram.com/sbf_india/',
+        facebook: 'https://www.facebook.com/share/1FLus6zoDB/',
+        pinterest: 'https://pin.it/1fXdA2YN4'
       }
     };
     

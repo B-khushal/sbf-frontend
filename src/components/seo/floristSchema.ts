@@ -15,8 +15,10 @@ export const FLORIST_BUSINESS_IMAGE = 'https://sbflorist.in/images/logo_final.pn
 export const FLORIST_OG_IMAGE = 'https://sbflorist.in/images/og-preview.jpg';
 
 export const VERIFIED_SAME_AS = [
-  'https://www.instagram.com/sbf_india/',
-  'https://www.google.com/maps?cid=8660521669298042697',
+  BUSINESS_NAP.instagramUrl,
+  BUSINESS_NAP.facebookUrl,
+  BUSINESS_NAP.pinterestUrl,
+  BUSINESS_NAP.googleMapsUrl,
 ];
 
 export interface HomeFaqItem {

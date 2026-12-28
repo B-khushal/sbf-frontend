@@ -28,6 +28,8 @@ export const BUSINESS_NAP = {
   },
   googleMapsUrl: 'https://www.google.com/maps?cid=8660521669298042697',
   instagramUrl: 'https://www.instagram.com/sbf_india/',
+  facebookUrl: 'https://www.facebook.com/share/1FLus6zoDB/',
+  pinterestUrl: 'https://pin.it/1fXdA2YN4',
 } as const;
 
 export const DELIVERY_POLICY = {

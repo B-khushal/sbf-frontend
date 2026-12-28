@@ -222,9 +222,9 @@ const defaultFooterSettings: FooterSettings = {
   companyName: "Spring Blossoms Florist",
   description: "Curated floral arrangements and botanical gifts for every occasion, crafted with care and delivered with love.",
   socialLinks: [
-    { platform: "Instagram", url: "https://www.instagram.com/sbf_india", enabled: true },
-    { platform: "Facebook", url: "#", enabled: true },
-    { platform: "Twitter", url: "#", enabled: true },
+    { platform: "Instagram", url: "https://www.instagram.com/sbf_india/", enabled: true },
+    { platform: "Facebook", url: "https://www.facebook.com/share/1FLus6zoDB/", enabled: true },
+    { platform: "Pinterest", url: "https://pin.it/1fXdA2YN4", enabled: true },
   ],
   contactInfo: {
     email: "contact@sbflorist.in",
@@ -361,6 +361,55 @@ const hexToHsl = (hex: string): string => {
   return `${h} ${s}% ${l}%`;
 };
 
+const normalizeSocialLinks = (links?: SocialLink[]): SocialLink[] => {
+  const verifiedDefaults: Record<string, string> = {
+    instagram: "https://www.instagram.com/sbf_india/",
+    facebook: "https://www.facebook.com/share/1FLus6zoDB/",
+    pinterest: "https://pin.it/1fXdA2YN4",
+  };
+
+  const incoming = Array.isArray(links) ? links : [];
+  const normalized: SocialLink[] = [];
+  const seen = new Set<string>();
+
+  for (const item of incoming) {
+    if (!item || !item.platform) continue;
+    const key = item.platform.trim().toLowerCase();
+    const rawUrl = (item.url || '').trim();
+    const isPlaceholder = !rawUrl || rawUrl === '#';
+
+    if (isPlaceholder) {
+      // Upgrade known verified platforms from placeholder "#", drop dead placeholders like Twitter: "#"
+      if (verifiedDefaults[key]) {
+        normalized.push({ ...item, url: verifiedDefaults[key], enabled: item.enabled !== false });
+        seen.add(key);
+      }
+      continue;
+    }
+
+    normalized.push({ ...item, url: rawUrl, enabled: item.enabled !== false });
+    seen.add(key);
+  }
+
+  for (const defaultLink of defaultFooterSettings.socialLinks) {
+    const key = defaultLink.platform.toLowerCase();
+    if (!seen.has(key)) {
+      normalized.push(defaultLink);
+      seen.add(key);
+    }
+  }
+
+  return normalized;
+};
+
+const normalizeFooterSettings = (incoming?: Partial<FooterSettings>): FooterSettings => {
+  const merged = incoming ? { ...defaultFooterSettings, ...incoming } : defaultFooterSettings;
+  return {
+    ...merged,
+    socialLinks: normalizeSocialLinks(incoming?.socialLinks),
+  };
+};
+
 const SettingsContext = createContext<SettingsContextType | undefined>(undefined);
 
 export const useSettings = () => {
@@ -409,7 +458,9 @@ export const SettingsProvider = ({ children }: SettingsProviderProps) => {
   const [categories, setCategories] = useState<Category[]>(cached?.categories || []);
   const [shopCategories, setShopCategories] = useState<Category[]>(cached?.shopCategories || []);
   const [headerSettings, setHeaderSettings] = useState<HeaderSettings>(cached?.headerSettings ? { ...defaultHeaderSettings, ...cached.headerSettings } : defaultHeaderSettings);
-  const [footerSettings, setFooterSettings] = useState<FooterSettings>(cached?.footerSettings ? { ...defaultFooterSettings, ...cached.footerSettings } : defaultFooterSettings);
+  const [footerSettings, setFooterSettings] = useState<FooterSettings>(
+    normalizeFooterSettings(cached?.footerSettings)
+  );
   const [notificationsSettings, setNotificationsSettings] = useState<NotificationsSettings>(cached?.notificationsSettings ? { ...defaultNotificationsSettings, ...cached.notificationsSettings } : defaultNotificationsSettings);
   const [globalSettings, setGlobalSettings] = useState<any>(cached?.globalSettings || {});
   const [deliverySettings, setDeliverySettings] = useState<any>(cached?.deliverySettings || {});
@@ -479,7 +530,7 @@ export const SettingsProvider = ({ children }: SettingsProviderProps) => {
       if (data.categories) setCategories(data.categories);
       if (data.shopCategories) setShopCategories(data.shopCategories);
       if (data.headerSettings) setHeaderSettings(prev => ({ ...prev, ...data.headerSettings }));
-      if (data.footerSettings) setFooterSettings(prev => ({ ...prev, ...data.footerSettings }));
+      if (data.footerSettings) setFooterSettings(prev => normalizeFooterSettings({ ...prev, ...data.footerSettings }));
       if (data.notificationsSettings) {
         setNotificationsSettings(prev => ({
           ...prev,

@@ -23,12 +23,52 @@ import {
   Lock
 } from 'lucide-react';
 import { useSettings } from '@/contexts/SettingsContext';
-import { normalizeStudioAddress } from '@/constants/businessDeliveryPolicy';
+import { BUSINESS_NAP, normalizeStudioAddress } from '@/constants/businessDeliveryPolicy';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { toast } from 'sonner';
 import { fixEmailTypo } from '@/utils/emailUtils';
 import api from '@/services/api';
+
+const PinterestIcon: React.FC<{ className?: string }> = ({ className = 'w-6 h-6' }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z" />
+  </svg>
+);
+
+const getSocialVisuals = (platform: string) => {
+  const key = platform.trim().toLowerCase();
+  if (key === 'facebook') {
+    return {
+      Icon: Facebook,
+      badgeClass: 'bg-blue-100 text-[#1877F2] hover:bg-blue-200',
+      mobileClass: 'bg-blue-50 text-[#1877F2] border-blue-200/70',
+      title: 'Follow Spring Blossoms Florist on Facebook',
+    };
+  }
+  if (key === 'pinterest') {
+    return {
+      Icon: PinterestIcon,
+      badgeClass: 'bg-red-100 text-[#E60023] hover:bg-red-200',
+      mobileClass: 'bg-red-50 text-[#E60023] border-red-200/70',
+      title: 'Explore Spring Blossoms Florist on Pinterest',
+    };
+  }
+  if (key === 'twitter' || key === 'x') {
+    return {
+      Icon: Twitter,
+      badgeClass: 'bg-sky-100 text-sky-700 hover:bg-sky-200',
+      mobileClass: 'bg-sky-50 text-sky-700 border-sky-200/70',
+      title: 'Follow Spring Blossoms Florist on Twitter',
+    };
+  }
+  return {
+    Icon: Instagram,
+    badgeClass: 'bg-rose-100 text-[#9D174D] hover:bg-rose-200',
+    mobileClass: 'bg-rose-50 text-[#9D174D] border-rose-200/70',
+    title: 'Follow Spring Blossoms Florist on Instagram',
+  };
+};
 
 const Footer = () => {
   const { footerSettings, loading } = useSettings();
@@ -201,14 +241,31 @@ const Footer = () => {
               </a>
             </div>
 
-            <div className="flex items-center justify-between gap-3 text-sm text-gray-700">
-              <a href={footerSettings.socialLinks.find((link) => link.platform === 'Instagram')?.url || 'https://www.instagram.com/sbf_india'} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2">
-                <Instagram className="w-4 h-4 text-primary" />
-                Instagram
-              </a>
-              <div className="inline-flex items-center gap-2 text-gray-600">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-gray-700">
+              <div className="flex flex-wrap items-center gap-2">
+                {footerSettings.socialLinks
+                  .filter((link) => link.enabled && link.url && link.url.trim() !== '#')
+                  .map((link) => {
+                    const { Icon, mobileClass, title } = getSocialVisuals(link.platform);
+                    return (
+                      <a
+                        key={link.platform}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={title}
+                        aria-label={link.platform}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${mobileClass}`}
+                      >
+                        <Icon className="w-3.5 h-3.5 shrink-0" />
+                        <span>{link.platform}</span>
+                      </a>
+                    );
+                  })}
+              </div>
+              <div className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-600">
                 <MapPin className="w-4 h-4 text-primary" />
-                Hyderabad
+                {BUSINESS_NAP.city}
               </div>
             </div>
           </div>
@@ -363,12 +420,9 @@ const Footer = () => {
 
               {/* Social Links */}
               {footerSettings.socialLinks
-                .filter(link => link.enabled)
+                .filter((link) => link.enabled && link.url && link.url.trim() !== '#')
                 .map((link) => {
-                  const IconComponent =
-                    link.platform === 'Instagram' ? Instagram :
-                      link.platform === 'Facebook' ? Facebook :
-                        link.platform === 'Twitter' ? Twitter : Instagram;
+                  const { Icon, badgeClass, title } = getSocialVisuals(link.platform);
 
                   return (
                     <a
@@ -376,10 +430,11 @@ const Footer = () => {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-12 h-12 flex items-center justify-center rounded-full bg-rose-100 text-[#9D174D] hover:bg-rose-200 transition-transform duration-200 hover:-translate-y-0.5 flex-shrink-0 shadow-sm"
+                      title={title}
+                      className={`w-12 h-12 flex items-center justify-center rounded-full ${badgeClass} transition-transform duration-200 hover:-translate-y-0.5 flex-shrink-0 shadow-sm`}
                       aria-label={link.platform}
                     >
-                      <IconComponent className="w-6 h-6" />
+                      <Icon className="w-6 h-6" />
                     </a>
                   );
                 })
