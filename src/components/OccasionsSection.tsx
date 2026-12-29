@@ -144,40 +144,86 @@ export const OccasionsSection: React.FC<OccasionsSectionProps> = ({
     };
   }, []);
 
-  // 1. Fetch active homepage occasions from live DB
+  // 1. Fetch ALL homepage occasions + their top curated products in ONE fast cached bundle
   useEffect(() => {
     let mounted = true;
-    const loadOccasions = async () => {
+    const controller = new AbortController();
+
+    const loadHomepageBundle = async () => {
       try {
         setLoadingOccasions(true);
-        const list = await productService.getOccasions(true);
-        if (!mounted) return;
-        const activeList = Array.isArray(list)
-          ? list.filter((occ) => occ && occ.isActive !== false && occ.slug)
+        setFetchError(null);
+        const bundle = await productService.getHomepageOccasionsBundle(maxProducts, controller.signal);
+        if (!mounted || controller.signal.aborted) return;
+
+        const activeList = Array.isArray(bundle?.occasions)
+          ? bundle.occasions.filter((occ) => occ && occ.isActive !== false && occ.slug)
           : [];
+
+        // Hydrate every tab's cache immediately so switching tabs is 0ms instant
+        if (bundle?.productsBySlug && typeof bundle.productsBySlug === "object") {
+          for (const [slug, list] of Object.entries(bundle.productsBySlug)) {
+            if (Array.isArray(list)) {
+              productsCacheRef.current.set(slug, list.slice(0, maxProducts));
+            }
+          }
+        }
+
         setOccasions(activeList);
         if (activeList.length > 0) {
-          setSelectedSlug((prev) =>
-            prev && activeList.some((o) => o.slug === prev) ? prev : activeList[0].slug
-          );
+          const nextSlug =
+            selectedSlug && activeList.some((o) => o.slug === selectedSlug)
+              ? selectedSlug
+              : activeList[0].slug;
+          setSelectedSlug(nextSlug);
+          const initialProducts = productsCacheRef.current.get(nextSlug);
+          if (initialProducts) {
+            setProducts(initialProducts);
+            setLoadingProducts(false);
+          }
         }
-      } catch (err) {
-        if (!mounted) return;
-        console.error("Failed to load occasions:", err);
-        setOccasions([]);
+      } catch (bundleErr: any) {
+        if (
+          axios.isCancel(bundleErr) ||
+          bundleErr?.name === "CanceledError" ||
+          bundleErr?.name === "AbortError" ||
+          controller.signal.aborted
+        ) {
+          return;
+        }
+        // Graceful fallback to legacy 2-step endpoints if bundle endpoint is unavailable
+        try {
+          const list = await productService.getOccasions(true);
+          if (!mounted) return;
+          const activeList = Array.isArray(list)
+            ? list.filter((occ) => occ && occ.isActive !== false && occ.slug)
+            : [];
+          setOccasions(activeList);
+          if (activeList.length > 0) {
+            setSelectedSlug((prev) =>
+              prev && activeList.some((o) => o.slug === prev) ? prev : activeList[0].slug
+            );
+          }
+        } catch (err) {
+          if (!mounted) return;
+          console.error("Failed to load occasions:", err);
+          setOccasions([]);
+        }
       } finally {
         if (mounted) {
           setLoadingOccasions(false);
         }
       }
     };
-    loadOccasions();
+
+    loadHomepageBundle();
     return () => {
       mounted = false;
+      controller.abort();
     };
-  }, []);
+  }, [maxProducts]);
 
-  // 2. Fetch products for selected occasion with cache + AbortController cancellation
+  // 2. Instant cache read on tab switch (only hits network if a tab wasn't in the bundle)
   useEffect(() => {
     if (!selectedSlug) return;
 
@@ -203,7 +249,8 @@ export const OccasionsSection: React.FC<OccasionsSectionProps> = ({
         setFetchError(null);
         const response = await productService.getProductsByOccasion(
           selectedSlug,
-          controller.signal
+          controller.signal,
+          { limit: maxProducts, compact: true }
         );
         if (!isCurrent || controller.signal.aborted) return;
 
@@ -430,14 +477,14 @@ export const OccasionsSection: React.FC<OccasionsSectionProps> = ({
             }
             className="relative mt-6 sm:mt-8 min-h-[340px]"
           >
-            <AnimatePresence mode="wait" initial={false}>
+            <AnimatePresence mode="popLayout" initial={false}>
               {loadingOccasions || loadingProducts ? (
                 <motion.div
                   key="occasion-loading"
-                  initial={{ opacity: 0.4 }}
+                  initial={{ opacity: 0.6 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.18 }}
+                  transition={{ duration: 0.12 }}
                   className="flex flex-nowrap gap-3.5 sm:gap-5 overflow-x-hidden py-1"
                   aria-busy="true"
                   aria-label="Loading curated occasion gifts"
@@ -498,10 +545,10 @@ export const OccasionsSection: React.FC<OccasionsSectionProps> = ({
               ) : (
                 <motion.div
                   key={`occasion-track-${selectedOccasion?.slug || "active"}`}
-                  initial={{ opacity: 0 }}
+                  initial={{ opacity: 0.6 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
+                  transition={{ duration: 0.12 }}
                 >
                   <HorizontalCarouselTrack
                     trackRef={trackRef}

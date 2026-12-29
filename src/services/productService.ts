@@ -1011,12 +1011,59 @@ class ProductService {
     }
   }
 
+  // In-memory storefront caches for instant Shop by Occasion performance
+  private occasionsCache: Map<string, { data: OccasionData[]; at: number }> = new Map();
+  private occasionProductsCache: Map<string, { data: { occasion: OccasionData; products: ProductData[]; total: number }; at: number }> = new Map();
+  private homepageOccasionsBundleCache: { data: { occasions: OccasionData[]; productsBySlug: Record<string, ProductData[]>; totalsBySlug: Record<string, number> }; at: number } | null = null;
+  private homepageOccasionsBundleInFlight: Promise<{ occasions: OccasionData[]; productsBySlug: Record<string, ProductData[]>; totalsBySlug: Record<string, number> }> | null = null;
+
   // Occasion management APIs
   async getOccasions(homepageOnly = false): Promise<OccasionData[]> {
+    const key = homepageOnly ? 'homepage' : 'all';
+    const cached = this.occasionsCache.get(key);
+    if (cached && Date.now() - cached.at < 60_000) {
+      return cached.data;
+    }
     const response = await axios.get<OccasionData[]>(`${API_URL}/occasions`, {
       params: homepageOnly ? { homepage: 'true' } : {}
     });
-    return response.data;
+    const list = Array.isArray(response.data) ? response.data : [];
+    this.occasionsCache.set(key, { data: list, at: Date.now() });
+    return list;
+  }
+
+  async getHomepageOccasionsBundle(
+    limit = 15,
+    signal?: AbortSignal
+  ): Promise<{ occasions: OccasionData[]; productsBySlug: Record<string, ProductData[]>; totalsBySlug: Record<string, number> }> {
+    if (
+      this.homepageOccasionsBundleCache &&
+      Date.now() - this.homepageOccasionsBundleCache.at < 60_000
+    ) {
+      return this.homepageOccasionsBundleCache.data;
+    }
+    if (this.homepageOccasionsBundleInFlight) {
+      return this.homepageOccasionsBundleInFlight;
+    }
+
+    this.homepageOccasionsBundleInFlight = axios
+      .get<{ occasions: OccasionData[]; productsBySlug: Record<string, ProductData[]>; totalsBySlug: Record<string, number> }>(
+        `${API_URL}/products/occasions-homepage-bundle`,
+        { params: { limit }, signal }
+      )
+      .then((res) => {
+        const payload = res.data || { occasions: [], productsBySlug: {}, totalsBySlug: {} };
+        this.homepageOccasionsBundleCache = { data: payload, at: Date.now() };
+        if (Array.isArray(payload.occasions)) {
+          this.occasionsCache.set('homepage', { data: payload.occasions, at: Date.now() });
+        }
+        return payload;
+      })
+      .finally(() => {
+        this.homepageOccasionsBundleInFlight = null;
+      });
+
+    return this.homepageOccasionsBundleInFlight;
   }
 
   async getAdminOccasions(): Promise<OccasionData[]> {
@@ -1028,29 +1075,50 @@ class ProductService {
   async createOccasion(occasionData: Partial<OccasionData>): Promise<OccasionData> {
     const config = createAuthConfig();
     const response = await axios.post<OccasionData>(`${API_URL}/occasions`, occasionData, config);
+    this.occasionsCache.clear();
+    this.homepageOccasionsBundleCache = null;
     return response.data;
   }
 
   async updateOccasion(id: string, occasionData: Partial<OccasionData>): Promise<OccasionData> {
     const config = createAuthConfig();
     const response = await axios.put<OccasionData>(`${API_URL}/occasions/${id}`, occasionData, config);
+    this.occasionsCache.clear();
+    this.homepageOccasionsBundleCache = null;
     return response.data;
   }
 
   async deleteOccasion(id: string): Promise<{ message: string }> {
     const config = createAuthConfig();
     const response = await axios.delete<{ message: string }>(`${API_URL}/occasions/${id}`, config);
+    this.occasionsCache.clear();
+    this.homepageOccasionsBundleCache = null;
     return response.data;
   }
 
   async getProductsByOccasion(
     slug: string,
-    signal?: AbortSignal
-  ): Promise<{ occasion: OccasionData, products: ProductData[], total: number }> {
-    const response = await axios.get<{ occasion: OccasionData, products: ProductData[], total: number }>(
-      `${API_URL}/products/by-occasion/${slug}`,
-      { signal }
+    signal?: AbortSignal,
+    options?: { limit?: number; compact?: boolean }
+  ): Promise<{ occasion: OccasionData; products: ProductData[]; total: number }> {
+    const cleanSlug = (slug || '').toLowerCase().trim();
+    const limit = options?.limit;
+    const compact = options?.compact;
+    const cacheKey = `${cleanSlug}|l:${limit || 0}|c:${compact ? 1 : 0}`;
+    const cached = this.occasionProductsCache.get(cacheKey);
+    if (cached && Date.now() - cached.at < 60_000) {
+      return cached.data;
+    }
+
+    const params: Record<string, string | number> = {};
+    if (limit) params.limit = limit;
+    if (compact) params.compact = 'true';
+
+    const response = await axios.get<{ occasion: OccasionData; products: ProductData[]; total: number }>(
+      `${API_URL}/products/by-occasion/${cleanSlug}`,
+      { signal, params }
     );
+    this.occasionProductsCache.set(cacheKey, { data: response.data, at: Date.now() });
     return response.data;
   }
 

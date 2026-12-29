@@ -319,8 +319,9 @@ export const OccasionProductsPage: React.FC = () => {
   const { formatPrice } = useCurrency();
 
   const normalizedSlug = (slug || '').trim().toLowerCase();
+  const canonicalLookupSlug = normalizedSlug === 'weddings' ? 'wedding' : normalizedSlug;
   const isExplicitOccasionPath = location.pathname.toLowerCase().startsWith('/occasions');
-  const staticOccasionConfig = normalizedSlug ? OCCASION_SEO_MAP[normalizedSlug] : undefined;
+  const staticOccasionConfig = canonicalLookupSlug ? OCCASION_SEO_MAP[canonicalLookupSlug] : undefined;
   const isKnownOccasion = Boolean(isExplicitOccasionPath || (staticOccasionConfig && !TARGET_CATEGORY_SEO[normalizedSlug]));
 
   const { isSeasonalCampaignSlug } = useSeasonalCampaign();
@@ -362,7 +363,7 @@ export const OccasionProductsPage: React.FC = () => {
       try {
         setLoading(true);
         setError(null);
-        const data = await productService.getProductsByOccasion(normalizedSlug);
+        const data = await productService.getProductsByOccasion(canonicalLookupSlug, undefined, { compact: true });
         if (!isMounted) return;
         setOccasion(data.occasion);
         setProducts(data.products || []);
