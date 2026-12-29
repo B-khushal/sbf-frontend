@@ -42,8 +42,12 @@ export function useHorizontalCarousel(deps: unknown[] = [], resetKey?: string | 
     if (el && resetKey !== undefined) {
       el.scrollTo({ left: 0, behavior: "auto" });
     }
-    const raf = requestAnimationFrame(() => updateScrollState());
-    return () => cancelAnimationFrame(raf);
+    const raf1 = requestAnimationFrame(() => updateScrollState());
+    const settleTimer = window.setTimeout(() => updateScrollState(), 140);
+    return () => {
+      cancelAnimationFrame(raf1);
+      window.clearTimeout(settleTimer);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resetKey, updateScrollState, ...deps]);
 
@@ -51,15 +55,23 @@ export function useHorizontalCarousel(deps: unknown[] = [], resetKey?: string | 
     const el = trackRef.current;
     if (!el) return;
 
+    updateScrollState();
+
     const ro =
       typeof ResizeObserver !== "undefined"
         ? new ResizeObserver(() => updateScrollState())
         : null;
     ro?.observe(el);
 
-    return () => ro?.disconnect();
+    const onWinResize = () => updateScrollState();
+    window.addEventListener("resize", onWinResize, { passive: true });
+
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener("resize", onWinResize);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [updateScrollState, ...deps]);
+  }, [resetKey, updateScrollState, ...deps]);
 
   const scrollBy = useCallback(
     (direction: -1 | 1) => {
@@ -184,7 +196,7 @@ export const HorizontalCarouselTrack: React.FC<HorizontalCarouselTrackProps> = (
         aria-hidden={!canScrollPrev}
         tabIndex={canScrollPrev ? 0 : -1}
         className={cn(
-          "absolute left-1 sm:-left-3 lg:-left-4 2xl:-left-5 top-[38%] -translate-y-1/2 z-20 flex h-9 w-9 sm:h-10 sm:w-10 3xl:h-11 3xl:w-11 items-center justify-center rounded-full border border-[#E3D8CD] bg-white/95 text-[#2A2420] shadow-[0_6px_18px_rgba(30,27,24,0.14)] backdrop-blur-md transition-all duration-200 hover:border-[#D68BA4] hover:bg-white hover:text-[#BE185D] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D]",
+          "absolute left-1.5 sm:left-0 lg:-left-4 2xl:-left-5 top-[38%] -translate-y-1/2 z-20 flex h-9 w-9 sm:h-10 sm:w-10 3xl:h-11 3xl:w-11 items-center justify-center rounded-full border border-[#E3D8CD] bg-white/95 text-[#2A2420] shadow-[0_6px_18px_rgba(30,27,24,0.14)] backdrop-blur-md transition-all duration-200 hover:border-[#D68BA4] hover:bg-white hover:text-[#BE185D] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D]",
           canScrollPrev
             ? "opacity-100 scale-100 pointer-events-auto"
             : "opacity-0 scale-90 pointer-events-none"
@@ -219,7 +231,7 @@ export const HorizontalCarouselTrack: React.FC<HorizontalCarouselTrackProps> = (
         aria-hidden={!canScrollNext}
         tabIndex={canScrollNext ? 0 : -1}
         className={cn(
-          "absolute right-1 sm:-right-3 lg:-right-4 2xl:-right-5 top-[38%] -translate-y-1/2 z-20 flex h-9 w-9 sm:h-10 sm:w-10 3xl:h-11 3xl:w-11 items-center justify-center rounded-full border border-[#E3D8CD] bg-white/95 text-[#2A2420] shadow-[0_6px_18px_rgba(30,27,24,0.14)] backdrop-blur-md transition-all duration-200 hover:border-[#D68BA4] hover:bg-white hover:text-[#BE185D] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D]",
+          "absolute right-1.5 sm:right-0 lg:-right-4 2xl:-right-5 top-[38%] -translate-y-1/2 z-20 flex h-9 w-9 sm:h-10 sm:w-10 3xl:h-11 3xl:w-11 items-center justify-center rounded-full border border-[#E3D8CD] bg-white/95 text-[#2A2420] shadow-[0_6px_18px_rgba(30,27,24,0.14)] backdrop-blur-md transition-all duration-200 hover:border-[#D68BA4] hover:bg-white hover:text-[#BE185D] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D]",
           canScrollNext
             ? "opacity-100 scale-100 pointer-events-auto"
             : "opacity-0 scale-90 pointer-events-none"

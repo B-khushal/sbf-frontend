@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence, MotionConfig } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import axios from "axios";
 import {
   ArrowRight,
@@ -134,7 +134,7 @@ export const OccasionsSection: React.FC<OccasionsSectionProps> = ({
     isDragging,
     scrollBy,
     trackProps,
-  } = useHorizontalCarousel([products.length, loadingProducts], selectedSlug);
+  } = useHorizontalCarousel([products.length, loadingOccasions, loadingProducts], selectedSlug);
 
   useEffect(() => {
     return () => {
@@ -468,7 +468,7 @@ export const OccasionsSection: React.FC<OccasionsSectionProps> = ({
             </div>
           </div>
 
-          {/* 3. Single Horizontal Product Carousel Panel */}
+          {/* 3. Single Horizontal Product Carousel Panel (persistent trackRef so side slide arrows never detach on tab switch) */}
           <div
             id="occasion-products-panel"
             role="tabpanel"
@@ -477,110 +477,81 @@ export const OccasionsSection: React.FC<OccasionsSectionProps> = ({
             }
             className="relative mt-6 sm:mt-8 min-h-[340px]"
           >
-            <AnimatePresence mode="popLayout" initial={false}>
-              {loadingOccasions || loadingProducts ? (
-                <motion.div
-                  key="occasion-loading"
-                  initial={{ opacity: 0.6 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.12 }}
-                  className="flex flex-nowrap gap-3.5 sm:gap-5 overflow-x-hidden py-1"
-                  aria-busy="true"
-                  aria-label="Loading curated occasion gifts"
-                >
-                  {Array.from({ length: 6 }).map((_, idx) => (
-                    <div key={`card-skel-${idx}`} className={CAROUSEL_CARD_WIDTH_CLASS}>
-                      <EditorialProductCardSkeleton />
-                    </div>
-                  ))}
-                </motion.div>
-              ) : fetchError ? (
-                <motion.div
-                  key="occasion-error"
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="flex min-h-[300px] flex-col items-center justify-center rounded-2xl border border-[#EDE5DD] bg-white/80 px-6 py-12 text-center"
-                >
-                  <p className="text-sm font-medium text-[#2E2824]">{fetchError}</p>
-                  <button
-                    type="button"
-                    onClick={() => setRetryToken((prev) => prev + 1)}
-                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#BE185D] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#9D174D]"
-                  >
-                    <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Try Again</span>
-                  </button>
-                </motion.div>
-              ) : products.length === 0 ? (
-                <motion.div
-                  key={`occasion-empty-${selectedOccasion?.slug || "none"}`}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="flex min-h-[300px] flex-col items-center justify-center rounded-2xl border border-[#EDE5DD] bg-white/75 px-6 py-12 text-center"
-                >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FDF0F4] text-[#BE185D]">
-                    <OccasionIcon name={selectedOccasion?.icon} className="h-5 w-5" />
+            {loadingOccasions || loadingProducts ? (
+              <div
+                className="flex flex-nowrap gap-3.5 sm:gap-5 overflow-x-hidden py-1"
+                aria-busy="true"
+                aria-label="Loading curated occasion gifts"
+              >
+                {Array.from({ length: 6 }).map((_, idx) => (
+                  <div key={`card-skel-${idx}`} className={CAROUSEL_CARD_WIDTH_CLASS}>
+                    <EditorialProductCardSkeleton />
                   </div>
-                  <p className="mt-3 text-base font-medium text-[#1E1B18]">
-                    {selectedOccasion
-                      ? `New arrangements for ${selectedOccasion.name} are being curated.`
-                      : "Explore our floral collections."}
-                  </p>
-                  <p className="mt-1 max-w-md text-xs sm:text-sm text-[#6E655C]">
-                    Browse our full catalog of fresh flowers, handcrafted bouquets, cakes and gifts.
-                  </p>
-                  <Link
-                    to="/shop"
-                    className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#DEC9D2] bg-white px-5 py-2 text-xs font-semibold uppercase tracking-wider text-[#BE185D] transition-colors hover:bg-[#FFF5F8]"
-                  >
-                    <span>Browse Full Catalog</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                </motion.div>
-              ) : (
-                <motion.div
-                  key={`occasion-track-${selectedOccasion?.slug || "active"}`}
-                  initial={{ opacity: 0.6 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.12 }}
+                ))}
+              </div>
+            ) : fetchError ? (
+              <div className="flex min-h-[300px] flex-col items-center justify-center rounded-2xl border border-[#EDE5DD] bg-white/80 px-6 py-12 text-center">
+                <p className="text-sm font-medium text-[#2E2824]">{fetchError}</p>
+                <button
+                  type="button"
+                  onClick={() => setRetryToken((prev) => prev + 1)}
+                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#BE185D] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#9D174D]"
                 >
-                  <HorizontalCarouselTrack
-                    trackRef={trackRef}
-                    isDragging={isDragging}
-                    trackProps={trackProps}
-                    ariaLabel={`${selectedOccasion?.name || "Occasion"} gift carousel`}
-                    canScrollPrev={canScrollPrev}
-                    canScrollNext={canScrollNext}
-                    onScrollPrev={() => scrollBy(-1)}
-                    onScrollNext={() => scrollBy(1)}
-                    prevLabel="Scroll previous occasion gifts"
-                    nextLabel="Scroll next occasion gifts"
+                  <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Try Again</span>
+                </button>
+              </div>
+            ) : products.length === 0 ? (
+              <div className="flex min-h-[300px] flex-col items-center justify-center rounded-2xl border border-[#EDE5DD] bg-white/75 px-6 py-12 text-center">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FDF0F4] text-[#BE185D]">
+                  <OccasionIcon name={selectedOccasion?.icon} className="h-5 w-5" />
+                </div>
+                <p className="mt-3 text-base font-medium text-[#1E1B18]">
+                  {selectedOccasion
+                    ? `New arrangements for ${selectedOccasion.name} are being curated.`
+                    : "Explore our floral collections."}
+                </p>
+                <p className="mt-1 max-w-md text-xs sm:text-sm text-[#6E655C]">
+                  Browse our full catalog of fresh flowers, handcrafted bouquets, cakes and gifts.
+                </p>
+                <Link
+                  to="/shop"
+                  className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#DEC9D2] bg-white px-5 py-2 text-xs font-semibold uppercase tracking-wider text-[#BE185D] transition-colors hover:bg-[#FFF5F8]"
+                >
+                  <span>Browse Full Catalog</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            ) : (
+              <HorizontalCarouselTrack
+                trackRef={trackRef}
+                isDragging={isDragging}
+                trackProps={trackProps}
+                ariaLabel={`${selectedOccasion?.name || "Occasion"} gift carousel`}
+                canScrollPrev={canScrollPrev}
+                canScrollNext={canScrollNext}
+                onScrollPrev={() => scrollBy(-1)}
+                onScrollNext={() => scrollBy(1)}
+                prevLabel="Scroll previous occasion gifts"
+                nextLabel="Scroll next occasion gifts"
+              >
+                {products.map((product, index) => (
+                  <div
+                    key={`${selectedOccasion?.slug || "occ"}-${String(product._id || (product as any).id || index)}`}
+                    className={CAROUSEL_CARD_WIDTH_CLASS}
                   >
-                    {products.map((product, index) => (
-                      <div
-                        key={String(product._id || (product as any).id || index)}
-                        className={CAROUSEL_CARD_WIDTH_CLASS}
-                      >
-                        <EditorialProductCard
-                          product={product}
-                          index={index}
-                          contextLabel={selectedOccasion?.name}
-                          showRatings={showRatings}
-                          showReviews={showReviews}
-                          onAddToCart={onAddToCart}
-                        />
-                      </div>
-                    ))}
-                  </HorizontalCarouselTrack>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                    <EditorialProductCard
+                      product={product}
+                      index={index}
+                      contextLabel={selectedOccasion?.name}
+                      showRatings={showRatings}
+                      showReviews={showReviews}
+                      onAddToCart={onAddToCart}
+                    />
+                  </div>
+                ))}
+              </HorizontalCarouselTrack>
+            )}
           </div>
 
           {/* 4. Centered Minimal Bottom Navigation Link */}
