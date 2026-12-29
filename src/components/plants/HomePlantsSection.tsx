@@ -55,11 +55,11 @@ export const HomePlantsSection: React.FC<HomePlantsSectionProps> = ({
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               className="mt-2 text-[26px] sm:text-[32px] lg:text-[36px] font-semibold leading-[1.15] tracking-[-0.015em] text-[#1E1B18]"
             >
-              Curated Indoor Plants
+              Indoor Plants in Hyderabad
             </h2>
 
             <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-[#645C54]">
-              Fresh indoor greenery styled in ceramic planters, delivered across Hyderabad &amp; Secunderabad.
+              Hand-picked ZZ plants, snake plants, bonsai &amp; succulents in ceramic planters with same-day delivery near you across Hyderabad &amp; Secunderabad.
             </p>
           </div>
 

@@ -1593,6 +1593,7 @@ const ShopPage: React.FC<ShopPageProps> = ({ resolvedCategory }) => {
       <SEOHead
         title={pageTitle}
         description={pageDescription}
+        keywords={plantSeoConfig?.keywords}
         canonical={pageCanonical}
         noindex={shouldNoindex}
         jsonLd={categoryItemListSchema}

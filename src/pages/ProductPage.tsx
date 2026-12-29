@@ -334,37 +334,73 @@ const ProductPage = () => {
   const isSympathyProduct = /sympathy|condolence|funeral|tribute|remembrance/i.test(
     `${categoryName} ${product.title || ''}`
   );
-  const rawExistingSeoTitle = String(existingSeo.seoTitle || existingSeo.metaTitle || '').trim();
+  const isCorruptedPlantSeo = Boolean(
+    productIntent.isPlant &&
+      !/bouquet/i.test(String(product.title || '')) &&
+      /\bbouquet\b|flower\s+bouquet/i.test(
+        `${existingSeo.seoTitle || ''} ${existingSeo.metaTitle || ''} ${existingSeo.h1 || ''} ${existingSeo.focusKeyword || ''} ${existingSeo.seoDescription || ''} ${existingSeo.metaDescription || ''}`
+      )
+  );
+  const safeExistingSeo = isCorruptedPlantSeo ? {} : existingSeo;
+  const rawExistingSeoTitle = String(safeExistingSeo.seoTitle || safeExistingSeo.metaTitle || '').trim();
   const productTitleWords = String(product.title || '').toLowerCase().split(/\s+/).filter((w) => w.length > 3);
   const existingTitleIncludesProduct = Boolean(
     rawExistingSeoTitle &&
+      rawExistingSeoTitle.length <= 60 &&
       (productTitleWords.length === 0 ||
         productTitleWords.some((w) => rawExistingSeoTitle.toLowerCase().includes(w)))
   );
   const productSeoTitle = existingTitleIncludesProduct
     ? rawExistingSeoTitle
-    : (generatedSeo.seoTitle || `${product.title} | Florist in Hyderabad | SBFlorist`);
-  const productSeoDesc = existingSeo.metaDescription || existingSeo.seoDescription || generatedSeo.metaDescription;
+    : (generatedSeo.seoTitle || `${product.title} | ${productIntent.isPlant ? 'Plants in Hyderabad' : 'Florist in Hyderabad'} | SBFlorist`);
+  const productSeoDesc = safeExistingSeo.metaDescription || safeExistingSeo.seoDescription || generatedSeo.metaDescription;
   const canonicalProductId = product._id || actualId;
-  const productCanonical = existingSeo.isManual && existingSeo.canonicalUrl
-    ? existingSeo.canonicalUrl
+  const productCanonical = safeExistingSeo.isManual && safeExistingSeo.canonicalUrl
+    ? safeExistingSeo.canonicalUrl
     : `/product/${canonicalProductId}`;
-  const productKeywords = existingSeo.focusKeyword 
-    ? `${existingSeo.focusKeyword}, ${Array.isArray(existingSeo.secondaryKeywords) ? existingSeo.secondaryKeywords.join(', ') : existingSeo.secondaryKeywords}`
-    : generatedSeo.focusKeyword 
-      ? `${generatedSeo.focusKeyword}, ${generatedSeo.secondaryKeywords.join(', ')}`
-      : undefined;
+  const rawProductKeywords = safeExistingSeo.focusKeyword
+    ? [
+        safeExistingSeo.focusKeyword,
+        ...(Array.isArray(safeExistingSeo.secondaryKeywords)
+          ? safeExistingSeo.secondaryKeywords
+          : safeExistingSeo.secondaryKeywords
+            ? [String(safeExistingSeo.secondaryKeywords)]
+            : []),
+      ]
+    : generatedSeo.focusKeyword
+      ? [generatedSeo.focusKeyword, ...generatedSeo.secondaryKeywords]
+      : [];
+  const enrichedKeywords = productIntent.isPlant
+    ? Array.from(
+        new Set(
+          [
+            ...rawProductKeywords,
+            'plants in hyderabad',
+            'plants near me',
+            'indoor plants in hyderabad',
+            'buy plants online hyderabad',
+            'plant shop near me',
+          ]
+            .map((k) => String(k || '').trim())
+            .filter(Boolean)
+        )
+      ).slice(0, 12)
+    : rawProductKeywords;
+  const productKeywords = enrichedKeywords.length > 0 ? enrichedKeywords.join(', ') : undefined;
 
   const primaryImage = (product.images && product.images[0]) || '/images/logo_final.png';
-  const finalOgImage = existingSeo.ogImage || primaryImage;
-  const finalImageAlt = existingSeo.imageAlt || generatedSeo.imageAlt;
+  const finalOgImage = safeExistingSeo.ogImage || primaryImage;
+  const finalImageAlt =
+    (safeExistingSeo.imageAlt && String(safeExistingSeo.imageAlt).trim().length >= 8
+      ? safeExistingSeo.imageAlt
+      : generatedSeo.imageAlt) || `${product.title} | Spring Blossoms Florist Hyderabad`;
 
   const hasVerifiedRatings = Number(product.numReviews) > 0 && Number(product.rating) > 0;
 
   const productSchema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: existingSeo.h1 || product.title,
+    name: safeExistingSeo.h1 || product.title,
     description: productSeoDesc,
     category: productIntent.isPlant ? 'Live Plants' : categoryName,
     brand: {
@@ -513,68 +549,124 @@ const ProductPage = () => {
 
         {/* Local Florist & Seasonal Delivery Coverage (Google Shopping Safe — keeps H1 & Product.name clean) */}
         <section
-          aria-label="Local Florist & Delivery Coverage"
+          aria-label={productIntent.isPlant ? "Local Plants & Delivery Coverage" : "Local Florist & Delivery Coverage"}
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6"
         >
-          <div className="rounded-2xl bg-[#FFFDF9] border border-rose-100 p-5 sm:p-6">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-slate-900 mb-2">
-              Handcrafted by Your Trusted Florist in Hyderabad &amp; Gachibowli
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
-              Prepared fresh to order by{' '}
-              <a href="/" className="font-semibold text-rose-700 hover:underline">
-                Spring Blossoms Florist — florist in Hyderabad
-              </a>{' '}
-              (Mehdipatnam studio, Est. July 2006) with direct hand delivery across{' '}
-              <a href="/flower-delivery-gachibowli" className="font-semibold text-rose-700 hover:underline">
-                Gachibowli (florist in Gachibowli)
-              </a>
-              , Jubilee Hills, Banjara Hills, Madhapur, HITEC City, Kondapur, and{' '}
-              <a href="/flower-delivery-secunderabad" className="font-semibold text-rose-700 hover:underline">
-                Secunderabad
-              </a>
-              . Place orders before 6:00 PM IST for same-day delivery (9:00 AM – 9:00 PM) or before 8:00 PM IST for
-              Midnight Express (10:00 PM – 12:00 AM).
-              {!isSympathyProduct && (
-                <>
-                  {' '}
-                  Celebrating the season? Send this arrangement for{' '}
-                  <a href="/occasions/new-year" className="font-semibold text-rose-700 hover:underline">
-                    New Year 2027 flower &amp; gift delivery in Hyderabad
-                  </a>
-                  , birthdays, anniversaries, or corporate gifting.
-                </>
-              )}
-            </p>
-            <div className="flex flex-wrap gap-2 text-xs font-semibold">
-              <a
-                href="/flower-delivery-hyderabad"
-                className="px-3 py-1 rounded-full bg-white border border-rose-200 text-rose-800 hover:bg-rose-50"
-              >
-                Flower Delivery in Hyderabad
-              </a>
-              <a
-                href="/flower-delivery-gachibowli"
-                className="px-3 py-1 rounded-full bg-white border border-rose-200 text-rose-800 hover:bg-rose-50"
-              >
-                Florist in Gachibowli
-              </a>
-              <a
-                href="/flower-delivery-secunderabad"
-                className="px-3 py-1 rounded-full bg-white border border-rose-200 text-rose-800 hover:bg-rose-50"
-              >
-                Secunderabad Delivery
-              </a>
-              {!isSympathyProduct && (
-                <a
-                  href="/occasions/new-year"
-                  className="px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-800 hover:bg-rose-100"
-                >
-                  New Year Flowers &amp; Gifts Hyderabad
+          {productIntent.isPlant ? (
+            <div className="rounded-2xl bg-[#F7FAF6] border border-[#DDE7DA] p-5 sm:p-6">
+              <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E1B18] mb-2">
+                Fresh Indoor Plants in Hyderabad &amp; Same-Day Plant Delivery Near You
+              </h2>
+              <p className="text-xs sm:text-sm text-[#57524C] leading-relaxed mb-3">
+                Hand-selected and styled in ceramic planters at{' '}
+                <a href="/plants" className="font-semibold text-[#164B35] hover:underline">
+                  Spring Blossoms Florist — indoor plants in Hyderabad
+                </a>{' '}
+                (Mehdipatnam studio, PIN 500006, Est. July 2006) with careful doorstep hand-delivery across{' '}
+                <a href="/flower-delivery-gachibowli" className="font-semibold text-[#164B35] hover:underline">
+                  Gachibowli
                 </a>
-              )}
+                , Jubilee Hills, Banjara Hills, Madhapur, HITEC City, Kondapur, Manikonda, and{' '}
+                <a href="/flower-delivery-secunderabad" className="font-semibold text-[#164B35] hover:underline">
+                  Secunderabad
+                </a>
+                . Place orders before 6:00 PM IST for same-day plant delivery near you (9:00 AM – 9:00 PM) for home decor,
+                office desks, housewarmings, birthdays, and thoughtful green gifting.
+              </p>
+              <div className="flex flex-wrap gap-2 text-xs font-semibold">
+                <a
+                  href="/plants"
+                  className="px-3 py-1 rounded-full bg-white border border-[#CFE0CC] text-[#164B35] hover:bg-[#EDF4EC]"
+                >
+                  Plants in Hyderabad
+                </a>
+                <a
+                  href="/shop/indoor-plants"
+                  className="px-3 py-1 rounded-full bg-white border border-[#CFE0CC] text-[#164B35] hover:bg-[#EDF4EC]"
+                >
+                  Indoor Plants Near Me
+                </a>
+                <a
+                  href="/shop/succulents"
+                  className="px-3 py-1 rounded-full bg-white border border-[#CFE0CC] text-[#164B35] hover:bg-[#EDF4EC]"
+                >
+                  Succulents &amp; Jade Plants
+                </a>
+                <a
+                  href="/shop/air-purifying"
+                  className="px-3 py-1 rounded-full bg-white border border-[#CFE0CC] text-[#164B35] hover:bg-[#EDF4EC]"
+                >
+                  Air-Purifying Plants
+                </a>
+                <a
+                  href="/shop/live-plants"
+                  className="px-3 py-1 rounded-full bg-white border border-[#CFE0CC] text-[#164B35] hover:bg-[#EDF4EC]"
+                >
+                  Live Plants Delivery
+                </a>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="rounded-2xl bg-[#FFFDF9] border border-rose-100 p-5 sm:p-6">
+              <h2 className="text-base sm:text-lg font-serif font-bold text-slate-900 mb-2">
+                Handcrafted by Your Trusted Florist in Hyderabad &amp; Gachibowli
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                Prepared fresh to order by{' '}
+                <a href="/" className="font-semibold text-rose-700 hover:underline">
+                  Spring Blossoms Florist — florist in Hyderabad
+                </a>{' '}
+                (Mehdipatnam studio, Est. July 2006) with direct hand delivery across{' '}
+                <a href="/flower-delivery-gachibowli" className="font-semibold text-rose-700 hover:underline">
+                  Gachibowli (florist in Gachibowli)
+                </a>
+                , Jubilee Hills, Banjara Hills, Madhapur, HITEC City, Kondapur, and{' '}
+                <a href="/flower-delivery-secunderabad" className="font-semibold text-rose-700 hover:underline">
+                  Secunderabad
+                </a>
+                . Place orders before 6:00 PM IST for same-day delivery (9:00 AM – 9:00 PM) or before 8:00 PM IST for
+                Midnight Express (10:00 PM – 12:00 AM).
+                {!isSympathyProduct && (
+                  <>
+                    {' '}
+                    Celebrating the season? Send this arrangement for{' '}
+                    <a href="/occasions/new-year" className="font-semibold text-rose-700 hover:underline">
+                      New Year 2027 flower &amp; gift delivery in Hyderabad
+                    </a>
+                    , birthdays, anniversaries, or corporate gifting.
+                  </>
+                )}
+              </p>
+              <div className="flex flex-wrap gap-2 text-xs font-semibold">
+                <a
+                  href="/flower-delivery-hyderabad"
+                  className="px-3 py-1 rounded-full bg-white border border-rose-200 text-rose-800 hover:bg-rose-50"
+                >
+                  Flower Delivery in Hyderabad
+                </a>
+                <a
+                  href="/flower-delivery-gachibowli"
+                  className="px-3 py-1 rounded-full bg-white border border-rose-200 text-rose-800 hover:bg-rose-50"
+                >
+                  Florist in Gachibowli
+                </a>
+                <a
+                  href="/flower-delivery-secunderabad"
+                  className="px-3 py-1 rounded-full bg-white border border-rose-200 text-rose-800 hover:bg-rose-50"
+                >
+                  Secunderabad Delivery
+                </a>
+                {!isSympathyProduct && (
+                  <a
+                    href="/occasions/new-year"
+                    className="px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-800 hover:bg-rose-100"
+                  >
+                    New Year Flowers &amp; Gifts Hyderabad
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
         </section>
 
         {/* Contextual Internal Links for Crawl Depth & Related Guides */}
@@ -586,9 +678,10 @@ const ProductPage = () => {
               { label: categoryName, href: categoryCanonicalPath },
               ...(productIntent.isPlant
                 ? [
-                    { label: 'Buy Plants Online', href: '/plants' },
+                    { label: 'Plants in Hyderabad', href: '/plants' },
                     { label: 'Indoor Plants', href: '/shop/indoor-plants' },
-                    { label: 'Outdoor Plants', href: '/shop/outdoor-plants' },
+                    { label: 'Succulents & Jade', href: '/shop/succulents' },
+                    { label: 'Air-Purifying Plants', href: '/shop/air-purifying' },
                     { label: 'Housewarming Gifts', href: '/occasions/housewarming' },
                   ]
                 : isCakeProduct(product)

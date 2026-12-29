@@ -279,9 +279,9 @@ export const PlantsCollectionPage: React.FC = () => {
       "@type": "CollectionPage",
       "@id": `${SITE_ORIGIN}/plants#webpage`,
       url: `${SITE_ORIGIN}/plants`,
-      name: "Plants Online | Indoor Plants & Green Collections – Spring Blossoms Florist",
+      name: "Plants in Hyderabad | Indoor Plants Near Me | SBFlorist",
       description:
-        "Shop beautiful indoor plants at Spring Blossoms Florist. Discover air-purifying plants, flowering plants, succulents and low-maintenance greenery to elevate your space.",
+        "Buy indoor plants in Hyderabad with same-day delivery near you. Shop ZZ plants, snake plants, bonsai, succulents & ceramic planters at Spring Blossoms Florist.",
       isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
       about: { "@id": `${SITE_ORIGIN}/#organization` },
     };
@@ -289,7 +289,7 @@ export const PlantsCollectionPage: React.FC = () => {
     if (itemListElements.length > 0) {
       collectionSchema.mainEntity = {
         "@type": "ItemList",
-        name: "Spring Blossoms Florist Plants Collection",
+        name: "Indoor Plants & Planters in Hyderabad – Spring Blossoms Florist",
         numberOfItems: itemListElements.length,
         itemListElement: itemListElements,
       };
@@ -301,14 +301,14 @@ export const PlantsCollectionPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-[#1E1B18]">
       <SEOHead
-        title="Plants Online | Indoor Plants & Green Collections – Spring Blossoms Florist"
-        description="Shop beautiful indoor plants at Spring Blossoms Florist. Discover air-purifying plants, flowering plants, succulents and low-maintenance greenery to elevate your space."
-        keywords="buy plants online, indoor plants hyderabad, air purifying plants, flowering plants, succulents, low maintenance plants, jade plants, snake plant, zz plant, bonsai hyderabad, Spring Blossoms Florist"
+        title="Plants in Hyderabad | Indoor Plants Near Me | SBFlorist"
+        description="Buy indoor plants in Hyderabad with same-day delivery near you. Shop ZZ plants, snake plants, bonsai, succulents & ceramic planters at Spring Blossoms Florist."
+        keywords="plants in hyderabad, plants near me, indoor plants in hyderabad, buy plants online hyderabad, plant shop near me, plant nursery hyderabad, zz plant hyderabad, snake plant hyderabad, bonsai ficus hyderabad, peperomia plant hyderabad, succulent plants hyderabad, jade plant hyderabad, same day plant delivery hyderabad, plants delivery in gachibowli, Spring Blossoms Florist"
         canonical="/plants"
         ogType="website"
         breadcrumbs={[
           { name: "Home", item: "/" },
-          { name: "Plants", item: "/plants" },
+          { name: "Plants in Hyderabad", item: "/plants" },
         ]}
         jsonLd={structuredData}
       />
@@ -333,16 +333,16 @@ export const PlantsCollectionPage: React.FC = () => {
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#245C42]">
                 <Leaf className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Indoor Plants &amp; Planters</span>
+                <span>Indoor Plants in Hyderabad</span>
               </div>
               <h1
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-[-0.015em] text-[#1E1B18] leading-tight"
               >
-                Plants Collection
+                Indoor Plants &amp; Planters in Hyderabad
               </h1>
               <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-[#645C54]">
-                Hand-picked indoor plants and bonsai styled in ceramic planters, delivered fresh across Hyderabad &amp; Secunderabad.
+                Hand-picked ZZ plants, snake plants, bonsai &amp; succulents in ceramic planters — same-day plant delivery near you across Hyderabad &amp; Secunderabad.
               </p>
             </div>
 
