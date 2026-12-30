@@ -24,6 +24,7 @@ import {
   Home,
   CheckCircle2,
   ExternalLink,
+  RefreshCw,
 } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
 import productService, { OccasionData } from '@/services/productService';
@@ -75,6 +76,7 @@ const AdminOccasions: React.FC = () => {
   const [isUploadingBanner, setIsUploadingBanner] = useState(false);
   const [isUploadingThumbnail, setIsUploadingThumbnail] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [syncingProducts, setSyncingProducts] = useState(false);
 
   const { toast } = useToast();
 
@@ -296,15 +298,41 @@ const AdminOccasions: React.FC = () => {
     }
   };
 
+  const handleSyncOccasionProducts = async () => {
+    try {
+      setSyncingProducts(true);
+      const res = await productService.syncOccasionProducts(false);
+      if (Array.isArray(res?.occasions)) {
+        setOccasions(res.occasions);
+      } else {
+        await fetchOccasions();
+      }
+      toast({
+        title: 'Occasions Synced',
+        description: `Checked ${res?.summary?.checked || occasions.length} occasions (${res?.summary?.insertedLinks || 0} new product links synced).`,
+      });
+    } catch (err: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Sync Failed',
+        description: err?.response?.data?.message || 'Could not sync occasion product counts',
+      });
+    } finally {
+      setSyncingProducts(false);
+    }
+  };
+
   const stats = useMemo(() => {
     const active = occasions.filter((o) => o.status === 'active').length;
     const homepage = occasions.filter((o) => o.visibleOnHomepage !== false).length;
     const featured = occasions.filter((o) => Boolean(o.featured)).length;
+    const totalProductLinks = occasions.reduce((sum, o) => sum + Number(o.productCount || 0), 0);
     return {
       total: occasions.length,
       active,
       homepage,
       featured,
+      totalProductLinks,
     };
   }, [occasions]);
 
@@ -321,14 +349,25 @@ const AdminOccasions: React.FC = () => {
         description="Configure gifting occasion categories (Birthday, Anniversary, Sympathy, Congratulations) with custom icons, accent themes, and banners."
         liveStatus={{ label: `${stats.active} Occasions Active`, ping: true }}
         actions={
-          <SoftButton
-            variant="primary"
-            size="sm"
-            icon={Plus}
-            onClick={handleOpenAdd}
-          >
-            Add Occasion
-          </SoftButton>
+          <div className="flex items-center gap-2">
+            <SoftButton
+              variant="default"
+              size="sm"
+              icon={RefreshCw}
+              onClick={handleSyncOccasionProducts}
+              disabled={syncingProducts}
+            >
+              {syncingProducts ? 'Syncing...' : 'Sync Product Counts'}
+            </SoftButton>
+            <SoftButton
+              variant="primary"
+              size="sm"
+              icon={Plus}
+              onClick={handleOpenAdd}
+            >
+              Add Occasion
+            </SoftButton>
+          </div>
         }
       />
 
@@ -423,6 +462,9 @@ const AdminOccasions: React.FC = () => {
                   <TableHead className="font-semibold text-xs text-slate-700 dark:text-slate-300">
                     Slug
                   </TableHead>
+                  <TableHead className="w-28 text-center font-semibold text-xs text-slate-700 dark:text-slate-300">
+                    Products
+                  </TableHead>
                   <TableHead className="w-20 text-center font-semibold text-xs text-slate-700 dark:text-slate-300">
                     Icon
                   </TableHead>
@@ -476,6 +518,11 @@ const AdminOccasions: React.FC = () => {
                     </TableCell>
                     <TableCell className="text-xs font-mono text-muted-foreground">
                       {occ.slug || '-'}
+                    </TableCell>
+                    <TableCell className="text-center">
+                      <span className="inline-flex items-center justify-center rounded-full bg-rose-50 border border-rose-200/70 px-2.5 py-0.5 text-xs font-bold text-rose-800 dark:bg-rose-950/40 dark:text-rose-300">
+                        {typeof occ.productCount === 'number' ? occ.productCount : 0}
+                      </span>
                     </TableCell>
                     <TableCell className="text-center">
                       <div className="inline-flex p-2 rounded-xl bg-white dark:bg-slate-800 shadow-[inset_1px_1px_3px_rgba(163,177,198,0.2)] text-rose-600">

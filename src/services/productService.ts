@@ -100,6 +100,7 @@ export interface OccasionData {
   heroBanner?: string;
   galleryImages?: string[];
   productCount?: number;
+  totalProductCount?: number;
   startingPrice?: number | null;
   accentColor: string;
   displayOrder: number;
@@ -819,6 +820,7 @@ class ProductService {
     const processedData = prepareProductData(productData);
 
     const response = await axios.post(`${API_URL}/products`, processedData, config);
+    this.clearOccasionCaches();
     return response.data;
   }
 
@@ -829,12 +831,14 @@ class ProductService {
     const processedData = prepareProductData(productData);
 
     const response = await axios.put(`${API_URL}/products/${id}`, processedData, config);
+    this.clearOccasionCaches();
     return response.data;
   }
 
   async deleteProduct(id: string): Promise<void> {
     const config = createAuthConfig();
     await axios.delete(`${API_URL}/products/${id}`, config);
+    this.clearOccasionCaches();
   }
 
   async getProductsByCategory(category: string): Promise<ProductData[]> {
@@ -1072,6 +1076,23 @@ class ProductService {
       });
 
     return this.homepageOccasionsBundleInFlight;
+  }
+
+  clearOccasionCaches(): void {
+    this.occasionsCache.clear();
+    this.occasionProductsCache.clear();
+    this.homepageOccasionsBundleCache = null;
+  }
+
+  async syncOccasionProducts(force = false): Promise<{
+    success: boolean;
+    summary: { checked: number; syncedOccasions: number; insertedLinks: number };
+    occasions: OccasionData[];
+  }> {
+    const config = createAuthConfig();
+    const response = await axios.post(`${API_URL}/occasions/sync-products`, { force }, config);
+    this.clearOccasionCaches();
+    return response.data;
   }
 
   async getAdminOccasions(): Promise<OccasionData[]> {

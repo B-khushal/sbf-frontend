@@ -694,15 +694,42 @@ const ProductForm = () => {
       const cats = await categoryService.getCategories({ status: 'active' });
       setDbCategories(cats);
 
-      // Fetch dynamic occasions
+      // Fetch dynamic occasions (admin endpoint includes live product counts & all statuses)
+      let loadedOccasions: OccasionData[] = [];
       try {
-        const occs = await productService.getOccasions();
-        setDbOccasions(occs);
+        loadedOccasions = await productService.getAdminOccasions().catch(() => productService.getOccasions());
+        setDbOccasions(loadedOccasions);
       } catch (occErr) {
         console.error('Error fetching occasions in fetchProductData:', occErr);
       }
 
       const data = await productService.getProductById(id);
+
+      // Resolve exact Occasion IDs from both data.occasionIds and fallback data.occasions slugs/names
+      const resolvedOccIds = new Set<string>(
+        Array.isArray(data.occasionIds) ? data.occasionIds.map((v) => String(v)).filter(Boolean) : []
+      );
+      if (Array.isArray((data as any).occasions) && loadedOccasions.length > 0) {
+        for (const rawOcc of (data as any).occasions) {
+          const token = String(
+            typeof rawOcc === 'string'
+              ? rawOcc
+              : rawOcc?.occasionId || rawOcc?.id || rawOcc?._id || rawOcc?.slug || rawOcc?.name || ''
+          ).toLowerCase().trim();
+          if (!token) continue;
+          const matchedOcc = loadedOccasions.find(
+            (o) =>
+              String(o._id || o.id || '').toLowerCase() === token ||
+              String(o.slug || '').toLowerCase() === token ||
+              String(o.name || '').toLowerCase() === token
+          );
+          if (matchedOcc) {
+            const matchedId = String(matchedOcc._id || matchedOcc.id || '');
+            if (matchedId) resolvedOccIds.add(matchedId);
+          }
+        }
+      }
+      data.occasionIds = Array.from(resolvedOccIds);
       
       // Fallback for categories array if empty
       const rawCategories = (Array.isArray(data.categories) && data.categories.length > 0)
@@ -1136,7 +1163,7 @@ const ProductForm = () => {
           // Fetch dynamic categories and occasions for new product creation too
           Promise.all([
             categoryService.getCategories({ status: 'active' }),
-            productService.getOccasions()
+            productService.getAdminOccasions().catch(() => productService.getOccasions())
           ])
             .then(([cats, occs]) => {
               setDbCategories(cats);
@@ -1732,6 +1759,20 @@ const ProductForm = () => {
       ...prev,
       categories: (prev.categories || []).filter(cat => cat !== categoryToRemove)
     }));
+  };
+
+  const handleToggleOccasion = (occasionId: string) => {
+    if (!occasionId) return;
+    setFormData(prev => {
+      const current = prev.occasionIds || [];
+      const exists = current.includes(occasionId);
+      return {
+        ...prev,
+        occasionIds: exists
+          ? current.filter(id => id !== occasionId)
+          : [...current, occasionId]
+      };
+    });
   };
 
   const handleAddOccasion = (occasionToAdd: string) => {
@@ -3466,59 +3507,82 @@ const ProductForm = () => {
         {/* 🎉 Occasions Assignment */}
         <Card className="rounded-2xl border border-amber-200/80 dark:border-amber-900/40 bg-gradient-to-br from-amber-50/40 via-white to-white dark:from-slate-900 dark:to-slate-900 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
           <CardHeader className="bg-gradient-to-r from-amber-100/50 to-orange-100/30 dark:from-amber-950/30 dark:to-orange-950/20 border-b border-amber-200/60 dark:border-amber-900/30 py-4 px-6">
-            <CardTitle className="flex items-center gap-3 text-amber-900 dark:text-amber-300 text-lg font-bold">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500 text-white shadow-sm">
-                <Gift className="h-4.5 w-4.5" />
-              </div>
-              Occasions Gifting Tags
-            </CardTitle>
-            <CardDescription className="text-xs text-amber-700/80 dark:text-amber-400/80">Assign this product to one or more gifting occasions (e.g. Birthday, Anniversary)</CardDescription>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <CardTitle className="flex items-center gap-3 text-amber-900 dark:text-amber-300 text-lg font-bold">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500 text-white shadow-sm">
+                  <Gift className="h-4.5 w-4.5" />
+                </div>
+                Occasions Gifting Tags
+                <Badge
+                  variant="secondary"
+                  className="bg-amber-100 text-amber-900 border border-amber-300/70 text-xs font-bold"
+                >
+                  {(formData.occasionIds || []).length} selected
+                </Badge>
+              </CardTitle>
+              {(formData.occasionIds || []).length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setFormData((prev) => ({ ...prev, occasionIds: [] }))}
+                  className="text-xs font-semibold text-amber-800 hover:text-rose-600 transition-colors"
+                >
+                  Clear all
+                </button>
+              )}
+            </div>
+            <CardDescription className="text-xs text-amber-700/80 dark:text-amber-400/80">
+              Synced directly with each live Occasion campaign page and its product count. Click any occasion below to add or remove this product.
+            </CardDescription>
           </CardHeader>
           <CardContent className="p-6 space-y-4">
-
             <div className="space-y-3">
-              {/* Current Occasions */}
-              {formData.occasionIds && formData.occasionIds.length > 0 && (
+              {/* Interactive Toggle Grid of All DB Occasions with Live Product Counts */}
+              {dbOccasions.length > 0 ? (
                 <div className="flex flex-wrap gap-2">
-                  {formData.occasionIds.map((occId, index) => {
-                    const dbOcc = dbOccasions.find(o => (o._id || (o as any).id) === occId);
+                  {dbOccasions.map((occ) => {
+                    const occId = String(occ._id || (occ as any).id || '');
+                    const isSelected = (formData.occasionIds || []).includes(occId);
+                    const liveCount = typeof occ.productCount === 'number' ? occ.productCount : null;
                     return (
-                      <Badge
-                        key={index}
-                        variant="secondary"
-                        className="flex items-center gap-1 px-3 py-1 bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200 font-semibold"
+                      <button
+                        key={occId || occ.slug}
+                        type="button"
+                        onClick={() => handleToggleOccasion(occId)}
+                        className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                          isSelected
+                            ? 'border-amber-600 bg-amber-600 text-white shadow-xs'
+                            : 'border-amber-200/90 bg-white text-slate-700 hover:border-amber-400 hover:bg-amber-50/70'
+                        }`}
                       >
-                        {dbOcc ? dbOcc.name : 'Unknown Occasion'}
-                        <X
-                          className="h-3.5 w-3.5 cursor-pointer text-amber-600 hover:text-red-500 transition-colors"
-                          onClick={() => handleRemoveOccasion(occId)}
-                        />
-                      </Badge>
+                        <span
+                          className={`inline-flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold ${
+                            isSelected ? 'bg-white/20 text-white' : 'bg-amber-100 text-amber-800'
+                          }`}
+                        >
+                          {isSelected ? '✓' : '+'}
+                        </span>
+                        <span>{occ.name}</span>
+                        {liveCount !== null && (
+                          <span
+                            className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                              isSelected
+                                ? 'bg-white/20 text-white'
+                                : 'bg-slate-100 text-slate-500'
+                            }`}
+                          >
+                            {liveCount}
+                          </span>
+                        )}
+                      </button>
                     );
                   })}
                 </div>
+              ) : (
+                <p className="text-xs text-muted-foreground">Loading occasions...</p>
               )}
 
-              {/* Add Occasion */}
-              <div className="flex gap-2">
-                <Select
-                  onValueChange={handleAddOccasion}
-                  value=""
-                >
-                  <SelectTrigger className="flex-1 bg-white">
-                    <SelectValue placeholder="Add an occasion tag..." />
-                  </SelectTrigger>
-                  <SelectContent disablePortal>
-                    {getAvailableOccasions().map((occ) => (
-                      <SelectItem key={occ.value} value={occ.value}>
-                        {occ.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <p className="text-sm text-muted-foreground">
-                Tagging a product places it inside the homepage occasions tab and the corresponding public landing page.
+              <p className="text-xs text-muted-foreground">
+                Changes save directly to PostgreSQL and immediately update both the storefront Occasion pages and the live product count for every occasion.
               </p>
             </div>
           </CardContent>
