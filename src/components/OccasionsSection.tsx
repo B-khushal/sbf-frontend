@@ -36,6 +36,7 @@ import { getImageUrl } from "@/config";
 import { useCurrency } from "@/contexts/CurrencyContext";
 import { useValentine } from "@/contexts/ValentineContext";
 import {
+  getOccasionCloudinaryImage,
   getOccasionDesignTheme,
   resolveOccasionTargetUrl,
 } from "@/data/occasionThemes";
@@ -449,7 +450,7 @@ export const OccasionsSection: React.FC<OccasionsSectionProps> = ({
                 {occasions.map((occ) => {
                   const theme = getOccasionDesignTheme(occ.slug, occ);
                   const rawCover =
-                    occ.coverImage || occ.thumbnail || occ.image || occ.banner || "";
+                    occ.thumbnail || occ.image || occ.banner || occ.coverImage || getOccasionCloudinaryImage(occ.slug) || "";
                   const coverUrl = rawCover
                     ? getImageUrl(rawCover, { width: 460, height: 575, crop: "fill" })
                     : "";

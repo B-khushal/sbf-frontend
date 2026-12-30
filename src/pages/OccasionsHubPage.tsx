@@ -18,6 +18,7 @@ import { useCurrency } from '@/contexts/CurrencyContext';
 import { useValentine } from '@/contexts/ValentineContext';
 import { getImageUrl } from '@/config';
 import {
+  getOccasionCloudinaryImage,
   getOccasionDesignTheme,
   resolveOccasionTargetUrl,
   type OccasionCategoryGroup,
@@ -106,8 +107,9 @@ export const OccasionsHubPage: React.FC = () => {
   const decoratedOccasions = useMemo(() => {
     return occasions.map((occ) => {
       const theme = getOccasionDesignTheme(occ.slug, occ);
-      const rawCover = occ.coverImage || occ.thumbnail || occ.image || occ.banner || '';
-      const rawBanner = occ.heroBanner || occ.banner || occ.coverImage || occ.thumbnail || occ.image || '';
+      const fallbackCloud = getOccasionCloudinaryImage(occ.slug);
+      const rawCover = occ.thumbnail || occ.image || occ.banner || occ.coverImage || fallbackCloud || '';
+      const rawBanner = occ.banner || occ.image || occ.thumbnail || occ.heroBanner || fallbackCloud || '';
       const href = resolveOccasionTargetUrl(occ.slug, { isValentineEnabled });
       return {
         occ,

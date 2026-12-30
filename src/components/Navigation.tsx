@@ -54,7 +54,7 @@ import {
 } from "@/utils/searchHelper";
 import searchService from "@/services/searchService";
 import productService, { type OccasionData } from "@/services/productService";
-import { resolveOccasionTargetUrl } from "@/data/occasionThemes";
+import { getOccasionCloudinaryImage, resolveOccasionTargetUrl } from "@/data/occasionThemes";
 import { getImageUrl } from "@/config";
 import { getProductDetailsPath } from "@/utils/productRouting";
 import { subscribeCartIconPulse } from "@/utils/cartAnimationBus";
@@ -1016,7 +1016,7 @@ const Navigation: React.FC<NavigationProps> = () => {
 
                               <div className="grid grid-cols-3 gap-1.5 p-3 max-h-[340px] overflow-y-auto">
                                 {navOccasions.map((occ) => {
-                                  const rawImg = occ.coverImage || occ.thumbnail || occ.image || occ.banner || "";
+                                  const rawImg = occ.thumbnail || occ.image || occ.banner || occ.coverImage || getOccasionCloudinaryImage(occ.slug) || "";
                                   const thumb = rawImg
                                     ? getImageUrl(rawImg, { width: 88, height: 88, crop: "fill" })
                                     : "";

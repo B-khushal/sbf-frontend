@@ -28,6 +28,7 @@ import {
 } from '@/components/HorizontalProductCarousel';
 import { OccasionCampaignHero } from '@/components/occasions/OccasionCampaignHero';
 import OccasionsHubPage from './OccasionsHubPage';
+import NewYearCampaignPage from './NewYearCampaignPage';
 import SeasonalCampaignPage from './SeasonalCampaignPage';
 import CategoryResolver from './CategoryResolver';
 import NotFound from './NotFound';
@@ -49,6 +50,7 @@ import { getProductEffectivePrice } from '@/utils/pricing';
 import { getImageUrl } from '@/config';
 import {
   buildCuratedOccasionCollections,
+  getOccasionCloudinaryImage,
   getOccasionDesignTheme,
   resolveOccasionTargetUrl,
 } from '@/data/occasionThemes';
@@ -457,6 +459,10 @@ export const OccasionProductsPage: React.FC = () => {
     return <OccasionsHubPage />;
   }
 
+  if (normalizedSlug === 'new-year' || normalizedSlug === 'new-year-2027') {
+    return <NewYearCampaignPage />;
+  }
+
   const isActiveDirectSeasonalCampaign = Boolean(
     !isExplicitOccasionPath &&
       activeCampaigns.some((c) => c.slug.toLowerCase() === normalizedSlug)
@@ -712,12 +718,14 @@ const OccasionCampaignView: React.FC<OccasionCampaignViewProps> = ({
       if (productImgs.length >= 6) break;
     }
 
+    const cloudEditorial = getOccasionCloudinaryImage(canonicalLookupSlug);
     const resolvedHero =
       occasion?.banner ||
       occasion?.heroBanner ||
       occasion?.coverImage ||
       occasion?.thumbnail ||
       occasion?.image ||
+      cloudEditorial ||
       productImgs[0] ||
       '';
 
