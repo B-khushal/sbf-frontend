@@ -96,10 +96,28 @@ const WishlistPage: React.FC = () => {
 
       await addToCart(cartItem);
       await removeItem(item.id);
-    } catch {
+    } catch (err: any) {
+      const statusCode = err?.status || err?.response?.status;
+      if (statusCode === 401 || String(err?.message || '').toLowerCase().includes('please log in')) {
+        promptLoginForAddToCart(
+          navigate,
+          {
+            _id: item.id,
+            id: item.id,
+            productId: item.id,
+            title: item.title,
+            price: item.price,
+            image: item.image,
+            images: [item.image],
+            quantity: 1,
+          },
+          "/wishlist"
+        );
+        return;
+      }
       toast({
         title: "Error",
-        description: "Failed to move item to cart",
+        description: err?.message || "Failed to move item to cart",
         variant: "destructive",
       });
     }

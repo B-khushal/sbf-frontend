@@ -191,12 +191,20 @@ export const NewYearCampaignPage: React.FC = () => {
     return Number.isFinite(min) ? min : null;
   }, [occasion, products]);
 
-  const handleAddToCart = (item: any, quantity = 1) => {
+  const handleAddToCart = async (item: any, quantity = 1) => {
+    const cartItem = {
+      ...item,
+      quantity: quantity || item?.quantity || 1,
+    };
     if (!user) {
-      promptLoginForAddToCart(navigate, location.pathname);
+      promptLoginForAddToCart(
+        navigate,
+        cartItem,
+        location.pathname + location.search
+      );
       return;
     }
-    return addToCart(item, quantity);
+    return await addToCart(cartItem);
   };
 
   const handleCopyPromo = async () => {

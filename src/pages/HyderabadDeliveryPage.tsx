@@ -86,7 +86,7 @@ export const HyderabadDeliveryPage: React.FC = () => {
     'Hello Spring Blossoms Florist! I want to order fresh flowers for delivery in Hyderabad.'
   )}`;
 
-  const handleQuickAdd = (prod: any) => {
+  const handleQuickAdd = async (prod: any) => {
     const pid = String(prod._id || prod.id);
     const title = String(prod.title || prod.name || 'Fresh Flower Arrangement');
     const rawPrice = Number(prod.price || 0);
@@ -98,14 +98,6 @@ export const HyderabadDeliveryPage: React.FC = () => {
           ? prod.images[0]
           : prod.images[0]?.url
         : prod.image || '';
-
-    marketingTracker.trackAddToCart({
-      id: pid,
-      title,
-      price: finalPrice,
-      quantity: 1,
-      category: typeof prod.category === 'string' ? prod.category : prod.category?.name || 'Flowers',
-    });
 
     const cartItem = {
       _id: pid,
@@ -127,7 +119,14 @@ export const HyderabadDeliveryPage: React.FC = () => {
       return;
     }
 
-    addToCart(cartItem);
+    try {
+      await addToCart(cartItem);
+    } catch (err: any) {
+      const statusCode = err?.status || err?.response?.status;
+      if (statusCode === 401 || String(err?.message || '').toLowerCase().includes('please log in')) {
+        promptLoginForAddToCart(navigate, cartItem, '/flower-delivery-hyderabad');
+      }
+    }
   };
 
   useEffect(() => {

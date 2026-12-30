@@ -97,15 +97,23 @@ export const PlantsCollectionPage: React.FC = () => {
     setSearchTerm("");
   };
 
-  const handleAddToCart = (
+  const handleAddToCart = async (
     item: Parameters<typeof addToCart>[0],
     quantity = 1
   ) => {
+    const cartItem = {
+      ...item,
+      quantity: quantity || item?.quantity || 1,
+    };
     if (!user) {
-      promptLoginForAddToCart(navigate, "/plants");
+      promptLoginForAddToCart(
+        navigate,
+        cartItem,
+        window.location.pathname + window.location.search
+      );
       return;
     }
-    return addToCart(item, quantity);
+    return await addToCart(cartItem);
   };
 
   // Compute live counts per category and show only tabs that actually have products

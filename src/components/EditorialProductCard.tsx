@@ -20,6 +20,7 @@ import { toast } from "sonner";
 import { useCurrency } from "@/contexts/CurrencyContext";
 import useCart from "@/hooks/use-cart";
 import useWishlist from "@/hooks/use-wishlist";
+import usePendingReviewStore from "@/hooks/use-pending-review";
 import { useAuth } from "@/hooks/use-auth";
 import { getImageUrl, getResponsiveImageSrcSet } from "@/config";
 import ProtectedImage from "./ui/ProtectedImage";
@@ -366,6 +367,22 @@ export const EditorialProductCard: React.FC<EditorialProductCardProps> = React.m
 
       if (addStatus === "loading") return;
 
+      const cakeCustomizations = isCake
+        ? Object.fromEntries(
+            Object.entries({
+              cakeWeight: displayWeight,
+              weight: displayWeight,
+              eggless: isEggless,
+              cakeFlavor: product.cakeAttributes?.flavor,
+              flavor: product.cakeAttributes?.flavor,
+              cakeShape: product.cakeAttributes?.shape,
+              shape: product.cakeAttributes?.shape,
+              prepTime: product.cakeAttributes?.prepTime,
+              occasion: product.cakeAttributes?.occasion,
+            }).filter(([, val]) => val !== undefined && val !== null && val !== "")
+          )
+        : undefined;
+
       const cartItem = {
         _id: prodId,
         id: prodId,
@@ -405,20 +422,8 @@ export const EditorialProductCard: React.FC<EditorialProductCardProps> = React.m
               stock: activeStock ?? 50,
             }
           : undefined,
-        ...(isCake
-          ? {
-              customizations: {
-                cakeWeight: displayWeight,
-                weight: displayWeight,
-                eggless: isEggless,
-                cakeFlavor: product.cakeAttributes?.flavor,
-                flavor: product.cakeAttributes?.flavor,
-                cakeShape: product.cakeAttributes?.shape,
-                shape: product.cakeAttributes?.shape,
-                prepTime: product.cakeAttributes?.prepTime,
-                occasion: product.cakeAttributes?.occasion,
-              },
-            }
+        ...(cakeCustomizations && Object.keys(cakeCustomizations).length > 0
+          ? { customizations: cakeCustomizations }
           : {}),
       };
 
@@ -441,23 +446,35 @@ export const EditorialProductCard: React.FC<EditorialProductCardProps> = React.m
           await addToCart(cartItem);
         }
 
-        try {
-          marketingTracker.trackAddToCart({
-            id: prodId,
-            title,
-            price: effectivePrice,
-            category: product.category,
-          });
-        } catch {
-          // Non-blocking analytics failure
+        if (
+          useCart.getState().showMixedCartModal ||
+          usePendingReviewStore.getState().hasPendingReview
+        ) {
+          setAddStatus("idle");
+          return;
         }
 
         setAddStatus("added");
         statusTimerRef.current = setTimeout(() => setAddStatus("idle"), 1800);
-      } catch (err) {
+      } catch (err: any) {
         console.error("Error adding item to cart:", err);
+        const statusCode = err?.status || err?.response?.status;
+        const errMsg = String(err?.message || "");
+        if (
+          statusCode === 401 ||
+          errMsg.toLowerCase().includes("please log in") ||
+          errMsg.toLowerCase().includes("not authorized")
+        ) {
+          setAddStatus("idle");
+          promptLoginForAddToCart(
+            navigate,
+            cartItem,
+            window.location.pathname + window.location.search
+          );
+          return;
+        }
         setAddStatus("error");
-        toast.error("Failed to add to cart. Please try again.");
+        toast.error(errMsg || "Failed to add to cart. Please try again.");
         statusTimerRef.current = setTimeout(() => setAddStatus("idle"), 2500);
       }
     };

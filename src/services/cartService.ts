@@ -70,23 +70,33 @@ export const addToCart = async (
   customizations?: any,
   customPrice?: number,
   selectedVariant?: {
+    id?: string;
     label: string;
+    title?: string;
     price: number;
-    stock: number;
+    stock?: number;
   },
   productModel?: string
 ): Promise<CartResponse> => {
   try {
-    const response = await api.post('/cart', { productId, quantity, customizations, customPrice, selectedVariant, productModel });
+    const response = await api.post('/cart', {
+      productId,
+      quantity,
+      customizations,
+      customPrice,
+      selectedVariant,
+      productModel,
+    });
     return response.data;
   } catch (error: any) {
-    if (error.response?.status === 401) {
-      throw new Error('Please log in to add items to cart');
-    }
-    const message = error.response?.data?.message || 'Failed to add to cart';
+    const status = error.response?.status;
+    const message =
+      status === 401
+        ? 'Please log in to add items to cart'
+        : error.response?.data?.message || 'Failed to add to cart';
     const err = new Error(message);
     (err as any).response = error.response;
-    (err as any).status = error.response?.status;
+    (err as any).status = status;
     throw err;
   }
 };

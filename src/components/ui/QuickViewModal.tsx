@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { ShoppingBag, Heart, Star, X, Check, ArrowRight } from 'lucide-react';
+import { ShoppingBag, Heart, Star, X, Check, ArrowRight, Loader2 } from 'lucide-react';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { useCurrency } from '@/contexts/CurrencyContext';
 import { useAuth } from '@/hooks/use-auth';
 import useCart from '@/hooks/use-cart';
 import useWishlist from '@/hooks/use-wishlist';
+import usePendingReviewStore from '@/hooks/use-pending-review';
 import { getImageUrl } from '@/config';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
@@ -22,7 +23,7 @@ interface QuickViewModalProps {
   product: Product | null;
   isOpen: boolean;
   onClose: () => void;
-  onAddToCart?: (item: any, quantity: number) => boolean;
+  onAddToCart?: (item: any, quantity?: number) => any;
 }
 
 export const QuickViewModal: React.FC<QuickViewModalProps> = ({
@@ -38,6 +39,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
   const { isValentineEnabled } = useValentine();
   const navigate = useNavigate();
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [isAdding, setIsAdding] = useState(false);
 
   if (!product) return null;
 
@@ -85,48 +87,83 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
     }
   };
 
-  const handleAddToCart = () => {
+  const handleAddToCart = async () => {
     if (isOutOfStock) {
       toast.error("This item is currently out of stock");
       return;
     }
 
+    if (isAdding) return;
+
+    const regularPrice = Number(product.price || 0);
+    const hasDiscount = discountedPrice > 0 && regularPrice > discountedPrice;
+    const discountPct = hasDiscount
+      ? Math.round(((regularPrice - discountedPrice) / regularPrice) * 100)
+      : (product.discount || 0);
+    const primaryImg =
+      (Array.isArray(product.images) && product.images[0]) ||
+      (typeof (product as any).image === 'string' ? (product as any).image : '') ||
+      '';
+
+    const cartItem = {
+      _id: prodId,
+      id: prodId,
+      productId: prodId,
+      title: product.title || (product as any).name || 'Product',
+      name: product.title || (product as any).name || 'Product',
+      price: Math.round(discountedPrice),
+      originalPrice: regularPrice || Math.round(discountedPrice),
+      image: primaryImg,
+      images: Array.isArray(product.images) && product.images.length > 0 ? product.images : (primaryImg ? [primaryImg] : []),
+      quantity: 1,
+      discount: discountPct,
+      category: product.category,
+      description: product.description,
+    };
+
+    if (!user) {
+      promptLoginForAddToCart(navigate, cartItem, window.location.pathname + window.location.search);
+      onClose();
+      return;
+    }
+
+    setIsAdding(true);
     try {
-      const addToCartFunction = onAddToCart || addToCart;
-      const regularPrice = Number(product.price || 0);
-      const hasDiscount = discountedPrice > 0 && regularPrice > discountedPrice;
-      const discountPct = hasDiscount ? Math.round(((regularPrice - discountedPrice) / regularPrice) * 100) : (product.discount || 0);
+      if (onAddToCart) {
+        await Promise.resolve(onAddToCart(cartItem, 1));
+      } else {
+        await addToCart(cartItem);
+      }
 
-      const cartItem = {
-        _id: product._id,
-        title: product.title,
-        price: Math.round(discountedPrice),
-        originalPrice: regularPrice || Math.round(discountedPrice),
-        images: product.images || [],
-        quantity: 1,
-        discount: discountPct,
-        category: product.category,
-        description: product.description,
-      };
-
-      if (!user) {
-        promptLoginForAddToCart(navigate, cartItem, window.location.pathname + window.location.search);
+      if (
+        useCart.getState().showMixedCartModal ||
+        usePendingReviewStore.getState().hasPendingReview
+      ) {
         onClose();
         return;
       }
 
-      addToCartFunction(cartItem, 1);
-      toast.success("🛒 Added to cart!", {
-        description: `${product.title} has been added to your cart`,
+      toast.success("Added to cart!", {
+        description: `${cartItem.title} has been added to your cart`,
         duration: 2000,
       });
       onClose();
-      setTimeout(() => {
-        navigate('/cart');
-      }, 800);
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
-      toast.error("Failed to add to cart");
+      const statusCode = e?.status || e?.response?.status;
+      const errMsg = String(e?.message || '');
+      if (
+        statusCode === 401 ||
+        errMsg.toLowerCase().includes('please log in') ||
+        errMsg.toLowerCase().includes('not authorized')
+      ) {
+        promptLoginForAddToCart(navigate, cartItem, window.location.pathname + window.location.search);
+        onClose();
+        return;
+      }
+      toast.error(errMsg || "Failed to add to cart");
+    } finally {
+      setIsAdding(false);
     }
   };
 
@@ -240,10 +277,11 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
                 ) : (
                   <Button 
                     onClick={handleAddToCart}
-                    className="flex-1 bg-primary text-white hover:bg-primary/95 hover:shadow-lg transition-all h-12 rounded-xl text-base font-bold flex items-center justify-center gap-2"
+                    disabled={isAdding}
+                    className="flex-1 bg-primary text-white hover:bg-primary/95 hover:shadow-lg transition-all h-12 rounded-xl text-base font-bold flex items-center justify-center gap-2 disabled:opacity-70"
                   >
-                    <ShoppingBag size={18} />
-                    Add to Cart
+                    {isAdding ? <Loader2 size={18} className="animate-spin" /> : <ShoppingBag size={18} />}
+                    {isAdding ? 'Adding...' : 'Add to Cart'}
                   </Button>
                 )}
                 

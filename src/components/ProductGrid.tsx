@@ -72,7 +72,7 @@ type ProductGridProps = {
   subtitle?: string;
   className?: string;
   loading?: boolean;
-  onAddToCart?: (item: any, quantity: number) => boolean;
+  onAddToCart?: (item: any, quantity?: number) => any;
   horizontal?: boolean;
   shopView?: boolean;
 };
@@ -269,7 +269,7 @@ export const ProductCard = ({
   className,
 }: {
   product: Product;
-  onAddToCart?: (item: any, quantity: number) => boolean;
+  onAddToCart?: (item: any, quantity?: number) => any;
   linkPrefix?: string;
   className?: string;
 }) => {

@@ -11,6 +11,37 @@ import { marketingTracker } from '@/services/marketingTracker';
 import usePendingReviewStore from './use-pending-review';
 import { emitCartAddedAnimation } from '@/utils/cartAnimationBus';
 
+const hasValidAuthSession = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  return localStorage.getItem('isAuthenticated') === 'true' && Boolean(localStorage.getItem('token'));
+};
+
+const cleanCustomizations = (raw: any): Record<string, any> | undefined => {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
+  const cleaned: Record<string, any> = {};
+  for (const [key, value] of Object.entries(raw)) {
+    if (value !== undefined && value !== '') {
+      cleaned[key] = value;
+    }
+  }
+  return Object.keys(cleaned).length > 0 ? cleaned : undefined;
+};
+
+const normalizeSelectedVariant = (raw: any, fallbackPrice: number) => {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const label = String(raw.label || raw.title || raw.name || raw.size || '').trim();
+  const numericPrice = Number(raw.price);
+  const price = Number.isFinite(numericPrice) && numericPrice >= 0 ? numericPrice : fallbackPrice;
+  const stock = typeof raw.stock === 'number' && Number.isFinite(raw.stock) ? raw.stock : 50;
+  if (!label) return undefined;
+  return {
+    ...(raw.id || raw._id ? { id: String(raw.id || raw._id) } : {}),
+    label,
+    price,
+    stock,
+  };
+};
+
 const transformCartItem = (cartItem: any) => ({
   _id: cartItem._id,
   id: cartItem._id,
@@ -95,25 +126,34 @@ export const useCart = create<CartState>((set, get) => ({
 
     // Review Gate: If authenticated and has unreviewed delivered bouquet, lock purchase
     const pendingReviewState = usePendingReviewStore.getState();
-    const isAuth = localStorage.getItem('isAuthenticated') === 'true' || Boolean(localStorage.getItem('token'));
-    if (isAuth && pendingReviewState.hasPendingReview) {
+    const isAuthenticated = hasValidAuthSession();
+    if (isAuthenticated && pendingReviewState.hasPendingReview) {
       pendingReviewState.openDrawer(
         'Please review your previously delivered bouquet first before purchasing another one!'
       );
       return;
     }
 
-    // Check if user is authenticated
-    const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
-    const resolvedProductId = item.productId || item._id || (item as any).id;
-    const resolvedTitle = item.title || (item as any).name || 'Product';
-    const resolvedPrice = typeof item.price === 'number' ? item.price : Number(item.price || 0);
-    const resolvedQuantity = typeof item.quantity === 'number' && item.quantity > 0 ? item.quantity : 1;
-
-    if (!resolvedProductId || !resolvedTitle || isNaN(resolvedPrice)) {
+    if (!item || typeof item !== 'object') {
       console.error('Invalid cart item:', item);
       throw new Error('Invalid cart item');
     }
+
+    const resolvedProductId = String(item.productId || item._id || (item as any).id || '').trim();
+    const resolvedTitle = String(item.title || (item as any).name || 'Product').trim();
+    const resolvedPrice = typeof item.price === 'number' ? item.price : Number(item.price || 0);
+    const resolvedQuantity =
+      typeof item.quantity === 'number' && Number.isFinite(item.quantity) && item.quantity > 0
+        ? Math.floor(item.quantity)
+        : 1;
+
+    if (!resolvedProductId || !resolvedTitle || !Number.isFinite(resolvedPrice) || resolvedPrice < 0) {
+      console.error('Invalid cart item:', item);
+      throw new Error('Invalid cart item');
+    }
+
+    const normalizedVariant = normalizeSelectedVariant(item.selectedVariant, resolvedPrice);
+    const normalizedCustomizations = cleanCustomizations(item.customizations);
 
     const normalizedItem: CartItem = {
       ...item,
@@ -124,7 +164,13 @@ export const useCart = create<CartState>((set, get) => ({
       name: resolvedTitle,
       price: resolvedPrice,
       quantity: resolvedQuantity,
-      images: item.images || (item.image ? [item.image] : []),
+      images: Array.isArray(item.images) && item.images.length > 0
+        ? item.images
+        : item.image
+        ? [item.image]
+        : [],
+      selectedVariant: normalizedVariant,
+      customizations: normalizedCustomizations,
     };
 
     set({ isLoading: true });
@@ -134,13 +180,14 @@ export const useCart = create<CartState>((set, get) => ({
         const response = await cartService.addToCart(
           resolvedProductId,
           normalizedItem.quantity,
-          normalizedItem.customizations,
+          normalizedCustomizations,
           normalizedItem.price, // customPrice
-          normalizedItem.selectedVariant,
+          normalizedVariant,
           normalizedItem.productModel || 'Product'
         );
         // Update local state with backend response
-        const transformedItems = response.cart.map(transformCartItem);
+        const serverCart = Array.isArray(response?.cart) ? response.cart : [];
+        const transformedItems = serverCart.map(transformCartItem);
         set({ items: transformedItems });
         const userId = getCurrentUserId();
         saveUserCart(transformedItems, userId);
@@ -204,7 +251,7 @@ export const useCart = create<CartState>((set, get) => ({
   },
 
   removeFromCart: async (productId) => {
-    const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+    const isAuthenticated = hasValidAuthSession();
     if (!isAuthenticated) {
       const nextItems = get().items.filter(
         (i) => i._id !== productId && i.id !== productId && i.productId !== productId
@@ -248,7 +295,7 @@ export const useCart = create<CartState>((set, get) => ({
       return;
     }
 
-    const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+    const isAuthenticated = hasValidAuthSession();
     if (!isAuthenticated) {
       const nextItems = get().items.map((i) =>
         i._id === itemId || i.id === itemId || i.productId === itemId
@@ -282,7 +329,7 @@ export const useCart = create<CartState>((set, get) => ({
   },
 
   updateItemCustomizations: async (itemId, customizations, customPrice) => {
-    const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+    const isAuthenticated = hasValidAuthSession();
     if (!isAuthenticated) {
       const currentItems = get().items;
       const idx = currentItems.findIndex(i => i.id === itemId || i._id === itemId);
@@ -320,7 +367,7 @@ export const useCart = create<CartState>((set, get) => ({
   },
 
   clearCart: async () => {
-    const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+    const isAuthenticated = hasValidAuthSession();
     if (!isAuthenticated) {
       set({ items: [] });
       const userId = getCurrentUserId();
@@ -352,7 +399,7 @@ export const useCart = create<CartState>((set, get) => ({
     if (!product) return;
     set({ isLoading: true, showMixedCartModal: false, conflictingProduct: null });
     try {
-      const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+      const isAuthenticated = hasValidAuthSession();
       if (isAuthenticated) {
         await cartService.clearCart();
       }
@@ -388,7 +435,7 @@ export const useCart = create<CartState>((set, get) => ({
   },
 
   loadCart: async (userId) => {
-    const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+    const isAuthenticated = hasValidAuthSession();
     
     if (!isAuthenticated) {
       // For non-authenticated users, load from localStorage

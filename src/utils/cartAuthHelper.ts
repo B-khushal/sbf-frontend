@@ -8,6 +8,11 @@ export interface PendingCartData {
   timestamp: number;
 }
 
+const isValidPendingCartItem = (item: any): boolean => {
+  if (!item || typeof item !== 'object' || Array.isArray(item)) return false;
+  return Boolean(item.productId || item._id || item.id);
+};
+
 /**
  * Saves an item that an anonymous visitor attempted to add to cart.
  */
@@ -15,6 +20,7 @@ export const savePendingCartItem = (
   item: CartItem | any,
   redirectUrl: string = typeof window !== 'undefined' ? window.location.pathname + window.location.search : '/'
 ): void => {
+  if (!isValidPendingCartItem(item)) return;
   try {
     const data: PendingCartData = {
       item,
@@ -36,14 +42,14 @@ export const getAndClearPendingCartItem = (): PendingCartData | null => {
     if (!raw) return null;
     sessionStorage.removeItem(PENDING_CART_ITEM_KEY);
     const parsed = JSON.parse(raw);
-    if (parsed && !parsed.item) {
-      return {
-        item: parsed,
-        redirectUrl: '/',
-        timestamp: Date.now()
-      };
-    }
-    return parsed;
+    if (!parsed || typeof parsed !== 'object') return null;
+    const candidateItem = parsed.item ?? parsed;
+    if (!isValidPendingCartItem(candidateItem)) return null;
+    return {
+      item: candidateItem,
+      redirectUrl: typeof parsed.redirectUrl === 'string' && parsed.redirectUrl ? parsed.redirectUrl : '/',
+      timestamp: parsed.timestamp || Date.now()
+    };
   } catch (err) {
     console.error('Failed to retrieve pending cart item:', err);
     try {
@@ -61,7 +67,8 @@ export const peekPendingCartItem = (): CartItem | null => {
     const raw = sessionStorage.getItem(PENDING_CART_ITEM_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    return parsed.item || parsed;
+    const candidateItem = parsed?.item ?? parsed;
+    return isValidPendingCartItem(candidateItem) ? candidateItem : null;
   } catch {
     return null;
   }
@@ -75,15 +82,25 @@ export const promptLoginForAddToCart = (
   item: CartItem | any,
   currentPath: string = typeof window !== 'undefined' ? window.location.pathname + window.location.search : '/'
 ): void => {
-  savePendingCartItem(item, currentPath);
-  const itemName = item.title || (item as any).name || 'this product';
+  const safePath =
+    typeof currentPath === 'string' && currentPath.startsWith('/')
+      ? currentPath
+      : typeof window !== 'undefined'
+      ? window.location.pathname + window.location.search
+      : '/';
+
+  if (isValidPendingCartItem(item)) {
+    savePendingCartItem(item, safePath);
+  }
+  const itemName =
+    (item && typeof item === 'object' && (item.title || (item as any).name)) || 'this product';
 
   navigate('/login', {
     state: {
-      redirect: currentPath || '/',
-      from: currentPath || '/',
+      redirect: safePath || '/',
+      from: safePath || '/',
       message: `Please log in or create an account to add "${itemName}" to your cart and proceed.`,
-      pendingCartItem: item
+      pendingCartItem: isValidPendingCartItem(item) ? item : undefined
     }
   });
 };

@@ -125,22 +125,19 @@ const HomePage = () => {
   const [error, setError] = useState("");
   const { user } = useAuth();
 
-  // Handle add to cart with proper return type
-  const handleAddToCart = (item: any, quantity: number) => {
-    try {
-      const cartItem = { ...item, quantity };
-      if (!user) {
-        promptLoginForAddToCart(navigate, cartItem, '/');
-        return false;
-      }
-
-      addToCart(cartItem);
-
-      return true;
-    } catch (error) {
-      console.error('Error adding to cart:', error);
+  // Handle add to cart cleanly with awaited promise propagation
+  const handleAddToCart = async (item: any, quantity: number = 1) => {
+    const cartItem = {
+      ...item,
+      quantity: quantity || item?.quantity || 1,
+    };
+    if (!user) {
+      promptLoginForAddToCart(navigate, cartItem, '/');
       return false;
     }
+
+    await addToCart(cartItem);
+    return true;
   };
 
   // Data fetching for products

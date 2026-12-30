@@ -825,11 +825,11 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
       if (useCart.getState().showMixedCartModal || usePendingReviewStore.getState().hasPendingReview) {
         return;
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error adding to cart:', error);
       toast({
         title: "Error",
-        description: "Failed to add product to cart",
+        description: error?.message || "Failed to add product to cart",
         type: "error",
       });
     }
@@ -2416,7 +2416,7 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
                   personalizationRequired: product.personalizationRequired
                 }}
                 selectedVariant={selectedVariant}
-                onAddToCart={(customizations, customTotalPrice) => {
+                onAddToCart={async (customizations, customTotalPrice) => {
                   setCustomizations(customizations);
                   // Use the customTotalPrice as the unit price for the cart item
                   const cartItem = {
@@ -2438,6 +2438,7 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
                       product.isNewArrival || (product as { isNew?: boolean }).isNew
                     ),
                     isFeatured: product.isFeatured,
+                    selectedVariant,
                     customizations: customizations
                   };
 
@@ -2446,7 +2447,25 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
                     return;
                   }
 
-                  addToCart(cartItem);
+                  try {
+                    await addToCart(cartItem);
+                  } catch (error: any) {
+                    const statusCode = error?.status || error?.response?.status;
+                    const errMsg = String(error?.message || '');
+                    if (
+                      statusCode === 401 ||
+                      errMsg.toLowerCase().includes('please log in') ||
+                      errMsg.toLowerCase().includes('not authorized')
+                    ) {
+                      promptLoginForAddToCart(navigate, cartItem, window.location.pathname + window.location.search);
+                      return;
+                    }
+                    toast({
+                      title: "Error",
+                      description: errMsg || "Failed to add customized product to cart",
+                      type: "error",
+                    });
+                  }
                 }}
               />
             )}

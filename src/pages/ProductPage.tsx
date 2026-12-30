@@ -120,9 +120,11 @@ const ProductPage = () => {
     image: string;
     quantity: number;
     selectedVariant?: {
-      id: string;
-      title: string;
+      id?: string;
+      label?: string;
+      title?: string;
       price: number;
+      stock?: number;
     };
     cakeFlavour?: string;
     selectedAddons?: Array<{
@@ -132,44 +134,57 @@ const ProductPage = () => {
     }>;
     customizations?: Record<string, any>;
   }) => {
-    try {
-      marketingTracker.trackAddToCart({
-        id: item.productId || item.id,
-        title: item.title,
-        price: item.price,
-        quantity: item.quantity
-      });
+    const resolvedProdId = item.productId || product?._id || item.id;
+    const normalizedVariant = item.selectedVariant
+      ? {
+          ...(item.selectedVariant.id ? { id: item.selectedVariant.id } : {}),
+          label: item.selectedVariant.label || item.selectedVariant.title || 'Standard',
+          price: item.selectedVariant.price,
+          stock: item.selectedVariant.stock ?? 50,
+        }
+      : undefined;
 
-      const cartItem = {
-        _id: item.id,
-        id: item.id,
-        productId: item.productId,
-        title: item.title,
-        price: item.price,
-        originalPrice: item.originalPrice,
-        image: item.image,
-        quantity: item.quantity,
-        category: product?.category || '',
-        discount: product?.discount || 0,
-        images: product?.images || [item.image],
-        description: product?.description || '',
-        details: product?.details || [],
-        careInstructions: product?.careInstructions || [],
-        isNewArrival: Boolean(
-          product?.isNewArrival || (product as ProductData & { isNew?: boolean } | null)?.isNew
-        ),
-        isFeatured: product?.isFeatured || false,
-        selectedVariant: item.selectedVariant,
-        customizations: item.customizations
-      };
-      
-      if (!user) {
+    const cartItem = {
+      _id: resolvedProdId,
+      id: item.id || resolvedProdId,
+      productId: resolvedProdId,
+      title: item.title,
+      price: item.price,
+      originalPrice: item.originalPrice,
+      image: item.image,
+      quantity: item.quantity || 1,
+      category: product?.category || '',
+      discount: product?.discount || 0,
+      images: product?.images || (item.image ? [item.image] : []),
+      description: product?.description || '',
+      details: product?.details || [],
+      careInstructions: product?.careInstructions || [],
+      isNewArrival: Boolean(
+        product?.isNewArrival || (product as ProductData & { isNew?: boolean } | null)?.isNew
+      ),
+      isFeatured: product?.isFeatured || false,
+      selectedVariant: normalizedVariant,
+      customizations: item.customizations
+    };
+
+    if (!user) {
+      promptLoginForAddToCart(navigate, cartItem, window.location.pathname + window.location.search);
+      return;
+    }
+
+    try {
+      await addToCart(cartItem);
+    } catch (error: any) {
+      const statusCode = error?.status || error?.response?.status;
+      const errMsg = String(error?.message || '');
+      if (
+        statusCode === 401 ||
+        errMsg.toLowerCase().includes('please log in') ||
+        errMsg.toLowerCase().includes('not authorized')
+      ) {
         promptLoginForAddToCart(navigate, cartItem, window.location.pathname + window.location.search);
         return;
       }
-
-      await addToCart(cartItem);
-    } catch (error) {
       console.error('Error adding to cart:', error);
       throw error;
     }

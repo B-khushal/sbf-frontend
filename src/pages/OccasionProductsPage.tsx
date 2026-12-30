@@ -767,12 +767,20 @@ const OccasionCampaignView: React.FC<OccasionCampaignViewProps> = ({
     setSortOption('featured');
   };
 
-  const handleAddToCart = (item: any, quantity = 1) => {
+  const handleAddToCart = async (item: any, quantity = 1) => {
+    const cartItem = {
+      ...item,
+      quantity: quantity || item?.quantity || 1,
+    };
     if (!user) {
-      promptLoginForAddToCart(navigate, location.pathname);
+      promptLoginForAddToCart(
+        navigate,
+        cartItem,
+        location.pathname + location.search
+      );
       return;
     }
-    return addToCart(item, quantity);
+    return await addToCart(cartItem);
   };
 
   const hasActiveFilters =

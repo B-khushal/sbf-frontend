@@ -125,21 +125,13 @@ export const LocalCakeDeliveryPage: React.FC<LocalCakeDeliveryPageProps> = ({
 
   const allListedProducts = [...cakeProducts, ...comboProducts];
 
-  const handleQuickAdd = (product: any) => {
+  const handleQuickAdd = async (product: any) => {
     const pid = String(product._id || product.id);
     const title = String(product.title || product.name || 'Celebration Cake');
     const rawPrice = Number(product.price || 0);
     const discount = Number(product.discount || 0);
     const finalPrice = discount > 0 ? Math.round(rawPrice * (1 - discount / 100)) : rawPrice;
     const rawImg = Array.isArray(product.images) ? product.images[0] : product.image || '';
-
-    marketingTracker.trackAddToCart({
-      id: pid,
-      title,
-      price: finalPrice,
-      quantity: 1,
-      category: 'Cakes',
-    });
 
     const cartItem = {
       _id: pid,
@@ -161,7 +153,14 @@ export const LocalCakeDeliveryPage: React.FC<LocalCakeDeliveryPageProps> = ({
       return;
     }
 
-    addToCart(cartItem);
+    try {
+      await addToCart(cartItem);
+    } catch (err: any) {
+      const statusCode = err?.status || err?.response?.status;
+      if (statusCode === 401 || String(err?.message || '').toLowerCase().includes('please log in')) {
+        promptLoginForAddToCart(navigate, cartItem, area.route);
+      }
+    }
   };
 
   const breadcrumbItems = area.isCityHub

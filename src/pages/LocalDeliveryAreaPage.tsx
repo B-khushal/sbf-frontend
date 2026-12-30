@@ -82,21 +82,13 @@ export const LocalDeliveryAreaPage: React.FC<LocalDeliveryAreaPageProps> = ({ ar
     .map((slug) => HYDERABAD_LOCATIONS_BY_SLUG[slug])
     .filter(Boolean);
 
-  const handleQuickAdd = (product: any) => {
+  const handleQuickAdd = async (product: any) => {
     const pid = String(product._id || product.id);
     const title = String(product.title || product.name || 'Fresh Flower Bouquet');
     const rawPrice = Number(product.price || 0);
     const discount = Number(product.discount || 0);
     const finalPrice = discount > 0 ? Math.round(rawPrice * (1 - discount / 100)) : rawPrice;
     const rawImg = Array.isArray(product.images) ? product.images[0] : product.image || '';
-
-    marketingTracker.trackAddToCart({
-      id: pid,
-      title,
-      price: finalPrice,
-      quantity: 1,
-      category: typeof product.category === 'string' ? product.category : product.category?.name || 'Flowers',
-    });
 
     const cartItem = {
       _id: pid,
@@ -118,7 +110,14 @@ export const LocalDeliveryAreaPage: React.FC<LocalDeliveryAreaPageProps> = ({ ar
       return;
     }
 
-    addToCart(cartItem);
+    try {
+      await addToCart(cartItem);
+    } catch (err: any) {
+      const statusCode = err?.status || err?.response?.status;
+      if (statusCode === 401 || String(err?.message || '').toLowerCase().includes('please log in')) {
+        promptLoginForAddToCart(navigate, cartItem, area.route);
+      }
+    }
   };
 
   const graphNodes: Record<string, any>[] = [

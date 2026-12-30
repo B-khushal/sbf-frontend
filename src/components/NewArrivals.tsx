@@ -20,7 +20,7 @@ type NewArrivalsProps = {
   title?: string;
   subtitle?: string;
   loading?: boolean;
-  onAddToCart?: (item: any, quantity: number) => boolean;
+  onAddToCart?: (item: any, quantity?: number) => any;
 };
 
 type FilterTab = {
