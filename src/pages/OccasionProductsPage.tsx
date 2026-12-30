@@ -1,24 +1,60 @@
-import React, { useEffect, useState, useMemo } from 'react';
-import { useParams, useNavigate, useLocation, Link, Navigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import SEOHead from '@/components/seo/SEOHead';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useParams, useNavigate, useLocation, Link } from 'react-router-dom';
+import {
+  ArrowRight,
+  ArrowUpDown,
+  Check,
+  ChevronRight,
+  Clock,
+  Filter,
+  Inbox,
+  Loader2,
+  RotateCcw,
+  ShieldCheck,
+  Sparkles,
+  Truck,
+  X,
+} from 'lucide-react';
+import SEOHead, { SITE_ORIGIN } from '@/components/seo/SEOHead';
 import RelatedLinksStrip from '@/components/seo/RelatedLinksStrip';
-import { ProductCard } from '@/components/ProductGrid';
+import {
+  EditorialProductCard,
+  EditorialProductCardSkeleton,
+} from '@/components/EditorialProductCard';
+import {
+  CAROUSEL_CARD_WIDTH_CLASS,
+  HorizontalCarouselTrack,
+  useHorizontalCarousel,
+} from '@/components/HorizontalProductCarousel';
+import { OccasionCampaignHero } from '@/components/occasions/OccasionCampaignHero';
+import OccasionsHubPage from './OccasionsHubPage';
+import SeasonalCampaignPage from './SeasonalCampaignPage';
+import CategoryResolver from './CategoryResolver';
+import NotFound from './NotFound';
+import {
+  PriceRangeFilterCard,
+  PRICE_FILTER_MIN,
+  PRICE_FILTER_MAX,
+  TARGET_CATEGORY_SEO,
+} from './ShopPage';
 import productService, { OccasionData, ProductData } from '@/services/productService';
 import api from '@/services/api';
+import useCart from '@/hooks/use-cart';
+import { useAuth } from '@/hooks/use-auth';
 import { useCurrency } from '@/contexts/CurrencyContext';
+import { useValentine } from '@/contexts/ValentineContext';
 import { useSeasonalCampaign } from '@/contexts/SeasonalCampaignContext';
-import SeasonalCampaignPage from './SeasonalCampaignPage';
+import { promptLoginForAddToCart } from '@/utils/cartAuthHelper';
+import { getProductEffectivePrice } from '@/utils/pricing';
+import { getImageUrl } from '@/config';
+import {
+  buildCuratedOccasionCollections,
+  getOccasionDesignTheme,
+  resolveOccasionTargetUrl,
+} from '@/data/occasionThemes';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
-import { Loader2, Sparkles, Filter, X, ArrowUpDown, ChevronRight, Inbox, Clock } from 'lucide-react';
-import * as LucideIcons from 'lucide-react';
-import { cn } from '@/lib/utils';
-import CategoryResolver from './CategoryResolver';
-import NotFound from './NotFound';
-import { PriceRangeFilterCard, PRICE_FILTER_MIN, PRICE_FILTER_MAX, TARGET_CATEGORY_SEO } from './ShopPage';
-import { getProductEffectivePrice } from '@/utils/pricing';
 
 export interface OccasionSeoConfig {
   name: string;
@@ -39,103 +75,152 @@ export const OCCASION_SEO_MAP: Record<string, OccasionSeoConfig> = {
     name: 'Romance',
     h1: 'Romantic Flowers & Rose Bouquets in Hyderabad',
     title: 'Romantic Flowers & Rose Bouquets Hyderabad | SBFlorist',
-    description: 'Express love with romantic red rose bouquets, luxury floral boxes & chocolate combos in Hyderabad. Same-day & midnight delivery by Spring Blossoms Florist.',
+    description:
+      'Express love with romantic red rose bouquets, luxury floral boxes & chocolate combos in Hyderabad. Same-day & midnight delivery by Spring Blossoms Florist.',
     icon: 'Heart',
     accentColor: '#E11D48',
     primaryKeyword: 'romantic flowers hyderabad',
     keywords: ['romance', 'romantic', 'love', 'rose', 'red rose', 'valentine', 'anniversary'],
     introHeading: 'Handcrafted Romantic Flowers & Midnight Surprises in Hyderabad',
-    introBody: 'Make every romantic gesture unforgettable with long-stemmed Dutch red roses, heart-shaped rose arrangements, Ferrero Rocher chocolate bouquets, and fresh cake combos styled daily at our Mehdipatnam studio. Order before 6:00 PM IST for same-day delivery across Hyderabad and Secunderabad, or choose our 11:00 PM – 11:59 PM midnight slot.',
+    introBody:
+      'Make every romantic gesture unforgettable with long-stemmed Dutch red roses, heart-shaped rose arrangements, Ferrero Rocher chocolate bouquets, and fresh cake combos styled daily at our Mehdipatnam studio. Order before 6:00 PM IST for same-day delivery across Hyderabad and Secunderabad, or choose our midnight delivery slot.',
     faqs: [
-      { q: 'Which romantic flowers are most popular for delivery in Hyderabad?', a: '20-stem and 50-stem red Dutch rose bouquets, heart-shaped rose arrangements, pink oriental lilies, and Ferrero Rocher rose combos are our top romantic flower choices across Hyderabad.' },
-      { q: 'Can I book midnight romantic flower delivery in Hyderabad?', a: 'Yes. Choose our Midnight Express slot (11:00 PM – 11:59 PM, ₹300) at checkout to surprise your partner across serviceable Hyderabad and Secunderabad PIN codes.' },
+      {
+        q: 'Which romantic flowers are most popular for delivery in Hyderabad?',
+        a: '20-stem and 50-stem red Dutch rose bouquets, heart-shaped rose arrangements, pink Oriental lilies, and Ferrero Rocher rose combos are our top romantic flower choices across Hyderabad.',
+      },
+      {
+        q: 'Can I book midnight romantic flower delivery in Hyderabad?',
+        a: 'Yes. Choose our Midnight Express slot (10:00 PM – 12:00 AM, ₹300, order before 8:00 PM IST) at checkout to surprise your partner across serviceable Hyderabad and Secunderabad PIN codes.',
+      },
     ],
   },
   birthday: {
     name: 'Birthday',
     h1: 'Birthday Flowers, Bouquets & Cake Combos in Hyderabad',
     title: 'Birthday Flowers Hyderabad | Bouquets & Cakes | SBFlorist',
-    description: 'Order fresh birthday flower bouquets, roses, lilies, celebration cakes & birthday combos in Hyderabad with same-day & midnight delivery from SBFlorist.',
+    description:
+      'Order fresh birthday flower bouquets, roses, lilies, celebration cakes & birthday combos in Hyderabad with same-day & midnight delivery from SBFlorist.',
     icon: 'Cake',
     accentColor: '#D97706',
     primaryKeyword: 'birthday flowers hyderabad',
     keywords: ['birthday', 'bday', 'cake', 'celebration', 'bouquet'],
     introHeading: 'Fresh Birthday Flowers, Cakes & Surprise Combos Delivered in Hyderabad',
-    introBody: 'Brighten their special day with cheerful sunflowers, colorful Dutch rose bouquets, fragrant pink lilies, exotic purple orchids, and freshly baked Chocolate, Red Velvet, Black Forest, or Pineapple cakes. Every birthday order includes a complimentary printed message card and free standard delivery on your first order or orders ₹999+.',
+    introBody:
+      'Brighten their special day with cheerful sunflowers, colorful Dutch rose bouquets, fragrant pink lilies, exotic purple orchids, and freshly baked Chocolate, Red Velvet, Black Forest, or Pineapple cakes. Every birthday order includes a complimentary printed message card and free delivery on your first order.',
     faqs: [
-      { q: 'Can I send birthday flowers and cake together on the same day in Hyderabad?', a: 'Yes. Place your order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM) across Hyderabad and Secunderabad—or select Midnight Delivery (11:00 PM – 11:59 PM, ₹300).' },
-      { q: 'What are the best birthday flowers to gift in Hyderabad?', a: 'Yellow and pink rose bouquets, golden sunflowers, fragrant oriental lilies, orchid baskets, and rose-plus-cake combos are customer favorites for birthdays.' },
+      {
+        q: 'Can I send birthday flowers and cake together on the same day in Hyderabad?',
+        a: 'Yes. Place your order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM) across Hyderabad and Secunderabad—or select Midnight Express (order before 8:00 PM IST, ₹300).',
+      },
+      {
+        q: 'What are the best birthday flowers to gift in Hyderabad?',
+        a: 'Yellow and pink rose bouquets, golden sunflowers, fragrant Oriental lilies, orchid baskets, and rose-plus-cake combos are customer favorites for birthdays.',
+      },
     ],
   },
   sympathy: {
     name: 'Sympathy',
     h1: 'Sympathy Flowers & Condolence Wreaths in Hyderabad',
     title: 'Sympathy Flowers & Condolence Wreaths Hyderabad | SBFlorist',
-    description: 'Send respectful white lily bouquets, chrysanthemum wreaths & condolence flower arrangements across Hyderabad & Secunderabad from Spring Blossoms Florist.',
+    description:
+      'Send respectful white lily bouquets, chrysanthemum wreaths & condolence flower arrangements across Hyderabad & Secunderabad from Spring Blossoms Florist.',
     icon: 'Flower2',
     accentColor: '#475569',
     primaryKeyword: 'sympathy flowers hyderabad',
     keywords: ['sympathy', 'condolence', 'white', 'lily', 'lilies', 'peace', 'memorial'],
     introHeading: 'Dignified White Floral Tributes & Sympathy Arrangements',
-    introBody: 'Convey quiet comfort and heartfelt respect with serene white rose bouquets, pure white lily and orchid arrangements, and handcrafted carnation-and-chrysanthemum condolence wreaths prepared promptly at our Mehdipatnam studio for respectful same-day delivery across Hyderabad and Secunderabad.',
+    introBody:
+      'Convey quiet comfort and heartfelt respect with serene white rose bouquets, pure white lily and orchid arrangements, and handcrafted carnation-and-chrysanthemum condolence wreaths prepared promptly at our Mehdipatnam studio for respectful same-day delivery across Hyderabad and Secunderabad.',
     faqs: [
-      { q: 'How quickly can sympathy flowers or condolence wreaths be delivered in Hyderabad?', a: 'Orders placed before 6:00 PM IST qualify for same-day delivery across Hyderabad and Secunderabad. For urgent memorial timings, call our studio directly at +91 99496 83222.' },
-      { q: 'Which flowers are appropriate for condolences in Hyderabad?', a: 'Pure white lilies, white roses, white chrysanthemums, orchids, and peaceful carnation wreaths are traditional, dignified choices.' },
+      {
+        q: 'How quickly can sympathy flowers or condolence wreaths be delivered in Hyderabad?',
+        a: 'Orders placed before 6:00 PM IST qualify for same-day delivery across Hyderabad and Secunderabad. For urgent memorial timings, call our studio directly at +91 99496 83222.',
+      },
+      {
+        q: 'Which flowers are appropriate for condolences in Hyderabad?',
+        a: 'Pure white lilies, white roses, white chrysanthemums, orchids, and peaceful carnation wreaths are traditional, dignified choices.',
+      },
     ],
   },
   anniversary: {
     name: 'Anniversary',
     h1: 'Anniversary Flowers, Luxury Roses & Combos in Hyderabad',
     title: 'Anniversary Flowers Hyderabad | Roses & Combos | SBFlorist',
-    description: 'Celebrate milestones with luxury anniversary rose bouquets, orchids, cakes & gift hampers in Hyderabad. Same-day & midnight delivery by Spring Blossoms Florist.',
+    description:
+      'Celebrate milestones with luxury anniversary rose bouquets, orchids, cakes & gift hampers in Hyderabad. Same-day & midnight delivery by Spring Blossoms Florist.',
     icon: 'Sparkles',
     accentColor: '#BE123C',
     primaryKeyword: 'anniversary flowers hyderabad',
     keywords: ['anniversary', 'romance', 'rose', 'combo', 'couple', 'celebration'],
     introHeading: 'Luxury Anniversary Bouquets, Milestone Stands & Midnight Combos',
-    introBody: 'Honor every year together with timeless 20, 50, or 100 red Dutch rose bouquets, romantic Ferrero Rocher rose wraps, bespoke custom-number floral stands for 25th and 50th anniversaries, and paired Red Velvet or Chocolate cake combos delivered fresh across Hyderabad and Secunderabad.',
+    introBody:
+      'Honor every year together with timeless 20, 50, or 100 red Dutch rose bouquets, romantic Ferrero Rocher rose wraps, bespoke custom-number floral stands for 25th and 50th anniversaries, and paired Red Velvet or Chocolate cake combos delivered fresh across Hyderabad and Secunderabad.',
     faqs: [
-      { q: 'What are the best anniversary flowers for delivery in Hyderabad?', a: 'Long-stem red Dutch roses, red-and-white rose harmony bouquets, fragrant Oriental lilies, purple orchids, and custom milestone number arrangements are top anniversary picks.' },
-      { q: 'Do you deliver anniversary flowers and cakes at midnight in Hyderabad?', a: 'Yes. Select our Midnight Express slot (11:00 PM – 11:59 PM, ₹300) during checkout for punctual midnight anniversary surprises.' },
+      {
+        q: 'What are the best anniversary flowers for delivery in Hyderabad?',
+        a: 'Long-stem red Dutch roses, red-and-white rose harmony bouquets, fragrant Oriental lilies, purple orchids, and custom milestone number arrangements are top anniversary picks.',
+      },
+      {
+        q: 'Do you deliver anniversary flowers and cakes at midnight in Hyderabad?',
+        a: 'Yes. Select our Midnight Express slot (10:00 PM – 12:00 AM, ₹300, order before 8:00 PM IST) during checkout for punctual midnight anniversary surprises.',
+      },
     ],
   },
   'get-well-soon': {
     name: 'Get Well Soon',
     h1: 'Get Well Soon Flowers & Cheerful Bouquets in Hyderabad',
     title: 'Get Well Soon Flowers Hyderabad | Same-Day Delivery | SBFlorist',
-    description: 'Brighten their recovery with cheerful get well soon bouquets, sunflowers, low-pollen orchids & indoor plants delivered to homes & hospitals in Hyderabad.',
+    description:
+      'Brighten their recovery with cheerful get well soon bouquets, sunflowers, low-pollen orchids & indoor plants delivered to homes & hospitals in Hyderabad.',
     icon: 'Sun',
     accentColor: '#059669',
     primaryKeyword: 'get well soon flowers hyderabad',
     keywords: ['get well', 'get-well-soon', 'recovery', 'cheerful', 'yellow', 'sunflower', 'plant', 'basket'],
     introHeading: 'Uplifting Get Well Soon Blooms & Easy-Care Recovery Gifts',
-    introBody: 'Send warmth and speedy recovery wishes to homes or hospital corridors across Banjara Hills, Jubilee Hills, Somajiguda, Gachibowli, and Secunderabad. Choose cheerful yellow rose and sunflower bouquets, neat ready-to-display glass vase arrangements, or calm indoor peace lily and jade planters.',
+    introBody:
+      'Send warmth and speedy recovery wishes to homes or hospital corridors across Banjara Hills, Jubilee Hills, Somajiguda, Gachibowli, and Secunderabad. Choose cheerful yellow rose and sunflower bouquets, neat ready-to-display glass vase arrangements, or calm indoor ceramic planters.',
     faqs: [
-      { q: 'Which flowers are best for hospital get well soon delivery in Hyderabad?', a: 'Low-pollen yellow roses, sunflowers, carnations, purple orchids in glass vases, and compact tabletop indoor plants are ideal for hospital rooms and home recovery.' },
-      { q: 'Can you deliver get well soon flowers to hospitals in Hyderabad?', a: 'Yes. Provide the hospital name, patient/recipient name, room or reception details, and an attendant phone number at checkout for smooth hand-delivery.' },
+      {
+        q: 'Which flowers are best for hospital get well soon delivery in Hyderabad?',
+        a: 'Low-pollen yellow roses, sunflowers, carnations, purple orchids in glass vases, and compact tabletop indoor plants are ideal for hospital rooms and home recovery.',
+      },
+      {
+        q: 'Can you deliver get well soon flowers to hospitals in Hyderabad?',
+        a: 'Yes. Provide the hospital name, patient/recipient name, room or reception details, and an attendant phone number at checkout for smooth hand-delivery.',
+      },
     ],
   },
   congratulations: {
     name: 'Congratulations',
     h1: 'Congratulations Flowers, Bouquets & Hampers in Hyderabad',
     title: 'Congratulations Flowers Hyderabad | Bouquets & Gifts | SBFlorist',
-    description: 'Celebrate promotions, graduations, new ventures & milestones with congratulations flowers, orchids & gift hampers in Hyderabad from Spring Blossoms Florist.',
+    description:
+      'Celebrate promotions, graduations, new ventures & milestones with congratulations flowers, orchids & gift hampers in Hyderabad from Spring Blossoms Florist.',
     icon: 'Award',
-    accentColor: '#7C3AED',
+    accentColor: '#0F6A47',
     primaryKeyword: 'congratulations flowers hyderabad',
     keywords: ['congratulations', 'congrats', 'success', 'achievement', 'bouquet', 'combo'],
     introHeading: 'Vibrant Congratulations Flowers for Promotions, Graduations & Openings',
-    introBody: 'Applaud career milestones, business openings, graduations, and new homes across HITEC City, Gachibowli, Madhapur, Banjara Hills, and Secunderabad with bold sunflower bouquets, exotic purple orchid vases, grand celebration baskets, and gourmet Ferrero Rocher gift hampers.',
+    introBody:
+      'Applaud career milestones, business openings, graduations, and new homes across HITEC City, Gachibowli, Madhapur, Banjara Hills, and Secunderabad with bold sunflower bouquets, exotic purple orchid vases, grand celebration baskets, and gourmet Ferrero Rocher gift hampers.',
     faqs: [
-      { q: 'What flowers symbolize success and congratulations?', a: 'Bright sunflowers, yellow and orange roses, purple Dendrobium orchids, Bird of Paradise baskets, and grand floral stands are popular congratulations gifts in Hyderabad.' },
-      { q: 'Do you deliver congratulations flowers to offices in HITEC City and Gachibowli?', a: 'Yes. We deliver directly to corporate receptions and offices across HITEC City (500081), Gachibowli (500046), Madhapur (500081), Kondapur (500084), and Begumpet (500016).' },
+      {
+        q: 'What flowers symbolize success and congratulations?',
+        a: 'Bright sunflowers, yellow and orange roses, purple Dendrobium orchids, Bird of Paradise baskets, and grand floral stands are popular congratulations gifts in Hyderabad.',
+      },
+      {
+        q: 'Do you deliver congratulations flowers to offices in HITEC City and Gachibowli?',
+        a: 'Yes. We deliver directly to corporate receptions and offices across HITEC City (500081), Gachibowli (500032/500046), Madhapur (500081), Kondapur (500084), and Begumpet (500016).',
+      },
     ],
   },
   'love-romance': {
     name: 'Love & Romance',
     h1: 'Love & Romance Flowers & Midnight Gifts in Hyderabad',
     title: 'Love & Romance Flowers Hyderabad | Red Roses | SBFlorist',
-    description: 'Send romantic red rose bouquets, luxury floral boxes & midnight surprises across Hyderabad & Secunderabad with Spring Blossoms Florist.',
+    description:
+      'Send romantic red rose bouquets, luxury floral boxes & midnight surprises across Hyderabad & Secunderabad with Spring Blossoms Florist.',
     icon: 'Heart',
     accentColor: '#E11D48',
     primaryKeyword: 'love and romance flowers hyderabad',
@@ -145,35 +230,45 @@ export const OCCASION_SEO_MAP: Record<string, OccasionSeoConfig> = {
     name: 'Wedding',
     h1: 'Wedding Flowers, Luxury Baskets & Floral Stands in Hyderabad',
     title: 'Wedding Flowers Hyderabad | Luxury Baskets & Stands | SBFlorist',
-    description: 'Order grand wedding flower baskets, white & red rose bouquets, floral stands & luxury gifting hampers delivered across Hyderabad by Spring Blossoms Florist.',
+    description:
+      'Order grand wedding flower baskets, white & red rose bouquets, floral stands & luxury gifting hampers delivered across Hyderabad by Spring Blossoms Florist.',
     icon: 'Sparkles',
-    accentColor: '#DB2777',
+    accentColor: '#9A6F32',
     primaryKeyword: 'wedding flowers hyderabad',
     keywords: ['wedding', 'white', 'orchid', 'lily', 'basket', 'luxury', 'rose'],
     introHeading: 'Grand Wedding Floral Baskets, Celebration Stands & Couple Gifts',
-    introBody: 'Celebrate Hyderabad weddings, engagements, and receptions with showstopping tiered floral stands, ivory-and-crimson rose baskets, exotic white orchid and Oriental lily arrangements, and luxury Ferrero Rocher floral towers handcrafted at our Mehdipatnam studio since 2006.',
+    introBody:
+      'Celebrate Hyderabad weddings, engagements, and receptions with showstopping tiered floral stands, ivory-and-crimson rose baskets, exotic white orchid and Oriental lily arrangements, and luxury Ferrero Rocher floral towers handcrafted at our Mehdipatnam studio since 2006.',
     faqs: [
-      { q: 'Can I order grand wedding flower stands and luxury baskets in Hyderabad?', a: 'Yes. We craft multi-tiered floral stands, majestic rose-and-lily pyramids, and luxury woven baskets delivered directly to wedding venues and homes across Hyderabad and Secunderabad.' },
-      { q: 'How far in advance should I book custom wedding floral gifts?', a: 'Standard wedding bouquets and baskets are available for same-day delivery before 6:00 PM IST. For large custom floral towers or bespoke event orders, call +91 99496 83222 at least 24 hours ahead.' },
+      {
+        q: 'Can I order grand wedding flower stands and luxury baskets in Hyderabad?',
+        a: 'Yes. We craft multi-tiered floral stands, majestic rose-and-lily pyramids, and luxury woven baskets delivered directly to wedding venues and homes across Hyderabad and Secunderabad.',
+      },
+      {
+        q: 'How far in advance should I book custom wedding floral gifts?',
+        a: 'Standard wedding bouquets and baskets are available for same-day delivery before 6:00 PM IST. For large custom floral towers or bespoke event orders, call +91 99496 83222 at least 24 hours ahead.',
+      },
     ],
   },
   housewarming: {
     name: 'Housewarming',
     h1: 'Housewarming Flowers & Live Plant Gifts in Hyderabad',
     title: 'Housewarming Flowers & Plant Gifts Hyderabad | SBFlorist',
-    description: 'Send auspicious housewarming flower vase arrangements, live indoor plants & floral baskets across Hyderabad & Secunderabad from Spring Blossoms Florist.',
+    description:
+      'Send auspicious housewarming flower vase arrangements, live indoor plants & floral baskets across Hyderabad & Secunderabad from Spring Blossoms Florist.',
     icon: 'Home',
-    accentColor: '#059669',
+    accentColor: '#164B35',
     primaryKeyword: 'housewarming flowers hyderabad',
-    keywords: ['housewarming', 'plant', 'jade', 'money plant', 'vase', 'lily', 'basket'],
+    keywords: ['housewarming', 'plant', 'zz plant', 'snake plant', 'bonsai', 'vase', 'lily', 'basket'],
   },
   'thank-you': {
     name: 'Thank You',
     h1: 'Thank You Flowers & Gratitude Gifts in Hyderabad',
     title: 'Thank You Flowers & Gratitude Gifts Hyderabad | SBFlorist',
-    description: 'Express heartfelt appreciation with pink rose bouquets, carnation arrangements & gourmet gift hampers delivered across Hyderabad by Spring Blossoms Florist.',
+    description:
+      'Express heartfelt appreciation with pink rose bouquets, carnation arrangements & gourmet gift hampers delivered across Hyderabad by Spring Blossoms Florist.',
     icon: 'HeartHandshake',
-    accentColor: '#EC4899',
+    accentColor: '#7E22CE',
     primaryKeyword: 'thank you flowers hyderabad',
     keywords: ['thank you', 'gratitude', 'pink', 'carnation', 'rose', 'hamper'],
   },
@@ -181,9 +276,10 @@ export const OCCASION_SEO_MAP: Record<string, OccasionSeoConfig> = {
     name: 'Baby Shower',
     h1: 'Baby Shower & New Baby Flowers in Hyderabad',
     title: 'Baby Shower & New Baby Flowers Hyderabad | SBFlorist',
-    description: 'Welcome little ones with cheerful pastel rose, lily & floral basket bouquets delivered across Hyderabad & Secunderabad by Spring Blossoms Florist.',
+    description:
+      'Welcome little ones with cheerful pastel rose, lily & floral basket bouquets delivered across Hyderabad & Secunderabad by Spring Blossoms Florist.',
     icon: 'Sparkles',
-    accentColor: '#F472B6',
+    accentColor: '#E11D48',
     primaryKeyword: 'baby shower flowers hyderabad',
     keywords: ['baby', 'pastel', 'pink', 'white', 'yellow', 'bouquet', 'basket'],
   },
@@ -191,41 +287,58 @@ export const OCCASION_SEO_MAP: Record<string, OccasionSeoConfig> = {
     name: "Mother's Day",
     h1: "Mother's Day Flowers, Cakes & Gift Hampers in Hyderabad",
     title: "Mother's Day Flowers Hyderabad | Bouquets & Cakes | SBFlorist",
-    description: "Celebrate Mom in Hyderabad with pink carnations, fragrant lilies, live indoor plants & celebration cakes. Same-day & midnight delivery by Spring Blossoms Florist.",
+    description:
+      "Celebrate Mom in Hyderabad with pink carnations, fragrant lilies, live indoor plants & celebration cakes. Same-day & midnight delivery by Spring Blossoms Florist.",
     icon: 'Heart',
-    accentColor: '#DB2777',
+    accentColor: '#BE185D',
     primaryKeyword: "mother's day flowers hyderabad",
     keywords: ['mother', 'carnation', 'lily', 'pink', 'rose', 'cake', 'plant'],
     introHeading: "Thoughtful Mother's Day Bouquets, Carnations & Cake Combos",
-    introBody: "Show your gratitude with soft pink carnations, fragrant Oriental lilies, blush rose baskets, serene indoor peace lily plants, and freshly baked celebration cakes delivered straight to Mom's doorstep anywhere across serviceable Hyderabad and Secunderabad PIN codes.",
+    introBody:
+      "Show your gratitude with soft pink carnations, fragrant Oriental lilies, blush rose baskets, serene ceramic indoor plants, and freshly baked celebration cakes delivered straight to Mom's doorstep anywhere across serviceable Hyderabad and Secunderabad PIN codes.",
     faqs: [
-      { q: "Which flowers are most meaningful for Mother's Day?", a: "Pink carnations (symbolizing a mother's gratitude and love), fragrant pink Oriental lilies, pastel Dutch roses, and blooming peace lily indoor plants are classic Mother's Day favorites." },
-      { q: "Is same-day Mother's Day delivery available in Hyderabad?", a: "Yes. Orders placed before 6:00 PM IST qualify for same-day delivery across Hyderabad and Secunderabad—we recommend booking early on Mother's Day weekend for preferred slots." },
+      {
+        q: "Which flowers are most meaningful for Mother's Day?",
+        a: "Pink carnations (symbolizing a mother's gratitude and love), fragrant pink Oriental lilies, pastel Dutch roses, and lush indoor ceramic plants are classic Mother's Day favorites.",
+      },
+      {
+        q: "Is same-day Mother's Day delivery available in Hyderabad?",
+        a: "Yes. Orders placed before 6:00 PM IST qualify for same-day delivery across Hyderabad and Secunderabad—we recommend booking early on Mother's Day weekend for preferred slots.",
+      },
     ],
   },
   'fathers-day': {
     name: "Father's Day",
     h1: "Father's Day Flowers, Plants & Gift Hampers in Hyderabad",
     title: "Father's Day Flowers & Gifts Hyderabad | Plants & Cakes | SBFlorist",
-    description: "Surprise Dad in Hyderabad with exotic orchids, indoor desk plants, gourmet chocolate hampers & fresh cakes with same-day delivery from SBFlorist.",
+    description:
+      "Surprise Dad in Hyderabad with exotic orchids, indoor desk plants, gourmet chocolate hampers & fresh cakes with same-day delivery from SBFlorist.",
     icon: 'Award',
-    accentColor: '#0284C7',
+    accentColor: '#1D4ED8',
     primaryKeyword: "father's day gifts hyderabad",
     keywords: ['father', 'orchid', 'plant', 'chocolate', 'hamper', 'cake', 'vase'],
     introHeading: "Refined Father's Day Orchids, Desk Plants & Chocolate Hampers",
-    introBody: "Celebrate Dad with architectural purple or white orchid vase arrangements, low-maintenance jade, snake, and bonsai indoor plants, indulgent Ferrero Rocher chocolate hampers, and freshly baked Chocolate or Butterscotch cakes delivered across Hyderabad and Secunderabad.",
+    introBody:
+      'Celebrate Dad with architectural purple or white orchid vase arrangements, low-maintenance ZZ, snake, and bonsai indoor plants, indulgent Ferrero Rocher chocolate hampers, and freshly baked Chocolate or Butterscotch cakes delivered across Hyderabad and Secunderabad.',
     faqs: [
-      { q: "What are the best Father's Day gifts to order online in Hyderabad?", a: "Indoor desk plants in gold-tone planters, purple orchid glass vases, gourmet chocolate hampers, and cake-and-bouquet combos are top Father's Day choices." },
-      { q: "Do Father's Day orders include a custom greeting message?", a: "Yes. Every order includes a complimentary printed message card where you can add your personal note for Dad at checkout." },
+      {
+        q: "What are the best Father's Day gifts to order online in Hyderabad?",
+        a: "Indoor desk plants in ceramic planters, purple orchid glass vases, gourmet chocolate hampers, and cake-and-bouquet combos are top Father's Day choices.",
+      },
+      {
+        q: "Do Father's Day orders include a custom greeting message?",
+        a: 'Yes. Every order includes a complimentary printed message card where you can add your personal note for Dad at checkout.',
+      },
     ],
   },
   'womens-day': {
     name: "Women's Day",
     h1: "Women's Day Flowers & Gifts in Hyderabad",
     title: "Women's Day Flowers & Gifts Hyderabad | SBFlorist",
-    description: "Celebrate Women's Day with fresh pink roses, fragrant lilies, orchids & curated gift sets delivered across Hyderabad & Secunderabad by SBFlorist.",
+    description:
+      "Celebrate Women's Day with fresh pink roses, fragrant lilies, orchids & curated gift sets delivered across Hyderabad & Secunderabad by SBFlorist.",
     icon: 'Sparkles',
-    accentColor: '#C026D3',
+    accentColor: '#A21CAF',
     primaryKeyword: "women's day flowers hyderabad",
     keywords: ['women', 'pink', 'rose', 'orchid', 'lily', 'bouquet', 'chocolate'],
   },
@@ -233,9 +346,10 @@ export const OCCASION_SEO_MAP: Record<string, OccasionSeoConfig> = {
     name: 'Friendship Day',
     h1: 'Friendship Day Flowers & Gifts in Hyderabad',
     title: 'Friendship Day Flowers & Yellow Roses Hyderabad | SBFlorist',
-    description: 'Celebrate best friends with sunny yellow roses, golden sunflowers, chocolate bouquets & gift combos across Hyderabad & Secunderabad by SBFlorist.',
+    description:
+      'Celebrate best friends with sunny yellow roses, golden sunflowers, chocolate bouquets & gift combos across Hyderabad & Secunderabad by SBFlorist.',
     icon: 'Sun',
-    accentColor: '#D97706',
+    accentColor: '#CA8A04',
     primaryKeyword: 'friendship day flowers hyderabad',
     keywords: ['friendship', 'yellow', 'sunflower', 'chocolate', 'rose', 'combo'],
   },
@@ -243,9 +357,10 @@ export const OCCASION_SEO_MAP: Record<string, OccasionSeoConfig> = {
     name: "Teacher's Day",
     h1: "Teacher's Day Flowers & Appreciation Gifts in Hyderabad",
     title: "Teacher's Day Flowers & Gifts Hyderabad | SBFlorist",
-    description: "Honor mentors and teachers with fresh bouquets, elegant orchids, indoor desk plants & appreciation gift hampers delivered across Hyderabad by SBFlorist.",
+    description:
+      'Honor mentors and teachers with fresh bouquets, elegant orchids, indoor desk plants & appreciation gift hampers delivered across Hyderabad by SBFlorist.',
     icon: 'Award',
-    accentColor: '#0D9488',
+    accentColor: '#0F766E',
     primaryKeyword: "teacher's day flowers hyderabad",
     keywords: ['teacher', 'carnation', 'orchid', 'plant', 'bouquet', 'sunflower', 'thank you'],
   },
@@ -253,23 +368,32 @@ export const OCCASION_SEO_MAP: Record<string, OccasionSeoConfig> = {
     name: "Valentine's Day",
     h1: "Valentine's Day Flowers, Red Roses & Combos in Hyderabad",
     title: "Valentine's Day Flowers Hyderabad | Red Roses & Gifts | SBFlorist",
-    description: "Send romantic Dutch red roses, heart-shaped rose arrangements, cakes & midnight Valentine's Day surprises in Hyderabad from Spring Blossoms Florist.",
+    description:
+      "Send romantic Dutch red roses, heart-shaped rose arrangements, cakes & midnight Valentine's Day surprises in Hyderabad from Spring Blossoms Florist.",
     icon: 'Heart',
     accentColor: '#E11D48',
     primaryKeyword: "valentine's day flowers hyderabad",
     keywords: ['valentine', 'red rose', 'rose', 'romantic', 'chocolate', 'combo'],
     introHeading: "Valentine's Day Dutch Red Roses, Chocolate Bouquets & Midnight Delivery",
-    introBody: "Celebrate Valentine's Week across Hyderabad and Secunderabad with premium 20, 50, 100, and 300 red Dutch rose bouquets, Ferrero Rocher romantic hampers, heart-shaped floral arrangements, and fresh Red Velvet or Chocolate cake combos delivered directly from our Mehdipatnam studio.",
+    introBody:
+      "Celebrate Valentine's Week across Hyderabad and Secunderabad with premium 20, 50, 100, and 300 red Dutch rose bouquets, Ferrero Rocher romantic hampers, heart-shaped floral arrangements, and fresh Red Velvet or Chocolate cake combos delivered directly from our Mehdipatnam studio.",
     faqs: [
-      { q: "Can I pre-book Valentine's Day midnight flower delivery in Hyderabad?", a: "Yes. You can pre-book Valentine's Day same-day or Midnight Express (11:00 PM – 11:59 PM) slots in advance to guarantee availability of premium red Dutch roses." },
-      { q: "What Valentine's Day combos are available at SBFlorist?", a: "Choose from red rose bouquets paired with Ferrero Rocher chocolates, Red Velvet or Chocolate cakes, and personalized greeting cards." },
+      {
+        q: "Can I pre-book Valentine's Day midnight flower delivery in Hyderabad?",
+        a: "Yes. You can pre-book Valentine's Day same-day or Midnight Express (10:00 PM – 12:00 AM) slots in advance to guarantee availability of premium red Dutch roses.",
+      },
+      {
+        q: "What Valentine's Day combos are available at SBFlorist?",
+        a: 'Choose from red rose bouquets paired with Ferrero Rocher chocolates, Red Velvet or Chocolate cakes, and personalized greeting cards.',
+      },
     ],
   },
   diwali: {
     name: 'Diwali',
     h1: 'Diwali Flowers, Festive Hampers & Plant Gifts in Hyderabad',
     title: 'Diwali Flowers & Festive Gift Hampers Hyderabad | SBFlorist',
-    description: 'Send auspicious Diwali floral baskets, gourmet chocolate hampers & indoor gifting plants across Hyderabad & Secunderabad by Spring Blossoms Florist.',
+    description:
+      'Send auspicious Diwali floral baskets, gourmet chocolate hampers & indoor gifting plants across Hyderabad & Secunderabad by Spring Blossoms Florist.',
     icon: 'Sparkles',
     accentColor: '#D97706',
     primaryKeyword: 'diwali flowers and gift hampers hyderabad',
@@ -279,25 +403,34 @@ export const OCCASION_SEO_MAP: Record<string, OccasionSeoConfig> = {
     name: 'Christmas',
     h1: 'Christmas Flowers, Cakes & Holiday Hampers in Hyderabad',
     title: 'Christmas Flowers & Holiday Cakes Hyderabad | SBFlorist',
-    description: 'Celebrate Christmas in Hyderabad with festive red & white flower bouquets, fresh celebration cakes & holiday chocolate hampers from Spring Blossoms Florist.',
+    description:
+      'Celebrate Christmas in Hyderabad with festive red & white flower bouquets, fresh celebration cakes & holiday chocolate hampers from Spring Blossoms Florist.',
     icon: 'Sparkles',
-    accentColor: '#DC2626',
+    accentColor: '#B91C1C',
     primaryKeyword: 'christmas flowers hyderabad',
     keywords: ['christmas', 'holiday', 'red', 'white', 'cake', 'hamper', 'chocolate'],
     introHeading: 'Festive Red & White Christmas Blooms, Cakes & Chocolate Hampers',
-    introBody: 'Bring holiday cheer to homes and offices across Hyderabad and Secunderabad with crimson-and-ivory rose bouquets, fragrant white Oriental lilies, gourmet chocolate celebration hampers, indoor greenery planters, and freshly baked Chocolate or Red Velvet cakes.',
+    introBody:
+      'Bring holiday cheer to homes and offices across Hyderabad and Secunderabad with crimson-and-ivory rose bouquets, fragrant white Oriental lilies, gourmet chocolate celebration hampers, indoor greenery planters, and freshly baked Chocolate or Red Velvet cakes.',
     faqs: [
-      { q: 'Which flowers are popular for Christmas gifting in Hyderabad?', a: 'Red and white rose bouquets, crimson carnation baskets, white Oriental lilies, and holiday chocolate-and-rose hampers are seasonal Christmas favorites.' },
-      { q: 'Is Christmas Eve and Christmas Day delivery available in Hyderabad?', a: 'Yes. Our studio operates 7 days a week (8:00 AM – 11:00 PM) with same-day standard delivery (before 6:00 PM IST) and midnight delivery slots across Hyderabad and Secunderabad.' },
+      {
+        q: 'Which flowers are popular for Christmas gifting in Hyderabad?',
+        a: 'Red and white rose bouquets, crimson carnation baskets, white Oriental lilies, and holiday chocolate-and-rose hampers are seasonal Christmas favorites.',
+      },
+      {
+        q: 'Is Christmas Eve and Christmas Day delivery available in Hyderabad?',
+        a: 'Yes. Our studio operates 7 days a week (8:00 AM – 11:00 PM) with same-day standard delivery (before 6:00 PM IST) and midnight delivery slots across Hyderabad and Secunderabad.',
+      },
     ],
   },
   'new-year': {
     name: 'New Year',
     h1: 'New Year Flowers, Cakes & Celebration Gifts in Hyderabad',
     title: 'New Year Flowers, Cakes & Gift Hampers Hyderabad | SBFlorist',
-    description: 'Welcome the New Year in Hyderabad with fresh bouquets, celebration cakes, auspicious indoor plants & midnight gift combos from Spring Blossoms Florist.',
+    description:
+      'Welcome the New Year in Hyderabad with fresh bouquets, celebration cakes, auspicious indoor plants & midnight gift combos from Spring Blossoms Florist.',
     icon: 'Sparkles',
-    accentColor: '#7C3AED',
+    accentColor: '#9333EA',
     primaryKeyword: 'new year flowers hyderabad',
     keywords: ['new year', 'celebration', 'cake', 'combo', 'plant', 'bouquet', 'hamper'],
   },
@@ -308,75 +441,112 @@ const formatSlugLabel = (rawSlug?: string): string => {
   return rawSlug
     .split('-')
     .filter(Boolean)
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
 };
 
 export const OccasionProductsPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const navigate = useNavigate();
   const location = useLocation();
-  const { formatPrice } = useCurrency();
+  const { activeCampaigns } = useSeasonalCampaign();
 
   const normalizedSlug = (slug || '').trim().toLowerCase();
-  const canonicalLookupSlug = normalizedSlug === 'weddings' ? 'wedding' : normalizedSlug;
   const isExplicitOccasionPath = location.pathname.toLowerCase().startsWith('/occasions');
-  const staticOccasionConfig = canonicalLookupSlug ? OCCASION_SEO_MAP[canonicalLookupSlug] : undefined;
-  const isKnownOccasion = Boolean(isExplicitOccasionPath || (staticOccasionConfig && !TARGET_CATEGORY_SEO[normalizedSlug]));
 
-  const { isSeasonalCampaignSlug } = useSeasonalCampaign();
-  const isSeasonal = Boolean(normalizedSlug && isSeasonalCampaignSlug(normalizedSlug));
+  if (!normalizedSlug) {
+    return <OccasionsHubPage />;
+  }
 
-  // If this route corresponds to a Seasonal Campaign:
-  // 1. If reached via /occasions/:slug (e.g. /occasions/diwali), redirect cleanly to /diwali direct
-  // 2. If reached via /:slug (e.g. /diwali), render the dedicated Seasonal Campaign page directly
-  if (isSeasonal) {
-    if (isExplicitOccasionPath) {
-      return <Navigate to={`/${normalizedSlug}`} replace />;
-    }
+  const isActiveDirectSeasonalCampaign = Boolean(
+    !isExplicitOccasionPath &&
+      activeCampaigns.some((c) => c.slug.toLowerCase() === normalizedSlug)
+  );
+
+  if (isActiveDirectSeasonalCampaign) {
     return <SeasonalCampaignPage slug={normalizedSlug} />;
   }
 
+  return (
+    <OccasionCampaignView
+      normalizedSlug={normalizedSlug}
+      isExplicitOccasionPath={isExplicitOccasionPath}
+    />
+  );
+};
+
+interface OccasionCampaignViewProps {
+  normalizedSlug: string;
+  isExplicitOccasionPath: boolean;
+}
+
+const OccasionCampaignView: React.FC<OccasionCampaignViewProps> = ({
+  normalizedSlug,
+  isExplicitOccasionPath,
+}) => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { formatPrice } = useCurrency();
+  const { addToCart } = useCart();
+  const { user } = useAuth();
+  const { isValentineEnabled } = useValentine();
+
+  const canonicalLookupSlug = normalizedSlug === 'weddings' ? 'wedding' : normalizedSlug;
+  const staticOccasionConfig = canonicalLookupSlug ? OCCASION_SEO_MAP[canonicalLookupSlug] : undefined;
+  const isKnownOccasion = Boolean(
+    isExplicitOccasionPath || (staticOccasionConfig && !TARGET_CATEGORY_SEO[normalizedSlug])
+  );
+
   const [occasion, setOccasion] = useState<OccasionData | null>(null);
   const [products, setProducts] = useState<ProductData[]>([]);
+  const [siblingOccasions, setSiblingOccasions] = useState<OccasionData[]>([]);
   const [loading, setLoading] = useState(Boolean(normalizedSlug));
   const [error, setError] = useState<string | null>(null);
 
-  // Filter States
+  // Curated Bucket & Filter States
+  const [activeBucketId, setActiveBucketId] = useState<string>('all');
   const [sortOption, setSortOption] = useState<string>('featured');
   const [selectedSubcategories, setSelectedSubcategories] = useState<string[]>([]);
-  const [priceRange, setPriceRange] = useState<[number, number]>([PRICE_FILTER_MIN, PRICE_FILTER_MAX]);
+  const [priceRange, setPriceRange] = useState<[number, number]>([
+    PRICE_FILTER_MIN,
+    PRICE_FILTER_MAX,
+  ]);
   const [sameDayOnly, setSameDayOnly] = useState(false);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [isDesktopPriceOpen, setIsDesktopPriceOpen] = useState(true);
   const [isMobilePriceOpen, setIsMobilePriceOpen] = useState(true);
 
   useEffect(() => {
-    if (!normalizedSlug) {
-      setLoading(false);
-      return;
-    }
-
     let isMounted = true;
+    const controller = new AbortController();
 
     const loadOccasionData = async () => {
       try {
         setLoading(true);
         setError(null);
-        const data = await productService.getProductsByOccasion(canonicalLookupSlug, undefined, { compact: true });
-        if (!isMounted) return;
+        setActiveBucketId('all');
+        setSelectedSubcategories([]);
+        setPriceRange([PRICE_FILTER_MIN, PRICE_FILTER_MAX]);
+        setSameDayOnly(false);
+        setSortOption('featured');
+
+        const data = await productService.getProductsByOccasion(
+          canonicalLookupSlug,
+          controller.signal,
+          { compact: true }
+        );
+        if (!isMounted || controller.signal.aborted) return;
         setOccasion(data.occasion);
         setProducts(data.products || []);
       } catch (err: any) {
+        if (controller.signal.aborted || !isMounted) return;
         console.error('Error fetching occasion products:', err);
-        if (!isMounted) return;
 
-        // If this is a known occasion route (/occasions/* or in OCCASION_SEO_MAP), try fallback product matching
         if (isKnownOccasion) {
           try {
             const res = await api.get('/products');
             if (!isMounted) return;
-            const allProducts: ProductData[] = res.data?.products || (Array.isArray(res.data) ? res.data : []);
+            const allProducts: ProductData[] =
+              res.data?.products || (Array.isArray(res.data) ? res.data : []);
             const keywords = staticOccasionConfig?.keywords || [normalizedSlug.replace(/-/g, ' ')];
             const matched = allProducts.filter((p: any) => {
               const haystack = [
@@ -391,7 +561,7 @@ export const OccasionProductsPage: React.FC = () => {
                 .filter(Boolean)
                 .join(' ')
                 .toLowerCase();
-              return keywords.some(kw => haystack.includes(kw.toLowerCase()));
+              return keywords.some((kw) => haystack.includes(kw.toLowerCase()));
             });
             setProducts(matched.length > 0 ? matched : allProducts.slice(0, 12));
           } catch (_) {
@@ -401,70 +571,110 @@ export const OccasionProductsPage: React.FC = () => {
           setError(err.response?.data?.message || 'Failed to load products for this occasion');
         }
       } finally {
-        if (isMounted) {
+        if (isMounted && !controller.signal.aborted) {
           setLoading(false);
         }
       }
     };
 
+    const loadSiblingOccasions = async () => {
+      try {
+        const bundle = await productService.getHomepageOccasionsBundle(4);
+        if (!isMounted) return;
+        const list = Array.isArray(bundle?.occasions)
+          ? bundle.occasions.filter((o) => o && o.isActive !== false && o.slug)
+          : [];
+        setSiblingOccasions(list);
+      } catch (_) {}
+    };
+
     loadOccasionData();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    loadSiblingOccasions();
+    window.scrollTo({ top: 0, behavior: 'auto' });
 
     return () => {
       isMounted = false;
+      controller.abort();
     };
-  }, [normalizedSlug, isKnownOccasion, staticOccasionConfig]);
+  }, [canonicalLookupSlug, normalizedSlug, isKnownOccasion, staticOccasionConfig]);
 
-  // Extract all unique categories/types available in these products to build filters
+  const displayName =
+    occasion?.name || staticOccasionConfig?.name || formatSlugLabel(normalizedSlug);
+
+  const theme = useMemo(
+    () => getOccasionDesignTheme(canonicalLookupSlug, occasion),
+    [canonicalLookupSlug, occasion]
+  );
+
+  // Curated Sub-Collections (ONLY returns buckets with real live products)
+  const curatedBuckets = useMemo(
+    () => buildCuratedOccasionCollections(products, displayName),
+    [products, displayName]
+  );
+
+  const bestsellersBucket = useMemo(
+    () => curatedBuckets.find((b) => b.id === 'bestsellers') || null,
+    [curatedBuckets]
+  );
+
+  const {
+    trackRef: bestsellersTrackRef,
+    canScrollPrev: canScrollBestsellersPrev,
+    canScrollNext: canScrollBestsellersNext,
+    isDragging: isDraggingBestsellers,
+    scrollBy: scrollBestsellers,
+    trackProps: bestsellersTrackProps,
+  } = useHorizontalCarousel(
+    [bestsellersBucket?.products.length || 0, loading],
+    canonicalLookupSlug
+  );
+
+  // Extract unique product categories for sidebar filter
   const uniqueTypes = useMemo(() => {
     const types = new Set<string>();
-    products.forEach(p => {
+    products.forEach((p) => {
       if (p.category) types.add(p.category);
     });
     return Array.from(types);
   }, [products]);
 
-  // Filter & Sort logic
+  // Filter & Sort logic (layering curated collection tab + sidebar filters)
   const filteredAndSortedProducts = useMemo(() => {
-    let result = [...products];
+    const basePool =
+      activeBucketId === 'all'
+        ? products
+        : curatedBuckets.find((b) => b.id === activeBucketId)?.products || products;
 
-    // Filter by type/category
+    let result = [...basePool];
+
     if (selectedSubcategories.length > 0) {
-      result = result.filter(p => selectedSubcategories.includes(p.category));
+      result = result.filter((p) => selectedSubcategories.includes(p.category));
     }
 
-    // Filter by delivery speed
     if (sameDayOnly) {
-      result = result.filter(p => p.sameDay !== false);
+      result = result.filter((p) => p.sameDay !== false);
     }
 
-    // Filter by price (accounting for currency conversions)
-    result = result.filter(p => {
-      const discountedPrice = getProductEffectivePrice(p);
-      return discountedPrice >= priceRange[0] && discountedPrice <= priceRange[1];
+    result = result.filter((p) => {
+      const effectivePrice = getProductEffectivePrice(p);
+      return effectivePrice >= priceRange[0] && effectivePrice <= priceRange[1];
     });
 
-    // Sort options
     switch (sortOption) {
       case 'price-asc':
-        result.sort((a, b) => {
-          const priceA = getProductEffectivePrice(a);
-          const priceB = getProductEffectivePrice(b);
-          return priceA - priceB;
-        });
+        result.sort((a, b) => getProductEffectivePrice(a) - getProductEffectivePrice(b));
         break;
       case 'price-desc':
-        result.sort((a, b) => {
-          const priceA = getProductEffectivePrice(a);
-          const priceB = getProductEffectivePrice(b);
-          return priceB - priceA;
-        });
+        result.sort((a, b) => getProductEffectivePrice(b) - getProductEffectivePrice(a));
         break;
       case 'rating':
         result.sort((a, b) => (b.rating || 0) - (a.rating || 0));
         break;
       case 'newest':
-        result.sort((a, b) => new Date(b.createdAt || '').getTime() - new Date(a.createdAt || '').getTime());
+        result.sort(
+          (a, b) =>
+            new Date(b.createdAt || '').getTime() - new Date(a.createdAt || '').getTime()
+        );
         break;
       case 'featured':
       default:
@@ -472,20 +682,97 @@ export const OccasionProductsPage: React.FC = () => {
     }
 
     return result;
-  }, [products, selectedSubcategories, sameDayOnly, priceRange, sortOption]);
+  }, [
+    products,
+    curatedBuckets,
+    activeBucketId,
+    selectedSubcategories,
+    sameDayOnly,
+    priceRange,
+    sortOption,
+  ]);
+
+  // Resolve real photography for hero & editorial storytelling from admin banner or matched products
+  const { heroImage, galleryImages, startingPrice } = useMemo(() => {
+    const productImgs: string[] = [];
+    const seen = new Set<string>();
+    let minPrice = Infinity;
+
+    for (const p of products) {
+      const eff = getProductEffectivePrice(p);
+      if (eff > 0 && eff < minPrice) minPrice = eff;
+      const firstImg =
+        (Array.isArray(p.images) && p.images.find((u) => typeof u === 'string' && u.trim())) ||
+        (p as any).image ||
+        '';
+      if (firstImg && !seen.has(firstImg)) {
+        seen.add(firstImg);
+        productImgs.push(firstImg);
+      }
+      if (productImgs.length >= 6) break;
+    }
+
+    const resolvedHero =
+      occasion?.banner ||
+      occasion?.heroBanner ||
+      occasion?.coverImage ||
+      occasion?.thumbnail ||
+      occasion?.image ||
+      productImgs[0] ||
+      '';
+
+    const resolvedGallery = Array.from(
+      new Set(
+        [
+          ...(Array.isArray(occasion?.galleryImages) ? occasion.galleryImages : []),
+          resolvedHero,
+          ...productImgs,
+        ].filter((u): u is string => typeof u === 'string' && u.trim().length > 0)
+      )
+    ).slice(0, 5);
+
+    const resolvedMin =
+      occasion?.startingPrice && occasion.startingPrice > 0
+        ? occasion.startingPrice
+        : Number.isFinite(minPrice) && minPrice > 0
+          ? minPrice
+          : null;
+
+    return {
+      heroImage: resolvedHero,
+      galleryImages: resolvedGallery,
+      startingPrice: resolvedMin,
+    };
+  }, [occasion, products]);
 
   const handleSubcategoryToggle = (type: string) => {
-    setSelectedSubcategories(prev =>
-      prev.includes(type) ? prev.filter(t => t !== type) : [...prev, type]
+    setSelectedSubcategories((prev) =>
+      prev.includes(type) ? prev.filter((t) => t !== type) : [...prev, type]
     );
   };
 
   const handleClearFilters = () => {
+    setActiveBucketId('all');
     setSelectedSubcategories([]);
     setPriceRange([PRICE_FILTER_MIN, PRICE_FILTER_MAX]);
     setSameDayOnly(false);
     setSortOption('featured');
   };
+
+  const handleAddToCart = (item: any, quantity = 1) => {
+    if (!user) {
+      promptLoginForAddToCart(navigate, location.pathname);
+      return;
+    }
+    return addToCart(item, quantity);
+  };
+
+  const hasActiveFilters =
+    activeBucketId !== 'all' ||
+    selectedSubcategories.length > 0 ||
+    sameDayOnly ||
+    priceRange[0] > PRICE_FILTER_MIN ||
+    priceRange[1] < PRICE_FILTER_MAX;
 
   // For root-level /:slug routes that are NOT known occasions, wait for API or delegate to CategoryResolver
   if (!isKnownOccasion) {
@@ -494,9 +781,9 @@ export const OccasionProductsPage: React.FC = () => {
     }
     if (loading) {
       return (
-        <div className="min-h-screen bg-slate-50/50 flex flex-col items-center justify-center py-20 gap-4">
-          <Loader2 className="h-10 w-10 animate-spin text-primary" />
-          <p className="text-sm text-slate-500 font-medium">Loading collection...</p>
+        <div className="min-h-screen bg-[#FAF8F5] flex flex-col items-center justify-center py-20 gap-4">
+          <Loader2 className="h-9 w-9 animate-spin text-[#BE185D]" />
+          <p className="text-sm text-[#645C54] font-medium">Loading collection...</p>
         </div>
       );
     }
@@ -505,219 +792,131 @@ export const OccasionProductsPage: React.FC = () => {
     }
   }
 
-  // Handle /occasions index hub when no slug is provided
-  if (!normalizedSlug) {
-    const occasionHubFaqs = [
-      {
-        q: 'Which flowers are best for birthdays and anniversaries in Hyderabad?',
-        a: 'For birthdays in Hyderabad, cheerful mixed bouquets, golden sunflowers, pink lilies, and rose-and-cake combos are the most popular choices. For anniversaries and romantic milestones, 12 to 100 long-stem red Dutch roses, pastel Oriental lilies, and luxury chocolate gift hampers make timeless expressions.',
-      },
-      {
-        q: 'Can I order same-day occasion flowers in Hyderabad and Secunderabad?',
-        a: 'Yes. Place your order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM) across eligible Hyderabad and Secunderabad PIN codes, including Gachibowli, Banjara Hills, Jubilee Hills, and Madhapur. First-time orders and orders ₹999+ qualify for free standard delivery.',
-      },
-      {
-        q: 'Do you offer midnight flower delivery for birthdays and anniversaries?',
-        a: 'Yes. Select our Midnight Surprise slot (11:00 PM – 11:59 PM, ₹300) during checkout to send fresh bouquets, cakes, or combos right at midnight.',
-      },
-      {
-        q: 'Can I include a personal message card with occasion flower gifts?',
-        a: 'Yes. Every order includes a complimentary printed message card—simply add your birthday, anniversary, romantic, or sympathy note at checkout.',
-      },
-    ];
-
-    const occasionsHubSchema = [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'CollectionPage',
-        '@id': 'https://sbflorist.in/occasions#webpage',
-        url: 'https://sbflorist.in/occasions',
-        name: 'Flowers for All Occasions Hyderabad | Spring Blossoms Florist',
-        description:
-          'Send flowers for all occasions in Hyderabad — birthday flowers, anniversary roses, romantic bouquets & wedding gifts with same-day delivery. Shop now.',
-        isPartOf: { '@id': 'https://sbflorist.in/#website' },
-        about: { '@id': 'https://sbflorist.in/#organization' },
-        mainEntity: {
-          '@type': 'ItemList',
-          name: 'Flower Gifting Occasions in Hyderabad',
-          numberOfItems: Object.keys(OCCASION_SEO_MAP).length,
-          itemListElement: Object.entries(OCCASION_SEO_MAP).map(([occSlug, cfg], idx) => ({
-            '@type': 'ListItem',
-            position: idx + 1,
-            name: cfg.h1,
-            url: `https://sbflorist.in/occasions/${occSlug}`,
-          })),
-        },
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        '@id': 'https://sbflorist.in/occasions#faq',
-        mainEntity: occasionHubFaqs.map((faq) => ({
-          '@type': 'Question',
-          name: faq.q,
-          acceptedAnswer: { '@type': 'Answer', text: faq.a },
-        })),
-      },
-    ];
-
-    return (
-      <div className="bg-slate-50/30 min-h-screen py-10 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <SEOHead
-          title="Flowers for All Occasions Hyderabad | Spring Blossoms Florist"
-          description="Send flowers for all occasions in Hyderabad — birthday flowers, anniversary roses, romantic bouquets & wedding gifts with same-day delivery. Shop now."
-          keywords="flowers for all occasions hyderabad, birthday flowers hyderabad, anniversary flowers hyderabad, romantic flowers hyderabad, flower gifts hyderabad"
-          canonical="/occasions"
-          jsonLd={occasionsHubSchema}
-          breadcrumbs={[
-            { name: 'Home', item: '/' },
-            { name: 'Flowers for All Occasions', item: '/occasions' },
-          ]}
-        />
-
-        {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 mb-6">
-          <Link to="/" className="hover:text-rose-700 transition-colors">Home</Link>
-          <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
-          <span className="text-slate-900">Flowers for All Occasions</span>
-        </nav>
-
-        {/* Primary H1 & Occasion Overview */}
-        <header className="text-center max-w-3xl mx-auto mb-10">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold uppercase tracking-wider mb-3">
-            <Sparkles className="w-3.5 h-3.5" /> Handcrafted in Hyderabad Since 2006
-          </span>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-slate-900 tracking-tight mb-4">
-            Flowers for All Occasions in Hyderabad
-          </h1>
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Whether you are sending joyful birthday flowers, milestone anniversary roses, romantic bouquets, festive
-            flower gifts, or peaceful sympathy tributes across Hyderabad and Secunderabad, Spring Blossoms Florist
-            handcrafts every arrangement fresh at our Mehdipatnam studio.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm font-semibold">
-            <Link to="/occasions/birthday" className="px-4 py-2 rounded-full bg-rose-700 text-white hover:bg-rose-800 transition-colors">
-              Birthday Flowers Hyderabad
-            </Link>
-            <Link to="/occasions/anniversary" className="px-4 py-2 rounded-full bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition-colors">
-              Anniversary Flowers
-            </Link>
-            <Link to="/occasions/romance" className="px-4 py-2 rounded-full bg-white text-slate-800 border border-slate-200 hover:border-rose-300 transition-colors">
-              Romantic Flowers
-            </Link>
-            <Link to="/flowers" className="px-4 py-2 rounded-full bg-white text-slate-800 border border-slate-200 hover:border-rose-300 transition-colors">
-              Buy Flowers Online
-            </Link>
-            <Link to="/gift-hampers" className="px-4 py-2 rounded-full bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition-colors">
-              Gift Hampers Hyderabad
-            </Link>
-          </div>
-        </header>
-
-        {/* Occasion Cards Grid */}
-        <section aria-label="Browse Flower Collections by Occasion">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {Object.entries(OCCASION_SEO_MAP).map(([occSlug, cfg]) => (
-              <Link
-                key={occSlug}
-                to={`/occasions/${occSlug}`}
-                className="group bg-white rounded-2xl border border-slate-200/80 hover:border-rose-300 p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <h2 className="text-xl font-bold text-slate-900 group-hover:text-rose-700 transition-colors mb-2">
-                    {cfg.h1}
-                  </h2>
-                  <p className="text-sm text-slate-600 leading-relaxed">{cfg.description}</p>
-                </div>
-                <span className="mt-4 inline-flex items-center text-xs font-bold text-rose-700">
-                  Explore {cfg.name} Collection <ChevronRight className="w-4 h-4 ml-1" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {/* Occasion Flower Shopping FAQs (Visible DOM matching FAQPage JSON-LD) */}
-        <section className="mt-14 bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-10 shadow-xs">
-          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mb-6">
-            Occasion Flower Gifting FAQs in Hyderabad
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {occasionHubFaqs.map((faq) => (
-              <article key={faq.q} className="rounded-2xl bg-[#FAF8F5] border border-stone-200/70 p-5">
-                <h3 className="text-base font-bold text-slate-900 mb-2">{faq.q}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{faq.a}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <RelatedLinksStrip
-          className="mt-10"
-          heading="Shop Popular Flower Collections & Hyderabad Delivery"
-          categories={[
-            { label: 'Buy Flowers Online Hyderabad', href: '/flowers' },
-            { label: 'Shop Flower Bouquets Online', href: '/shop/flowers' },
-            { label: 'Birthday Flowers', href: '/birthday' },
-            { label: 'Anniversary Gifts', href: '/anniversary-gifts' },
-            { label: 'Love Arrangements', href: '/love-arrangements' },
-            { label: 'Gift Hampers Hyderabad', href: '/gift-hampers' },
-            { label: 'Flower & Cake Combos', href: '/combos' },
-            { label: 'Buy Live Plants', href: '/plants' },
-          ]}
-          guides={[
-            { label: 'Best Flowers to Gift on Birthdays in Hyderabad', href: '/blog/best-flowers-to-gift-on-birthdays-in-hyderabad' },
-            { label: 'Best Anniversary Flowers in Hyderabad', href: '/blog/best-anniversary-flowers-in-hyderabad' },
-            { label: 'Flower Meanings & Symbolism Gifting Guide', href: '/blog/flower-meanings-and-symbolism-gifting-guide' },
-          ]}
-        />
-      </div>
-    );
-  }
-
-  // If the slug is not a known static occasion, and failed to fetch a valid occasion or has 0 products on non-occasion paths, render NotFound with noindex
-  if (normalizedSlug && !staticOccasionConfig && !occasion && !loading && (error || (!isExplicitOccasionPath && products.length === 0))) {
+  // Render NotFound if unknown slug has zero data
+  if (
+    normalizedSlug &&
+    !staticOccasionConfig &&
+    !occasion &&
+    !loading &&
+    (error || (!isExplicitOccasionPath && products.length === 0))
+  ) {
     return <NotFound />;
   }
 
-  const displayName = staticOccasionConfig?.name || occasion?.name || formatSlugLabel(normalizedSlug);
-  const headingText = staticOccasionConfig?.h1 || (occasion?.name ? `${occasion.name} Flowers & Gifts` : `${displayName} Flowers & Gifts`);
-  const seoTitle = staticOccasionConfig?.title || occasion?.seoTitle || `${headingText} | Spring Blossoms Florist`;
+  const headingText =
+    staticOccasionConfig?.h1 ||
+    (occasion?.name ? `${occasion.name} Flowers & Gifts in Hyderabad` : `${displayName} Flowers & Gifts`);
+  const seoTitle =
+    (occasion?.seoTitle && occasion.seoTitle.trim()) ||
+    staticOccasionConfig?.title ||
+    `${headingText} | Spring Blossoms Florist`;
   const seoDesc =
+    (occasion?.seoDescription && occasion.seoDescription.trim()) ||
     staticOccasionConfig?.description ||
-    occasion?.seoDescription ||
-    `Explore handcrafted flowers, bouquets, cakes, and gift sets for ${displayName} at Spring Blossoms Florist.`;
-  const canonicalPath = isExplicitOccasionPath || staticOccasionConfig ? `/occasions/${normalizedSlug}` : `/${normalizedSlug}`;
-  const accentColor = occasion?.accentColor || staticOccasionConfig?.accentColor || '#D4AF37';
-  const iconName = occasion?.icon || staticOccasionConfig?.icon || 'Sparkles';
-  const bannerUrl = occasion?.banner;
+    theme.emotionalIntro;
+  const canonicalPath =
+    isExplicitOccasionPath || staticOccasionConfig ? `/occasions/${normalizedSlug}` : `/${normalizedSlug}`;
 
   const occasionFaqs = staticOccasionConfig?.faqs || [];
-  const occasionJsonLd = occasionFaqs.length > 0
-    ? {
+
+  // Rich structured data: CollectionPage + ItemList + Product/Offer + FAQPage
+  const occasionJsonLd = useMemo(() => {
+    const schemas: Record<string, unknown>[] = [];
+    const itemListElements = products.slice(0, 24).map((p, idx) => {
+      const pid = String(p._id || (p as any).id || '');
+      const title = String(p.title || (p as any).name || `${displayName} Gift`);
+      const price = getProductEffectivePrice(p);
+      const rawImg = (Array.isArray(p.images) && p.images[0]) || (p as any).image || '';
+      const img = rawImg ? getImageUrl(rawImg) : `${SITE_ORIGIN}/images/og-preview.jpg`;
+      return {
+        '@type': 'ListItem',
+        position: idx + 1,
+        url: `${SITE_ORIGIN}/product/${pid}`,
+        item: {
+          '@type': 'Product',
+          name: title,
+          image: img,
+          url: `${SITE_ORIGIN}/product/${pid}`,
+          sku: pid,
+          brand: { '@type': 'Brand', name: 'Spring Blossoms Florist' },
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: 'INR',
+            price,
+            availability:
+              p.isAvailable === false || (p.stock !== undefined && Number(p.stock) <= 0)
+                ? 'https://schema.org/OutOfStock'
+                : 'https://schema.org/InStock',
+            url: `${SITE_ORIGIN}/product/${pid}`,
+          },
+        },
+      };
+    });
+
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      '@id': `${SITE_ORIGIN}${canonicalPath}#webpage`,
+      url: `${SITE_ORIGIN}${canonicalPath}`,
+      name: seoTitle,
+      description: seoDesc,
+      isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+      about: { '@id': `${SITE_ORIGIN}/#organization` },
+      ...(itemListElements.length > 0
+        ? {
+            mainEntity: {
+              '@type': 'ItemList',
+              name: headingText,
+              numberOfItems: itemListElements.length,
+              itemListElement: itemListElements,
+            },
+          }
+        : {}),
+    });
+
+    if (occasionFaqs.length > 0) {
+      schemas.push({
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
         mainEntity: occasionFaqs.map((faq) => ({
           '@type': 'Question',
           name: faq.q,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: faq.a,
-          },
+          acceptedAnswer: { '@type': 'Answer', text: faq.a },
         })),
-      }
-    : undefined;
+      });
+    }
+
+    return schemas;
+  }, [products, displayName, canonicalPath, seoTitle, seoDesc, headingText, occasionFaqs]);
+
+  const otherOccasions = useMemo(
+    () => siblingOccasions.filter((o) => o.slug.toLowerCase() !== canonicalLookupSlug),
+    [siblingOccasions, canonicalLookupSlug]
+  );
+
+  const storyPhoto = galleryImages[galleryImages.length > 2 ? 2 : 0] || heroImage;
+
+  const scrollToCollection = () => {
+    document.getElementById('occasion-collection-catalog')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
-    <div className="bg-slate-50/30 min-h-screen">
+    <div style={{ backgroundColor: theme.palette.pageBg }} className="min-h-screen text-[#1E1B18]">
       <SEOHead
         title={seoTitle}
         description={seoDesc}
-        keywords={staticOccasionConfig?.primaryKeyword
-          ? [staticOccasionConfig.primaryKeyword, ...(staticOccasionConfig.keywords || []).map((k) => `${k} flowers hyderabad`)].slice(0, 10).join(', ')
-          : undefined}
+        keywords={
+          staticOccasionConfig?.primaryKeyword
+            ? [
+                staticOccasionConfig.primaryKeyword,
+                ...(staticOccasionConfig.keywords || []).map((k) => `${k} flowers hyderabad`),
+              ]
+                .slice(0, 10)
+                .join(', ')
+            : `${displayName.toLowerCase()} flowers hyderabad, ${displayName.toLowerCase()} gifts hyderabad, flower delivery hyderabad`
+        }
         canonical={canonicalPath}
-        ogImage={occasion?.thumbnail}
+        ogImage={heroImage || undefined}
         jsonLd={occasionJsonLd}
         breadcrumbs={[
           { name: 'Home', item: '/' },
@@ -726,21 +925,198 @@ export const OccasionProductsPage: React.FC = () => {
         ]}
       />
 
-      {/* Breadcrumb Nav */}
-      <div className="w-full max-w-7xl 2xl:max-w-9xl 3xl:max-w-11xl 4xl:max-w-qhd mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 pt-6">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-          <Link to="/" className="hover:text-slate-800 transition-colors">Home</Link>
-          <ChevronRight className="h-3 w-3" />
-          <Link to="/occasions" className="hover:text-slate-800 transition-colors">Occasions</Link>
-          <ChevronRight className="h-3 w-3" />
-          <span className="text-slate-800">{displayName}</span>
-        </nav>
+      {/* Slim Editorial Breadcrumb Bar */}
+      <div
+        style={{
+          backgroundColor: theme.palette.heroBg,
+          color: theme.palette.darkHero ? 'rgba(255,255,255,0.75)' : '#6C635A',
+        }}
+        className="border-b border-black/5"
+      >
+        <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8 py-3">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-medium">
+            <Link to="/" className="transition-opacity hover:opacity-100 opacity-85">
+              Home
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5 opacity-60" />
+            <Link to="/occasions" className="transition-opacity hover:opacity-100 opacity-85">
+              Occasions
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5 opacity-60" />
+            <span
+              className="font-semibold"
+              style={{ color: theme.palette.darkHero ? '#FFFFFF' : '#1E1B18' }}
+              aria-current="page"
+            >
+              {displayName}
+            </span>
+          </nav>
+        </div>
       </div>
 
-      {/* Main content grid */}
-      <div className="w-full max-w-7xl 2xl:max-w-9xl 3xl:max-w-11xl 4xl:max-w-qhd mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 py-8">
-        <div className="flex flex-col lg:flex-row gap-8">
+      {/* ===================================================================== */}
+      {/* A. ART-DIRECTED OCCASION CAMPAIGN HERO                                */}
+      {/* ===================================================================== */}
+      <OccasionCampaignHero
+        occasion={occasion}
+        displayName={displayName}
+        headingText={headingText}
+        theme={theme}
+        heroImage={heroImage}
+        galleryImages={galleryImages}
+        productCount={products.length}
+        startingPrice={startingPrice}
+        onExploreClick={scrollToCollection}
+        showValentineBannerLink={canonicalLookupSlug === 'valentines-day' && isValentineEnabled}
+      />
 
+      {/* ===================================================================== */}
+      {/* B. BESTSELLERS SPOTLIGHT CAROUSEL (ONLY WHEN PRODUCTS EXIST)          */}
+      {/* ===================================================================== */}
+      {!loading && bestsellersBucket && bestsellersBucket.products.length >= 4 && (
+        <section
+          aria-labelledby="occasion-bestsellers-heading"
+          className="border-b border-[#EAE1D8] bg-white/70 py-10 sm:py-14"
+        >
+          <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6 sm:mb-8">
+              <div>
+                <p
+                  style={{ color: theme.palette.accent }}
+                  className="text-[11px] font-bold uppercase tracking-[0.2em]"
+                >
+                  Most Ordered in Hyderabad
+                </p>
+                <h2
+                  id="occasion-bestsellers-heading"
+                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                  className="mt-1 text-2xl sm:text-3xl font-semibold text-[#1E1B18]"
+                >
+                  {displayName} Bestsellers
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={scrollToCollection}
+                style={{ color: theme.palette.accent }}
+                className="inline-flex items-center gap-1.5 self-start sm:self-auto text-xs font-bold uppercase tracking-[0.14em] hover:underline"
+              >
+                <span>View Full Collection ({products.length})</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <HorizontalCarouselTrack
+              trackRef={bestsellersTrackRef}
+              isDragging={isDraggingBestsellers}
+              trackProps={bestsellersTrackProps}
+              ariaLabel={`${displayName} bestsellers carousel`}
+              canScrollPrev={canScrollBestsellersPrev}
+              canScrollNext={canScrollBestsellersNext}
+              onScrollPrev={() => scrollBestsellers(-1)}
+              onScrollNext={() => scrollBestsellers(1)}
+              prevLabel={`Previous ${displayName} bestsellers`}
+              nextLabel={`Next ${displayName} bestsellers`}
+            >
+              {bestsellersBucket.products.slice(0, 10).map((product, idx) => (
+                <div
+                  key={`bestseller-${String(product._id || (product as any).id || idx)}`}
+                  className={CAROUSEL_CARD_WIDTH_CLASS}
+                >
+                  <EditorialProductCard
+                    product={product}
+                    index={idx}
+                    contextLabel={displayName}
+                    onAddToCart={handleAddToCart}
+                  />
+                </div>
+              ))}
+            </HorizontalCarouselTrack>
+          </div>
+        </section>
+      )}
+
+      {/* ===================================================================== */}
+      {/* C. CURATED SHOPPING COLLECTIONS + FILTERABLE PRODUCT CATALOG          */}
+      {/* ===================================================================== */}
+      <main
+        id="occasion-collection-catalog"
+        className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8 py-10 sm:py-14 scroll-mt-20"
+      >
+        {/* Curated Sub-Collection Pills (Only Shows Categories That Have Real Products) */}
+        {curatedBuckets.length > 1 && (
+          <div className="mb-8">
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7D6E61]">
+                Shop Curated {displayName} Categories
+              </p>
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={handleClearFilters}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#BE185D] hover:underline"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  <span>Reset Filters</span>
+                </button>
+              )}
+            </div>
+
+            <div
+              role="tablist"
+              aria-label={`Curated ${displayName} collections`}
+              className="flex items-center gap-2 overflow-x-auto pb-1.5 no-scrollbar"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeBucketId === 'all'}
+                onClick={() => setActiveBucketId('all')}
+                style={
+                  activeBucketId === 'all'
+                    ? { backgroundColor: theme.palette.accent, borderColor: theme.palette.accent, color: '#FFFFFF' }
+                    : undefined
+                }
+                className={
+                  activeBucketId === 'all'
+                    ? 'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-xs sm:text-sm font-semibold shadow-xs transition-colors'
+                    : 'inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E2D8CE] bg-white px-4 py-2 text-xs sm:text-sm font-medium text-[#3D3630] hover:border-[#BE185D] transition-colors'
+                }
+              >
+                <span>All {displayName}</span>
+                <span className="text-[11px] opacity-80">({products.length})</span>
+              </button>
+
+              {curatedBuckets.map((bucket) => {
+                const isActive = activeBucketId === bucket.id;
+                return (
+                  <button
+                    key={bucket.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveBucketId(bucket.id)}
+                    style={
+                      isActive
+                        ? { backgroundColor: theme.palette.accent, borderColor: theme.palette.accent, color: '#FFFFFF' }
+                        : undefined
+                    }
+                    className={
+                      isActive
+                        ? 'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-xs sm:text-sm font-semibold shadow-xs transition-colors'
+                        : 'inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E2D8CE] bg-white px-4 py-2 text-xs sm:text-sm font-medium text-[#3D3630] hover:border-[#BE185D] transition-colors'
+                    }
+                  >
+                    <span>{bucket.shortLabel}</span>
+                    <span className="text-[11px] opacity-80">({bucket.products.length})</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        <div className="flex flex-col lg:flex-row gap-8">
           {/* Desktop Filter Sidebar */}
           <aside className="w-full lg:w-64 flex-shrink-0 hidden lg:block space-y-6">
             <CardFilters
@@ -755,37 +1131,54 @@ export const OccasionProductsPage: React.FC = () => {
               formatPrice={formatPrice}
               isPriceOpen={isDesktopPriceOpen}
               setIsPriceOpen={setIsDesktopPriceOpen}
+              accentColor={theme.palette.accent}
             />
           </aside>
 
-          {/* Grid Area */}
+          {/* Main Product Catalog Column */}
           <div className="flex-1 space-y-6">
-            {/* Sorting and Mobile Filter Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
-              <span className="text-xs sm:text-sm font-semibold text-slate-500">
-                Showing <span className="text-slate-900 font-bold">{filteredAndSortedProducts.length}</span> products
-              </span>
+            {/* Toolbar: Count, Mobile Filter Button & Sort */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[#E8DFD6] bg-white px-4 py-3 shadow-xs">
+              <div className="flex items-center gap-2 text-xs sm:text-sm text-[#645C54]">
+                <span>
+                  Showing{' '}
+                  <strong className="font-bold text-[#1E1B18]">
+                    {filteredAndSortedProducts.length}
+                  </strong>{' '}
+                  {filteredAndSortedProducts.length === 1 ? 'curated design' : 'curated designs'}
+                </span>
+                {activeBucketId !== 'all' && (
+                  <span
+                    style={{
+                      backgroundColor: theme.palette.accentSoft,
+                      color: theme.palette.accent,
+                    }}
+                    className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                  >
+                    {curatedBuckets.find((b) => b.id === activeBucketId)?.shortLabel}
+                  </span>
+                )}
+              </div>
 
               <div className="flex items-center gap-2.5 self-end sm:self-auto">
-                {/* Mobile Filter Button */}
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => setMobileFiltersOpen(true)}
-                  className="lg:hidden h-9 text-xs flex items-center gap-1.5 border-slate-200"
+                  className="lg:hidden h-9 text-xs flex items-center gap-1.5 rounded-full border-[#E2D8CE]"
                 >
                   <Filter className="h-3.5 w-3.5" /> Filters
                 </Button>
 
-                {/* Sort dropdown */}
                 <div className="flex items-center gap-2">
-                  <ArrowUpDown className="h-3.5 w-3.5 text-slate-400" />
+                  <ArrowUpDown className="h-3.5 w-3.5 text-[#8A7F75]" aria-hidden="true" />
                   <select
+                    aria-label="Sort products"
                     value={sortOption}
-                    onChange={e => setSortOption(e.target.value)}
-                    className="h-9 text-xs border rounded-md px-2.5 bg-white font-semibold text-slate-700 cursor-pointer focus:outline-none"
+                    onChange={(e) => setSortOption(e.target.value)}
+                    className="h-9 rounded-full border border-[#E2D8CE] bg-white px-3.5 text-xs font-semibold text-[#1E1B18] cursor-pointer focus:border-[#BE185D] focus:outline-none"
                   >
-                    <option value="featured">Sort: Featured</option>
+                    <option value="featured">Sort: Curated Featured</option>
                     <option value="price-asc">Price: Low to High</option>
                     <option value="price-desc">Price: High to Low</option>
                     <option value="rating">Top Rated</option>
@@ -795,191 +1188,350 @@ export const OccasionProductsPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Products Grid */}
+            {/* Responsive Product Grid */}
             {loading ? (
-              <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4 md:gap-5">
+              <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-5">
                 {Array.from({ length: 8 }).map((_, idx) => (
-                  <div
-                    key={`occ-skel-${idx}`}
-                    className="h-80 rounded-2xl bg-white border border-slate-100 p-4 animate-pulse space-y-3"
-                  >
-                    <div className="w-full h-44 bg-slate-100 rounded-xl" />
-                    <div className="h-4 bg-slate-100 rounded w-3/4" />
-                    <div className="h-3 bg-slate-50 rounded w-1/2" />
-                  </div>
+                  <EditorialProductCardSkeleton key={`occ-skel-${idx}`} />
                 ))}
               </div>
             ) : filteredAndSortedProducts.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-20 bg-white border rounded-2xl p-6 text-center gap-3">
-                <Inbox className="h-10 w-10 text-slate-350" />
-                <h3 className="font-semibold text-lg text-slate-800">No Matching Gifts</h3>
-                <p className="text-slate-500 text-sm max-w-xs">
-                  Try clearing your filters or widening your budget price range to find items.
+              <div className="rounded-3xl border border-[#E8DFD6] bg-white px-6 py-16 text-center">
+                <Inbox className="mx-auto h-10 w-10 text-[#A89E94]" />
+                <h3 className="mt-3 text-lg font-semibold text-[#1E1B18]">
+                  No arrangements match your current filters
+                </h3>
+                <p className="mt-1 text-sm text-[#645C54]">
+                  Try clearing price or category filters to see all {products.length} curated{' '}
+                  {displayName} gifts.
                 </p>
-                <Button onClick={handleClearFilters} size="sm" className="bg-slate-900 text-white font-semibold mt-1">
-                  Reset All Filters
-                </Button>
+                <button
+                  type="button"
+                  onClick={handleClearFilters}
+                  style={{ backgroundColor: theme.palette.accent }}
+                  className="mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white hover:opacity-90"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>Reset All Filters</span>
+                </button>
               </div>
             ) : (
-              <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 3xl:grid-cols-6 gap-2.5 sm:gap-4 md:gap-5 2xl:gap-6">
-                {filteredAndSortedProducts.map(product => (
-                  <ProductCard key={product._id} product={product as any} />
+              <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-5">
+                {filteredAndSortedProducts.map((product, index) => (
+                  <EditorialProductCard
+                    key={String(product._id || (product as any).id || index)}
+                    product={product}
+                    index={index}
+                    contextLabel={displayName}
+                    onAddToCart={handleAddToCart}
+                  />
                 ))}
               </div>
             )}
           </div>
         </div>
-      </div>
 
-      {/* Occasion Page Banner Hero (Editorial Bottom Intro) */}
-      <div className="w-full max-w-7xl 2xl:max-w-9xl 3xl:max-w-11xl 4xl:max-w-qhd mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 pb-16">
-        <div
-          className="relative rounded-2xl overflow-hidden min-h-[220px] md:min-h-[280px] flex items-center justify-center p-6 bg-gradient-to-r from-bloom-pink-500/20 via-rose-500/5 to-amber-500/10 border border-slate-100 shadow-sm"
+        {/* ================================================================= */}
+        {/* D. CAMPAIGN STORYTELLING & GIFTING EDITORIAL                      */}
+        {/* ================================================================= */}
+        <section
+          aria-labelledby="occasion-story-heading"
           style={{
-            backgroundImage: bannerUrl ? `url(${bannerUrl})` : undefined,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center'
+            backgroundColor: theme.palette.cardTint,
+            borderColor: theme.palette.accentBorder,
           }}
+          className="mt-16 sm:mt-20 overflow-hidden rounded-[28px] border p-6 sm:p-10 lg:p-12"
         >
-          {bannerUrl && <div className="absolute inset-0 bg-black/35 z-10" />}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <p
+                style={{ color: theme.palette.accent }}
+                className="text-[11px] font-bold uppercase tracking-[0.22em]"
+              >
+                {theme.storyEyebrow}
+              </p>
+              <h2
+                id="occasion-story-heading"
+                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#1E1B18] leading-tight"
+              >
+                {staticOccasionConfig?.introHeading || theme.storyHeading}
+              </h2>
+              <p className="text-sm sm:text-base text-[#595048] leading-relaxed">
+                {staticOccasionConfig?.introBody || theme.storyBody}
+              </p>
 
-          <div className={cn(
-            "relative z-20 text-center max-w-2xl px-4",
-            bannerUrl ? "text-white" : "text-slate-900"
-          )}>
-            <div
-              className={cn(
-                "inline-flex p-3 rounded-full mx-auto shadow-inner mb-3.5",
-                bannerUrl ? "bg-white/10 backdrop-blur-md text-white" : "bg-white text-slate-850"
-              )}
-            >
-              {React.createElement((LucideIcons as any)[iconName] || Sparkles, {
-                className: "h-6 w-6",
-                style: { color: bannerUrl ? '#FFFFFF' : accentColor }
-              })}
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight">{headingText}</h1>
-            <p className={cn(
-              "text-xs sm:text-sm md:text-base mt-2.5 max-w-xl mx-auto font-medium",
-              bannerUrl ? "text-slate-200" : "text-slate-600"
-            )}>
-              {seoDesc}
-            </p>
-          </div>
-        </div>
-
-        {/* Occasion Editorial Guide & FAQs (Matches FAQPage Schema) */}
-        {(staticOccasionConfig?.introBody || occasionFaqs.length > 0) && (
-          <section className="mt-10 rounded-2xl border border-slate-100 bg-white p-6 sm:p-8 shadow-sm space-y-6">
-            {staticOccasionConfig?.introBody && (
-              <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-                  {staticOccasionConfig.introHeading || `About ${headingText}`}
-                </h2>
-                <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600">
-                  {staticOccasionConfig.introBody}
-                </p>
+              {/* 3 Curated Occasion-Specific Gifting Notes */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                {theme.giftingNotes.map((note) => (
+                  <div
+                    key={note.title}
+                    className="rounded-2xl border border-black/5 bg-white/90 p-4 shadow-2xs"
+                  >
+                    <span
+                      style={{
+                        backgroundColor: theme.palette.accentSoft,
+                        color: theme.palette.accent,
+                      }}
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-full mb-2.5"
+                    >
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                    <h3 className="text-xs sm:text-sm font-bold text-[#1E1B18] mb-1">
+                      {note.title}
+                    </h3>
+                    <p className="text-xs text-[#645C54] leading-relaxed">{note.detail}</p>
+                  </div>
+                ))}
               </div>
-            )}
+            </div>
 
-            {occasionFaqs.length > 0 && (
-              <div className="pt-4 border-t border-slate-100">
-                <h2 className="text-lg sm:text-xl font-bold text-slate-900 mb-4">
-                  Frequently Asked Questions — {displayName} Flowers in Hyderabad
-                </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {occasionFaqs.map((faq, idx) => (
-                    <div key={idx} className="rounded-xl bg-slate-50/80 border border-slate-100 p-4">
-                      <h3 className="text-sm font-bold text-slate-900">{faq.q}</h3>
-                      <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600">{faq.a}</p>
-                    </div>
-                  ))}
+            {/* Supporting Editorial Photography */}
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-3xl border-4 border-white shadow-xl aspect-[4/4] bg-white">
+                {storyPhoto ? (
+                  <img
+                    src={getImageUrl(storyPhoto, { width: 800, height: 800, crop: 'fill' })}
+                    alt={`${displayName} floral craftsmanship by Spring Blossoms Florist Hyderabad`}
+                    width={640}
+                    height={640}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="h-full w-full bg-[#EFE7DE]" />
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Tasteful Promotional / Delivery Assurance Strip (toned down for Sympathy) */}
+          {!theme.isQuiet && (
+            <div className="mt-8 pt-6 border-t border-black/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm">
+              <div className="flex items-center gap-3">
+                <span
+                  style={{ backgroundColor: theme.palette.accentSoft, color: theme.palette.accent }}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
+                >
+                  <Truck className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-bold text-[#1E1B18]">Free First-Order Delivery</p>
+                  <p className="text-xs text-[#645C54]">Standard Hyderabad delivery ₹150</p>
                 </div>
               </div>
-            )}
+              <div className="flex items-center gap-3">
+                <span
+                  style={{ backgroundColor: theme.palette.accentSoft, color: theme.palette.accent }}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
+                >
+                  <Clock className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-bold text-[#1E1B18]">Same-Day &amp; Midnight Slots</p>
+                  <p className="text-xs text-[#645C54]">Order by 6 PM IST · Midnight by 8 PM</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <span
+                  style={{ backgroundColor: theme.palette.accentSoft, color: theme.palette.accent }}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
+                >
+                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-bold text-[#1E1B18]">Mehdipatnam Studio Crafted</p>
+                  <p className="text-xs text-[#645C54]">Serving Hyderabad &amp; Secunderabad since 2006</p>
+                </div>
+              </div>
+            </div>
+          )}
+        </section>
+
+        {/* ================================================================= */}
+        {/* E. EXPLORE ALL OTHER ACTIVE OCCASIONS                             */}
+        {/* ================================================================= */}
+        {otherOccasions.length > 0 && (
+          <section aria-labelledby="other-occasions-heading" className="mt-14 sm:mt-16">
+            <div className="flex items-end justify-between gap-4 mb-5">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B93860]">
+                  Continue Discovering
+                </p>
+                <h2
+                  id="other-occasions-heading"
+                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                  className="mt-1 text-2xl sm:text-3xl font-semibold text-[#1E1B18]"
+                >
+                  Explore More Occasions
+                </h2>
+              </div>
+              <Link
+                to="/occasions"
+                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#BE185D] hover:underline shrink-0"
+              >
+                <span>All Occasions</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="flex gap-3.5 overflow-x-auto pb-2 no-scrollbar">
+              {otherOccasions.map((sib) => {
+                const sibThumb = sib.coverImage || sib.thumbnail || sib.image || sib.banner || '';
+                const sibHref = resolveOccasionTargetUrl(sib.slug, { isValentineEnabled });
+                return (
+                  <Link
+                    key={sib._id || sib.slug}
+                    to={sibHref}
+                    className="group relative shrink-0 w-40 sm:w-44 overflow-hidden rounded-2xl border border-[#E8DFD6] bg-[#211B1D] aspect-[4/5] shadow-xs hover:shadow-md transition-all"
+                  >
+                    {sibThumb && (
+                      <img
+                        src={getImageUrl(sibThumb, { width: 360, height: 450, crop: 'fill' })}
+                        alt={sib.name}
+                        width={220}
+                        height={275}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-3 text-white">
+                      <p
+                        style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                        className="text-sm sm:text-base font-semibold leading-tight"
+                      >
+                        {sib.name}
+                      </p>
+                      {sib.productCount ? (
+                        <p className="mt-0.5 text-[10px] text-white/80">{sib.productCount} Gifts</p>
+                      ) : null}
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
           </section>
         )}
 
-        {/* Occasion-to-Category, Guide & Local Delivery Internal Links */}
+        {/* ================================================================= */}
+        {/* F. OCCASION-SPECIFIC FAQS (WHEN AVAILABLE)                        */}
+        {/* ================================================================= */}
+        {occasionFaqs.length > 0 && (
+          <section className="mt-14 rounded-3xl border border-[#E8DFD5] bg-white p-6 sm:p-8 shadow-xs">
+            <h2
+              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+              className="text-xl sm:text-2xl font-semibold text-[#1E1B18] mb-5"
+            >
+              {displayName} Delivery FAQs in Hyderabad
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {occasionFaqs.map((faq) => (
+                <article
+                  key={faq.q}
+                  className="rounded-2xl border border-[#EFE7DE] bg-[#FAF8F5] p-4 sm:p-5"
+                >
+                  <h3 className="text-sm font-bold text-[#1E1B18] mb-1.5">{faq.q}</h3>
+                  <p className="text-xs sm:text-sm text-[#60574F] leading-relaxed">{faq.a}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Contextual Internal Links */}
         <RelatedLinksStrip
-          className="mt-10"
-          heading={`Explore Related ${headingText} Collections & Guides`}
+          className="mt-12"
+          heading={`More Ways to Shop ${displayName} & Hyderabad Delivery`}
           categories={[
-            { label: 'Fresh Flower Bouquets', href: '/bouquets' },
-            { label: 'Rose Bouquets', href: '/roses' },
-            { label: 'Flower & Cake Combos', href: '/combos' },
-            { label: 'Combo Packs', href: '/combo-packs' },
-            { label: 'Celebration Cakes', href: '/cakes' },
-            { label: 'Anniversary Gifts', href: '/anniversary-gifts' },
-            { label: 'Love Arrangements', href: '/love-arrangements' },
-            { label: 'Kids Birthday Gifts', href: '/kids-birthday' },
-            { label: 'Party Arrangements', href: '/party-arrangements' },
-            { label: "Valentine's Gift Shop", href: '/valentine-shop' },
-            { label: 'Chocolate Baskets', href: '/chocolate-baskets' },
-            { label: 'Premium Chocolates', href: '/premium-chocolates' },
-            { label: 'Buy Live Plants', href: '/plants' },
             { label: 'All Occasions', href: '/occasions' },
+            { label: 'Fresh Flower Bouquets', href: '/flowers' },
+            { label: 'Rose Bouquets', href: '/roses' },
+            { label: 'Artisan Cakes', href: '/cakes' },
+            { label: 'Flower & Cake Combos', href: '/combos' },
+            { label: 'Gift Hampers', href: '/gift-hampers' },
+            { label: 'Indoor Plants Hyderabad', href: '/plants' },
+            { label: 'Gachibowli Delivery', href: '/flower-delivery-gachibowli' },
           ]}
           guides={[
-            { label: 'Best Flowers for Birthday & Anniversary Gifting', href: '/blog/best-flowers-for-birthday-and-anniversary-gifting' },
+            { label: 'Hyderabad & Secunderabad Delivery Guide', href: '/blog/best-flower-delivery-guide-hyderabad-secunderabad' },
             { label: 'Flower Meanings & Symbolism Gifting Guide', href: '/blog/flower-meanings-and-symbolism-gifting-guide' },
-            { label: 'Flower & Cake Combo Ideas for Midnight Surprises', href: '/blog/flower-and-cake-combo-ideas-for-midnight-surprises' },
           ]}
         />
-      </div>
+      </main>
 
-      {/* Mobile Filter Sheet/Drawer Overlay */}
+      {/* Mobile Filter Drawer */}
       {mobileFiltersOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex justify-end">
-          <div className="fixed inset-0 bg-black/40 backdrop-blur-xs" onClick={() => setMobileFiltersOpen(false)} />
-          <motion.div
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: 'tween', duration: 0.3 }}
-            className="relative z-10 w-full max-w-xs h-full bg-white shadow-2xl p-6 flex flex-col justify-between overflow-y-auto"
+        <div
+          className="fixed inset-0 z-[80] flex justify-end bg-black/50 backdrop-blur-xs lg:hidden"
+          onClick={() => setMobileFiltersOpen(false)}
+        >
+          <div
+            className="h-full w-full max-w-xs overflow-y-auto bg-white p-5 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
           >
-            <div>
-              <div className="flex items-center justify-between pb-4 border-b">
-                <h2 className="font-black text-lg text-slate-950 flex items-center gap-1.5">
-                  <Filter className="h-4.5 w-4.5" /> Filter Options
-                </h2>
-                <Button variant="ghost" size="icon" onClick={() => setMobileFiltersOpen(false)}>
-                  <X className="h-5 w-5" />
-                </Button>
-              </div>
-
-              <div className="py-6 space-y-6">
-                <CardFilters
-                  uniqueTypes={uniqueTypes}
-                  selectedSubcategories={selectedSubcategories}
-                  handleSubcategoryToggle={handleSubcategoryToggle}
-                  priceRange={priceRange}
-                  setPriceRange={setPriceRange}
-                  sameDayOnly={sameDayOnly}
-                  setSameDayOnly={setSameDayOnly}
-                  handleClearFilters={handleClearFilters}
-                  formatPrice={formatPrice}
-                  isPriceOpen={isMobilePriceOpen}
-                  setIsPriceOpen={setIsMobilePriceOpen}
-                />
-              </div>
+            <div className="mb-4 flex items-center justify-between border-b border-stone-200 pb-3">
+              <h3 className="text-base font-bold text-[#1E1B18]">Filter {displayName}</h3>
+              <button
+                type="button"
+                onClick={() => setMobileFiltersOpen(false)}
+                aria-label="Close filters"
+                className="rounded-full p-1.5 text-stone-500 hover:bg-stone-100"
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
 
-            <div className="border-t pt-4">
-              <Button onClick={() => setMobileFiltersOpen(false)} className="w-full bg-slate-900 text-white font-bold h-11">
-                Apply Filters
-              </Button>
+            <CardFilters
+              uniqueTypes={uniqueTypes}
+              selectedSubcategories={selectedSubcategories}
+              handleSubcategoryToggle={handleSubcategoryToggle}
+              priceRange={priceRange}
+              setPriceRange={setPriceRange}
+              sameDayOnly={sameDayOnly}
+              setSameDayOnly={setSameDayOnly}
+              handleClearFilters={handleClearFilters}
+              formatPrice={formatPrice}
+              isPriceOpen={isMobilePriceOpen}
+              setIsPriceOpen={setIsMobilePriceOpen}
+              accentColor={theme.palette.accent}
+            />
+
+            <div className="mt-6">
+              <button
+                type="button"
+                onClick={() => setMobileFiltersOpen(false)}
+                style={{ backgroundColor: theme.palette.accent }}
+                className="w-full rounded-full py-2.5 text-xs font-bold uppercase tracking-wider text-white"
+              >
+                Apply Filters ({filteredAndSortedProducts.length})
+              </button>
             </div>
-          </motion.div>
+          </div>
         </div>
       )}
     </div>
   );
 };
 
-// Sub-component for filters fields (keeps layouts DRY)
-const CardFilters = ({
+interface CardFiltersProps {
+  uniqueTypes: string[];
+  selectedSubcategories: string[];
+  handleSubcategoryToggle: (type: string) => void;
+  priceRange: [number, number];
+  setPriceRange: (val: [number, number]) => void;
+  sameDayOnly: boolean;
+  setSameDayOnly: (val: boolean) => void;
+  handleClearFilters: () => void;
+  formatPrice: (price: number) => string;
+  isPriceOpen: boolean;
+  setIsPriceOpen: (val: boolean) => void;
+  accentColor: string;
+}
+
+const CardFilters: React.FC<CardFiltersProps> = ({
   uniqueTypes,
   selectedSubcategories,
   handleSubcategoryToggle,
@@ -988,81 +1540,78 @@ const CardFilters = ({
   sameDayOnly,
   setSameDayOnly,
   handleClearFilters,
+  formatPrice,
   isPriceOpen,
-  setIsPriceOpen
-}: {
-  uniqueTypes: string[];
-  selectedSubcategories: string[];
-  handleSubcategoryToggle: (type: string) => void;
-  priceRange: [number, number];
-  setPriceRange: (range: [number, number]) => void;
-  sameDayOnly: boolean;
-  setSameDayOnly: (val: boolean) => void;
-  handleClearFilters: () => void;
-  formatPrice: (price: number) => string;
-  isPriceOpen: boolean;
-  setIsPriceOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setIsPriceOpen,
+  accentColor,
 }) => {
   return (
-    <div className="space-y-6">
-      {/* Clear Filters Header */}
-      <div className="flex items-center justify-between">
-        <h3 className="font-bold text-sm uppercase tracking-wider text-slate-900">Filters</h3>
-        {(selectedSubcategories.length > 0 || sameDayOnly || priceRange[0] > PRICE_FILTER_MIN || priceRange[1] < PRICE_FILTER_MAX) && (
+    <div className="space-y-5">
+      <div className="rounded-2xl border border-[#E8DFD6] bg-white p-4 shadow-xs space-y-4">
+        <div className="flex items-center justify-between">
+          <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[#1E1B18]">
+            Refine Selection
+          </h3>
           <button
+            type="button"
             onClick={handleClearFilters}
-            className="text-xs text-rose-600 hover:text-rose-700 font-semibold hover:underline flex items-center gap-0.5"
+            style={{ color: accentColor }}
+            className="text-xs font-semibold hover:underline"
           >
             Clear All
           </button>
+        </div>
+
+        {/* Same-Day Delivery */}
+        <div className="flex items-center gap-2.5 rounded-xl bg-[#FAF8F5] p-3 border border-[#EFE7DE]">
+          <Checkbox
+            id="occasion-same-day"
+            checked={sameDayOnly}
+            onCheckedChange={(checked) => setSameDayOnly(Boolean(checked))}
+          />
+          <Label
+            htmlFor="occasion-same-day"
+            className="text-xs font-semibold text-[#1E1B18] cursor-pointer flex items-center gap-1.5"
+          >
+            <Clock className="h-3.5 w-3.5 text-[#BE185D]" />
+            <span>Same-Day Delivery</span>
+          </Label>
+        </div>
+
+        {/* Category Type Filter */}
+        {uniqueTypes.length > 1 && (
+          <div className="space-y-2.5 pt-2 border-t border-[#EFE7DE]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#7D6E61]">
+              Gift Type
+            </p>
+            <div className="space-y-2 max-h-52 overflow-y-auto pr-1">
+              {uniqueTypes.map((type) => (
+                <div key={type} className="flex items-center gap-2.5">
+                  <Checkbox
+                    id={`occ-type-${type}`}
+                    checked={selectedSubcategories.includes(type)}
+                    onCheckedChange={() => handleSubcategoryToggle(type)}
+                  />
+                  <Label
+                    htmlFor={`occ-type-${type}`}
+                    className="text-xs font-medium text-[#3D3630] capitalize cursor-pointer"
+                  >
+                    {type.replace(/-/g, ' ')}
+                  </Label>
+                </div>
+              ))}
+            </div>
+          </div>
         )}
       </div>
 
-      {/* Delivery Speed */}
-      <div className="space-y-3">
-        <h4 className="font-bold text-xs uppercase tracking-wider text-slate-400">Delivery Speed</h4>
-        <div className="flex items-center gap-2">
-          <Checkbox
-            id="same-day"
-            checked={sameDayOnly}
-            onCheckedChange={checked => setSameDayOnly(Boolean(checked))}
-          />
-          <Label htmlFor="same-day" className="text-xs font-semibold text-slate-700 flex items-center gap-1 cursor-pointer">
-            <Clock className="h-3.5 w-3.5 text-emerald-600" />
-            Same Day Delivery
-          </Label>
-        </div>
-      </div>
-
-      {/* Filter by Category/Gifting Type */}
-      {uniqueTypes.length > 0 && (
-        <div className="space-y-3">
-          <h4 className="font-bold text-xs uppercase tracking-wider text-slate-400">Gift Category</h4>
-          <div className="flex flex-col gap-2.5">
-            {uniqueTypes.map(type => (
-              <div key={type} className="flex items-center gap-2">
-                <Checkbox
-                  id={`type-${type}`}
-                  checked={selectedSubcategories.includes(type)}
-                  onCheckedChange={() => handleSubcategoryToggle(type)}
-                />
-                <Label htmlFor={`type-${type}`} className="text-xs font-semibold text-slate-700 capitalize cursor-pointer">
-                  {type}
-                </Label>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Price Range Slider */}
+      {/* Price Range Filter Card */}
       <PriceRangeFilterCard
+        priceRange={priceRange}
+        setPriceRange={setPriceRange}
         isOpen={isPriceOpen}
-        onToggle={() => setIsPriceOpen(prev => !prev)}
-        minValue={priceRange[0]}
-        maxValue={priceRange[1]}
-        onMinChange={minVal => setPriceRange([minVal, priceRange[1]])}
-        onMaxChange={maxVal => setPriceRange([priceRange[0], maxVal])}
+        setIsOpen={setIsPriceOpen}
+        formatPrice={formatPrice}
       />
     </div>
   );

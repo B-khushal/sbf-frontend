@@ -53,6 +53,8 @@ import {
   type SearchItem,
 } from "@/utils/searchHelper";
 import searchService from "@/services/searchService";
+import productService, { type OccasionData } from "@/services/productService";
+import { resolveOccasionTargetUrl } from "@/data/occasionThemes";
 import { getImageUrl } from "@/config";
 import { getProductDetailsPath } from "@/utils/productRouting";
 import { subscribeCartIconPulse } from "@/utils/cartAnimationBus";
@@ -101,15 +103,16 @@ const POPULAR_SEARCHES = [
 ] as const;
 
 const QUICK_DESTINATIONS = [
+  { label: "All Occasions", href: "/occasions", icon: Sparkles },
   { label: "Same-Day Delivery", href: "/flower-delivery-hyderabad", icon: Truck },
   { label: "Plants Collection", href: "/plants", icon: Leaf },
   { label: "Artisan Cakes", href: "/cakes", icon: Cake },
-  { label: "Curated Combos", href: "/combos", icon: Gift },
 ] as const;
 
 const getNavIcon = (href: string) => {
   const path = href.toLowerCase();
   if (path === "/" || path.includes("/home")) return <Home className="h-4 w-4" />;
+  if (path.includes("/occasion")) return <Sparkles className="h-4 w-4 text-[#BE185D]" />;
   if (path.includes("/shop")) return <ShoppingBag className="h-4 w-4" />;
   if (path.includes("/plants")) return <Leaf className="h-4 w-4" />;
   if (path.includes("/about")) return <Info className="h-4 w-4" />;
@@ -141,8 +144,10 @@ const Navigation: React.FC<NavigationProps> = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [showShopMenu, setShowShopMenu] = useState(false);
+  const [showOccasionsMenu, setShowOccasionsMenu] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [cartPulsing, setCartPulsing] = useState(false);
+  const [navOccasions, setNavOccasions] = useState<OccasionData[]>([]);
 
   // Search state
   const [searchQuery, setSearchQuery] = useState("");
@@ -159,6 +164,7 @@ const Navigation: React.FC<NavigationProps> = () => {
   const searchWrapperRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const shopMenuTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const occasionsMenuTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const isHomePage = pathname === "/";
 
@@ -211,13 +217,69 @@ const Navigation: React.FC<NavigationProps> = () => {
     [navCategories]
   );
 
-  const navItems = useMemo(
-    () =>
-      (headerSettings?.navigationItems || [])
-        .filter((item) => item.enabled)
-        .sort((a, b) => a.order - b.order),
-    [headerSettings?.navigationItems]
-  );
+  const navItems = useMemo(() => {
+    const base = (headerSettings?.navigationItems || [])
+      .filter((item) => item.enabled)
+      .sort((a, b) => a.order - b.order);
+    const hasOccasions = base.some(
+      (item) => item.href === "/occasions" || item.href.toLowerCase() === "/occasions"
+    );
+    if (hasOccasions) return base;
+    // Inject first-class Occasions link right after Shop so every celebration is immediately discoverable
+    const shopIdx = base.findIndex((item) => item.href === "/shop");
+    const insertAt = shopIdx >= 0 ? shopIdx + 1 : 0;
+    const injected = [...base];
+    injected.splice(insertAt, 0, {
+      id: "occasions",
+      label: "Occasions",
+      href: "/occasions",
+      enabled: true,
+      order: insertAt,
+    } as (typeof base)[number]);
+    return injected;
+  }, [headerSettings?.navigationItems]);
+
+  // Load all active occasions from shared cached bundle for navbar + mobile + search discovery
+  useEffect(() => {
+    let mounted = true;
+    const controller = new AbortController();
+    productService
+      .getHomepageOccasionsBundle(2, controller.signal)
+      .then((bundle) => {
+        if (!mounted || controller.signal.aborted) return;
+        const list = Array.isArray(bundle?.occasions)
+          ? bundle.occasions.filter((o) => o && o.isActive !== false && o.slug)
+          : [];
+        if (list.length > 0) setNavOccasions(list);
+      })
+      .catch(() => {
+        if (!mounted || controller.signal.aborted) return;
+        productService
+          .getOccasions(false)
+          .then((list) => {
+            if (!mounted) return;
+            setNavOccasions(
+              Array.isArray(list) ? list.filter((o) => o && o.isActive !== false && o.slug) : []
+            );
+          })
+          .catch(() => {});
+      });
+    return () => {
+      mounted = false;
+      controller.abort();
+    };
+  }, []);
+
+  const matchingOccasions = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (q.length < 2 || navOccasions.length === 0) return [];
+    return navOccasions
+      .filter((o) => {
+        const hay = `${o.name} ${o.slug} ${o.description || ""}`.toLowerCase();
+        return hay.includes(q);
+      })
+      .slice(0, 4);
+  }, [searchQuery, navOccasions]);
 
   const visibleCampaigns = useMemo(
     () =>
@@ -312,6 +374,7 @@ const Navigation: React.FC<NavigationProps> = () => {
       if (event.key === "Escape") {
         setShowUserMenu(false);
         setShowShopMenu(false);
+        setShowOccasionsMenu(false);
         setIsSearchFocused(false);
         setMobileMenuOpen(false);
       }
@@ -569,6 +632,7 @@ const Navigation: React.FC<NavigationProps> = () => {
 
   const openShopMenu = () => {
     if (shopMenuTimerRef.current) clearTimeout(shopMenuTimerRef.current);
+    setShowOccasionsMenu(false);
     setShowShopMenu(true);
   };
 
@@ -577,9 +641,21 @@ const Navigation: React.FC<NavigationProps> = () => {
     shopMenuTimerRef.current = setTimeout(() => setShowShopMenu(false), 150);
   };
 
+  const openOccasionsMenu = () => {
+    if (occasionsMenuTimerRef.current) clearTimeout(occasionsMenuTimerRef.current);
+    setShowShopMenu(false);
+    setShowOccasionsMenu(true);
+  };
+
+  const closeOccasionsMenuDelayed = () => {
+    if (occasionsMenuTimerRef.current) clearTimeout(occasionsMenuTimerRef.current);
+    occasionsMenuTimerRef.current = setTimeout(() => setShowOccasionsMenu(false), 150);
+  };
+
   useEffect(() => {
     return () => {
       if (shopMenuTimerRef.current) clearTimeout(shopMenuTimerRef.current);
+      if (occasionsMenuTimerRef.current) clearTimeout(occasionsMenuTimerRef.current);
     };
   }, []);
 
@@ -867,6 +943,125 @@ const Navigation: React.FC<NavigationProps> = () => {
                                   <Shield className="h-3.5 w-3.5 text-[#164B35]" />
                                   Handcrafted Fresh
                                 </span>
+                              </div>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                }
+
+                if (item.href === "/occasions") {
+                  const occActive = pathname === "/occasions" || pathname.startsWith("/occasions/");
+                  return (
+                    <div
+                      key={item.href}
+                      className="relative"
+                      onMouseEnter={openOccasionsMenu}
+                      onMouseLeave={closeOccasionsMenuDelayed}
+                    >
+                      <Link
+                        to="/occasions"
+                        className={cn(
+                          "inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors whitespace-nowrap",
+                          occActive || showOccasionsMenu
+                            ? "bg-white/20 font-semibold text-white ring-1 ring-white/30"
+                            : "text-white/90 hover:bg-white/15 hover:text-white"
+                        )}
+                      >
+                        <span>{item.label}</span>
+                        <ChevronDown
+                          className={cn(
+                            "h-3.5 w-3.5 text-pink-100/80 transition-transform duration-200",
+                            showOccasionsMenu && "rotate-180 text-white"
+                          )}
+                        />
+                      </Link>
+
+                      <AnimatePresence>
+                        {showOccasionsMenu && (
+                          <motion.div
+                            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 6, scale: 0.985 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 4, scale: 0.985 }}
+                            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                            className="absolute left-0 top-full pt-2.5 z-[65] w-[540px]"
+                          >
+                            <div
+                              style={{
+                                backdropFilter: "blur(24px) saturate(180%)",
+                                WebkitBackdropFilter: "blur(24px) saturate(180%)",
+                              }}
+                              className="overflow-hidden rounded-2xl border border-stone-200/90 bg-white/95 backdrop-blur-2xl shadow-[0_24px_60px_-18px_rgba(30,27,24,0.26)]"
+                            >
+                              <div className="flex items-center justify-between border-b border-stone-100 bg-[#FAF8F5] px-4 py-3">
+                                <div>
+                                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B93860]">
+                                    Celebrations &amp; Campaigns
+                                  </p>
+                                  <p className="text-xs font-semibold text-stone-900">
+                                    All Active Occasions ({navOccasions.length})
+                                  </p>
+                                </div>
+                                <Link
+                                  to="/occasions"
+                                  onClick={() => setShowOccasionsMenu(false)}
+                                  className="inline-flex items-center gap-1 rounded-full bg-[#1E1B18] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#BE185D] transition-colors"
+                                >
+                                  <span>Explore All</span>
+                                  <ArrowRight className="h-3 w-3" />
+                                </Link>
+                              </div>
+
+                              <div className="grid grid-cols-3 gap-1.5 p-3 max-h-[340px] overflow-y-auto">
+                                {navOccasions.map((occ) => {
+                                  const rawImg = occ.coverImage || occ.thumbnail || occ.image || occ.banner || "";
+                                  const thumb = rawImg
+                                    ? getImageUrl(rawImg, { width: 88, height: 88, crop: "fill" })
+                                    : "";
+                                  const occHref = resolveOccasionTargetUrl(occ.slug, { isValentineEnabled });
+                                  return (
+                                    <Link
+                                      key={occ._id || occ.slug}
+                                      to={occHref}
+                                      onClick={() => setShowOccasionsMenu(false)}
+                                      className={cn(
+                                        "group flex items-center gap-2.5 rounded-xl p-2 transition-colors",
+                                        pathname === occHref
+                                          ? "bg-rose-50 text-[#BE185D]"
+                                          : "text-stone-800 hover:bg-[#FAF8F5]"
+                                      )}
+                                    >
+                                      <div className="h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-stone-100 ring-1 ring-black/5">
+                                        {thumb ? (
+                                          <img
+                                            src={thumb}
+                                            alt={occ.name}
+                                            width={36}
+                                            height={36}
+                                            loading="lazy"
+                                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
+                                          />
+                                        ) : (
+                                          <div className="flex h-full w-full items-center justify-center text-rose-500">
+                                            <Sparkles className="h-4 w-4" />
+                                          </div>
+                                        )}
+                                      </div>
+                                      <div className="min-w-0">
+                                        <p className="truncate text-xs font-semibold leading-tight group-hover:text-[#BE185D]">
+                                          {occ.name}
+                                        </p>
+                                        {occ.productCount ? (
+                                          <p className="text-[10px] text-stone-400">
+                                            {occ.productCount} gifts
+                                          </p>
+                                        ) : null}
+                                      </div>
+                                    </Link>
+                                  );
+                                })}
                               </div>
                             </div>
                           </motion.div>
@@ -1334,6 +1529,59 @@ const Navigation: React.FC<NavigationProps> = () => {
 
                   {!isLoadingProducts && searchQuery.trim().length >= 2 && (
                     <>
+                      {matchingOccasions.length > 0 && (
+                        <div className="space-y-1.5 border-b border-stone-100 pb-2.5">
+                          <span className="block px-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#B93860]">
+                            Occasion Campaigns
+                          </span>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                            {matchingOccasions.map((occ) => {
+                              const rawImg = occ.coverImage || occ.thumbnail || occ.image || occ.banner || "";
+                              const thumb = rawImg
+                                ? getImageUrl(rawImg, { width: 88, height: 88, crop: "fill" })
+                                : "";
+                              const occHref = resolveOccasionTargetUrl(occ.slug, { isValentineEnabled });
+                              return (
+                                <Link
+                                  key={occ._id || occ.slug}
+                                  to={occHref}
+                                  onMouseDown={(e) => e.preventDefault()}
+                                  onClick={() => {
+                                    setIsSearchFocused(false);
+                                    setSearchQuery("");
+                                  }}
+                                  className="group flex items-center gap-2.5 rounded-xl border border-rose-100/80 bg-[#FFF9FB] p-2 transition-colors hover:border-rose-300 hover:bg-rose-50/70"
+                                >
+                                  <div className="h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-rose-100">
+                                    {thumb ? (
+                                      <img
+                                        src={thumb}
+                                        alt={occ.name}
+                                        width={36}
+                                        height={36}
+                                        className="h-full w-full object-cover"
+                                      />
+                                    ) : (
+                                      <div className="flex h-full w-full items-center justify-center text-[#BE185D]">
+                                        <Sparkles className="h-4 w-4" />
+                                      </div>
+                                    )}
+                                  </div>
+                                  <div className="min-w-0 flex-1">
+                                    <p className="truncate text-xs font-bold text-stone-900 group-hover:text-[#BE185D]">
+                                      <HighlightMatch text={occ.name} query={searchQuery} />
+                                    </p>
+                                    <p className="text-[10px] text-stone-500">
+                                      Open Occasion Campaign →
+                                    </p>
+                                  </div>
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+
                       {(matchingCategories.length > 0 || dynamicSuggestions.length > 0) && (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           {matchingCategories.length > 0 && (
@@ -1655,6 +1903,61 @@ const Navigation: React.FC<NavigationProps> = () => {
                         </span>
                       </Link>
                     </nav>
+
+                    {/* Visual Shop by Occasion Strip in Mobile Drawer */}
+                    {navOccasions.length > 0 && (
+                      <div className="space-y-2.5 border-t border-stone-100 pt-4">
+                        <div className="flex items-center justify-between px-1">
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#B93860]">
+                            Shop by Occasion ({navOccasions.length})
+                          </p>
+                          <Link
+                            to="/occasions"
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="text-[11px] font-bold text-[#BE185D] hover:underline"
+                          >
+                            View All →
+                          </Link>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2">
+                          {navOccasions.map((occ) => {
+                            const rawImg = occ.coverImage || occ.thumbnail || occ.image || occ.banner || "";
+                            const thumb = rawImg
+                              ? getImageUrl(rawImg, { width: 120, height: 120, crop: "fill" })
+                              : "";
+                            const occHref = resolveOccasionTargetUrl(occ.slug, { isValentineEnabled });
+                            return (
+                              <Link
+                                key={occ._id || occ.slug}
+                                to={occHref}
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-center gap-2 rounded-xl border border-stone-200/80 bg-[#FAF8F5] p-2 transition-colors hover:border-rose-200 hover:bg-rose-50/50"
+                              >
+                                <div className="h-8 w-8 shrink-0 overflow-hidden rounded-lg bg-stone-200">
+                                  {thumb ? (
+                                    <img
+                                      src={thumb}
+                                      alt={occ.name}
+                                      width={32}
+                                      height={32}
+                                      loading="lazy"
+                                      className="h-full w-full object-cover"
+                                    />
+                                  ) : (
+                                    <div className="flex h-full w-full items-center justify-center text-[#BE185D]">
+                                      <Sparkles className="h-3.5 w-3.5" />
+                                    </div>
+                                  )}
+                                </div>
+                                <span className="truncate text-xs font-semibold text-stone-800">
+                                  {occ.name}
+                                </span>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
 
                     {/* Collections Quick Chips */}
                     {curatedShopCollections.length > 0 && (

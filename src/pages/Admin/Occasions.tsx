@@ -23,6 +23,7 @@ import {
   PartyPopper,
   Home,
   CheckCircle2,
+  ExternalLink,
 } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
 import productService, { OccasionData } from '@/services/productService';
@@ -59,6 +60,7 @@ const AdminOccasions: React.FC = () => {
   // Form State
   const [formName, setFormName] = useState('');
   const [formSlug, setFormSlug] = useState('');
+  const [formDescription, setFormDescription] = useState('');
   const [formIcon, setFormIcon] = useState('Gift');
   const [formBanner, setFormBanner] = useState('');
   const [formThumbnail, setFormThumbnail] = useState('');
@@ -87,7 +89,7 @@ const AdminOccasions: React.FC = () => {
   const fetchOccasions = async () => {
     try {
       setLoading(true);
-      const res = await productService.getOccasions();
+      const res = await productService.getAdminOccasions();
       setOccasions(res || []);
     } catch (err: any) {
       console.error('Error fetching occasions:', err);
@@ -124,6 +126,7 @@ const AdminOccasions: React.FC = () => {
     setEditingOccasion(null);
     setFormName('');
     setFormSlug('');
+    setFormDescription('');
     setFormIcon('Gift');
     setFormBanner('');
     setFormThumbnail('');
@@ -141,6 +144,7 @@ const AdminOccasions: React.FC = () => {
     setEditingOccasion(occ);
     setFormName(occ.name);
     setFormSlug(occ.slug || '');
+    setFormDescription(occ.description || '');
     setFormIcon(occ.icon || 'Gift');
     setFormBanner(occ.banner || '');
     setFormThumbnail(occ.thumbnail || '');
@@ -201,6 +205,7 @@ const AdminOccasions: React.FC = () => {
     const payload: Partial<OccasionData> = {
       name: formName,
       slug: formSlug || undefined,
+      description: formDescription || undefined,
       icon: formIcon,
       banner: formBanner,
       thumbnail: formThumbnail,
@@ -526,6 +531,17 @@ const AdminOccasions: React.FC = () => {
                     </TableCell>
                     <TableCell className="text-right pr-6">
                       <div className="flex justify-end gap-1.5">
+                        {occ.slug && (
+                          <a
+                            href={`/occasions/${occ.slug}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title={`View ${occ.name} campaign`}
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-emerald-600 shadow-xs hover:bg-emerald-50 transition-colors"
+                          >
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </a>
+                        )}
                         <SoftButton
                           variant="default"
                           size="icon"
@@ -593,6 +609,19 @@ const AdminOccasions: React.FC = () => {
                   value={formSlug}
                   onChange={(e) => setFormSlug(e.target.value)}
                   className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200/70 dark:border-slate-800 bg-[#edf1f7] dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-mono shadow-[inset_2px_2px_4px_rgba(163,177,198,0.25),inset_-2px_-2px_4px_rgba(255,255,255,0.8)] focus:outline-none focus:ring-1 focus:ring-rose-500"
+                />
+              </div>
+
+              <div className="space-y-1 md:col-span-2">
+                <Label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  Campaign Description
+                </Label>
+                <textarea
+                  rows={2}
+                  placeholder="Emotional hero description shown on the campaign page & occasion card..."
+                  value={formDescription}
+                  onChange={(e) => setFormDescription(e.target.value)}
+                  className="w-full p-2.5 text-xs rounded-xl border border-slate-200/70 dark:border-slate-800 bg-[#edf1f7] dark:bg-slate-950 text-slate-800 dark:text-slate-100 shadow-[inset_2px_2px_4px_rgba(163,177,198,0.25),inset_-2px_-2px_4px_rgba(255,255,255,0.8)] focus:outline-none focus:ring-1 focus:ring-rose-500"
                 />
               </div>
 
