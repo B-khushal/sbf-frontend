@@ -124,7 +124,7 @@ export const TARGET_CATEGORY_SEO: Record<string, {
       },
       {
         title: "Same-Day & Midnight Fresh Flower Delivery Across Hyderabad",
-        body: "Order before 6:00 PM IST for same-day standard flower delivery (9:00 AM – 9:00 PM) across Hyderabad and Secunderabad—including Gachibowli, Banjara Hills, Jubilee Hills, and Madhapur—or schedule our 11:00 PM – 11:59 PM midnight slot. Enjoy free standard delivery on your first order and orders ₹999+."
+        body: "Order before 8:00 PM IST for same-day standard flower delivery (9:00 AM – 9:00 PM) across Hyderabad and Secunderabad—including Gachibowli, Banjara Hills, Jubilee Hills, and Madhapur—or schedule our 11:00 PM – 11:59 PM midnight slot. Enjoy free standard delivery on your first order and orders ₹999+."
       }
     ]
   },
@@ -139,7 +139,7 @@ export const TARGET_CATEGORY_SEO: Record<string, {
         body: "Sort handcrafted roses, lilies, orchids, carnations, and mixed bouquets by price, shade, or occasion—from thoughtful wraps under ₹1,000 to grand 50- and 100-stem arrangements."
       },
       {
-        title: "Same-Day Before 6:00 PM & Midnight Delivery Across Hyderabad & Secunderabad",
+        title: "Same-Day Before 8:00 PM & Midnight Delivery Across Hyderabad & Secunderabad",
         body: "Every bouquet is prepared fresh at our Mehdipatnam studio (PIN 500006) with hydration packs and a complimentary printed message card. Free standard delivery applies on your first order and orders ₹999+."
       }
     ]
@@ -293,7 +293,7 @@ export const TARGET_CATEGORY_SEO: Record<string, {
       },
       {
         title: "Birthday Cake Combos, Gift Baskets & Midnight Surprises",
-        body: "Pair fresh birthday blooms with Chocolate Truffle, Red Velvet, Black Forest, or fruit celebration cakes, chocolate gift hampers, and a complimentary personalized greeting card. Same-day orders placed before 6:00 PM IST and 11:00 PM–11:59 PM midnight slots are hand-delivered from our Mehdipatnam studio."
+        body: "Pair fresh birthday blooms with Chocolate Truffle, Red Velvet, Black Forest, or fruit celebration cakes, chocolate gift hampers, and a complimentary personalized greeting card. Same-day orders placed before 8:00 PM IST and 11:00 PM–11:59 PM midnight slots are hand-delivered from our Mehdipatnam studio."
       }
     ]
   },
@@ -325,7 +325,7 @@ export const TARGET_CATEGORY_SEO: Record<string, {
       },
       {
         title: "Same-Day Lily Delivery Across Hyderabad & Secunderabad",
-        body: "Ideal for birthdays, anniversaries, housewarmings, and respectful sympathy gestures. Order before 6:00 PM IST for same-day delivery across Banjara Hills, Jubilee Hills, Gachibowli, Madhapur, and Secunderabad."
+        body: "Ideal for birthdays, anniversaries, housewarmings, and respectful sympathy gestures. Order before 8:00 PM IST for same-day delivery across Banjara Hills, Jubilee Hills, Gachibowli, Madhapur, and Secunderabad."
       }
     ]
   },
@@ -485,7 +485,7 @@ export const TARGET_CATEGORY_SEO: Record<string, {
       },
       {
         title: "Reliable Same-Day & Midnight Online Gift Delivery in Hyderabad",
-        body: "Place your order before 6:00 PM IST for same-day hand delivery across Gachibowli, Jubilee Hills, Banjara Hills, Madhapur, and Secunderabad, with free standard delivery on your first order and orders ₹999+."
+        body: "Place your order before 8:00 PM IST for same-day hand delivery across Gachibowli, Jubilee Hills, Banjara Hills, Madhapur, and Secunderabad, with free standard delivery on your first order and orders ₹999+."
       }
     ]
   },

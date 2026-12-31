@@ -681,7 +681,7 @@ export const HyderabadDeliveryPage: React.FC = () => {
                 Send Fresh Flowers & Cakes to Hyderabad Today
               </h3>
               <p className="text-xs text-rose-100 mt-2 leading-relaxed">
-                Free delivery on your first order. Order before 6:00 PM for guaranteed same-day doorstep delivery.
+                Free delivery on your first order. Order before 8:00 PM for guaranteed same-day doorstep delivery.
               </p>
               <Link
                 to="/shop"

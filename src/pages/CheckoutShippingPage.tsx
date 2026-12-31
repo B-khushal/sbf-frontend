@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { isSameDay, isValid, startOfDay } from 'date-fns';
+import { addDays, format, isBefore, isSameDay, isValid, startOfDay } from 'date-fns';
 import {
   ArrowLeft,
   ArrowRight,
@@ -180,21 +180,34 @@ const CheckoutShippingPage: React.FC = () => {
   const [serviceability, setServiceability] = useState<PincodeServiceability | null>(null);
   const [checkingServiceability, setCheckingServiceability] = useState<boolean>(false);
 
-  // Delivery Date & Time Slot state
+  const getIstNow = (): Date => {
+    const now = new Date();
+    const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+    return new Date(utc + 5.5 * 3600000);
+  };
+
+  // Delivery Date & Time Slot state (IST-aware so orders from any timezone match Hyderabad studio cutoff)
   const [selectedDate, setSelectedDate] = useState<Date>(() => {
+    const istNow = getIstNow();
+    const istToday = startOfDay(istNow);
+    const istHour = istNow.getHours() + istNow.getMinutes() / 60;
+    const defaultDate = istHour >= 20 ? addDays(istToday, 1) : istToday;
+
     try {
       const info = localStorage.getItem('shippingInfo');
       if (info) {
         const parsed = JSON.parse(info);
         if (parsed.selectedDate) {
-          const d = new Date(parsed.selectedDate);
-          if (isValid(d)) return startOfDay(d);
+          const d = startOfDay(new Date(parsed.selectedDate));
+          if (isValid(d) && !isBefore(d, defaultDate)) {
+            return d;
+          }
         }
       }
     } catch {
       // Ignore malformed stored date
     }
-    return startOfDay(new Date());
+    return defaultDate;
   });
 
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(() => {
@@ -966,7 +979,7 @@ const CheckoutShippingPage: React.FC = () => {
       giftPackaging: false,
       giftPackagingFee: 0,
       isFirstOrderFreeDelivery: deliveryCalculation?.isFirstOrderFreeDelivery ?? false,
-      selectedDate: selectedDate.toISOString(),
+      selectedDate: `${format(selectedDate, 'yyyy-MM-dd')}T12:00:00+05:30`,
       includeGreetingCard,
       cardRecipient: cardRecipient.trim() || (deliveryOption === 'gift' ? recipientName : ''),
       cardSender: cardSender.trim() || (deliveryOption === 'gift' ? cleanSenderName : ''),
@@ -1048,6 +1061,22 @@ const CheckoutShippingPage: React.FC = () => {
         variant: 'destructive',
         title: 'Select a Delivery Time Slot',
         description: 'Please choose your preferred delivery time slot.',
+      });
+      return false;
+    }
+
+    // Re-verify 8:00 PM IST same-day cutoff right before entering payment page
+    const istNow = getIstNow();
+    const istToday = startOfDay(istNow);
+    const istHour = istNow.getHours() + istNow.getMinutes() / 60;
+    if (isSameDay(startOfDay(selectedDate), istToday) && istHour >= 20) {
+      const tomorrow = addDays(istToday, 1);
+      setSelectedDate(tomorrow);
+      scheduleSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      toast({
+        variant: 'destructive',
+        title: 'Same-Day Cutoff Passed (8:00 PM IST)',
+        description: 'Same-day delivery is closed after 8:00 PM IST. We have switched your date to tomorrow — please confirm your slot and continue.',
       });
       return false;
     }

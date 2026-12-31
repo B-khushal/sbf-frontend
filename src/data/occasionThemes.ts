@@ -122,7 +122,7 @@ export const OCCASION_THEMES: Record<string, OccasionDesignTheme> = {
       },
       {
         title: 'Punctual Evening & Midnight Slots',
-        detail: 'Same-day delivery before 6 PM IST or Midnight Express between 11 PM and midnight.',
+        detail: 'Same-day delivery before 8 PM IST or Midnight Express between 11 PM and midnight.',
       },
     ],
     palette: {
@@ -293,7 +293,7 @@ export const OCCASION_THEMES: Record<string, OccasionDesignTheme> = {
       },
       {
         title: 'Same-Day Office Delivery',
-        detail: 'Order before 6 PM IST for direct hand-delivery to business parks and residences.',
+        detail: 'Order before 8 PM IST for direct hand-delivery to business parks and residences.',
       },
     ],
     palette: {
@@ -937,7 +937,7 @@ export const getOccasionDesignTheme = (
       },
       {
         title: 'Same-Day & Midnight Slots',
-        detail: 'Order before 6:00 PM IST for same-day delivery across Hyderabad & Secunderabad.',
+        detail: 'Order before 8:00 PM IST for same-day delivery across Hyderabad & Secunderabad.',
       },
       {
         title: 'Complimentary Message Card',

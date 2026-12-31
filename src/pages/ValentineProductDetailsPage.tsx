@@ -1354,7 +1354,7 @@ const ValentineProductDetailsPage: React.FC = () => {
                       {isSelectedDateToday ? 'Same Day Standard' : 'Standard Delivery'}
                     </p>
                     <p className="text-[11px] text-slate-500 font-normal">
-                      {isSelectedDateToday ? '9 AM - 9 PM • Cutoff 6:00 PM' : '9 AM - 9 PM • All Day Delivery'}
+                      {isSelectedDateToday ? '9 AM - 9 PM • Cutoff 8:00 PM' : '9 AM - 9 PM • All Day Delivery'}
                     </p>
                   </div>
                 </button>

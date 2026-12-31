@@ -226,7 +226,7 @@ export const HomeSeoSection: React.FC = () => {
               July 2006. Whether you are looking for a dependable online florist in Hyderabad for fresh flower
               bouquets, long-stem Dutch roses, exotic orchids, freshly baked cakes, luxury gift hampers, or live indoor
               and outdoor plants, every order is handcrafted fresh. Enjoy reliable same-day flower delivery (order
-              before 6:00 PM IST), fixed-time slots, and midnight delivery across Hyderabad and Secunderabad including
+              before 8:00 PM IST), fixed-time slots, and midnight delivery across Hyderabad and Secunderabad including
               Gachibowli, Banjara Hills, Jubilee Hills, and Madhapur.
             </p>
             {homeOverride?.bodySections && homeOverride.bodySections.length > 0 && (
@@ -452,7 +452,7 @@ export const HomeSeoSection: React.FC = () => {
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
                 Dependable <strong className="font-semibold text-slate-800">Valentine flower delivery Hyderabad</strong> and
-                Secunderabad wide. Order before 6:00 PM IST for{' '}
+                Secunderabad wide. Order before 8:00 PM IST for{' '}
                 <strong className="font-semibold text-slate-800">same day Valentine flower delivery Hyderabad</strong> (9 AM – 9 PM)
                 or before 9:00 PM IST for Midnight Express surprises.
               </p>
@@ -560,7 +560,7 @@ export const HomeSeoSection: React.FC = () => {
             </h2>
             <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
               Operating from our studio in Mehdipatnam, Hyderabad since July 2006, Spring Blossoms Florist delivers
-              orders directly across serviceable Hyderabad and Secunderabad pin codes. Orders placed before 6:00 PM IST
+              orders directly across serviceable Hyderabad and Secunderabad pin codes. Orders placed before 8:00 PM IST
               are eligible for same-day standard delivery (9:00 AM – 9:00 PM), subject to availability and location.
             </p>
           </div>
@@ -572,7 +572,7 @@ export const HomeSeoSection: React.FC = () => {
                   <span className="px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-800 inline-flex items-center gap-1">
                     <MapPin className="w-3.5 h-3.5" /> Hyderabad City
                   </span>
-                  <span className="text-xs font-medium text-slate-500">Same-Day Before 6 PM IST</span>
+                  <span className="text-xs font-medium text-slate-500">Same-Day Before 8 PM IST</span>
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2">
                   Flower, Cake &amp; Plant Delivery in Hyderabad
@@ -690,7 +690,7 @@ export const HomeSeoSection: React.FC = () => {
               </div>
               <h3 className="text-base font-bold text-slate-900">Local Hand Delivery</h3>
               <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Same-day (order before 6:00 PM IST), fixed-time, and midnight delivery across Hyderabad and Secunderabad
+                Same-day (order before 8:00 PM IST), fixed-time, and midnight delivery across Hyderabad and Secunderabad
                 with free delivery on first orders and ₹999+.
               </p>
             </div>

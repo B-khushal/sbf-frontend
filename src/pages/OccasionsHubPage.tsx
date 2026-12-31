@@ -33,7 +33,7 @@ const OCCASION_HUB_FAQS = [
   },
   {
     q: 'Can I order same-day occasion flowers in Hyderabad and Secunderabad?',
-    a: 'Yes. Place your order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM) across serviceable Hyderabad and Secunderabad PIN codes—including Gachibowli, Banjara Hills, Jubilee Hills, Madhapur, HITEC City, and Kondapur. First-time orders qualify for free standard delivery.',
+    a: 'Yes. Place your order before 8:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM) across serviceable Hyderabad and Secunderabad PIN codes—including Gachibowli, Banjara Hills, Jubilee Hills, Madhapur, HITEC City, and Kondapur. First-time orders qualify for free standard delivery.',
   },
   {
     q: 'Do you offer midnight flower delivery for birthdays, anniversaries, and festivals?',

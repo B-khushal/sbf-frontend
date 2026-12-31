@@ -41,7 +41,7 @@ const FAQS_SEC = [
   },
   {
     q: "Can I get same-day flower delivery in Secunderabad?",
-    a: "Absolutely. Same-day delivery is available across all Secunderabad postal codes for orders placed during our daytime business hours (9:00 AM - 6:00 PM). Freshly arranged bouquets and baked cakes are dispatched for swift, prompt arrival."
+    a: "Absolutely. Same-day delivery is available across all Secunderabad postal codes for orders placed during our daytime business hours (9:00 AM - 8:00 PM). Freshly arranged bouquets and baked cakes are dispatched for swift, prompt arrival."
   },
   {
     q: "How much are the delivery charges for Secunderabad?",

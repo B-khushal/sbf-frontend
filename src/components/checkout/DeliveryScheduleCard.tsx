@@ -94,6 +94,14 @@ export const DeliveryScheduleCard: React.FC<DeliveryScheduleCardProps> = ({
 
   const [holidays, setHolidays] = useState<Holiday[]>([]);
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+  const [clockTick, setClockTick] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setClockTick((t) => t + 1);
+    }, 60000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const hasValentine = items.some((item) => item.productType === 'valentine' || item.isValentineProduct);
   const valentineItems = items.filter((item) => item.productType === 'valentine' || item.isValentineProduct);
@@ -109,7 +117,7 @@ export const DeliveryScheduleCard: React.FC<DeliveryScheduleCardProps> = ({
     return common.map((d) => d.trim().toLowerCase());
   }, [valentineItems]);
 
-  const today = useMemo(() => startOfDay(new Date()), []);
+  const today = useMemo(() => startOfDay(getIstNow()), [clockTick]);
   const maxDeliveryDate = useMemo(() => addDays(today, 90), [today]);
 
   useEffect(() => {
@@ -142,9 +150,9 @@ export const DeliveryScheduleCard: React.FC<DeliveryScheduleCardProps> = ({
     };
   }, [today, maxDeliveryDate]);
 
-  const istNow = getIstNow();
+  const istNow = useMemo(() => getIstNow(), [clockTick]);
   const currentIstHour = istNow.getHours() + istNow.getMinutes() / 60;
-  const isAfterSameDayCutoff = currentIstHour >= 18;
+  const isAfterSameDayCutoff = currentIstHour >= 20;
 
   const isHolidayDate = (candidate: Date): Holiday | null => {
     const norm = startOfDay(candidate);
@@ -157,10 +165,8 @@ export const DeliveryScheduleCard: React.FC<DeliveryScheduleCardProps> = ({
 
     if (isSameDay(norm, today)) {
       if (hasNoSameDayItem) return true;
-      // Allow today until midnight cutoff (8 PM) if midnight slot is enabled, else 6 PM
-      const midnightAllowed = valSettings?.midnightEnabled !== false;
-      const latestTodayCutoff = midnightAllowed ? 20 : 18;
-      if (currentIstHour >= latestTodayCutoff) return true;
+      // Same-day and midnight delivery cutoff is 8:00 PM IST
+      if (currentIstHour >= 20) return true;
     }
 
     const isValWeek = norm.getMonth() === 1 && norm.getDate() >= 8 && norm.getDate() <= 15;
@@ -193,7 +199,7 @@ export const DeliveryScheduleCard: React.FC<DeliveryScheduleCardProps> = ({
         cursor = addDays(cursor, 1);
       }
     }
-  }, [holidays, hasNoSameDayItem, hasValentine]);
+  }, [holidays, hasNoSameDayItem, hasValentine, isAfterSameDayCutoff, today]);
 
   const horizontalDates = useMemo(() => {
     return Array.from({ length: 14 }, (_, idx) => addDays(today, idx));
@@ -213,8 +219,8 @@ export const DeliveryScheduleCard: React.FC<DeliveryScheduleCardProps> = ({
         label: isSelectedDateToday ? 'Same-Day Standard' : 'Standard Delivery',
         time: '9:00 AM – 9:00 PM',
         extraCharge: standardAndFixedFee,
-        cutoffHour: 18,
-        description: isSelectedDateToday ? 'Order before 6:00 PM IST' : 'Flexible all-day delivery',
+        cutoffHour: 20,
+        description: isSelectedDateToday ? 'Order before 8:00 PM IST' : 'Flexible all-day delivery',
         icon: <Truck className="h-4 w-4" />,
         badge: 'Popular',
       },
@@ -280,6 +286,9 @@ export const DeliveryScheduleCard: React.FC<DeliveryScheduleCardProps> = ({
 
   const isSlotAvailableForDate = (slot: ResolvedSlot): boolean => {
     if (!isSelectedDateToday) return true;
+    if (slot.id === 'same_day' || slot.id === 'midnight') {
+      return currentIstHour < slot.cutoffHour;
+    }
     return currentIstHour < slot.cutoffHour - 0.25;
   };
 
@@ -290,12 +299,25 @@ export const DeliveryScheduleCard: React.FC<DeliveryScheduleCardProps> = ({
   );
 
   useEffect(() => {
-    if (availableSlots.length === 0) return;
+    if (availableSlots.length === 0) {
+      // If no slots remain for today (e.g. clock crossed 8:00 PM IST), advance cleanly to next available date
+      if (isSelectedDateToday) {
+        let cursor = addDays(today, 1);
+        while (cursor <= maxDeliveryDate) {
+          if (!isDateDisabled(cursor)) {
+            onSelectDate(cursor);
+            break;
+          }
+          cursor = addDays(cursor, 1);
+        }
+      }
+      return;
+    }
     const isCurrentValid = availableSlots.some((s) => s.id === selectedSlot);
     if (!selectedSlot || !isCurrentValid) {
       onSelectSlot(availableSlots[0].id);
     }
-  }, [availableSlots, selectedSlot, onSelectSlot]);
+  }, [availableSlots, selectedSlot, onSelectSlot, isSelectedDateToday, today, maxDeliveryDate]);
 
   return (
     <div
@@ -331,7 +353,7 @@ export const DeliveryScheduleCard: React.FC<DeliveryScheduleCardProps> = ({
         <div className="flex items-start gap-2.5 rounded-xl border border-[#EFE3CE] bg-[#FBF7F0] px-3.5 py-2.5 text-xs text-[#7D581B]">
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-[#B8862D]" />
           <p>
-            Same-day standard delivery cut-off (6:00 PM IST) has passed. Midnight Express (until 8:00 PM) or next-day slots are available.
+            Same-day delivery cut-off (8:00 PM IST) has passed for today. Next-day delivery slots are available starting 9:00 AM IST.
           </p>
         </div>
       )}

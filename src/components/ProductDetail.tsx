@@ -2107,7 +2107,7 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
                 </div>
                 <div>
                   <h4 className="text-xs font-bold text-slate-800 dark:text-slate-250">Same Day</h4>
-                  <p className="text-[10px] text-slate-400 dark:text-slate-500">Order before 6 PM</p>
+                  <p className="text-[10px] text-slate-400 dark:text-slate-500">Order before 8 PM</p>
                 </div>
               </div>
             </div>
@@ -2152,8 +2152,8 @@ const ProductDetail = ({ product, onAddToCart, onReviewSubmit }: ProductDetailPr
                   .replace(/\*([^*\n]+)\*/g, '$1')
                   .trim();
                 const studioNote = productIntent.isPlant
-                  ? `${product.title} is hand-selected, groomed, and potted fresh at Spring Blossoms Florist (Mehdipatnam studio, Hyderabad 500006). Includes a complimentary printed message card and hand-delivery across Hyderabad & Secunderabad (order before 6:00 PM IST for same-day standard delivery; free on your 1st order).`
-                  : `${product.title} is freshly handcrafted to order at Spring Blossoms Florist's Mehdipatnam studio (Hyderabad 500006) using seasonal blooms and protective hydration wrapping. Includes a complimentary printed message card with same-day delivery across Hyderabad & Secunderabad (order before 6:00 PM IST) and Midnight Express delivery (10:00 PM – 12:00 AM IST, order before 8:00 PM IST).`;
+                  ? `${product.title} is hand-selected, groomed, and potted fresh at Spring Blossoms Florist (Mehdipatnam studio, Hyderabad 500006). Includes a complimentary printed message card and hand-delivery across Hyderabad & Secunderabad (order before 8:00 PM IST for same-day standard delivery; free on your 1st order).`
+                  : `${product.title} is freshly handcrafted to order at Spring Blossoms Florist's Mehdipatnam studio (Hyderabad 500006) using seasonal blooms and protective hydration wrapping. Includes a complimentary printed message card with same-day delivery across Hyderabad & Secunderabad (order before 8:00 PM IST) and Midnight Express delivery (10:00 PM – 12:00 AM IST, order before 8:00 PM IST).`;
                 const fullDescription =
                   rawDesc.length >= 100
                     ? rawDesc

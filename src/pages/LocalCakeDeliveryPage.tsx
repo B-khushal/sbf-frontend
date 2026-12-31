@@ -432,7 +432,7 @@ export const LocalCakeDeliveryPage: React.FC<LocalCakeDeliveryPageProps> = ({
                 </div>
                 <div className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-amber-200/80">
                   <Clock className="w-4 h-4 text-amber-700" />
-                  <span>Same-Day (Before 6 PM IST) &amp; Midnight</span>
+                  <span>Same-Day (Before 8 PM IST) &amp; Midnight</span>
                 </div>
               </div>
 
@@ -719,7 +719,7 @@ export const LocalCakeDeliveryPage: React.FC<LocalCakeDeliveryPageProps> = ({
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <span>
-                    <strong className="text-slate-800">Same-Day Standard (9 AM – 9 PM):</strong> Order before 6:00 PM IST. Free on 1st order &amp; orders ₹999+ (₹150 below ₹999).
+                    <strong className="text-slate-800">Same-Day Standard (9 AM – 9 PM):</strong> Order before 8:00 PM IST. Free on 1st order &amp; orders ₹999+ (₹150 below ₹999).
                   </span>
                 </li>
                 <li className="flex items-start gap-2">

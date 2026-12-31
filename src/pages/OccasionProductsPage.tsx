@@ -85,7 +85,7 @@ export const OCCASION_SEO_MAP: Record<string, OccasionSeoConfig> = {
     keywords: ['romance', 'romantic', 'love', 'rose', 'red rose', 'valentine', 'anniversary'],
     introHeading: 'Handcrafted Romantic Flowers & Midnight Surprises in Hyderabad',
     introBody:
-      'Make every romantic gesture unforgettable with long-stemmed Dutch red roses, heart-shaped rose arrangements, Ferrero Rocher chocolate bouquets, and fresh cake combos styled daily at our Mehdipatnam studio. Order before 6:00 PM IST for same-day delivery across Hyderabad and Secunderabad, or choose our midnight delivery slot.',
+      'Make every romantic gesture unforgettable with long-stemmed Dutch red roses, heart-shaped rose arrangements, Ferrero Rocher chocolate bouquets, and fresh cake combos styled daily at our Mehdipatnam studio. Order before 8:00 PM IST for same-day delivery across Hyderabad and Secunderabad, or choose our midnight delivery slot.',
     faqs: [
       {
         q: 'Which romantic flowers are most popular for delivery in Hyderabad?',
@@ -113,7 +113,7 @@ export const OCCASION_SEO_MAP: Record<string, OccasionSeoConfig> = {
     faqs: [
       {
         q: 'Can I send birthday flowers and cake together on the same day in Hyderabad?',
-        a: 'Yes. Place your order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM) across Hyderabad and Secunderabad—or select Midnight Express (order before 8:00 PM IST, ₹300).',
+        a: 'Yes. Place your order before 8:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM) across Hyderabad and Secunderabad—or select Midnight Express (order before 8:00 PM IST, ₹300).',
       },
       {
         q: 'What are the best birthday flowers to gift in Hyderabad?',
@@ -137,7 +137,7 @@ export const OCCASION_SEO_MAP: Record<string, OccasionSeoConfig> = {
     faqs: [
       {
         q: 'How quickly can sympathy flowers or condolence wreaths be delivered in Hyderabad?',
-        a: 'Orders placed before 6:00 PM IST qualify for same-day delivery across Hyderabad and Secunderabad. For urgent memorial timings, call our studio directly at +91 99496 83222.',
+        a: 'Orders placed before 8:00 PM IST qualify for same-day delivery across Hyderabad and Secunderabad. For urgent memorial timings, call our studio directly at +91 99496 83222.',
       },
       {
         q: 'Which flowers are appropriate for condolences in Hyderabad?',
@@ -248,7 +248,7 @@ export const OCCASION_SEO_MAP: Record<string, OccasionSeoConfig> = {
       },
       {
         q: 'How far in advance should I book custom wedding floral gifts?',
-        a: 'Standard wedding bouquets and baskets are available for same-day delivery before 6:00 PM IST. For large custom floral towers or bespoke event orders, call +91 99496 83222 at least 24 hours ahead.',
+        a: 'Standard wedding bouquets and baskets are available for same-day delivery before 8:00 PM IST. For large custom floral towers or bespoke event orders, call +91 99496 83222 at least 24 hours ahead.',
       },
     ],
   },
@@ -305,7 +305,7 @@ export const OCCASION_SEO_MAP: Record<string, OccasionSeoConfig> = {
       },
       {
         q: "Is same-day Mother's Day delivery available in Hyderabad?",
-        a: "Yes. Orders placed before 6:00 PM IST qualify for same-day delivery across Hyderabad and Secunderabad—we recommend booking early on Mother's Day weekend for preferred slots.",
+        a: "Yes. Orders placed before 8:00 PM IST qualify for same-day delivery across Hyderabad and Secunderabad—we recommend booking early on Mother's Day weekend for preferred slots.",
       },
     ],
   },
@@ -421,7 +421,7 @@ export const OCCASION_SEO_MAP: Record<string, OccasionSeoConfig> = {
       },
       {
         q: 'Is Christmas Eve and Christmas Day delivery available in Hyderabad?',
-        a: 'Yes. Our studio operates 7 days a week (8:00 AM – 11:00 PM) with same-day standard delivery (before 6:00 PM IST) and midnight delivery slots across Hyderabad and Secunderabad.',
+        a: 'Yes. Our studio operates 7 days a week (8:00 AM – 11:00 PM) with same-day standard delivery (before 8:00 PM IST) and midnight delivery slots across Hyderabad and Secunderabad.',
       },
     ],
   },
@@ -1346,7 +1346,7 @@ const OccasionCampaignView: React.FC<OccasionCampaignViewProps> = ({
                 </span>
                 <div>
                   <p className="font-bold text-[#1E1B18]">Same-Day &amp; Midnight Slots</p>
-                  <p className="text-xs text-[#645C54]">Order by 6 PM IST · Midnight by 8 PM</p>
+                  <p className="text-xs text-[#645C54]">Order by 8 PM IST · Midnight by 8 PM</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">

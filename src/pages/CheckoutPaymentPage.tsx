@@ -259,7 +259,9 @@ const CheckoutPaymentPage: React.FC = () => {
         cardMessage: shippingInfo.cardMessage || shippingInfo.giftMessage || '',
         cardSender: shippingInfo.cardSender || '',
         cardRecipient: shippingInfo.cardRecipient || '',
-        deliveryDate: shippingInfo.selectedDate ? new Date(shippingInfo.selectedDate) : new Date(),
+        deliveryDate: shippingInfo.selectedDate
+          ? new Date(shippingInfo.selectedDate).toISOString()
+          : new Date().toISOString(),
         timeSlot: shippingInfo.selectedTimeSlot || shippingInfo.timeSlot || 'same_day',
         deliveryType: shippingInfo.deliveryType || 'Standard Delivery',
         surpriseDelivery: Boolean(shippingInfo.surpriseDelivery),

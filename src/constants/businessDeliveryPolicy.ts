@@ -36,8 +36,8 @@ export const DELIVERY_POLICY = {
   serviceAreaLabel: 'Hyderabad and Secunderabad, Telangana',
   serviceCities: ['Hyderabad', 'Secunderabad'] as const,
   serviceablePincodesCount: 94,
-  sameDayCutoffTime: '6:00 PM IST',
-  sameDayCutoffHour: 18,
+  sameDayCutoffTime: '8:00 PM IST',
+  sameDayCutoffHour: 20,
   midnightCutoffTime: '8:00 PM IST',
   midnightCutoffHour: 20,
   standardWindow: '9:00 AM – 9:00 PM IST',
@@ -54,7 +54,7 @@ export const DELIVERY_POLICY = {
   },
   freeDeliverySummary: 'Free delivery on your 1st order for all customers',
   standardDeliverySummary:
-    'Same-day standard delivery (9:00 AM – 9:00 PM IST) for orders placed before 6:00 PM IST — ₹150 (free on your 1st order)',
+    'Same-day standard delivery (9:00 AM – 9:00 PM IST) for orders placed before 8:00 PM IST — ₹150 (free on your 1st order)',
   midnightDeliverySummary:
     'Midnight Express delivery (10:00 PM – 12:00 AM IST) for orders placed before 8:00 PM IST — ₹300 (free on your 1st order)',
 } as const;

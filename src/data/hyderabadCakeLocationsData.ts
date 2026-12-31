@@ -60,12 +60,12 @@ export const CAKE_CITY_HUBS: Record<'hyderabad' | 'secunderabad', CakeLocationCo
     badge: 'Same-Day & Midnight Cake Delivery Across Hyderabad',
     title: 'Cake Delivery in Hyderabad | Online Birthday & Anniversary Cakes | SB Florist',
     metaDescription:
-      'Order fresh Chocolate, Red Velvet, Black Forest, Butterscotch, Pineapple & Strawberry cakes online in Hyderabad. Same-day (before 6 PM IST) & midnight delivery, plus flower-and-cake combos.',
+      'Order fresh Chocolate, Red Velvet, Black Forest, Butterscotch, Pineapple & Strawberry cakes online in Hyderabad. Same-day (before 8 PM IST) & midnight delivery, plus flower-and-cake combos.',
     h1: 'Cake Delivery in Hyderabad',
     heroSummary:
       'Celebrate birthdays, wedding anniversaries, office milestones, and midnight surprises across Hyderabad with freshly prepared celebration cakes and paired rose bouquets from Spring Blossoms Florist (established July 2006 in Mehdipatnam).',
     dispatchNote:
-      'Direct local rider dispatch across 75+ serviceable Hyderabad PIN codes—never third-party courier shipping. Same-day standard delivery (order before 6:00 PM IST), fixed-time windows, and 11:00 PM – 11:59 PM midnight surprise slots.',
+      'Direct local rider dispatch across 75+ serviceable Hyderabad PIN codes—never third-party courier shipping. Same-day standard delivery (order before 8:00 PM IST), fixed-time windows, and 11:00 PM – 11:59 PM midnight surprise slots.',
     occasions: [
       {
         title: 'Birthday Cake Delivery in Hyderabad',
@@ -90,7 +90,7 @@ export const CAKE_CITY_HUBS: Record<'hyderabad' | 'secunderabad', CakeLocationCo
       },
       {
         heading: 'Transparent Delivery Slots, Cutoff Timings & Charges in Hyderabad',
-        body: 'Place your cake order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM IST) across verified Hyderabad PIN codes, or choose Morning, Afternoon, Evening, or Midnight Express (11:00 PM – 11:59 PM IST, ₹300) slots at checkout. First-time customers enjoy free standard delivery, and all repeat orders of ₹999 or above qualify for complimentary standard delivery (₹150 under ₹999).',
+        body: 'Place your cake order before 8:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM IST) across verified Hyderabad PIN codes, or choose Morning, Afternoon, Evening, or Midnight Express (11:00 PM – 11:59 PM IST, ₹300) slots at checkout. First-time customers enjoy free standard delivery, and all repeat orders of ₹999 or above qualify for complimentary standard delivery (₹150 under ₹999).',
       },
     ],
     popularLinks: [
@@ -102,7 +102,7 @@ export const CAKE_CITY_HUBS: Record<'hyderabad' | 'secunderabad', CakeLocationCo
     faqs: [
       {
         q: 'Can I get same-day cake delivery in Hyderabad today?',
-        a: 'Yes. Orders placed before 6:00 PM IST qualify for same-day standard delivery (9:00 AM – 9:00 PM IST) across all serviceable Hyderabad PIN codes, subject to availability.',
+        a: 'Yes. Orders placed before 8:00 PM IST qualify for same-day standard delivery (9:00 AM – 9:00 PM IST) across all serviceable Hyderabad PIN codes, subject to availability.',
       },
       {
         q: 'Which cake flavors are available for online delivery in Hyderabad?',
@@ -177,7 +177,7 @@ export const CAKE_CITY_HUBS: Record<'hyderabad' | 'secunderabad', CakeLocationCo
       },
       {
         heading: 'Same-Day, Fixed-Time & Midnight Cake Slots in Secunderabad',
-        body: 'Enter any serviceable Secunderabad PIN code (including 500003, 500011, 500016, 500056, 500062, 500094, and 500103) to confirm instant availability. Orders placed before 6:00 PM IST qualify for same-day standard delivery, with complimentary standard shipping on your first order and all orders ₹999+.',
+        body: 'Enter any serviceable Secunderabad PIN code (including 500003, 500011, 500016, 500056, 500062, 500094, and 500103) to confirm instant availability. Orders placed before 8:00 PM IST qualify for same-day standard delivery, with complimentary standard shipping on your first order and all orders ₹999+.',
       },
     ],
     popularLinks: [
@@ -255,7 +255,7 @@ export const HYDERABAD_CAKE_LOCATIONS: CakeLocationConfig[] = [
       },
       {
         heading: 'Reliable Delivery Windows & Free Delivery Benefits in PIN 500046',
-        body: 'Place orders before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM), or choose fixed Morning, Afternoon, Evening, or Midnight Express (11:00 PM – 11:59 PM, ₹300) slots. First-time orders and all orders of ₹999+ include free standard delivery to Gachibowli.',
+        body: 'Place orders before 8:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM), or choose fixed Morning, Afternoon, Evening, or Midnight Express (11:00 PM – 11:59 PM, ₹300) slots. First-time orders and all orders of ₹999+ include free standard delivery to Gachibowli.',
       },
     ],
     popularLinks: [
@@ -330,7 +330,7 @@ export const HYDERABAD_CAKE_LOCATIONS: CakeLocationConfig[] = [
       },
       {
         heading: 'Direct Same-Day & Midnight Hand-Delivery Across 500033 & 500096',
-        body: 'Both Jubilee Hills (500033) and Film Nagar (500096) sit on an easy direct corridor from our Mehdipatnam studio. Order before 6:00 PM IST for same-day standard delivery (free on first orders and ₹999+) or choose our 11:00 PM – 11:59 PM midnight surprise window.',
+        body: 'Both Jubilee Hills (500033) and Film Nagar (500096) sit on an easy direct corridor from our Mehdipatnam studio. Order before 8:00 PM IST for same-day standard delivery (free on first orders and ₹999+) or choose our 11:00 PM – 11:59 PM midnight surprise window.',
       },
     ],
     popularLinks: [
@@ -350,7 +350,7 @@ export const HYDERABAD_CAKE_LOCATIONS: CakeLocationConfig[] = [
       },
       {
         q: 'What is the cutoff for same-day cake delivery in Jubilee Hills?',
-        a: 'Place your order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM IST).',
+        a: 'Place your order before 8:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM IST).',
       },
       {
         q: 'Are custom greeting messages included with Jubilee Hills cake orders?',
@@ -429,7 +429,7 @@ export const HYDERABAD_CAKE_LOCATIONS: CakeLocationConfig[] = [
       },
       {
         q: 'How late can I place a same-day cake order for Banjara Hills?',
-        a: 'Order before 6:00 PM IST for same-day standard delivery between 9:00 AM and 9:00 PM IST.',
+        a: 'Order before 8:00 PM IST for same-day standard delivery between 9:00 AM and 9:00 PM IST.',
       },
     ],
     nearbyCakeSlugs: ['jubilee-hills', 'mehdipatnam', 'abids', 'madhapur'],
@@ -500,7 +500,7 @@ export const HYDERABAD_CAKE_LOCATIONS: CakeLocationConfig[] = [
       },
       {
         q: 'Can I order a cake today for evening delivery in Madhapur?',
-        a: 'Yes. Place your order before 6:00 PM IST for same-day standard delivery across PIN 500081.',
+        a: 'Yes. Place your order before 8:00 PM IST for same-day standard delivery across PIN 500081.',
       },
       {
         q: 'Can I pair a cake with sunflowers or roses for a Madhapur birthday?',
@@ -525,7 +525,7 @@ export const HYDERABAD_CAKE_LOCATIONS: CakeLocationConfig[] = [
     badge: 'Corporate & Same-Day Cake Delivery — PIN 500081',
     title: 'Cake Delivery in HITEC City, Hyderabad | Office & Birthday Cakes | SB Florist',
     metaDescription:
-      'Order fresh celebration cakes & flower combos to HITEC City IT parks, Mindspace & Cyber Towers (500081). Same-day delivery before 6 PM IST & midnight slots by SB Florist.',
+      'Order fresh celebration cakes & flower combos to HITEC City IT parks, Mindspace & Cyber Towers (500081). Same-day delivery before 8 PM IST & midnight slots by SB Florist.',
     h1: 'Cake Delivery in HITEC City, Hyderabad',
     heroSummary:
       'Celebrate team birthdays, project launches, work anniversaries, and colleague farewells across HITEC City—including Raheja Mindspace, Cyber Towers, and Inorbit Mall Road (PIN 500081)—with punctual cake and bouquet delivery.',
@@ -630,7 +630,7 @@ export const HYDERABAD_CAKE_LOCATIONS: CakeLocationConfig[] = [
       },
       {
         heading: 'Fast Central Delivery From Mehdipatnam Into PIN 500001',
-        body: 'Because Abids sits just down the Nampally corridor from our Rethi Bowli Road studio, orders arrive swiftly without long road exposure. Order before 6:00 PM IST for same-day delivery (free on your first order and orders ₹999+) or book our 11:00 PM – 11:59 PM midnight slot.',
+        body: 'Because Abids sits just down the Nampally corridor from our Rethi Bowli Road studio, orders arrive swiftly without long road exposure. Order before 8:00 PM IST for same-day delivery (free on your first order and orders ₹999+) or book our 11:00 PM – 11:59 PM midnight slot.',
       },
     ],
     popularLinks: [
@@ -646,7 +646,7 @@ export const HYDERABAD_CAKE_LOCATIONS: CakeLocationConfig[] = [
       },
       {
         q: 'Can I get same-day cake delivery in Abids?',
-        a: 'Yes. Place your order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM IST) across Abids.',
+        a: 'Yes. Place your order before 8:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM IST) across Abids.',
       },
       {
         q: 'What are the delivery charges for cakes in Abids?',
@@ -705,7 +705,7 @@ export const HYDERABAD_CAKE_LOCATIONS: CakeLocationConfig[] = [
       },
       {
         heading: 'Same-Day & Midnight Slots With Free Standard Delivery on ₹999+',
-        body: 'Order before 6:00 PM IST for same-day standard delivery across PIN 500089, or schedule our Midnight Express slot (11:00 PM – 11:59 PM, ₹300). First-time shoppers and orders of ₹999 or above enjoy complimentary standard delivery.',
+        body: 'Order before 8:00 PM IST for same-day standard delivery across PIN 500089, or schedule our Midnight Express slot (11:00 PM – 11:59 PM, ₹300). First-time shoppers and orders of ₹999 or above enjoy complimentary standard delivery.',
       },
     ],
     popularLinks: [
@@ -769,7 +769,7 @@ export const HYDERABAD_CAKE_LOCATIONS: CakeLocationConfig[] = [
       },
       {
         title: 'Last-Minute Same-Day Gifting',
-        detail: 'Order before 6:00 PM IST for dependable same-day hand-delivery right along Attapur Main Road and Pillar 143.',
+        detail: 'Order before 8:00 PM IST for dependable same-day hand-delivery right along Attapur Main Road and Pillar 143.',
         href: '/combos',
       },
     ],
@@ -792,7 +792,7 @@ export const HYDERABAD_CAKE_LOCATIONS: CakeLocationConfig[] = [
     faqs: [
       {
         q: 'How fast is cake delivery to Attapur (500048)?',
-        a: 'Attapur sits directly next to our Mehdipatnam studio along PVNR Expressway, making PIN 500048 one of our fastest local cake delivery routes. Orders before 6:00 PM IST arrive the same day.',
+        a: 'Attapur sits directly next to our Mehdipatnam studio along PVNR Expressway, making PIN 500048 one of our fastest local cake delivery routes. Orders before 8:00 PM IST arrive the same day.',
       },
       {
         q: 'Do you also deliver cakes toward Budvel and Rajendranagar from this corridor?',
@@ -855,7 +855,7 @@ export const HYDERABAD_CAKE_LOCATIONS: CakeLocationConfig[] = [
       },
       {
         heading: 'Same-Day, Midnight & Free Delivery Perks Across 500006, 500028 & 500057',
-        body: 'Enjoy complimentary standard delivery on your first order and on all orders ₹999+ (₹150 under ₹999). Place same-day orders before 6:00 PM IST or schedule our 11:00 PM – 11:59 PM midnight surprise slot with secure Razorpay checkout.',
+        body: 'Enjoy complimentary standard delivery on your first order and on all orders ₹999+ (₹150 under ₹999). Place same-day orders before 8:00 PM IST or schedule our 11:00 PM – 11:59 PM midnight surprise slot with secure Razorpay checkout.',
       },
     ],
     popularLinks: [
@@ -930,7 +930,7 @@ export const HYDERABAD_CAKE_LOCATIONS: CakeLocationConfig[] = [
       },
       {
         heading: 'Same-Day Cutoff & Complimentary Standard Shipping in 500072 & 500085',
-        body: 'Place your Kukatpally order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM IST). First-time customers and orders ₹999+ qualify for free standard delivery, with midnight surprise delivery available for ₹300.',
+        body: 'Place your Kukatpally order before 8:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM IST). First-time customers and orders ₹999+ qualify for free standard delivery, with midnight surprise delivery available for ₹300.',
       },
     ],
     popularLinks: [
@@ -1004,8 +1004,8 @@ export const HYDERABAD_CAKE_LOCATIONS: CakeLocationConfig[] = [
         body: 'Kondapur’s thriving residential communities near Botanical Garden, Whitefields, and Sarath City Capital Mall make paired cake-and-bouquet gifting effortless. Whether sending a classic Black Forest cake for a kid’s birthday or a Pink Roses & Orchid bouquet with Strawberry cake for an anniversary, we deliver straight to the tower or gate.',
       },
       {
-        heading: 'Same-Day Before 6 PM IST & Midnight Delivery Across PIN 500084',
-        body: 'Orders placed before 6:00 PM IST qualify for same-day standard delivery (9:00 AM – 9:00 PM IST), and midnight surprises (11:00 PM – 11:59 PM, ₹300) are available nightly. Enjoy complimentary standard delivery on first orders and orders ₹999+.',
+        heading: 'Same-Day Before 8 PM IST & Midnight Delivery Across PIN 500084',
+        body: 'Orders placed before 8:00 PM IST qualify for same-day standard delivery (9:00 AM – 9:00 PM IST), and midnight surprises (11:00 PM – 11:59 PM, ₹300) are available nightly. Enjoy complimentary standard delivery on first orders and orders ₹999+.',
       },
     ],
     popularLinks: [
@@ -1076,8 +1076,8 @@ export const HYDERABAD_CAKE_LOCATIONS: CakeLocationConfig[] = [
         body: 'From children’s birthday parties in Alkapoor Township to intimate midnight anniversaries at Lanco Hills and Chitrapuri Colony, our freshly baked cakes and flower-and-cake combos are packed safely and hand-carried upright so every layer arrives intact.',
       },
       {
-        heading: 'Same-Day Before 6 PM IST & Midnight Delivery in 500089 & 500104',
-        body: 'Place orders before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM IST, free on first orders and orders ₹999+) or choose Midnight Express (11:00 PM – 11:59 PM, ₹300).',
+        heading: 'Same-Day Before 8 PM IST & Midnight Delivery in 500089 & 500104',
+        body: 'Place orders before 8:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM IST, free on first orders and orders ₹999+) or choose Midnight Express (11:00 PM – 11:59 PM, ₹300).',
       },
     ],
     popularLinks: [
@@ -1093,7 +1093,7 @@ export const HYDERABAD_CAKE_LOCATIONS: CakeLocationConfig[] = [
       },
       {
         q: 'What is the cutoff time for same-day cake delivery in Manikonda?',
-        a: 'Order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM), or choose the 11:00 PM – 11:59 PM Midnight Express slot (₹300).',
+        a: 'Order before 8:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM), or choose the 11:00 PM – 11:59 PM Midnight Express slot (₹300).',
       },
       {
         q: 'Do Manikonda cake orders qualify for free delivery?',

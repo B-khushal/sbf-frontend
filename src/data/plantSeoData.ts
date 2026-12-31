@@ -107,7 +107,7 @@ const SHARED_PLANT_FAQS: PlantSeoFaq[] = [
   {
     question: "How are live plants packed and delivered in Hyderabad & Secunderabad?",
     answer:
-      "Every plant from our Hyderabad studio is hand-checked for healthy foliage, hydrated before dispatch, stabilized in protective sleeve packaging, and hand-delivered across Hyderabad and Secunderabad rather than shipped through rough third-party couriers. Same-day standard delivery is available for orders placed before 6:00 PM IST.",
+      "Every plant from our Hyderabad studio is hand-checked for healthy foliage, hydrated before dispatch, stabilized in protective sleeve packaging, and hand-delivered across Hyderabad and Secunderabad rather than shipped through rough third-party couriers. Same-day standard delivery is available for orders placed before 8:00 PM IST.",
   },
   {
     question: "Which indoor plants are easiest for beginners and gifting?",
@@ -241,7 +241,7 @@ const PLANTS_HUB_SECTIONS: PlantSeoSection[] = [
   },
   {
     h2: "Order Plants Online from SBF",
-    body: "Spring Blossoms Florist delivers fresh flowers, celebration cakes, and live plants across Hyderabad and Secunderabad—including Banjara Hills, Jubilee Hills, Gachibowli, Madhapur, HITEC City, Kondapur, Mehdipatnam, Begumpet, and Sainikpuri. Enjoy complimentary standard delivery on orders ₹999+ and on your first order, same-day delivery slots for orders placed before 6:00 PM IST, and direct studio assistance at +91 99496 83222 for bespoke plant gifting or bulk corporate planters.",
+    body: "Spring Blossoms Florist delivers fresh flowers, celebration cakes, and live plants across Hyderabad and Secunderabad—including Banjara Hills, Jubilee Hills, Gachibowli, Madhapur, HITEC City, Kondapur, Mehdipatnam, Begumpet, and Sainikpuri. Enjoy complimentary standard delivery on orders ₹999+ and on your first order, same-day delivery slots for orders placed before 8:00 PM IST, and direct studio assistance at +91 99496 83222 for bespoke plant gifting or bulk corporate planters.",
     highlights: [
       {
         h3: "Same-Day Plant Delivery in Hyderabad",

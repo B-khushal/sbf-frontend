@@ -532,7 +532,7 @@ export const NewYearCampaignPage: React.FC = () => {
               Hand-Delivered Across Hyderabad &amp; Secunderabad
             </h2>
             <p className="text-xs sm:text-sm leading-relaxed text-[#665E56]">
-              Order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM) or before
+              Order before 8:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM) or before
               8:00 PM IST for Midnight Express (10:00 PM – 12:00 AM) across Gachibowli, Jubilee
               Hills, Banjara Hills, Madhapur, HITEC City, Kondapur, and Secunderabad. Every order
               includes a complimentary printed New Year message card.

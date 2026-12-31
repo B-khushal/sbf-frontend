@@ -56,7 +56,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       },
       {
         heading: 'Same-Day, Midnight & Custom Walk-In Bouquets in Mehdipatnam',
-        body: 'Whether you are sending a surprise birthday bouquet to Vijay Nagar Colony, a midnight cake-and-rose combo to Humayun Nagar, or a respectful white condolence wreath in Mehdipatnam, orders placed before 6:00 PM IST qualify for same-day standard delivery (9:00 AM – 9:00 PM). First-time orders and orders of ₹999+ enjoy free standard delivery.'
+        body: 'Whether you are sending a surprise birthday bouquet to Vijay Nagar Colony, a midnight cake-and-rose combo to Humayun Nagar, or a respectful white condolence wreath in Mehdipatnam, orders placed before 8:00 PM IST qualify for same-day standard delivery (9:00 AM – 9:00 PM). First-time orders and orders of ₹999+ enjoy free standard delivery.'
       }
     ],
     popularGifts: [
@@ -72,7 +72,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       },
       {
         q: 'Which Mehdipatnam PIN codes are covered for same-day delivery?',
-        a: 'We deliver directly across 500006 (Karwan / Rethi Bowli / Mehdipatnam), 500028 (Humayun Nagar / Shantinagar), and 500057 (Vijay Nagar Colony) with orders placed before 6:00 PM IST arriving the same day.'
+        a: 'We deliver directly across 500006 (Karwan / Rethi Bowli / Mehdipatnam), 500028 (Humayun Nagar / Shantinagar), and 500057 (Vijay Nagar Colony) with orders placed before 8:00 PM IST arriving the same day.'
       },
       {
         q: 'What are the delivery charges for Mehdipatnam orders?',
@@ -127,7 +127,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       },
       {
         q: 'How fast is same-day flower delivery to Banjara Hills?',
-        a: 'Because Banjara Hills sits just minutes from our Mehdipatnam studio via Masab Tank, orders placed before 6:00 PM IST are hand-delivered the same day during our 9:00 AM – 9:00 PM delivery window.'
+        a: 'Because Banjara Hills sits just minutes from our Mehdipatnam studio via Masab Tank, orders placed before 8:00 PM IST are hand-delivered the same day during our 9:00 AM – 9:00 PM delivery window.'
       },
       {
         q: 'Do you offer midnight flower and cake delivery in Banjara Hills?',
@@ -182,7 +182,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       },
       {
         q: 'What is the cutoff time for same-day delivery to Jubilee Hills?',
-        a: 'Place your order before 6:00 PM IST for same-day standard delivery between 9:00 AM and 9:00 PM. First orders and orders ₹999+ qualify for free standard delivery.'
+        a: 'Place your order before 8:00 PM IST for same-day standard delivery between 9:00 AM and 9:00 PM. First orders and orders ₹999+ qualify for free standard delivery.'
       },
       {
         q: 'Can I send housewarming plants or vase arrangements to Jubilee Hills?',
@@ -225,7 +225,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       },
       {
         heading: 'How to Order Online Flower Delivery in Gachibowli in 3 Simple Steps',
-        body: '1) Browse our live bouquets, roses, gift hampers, or cakes and pick your preferred arrangement or stem count. 2) Enter the Gachibowli delivery PIN code (500046), recipient phone number, tower/flat or office reception details, and your complimentary greeting card message. 3) Choose Same-Day Standard Delivery (9:00 AM – 9:00 PM; place orders before 6:00 PM IST, free on your first order and orders ₹999+) or Midnight Delivery (11:00 PM – 11:59 PM, ₹300) and complete checkout securely via Razorpay.'
+        body: '1) Browse our live bouquets, roses, gift hampers, or cakes and pick your preferred arrangement or stem count. 2) Enter the Gachibowli delivery PIN code (500046), recipient phone number, tower/flat or office reception details, and your complimentary greeting card message. 3) Choose Same-Day Standard Delivery (9:00 AM – 9:00 PM; place orders before 8:00 PM IST, free on your first order and orders ₹999+) or Midnight Delivery (11:00 PM – 11:59 PM, ₹300) and complete checkout securely via Razorpay.'
       }
     ],
     popularGifts: [
@@ -239,7 +239,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
     faqs: [
       {
         q: 'Does Spring Blossoms Florist offer same-day flower delivery in Gachibowli?',
-        a: 'Yes. Place your online order before 6:00 PM IST for same-day standard flower delivery across Gachibowli (PIN 500046) during our 9:00 AM – 9:00 PM window. Standard delivery is free on your first order and on orders ₹999+ (₹150 for orders below ₹999).'
+        a: 'Yes. Place your online order before 8:00 PM IST for same-day standard flower delivery across Gachibowli (PIN 500046) during our 9:00 AM – 9:00 PM window. Standard delivery is free on your first order and on orders ₹999+ (₹150 for orders below ₹999).'
       },
       {
         q: 'Do you deliver flowers and cakes to apartments, hostels, and offices in Gachibowli?',
@@ -275,7 +275,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
     landmarks: ['Cyber Towers & Cyber Gateway', 'Raheja Mindspace IT Park', 'Shilparamam & HITEX Corridor', 'Inorbit Mall Road', 'Corporate Towers & Tech Campuses'],
     badge: 'Corporate & Same-Day Flower Delivery — 500081',
     title: 'Flower Delivery in HITEC City, Hyderabad | Office & Same-Day | SB Florist',
-    metaDescription: 'Order fresh flower bouquets, executive orchid arrangements, indoor office plants & cakes for HITEC City (500081), Hyderabad. Same-day delivery before 6 PM IST.',
+    metaDescription: 'Order fresh flower bouquets, executive orchid arrangements, indoor office plants & cakes for HITEC City (500081), Hyderabad. Same-day delivery before 8 PM IST.',
     h1: 'Flower Delivery in HITEC City, Hyderabad',
     heroSummary: 'Send executive orchid bouquets, sleek glass vase arrangements, air-purifying desk plants, and birthday cake combos directly to HITEC City IT parks, Cyber Towers, Mindspace offices, and nearby residences in PIN 500081.',
     dispatchNote: 'Timed daytime office reception deliveries and evening residential drops across Cyberabad / HITEC City (PIN 500081).',
@@ -286,7 +286,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       },
       {
         heading: 'Effortless Same-Day Birthday & Anniversary Gifting in 500081',
-        body: 'Forgot an office birthday or planning a surprise before heading home from Mindspace? Order online before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM), with free standard delivery on your first order and on all orders ₹999+.'
+        body: 'Forgot an office birthday or planning a surprise before heading home from Mindspace? Order online before 8:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM), with free standard delivery on your first order and on all orders ₹999+.'
       }
     ],
     popularGifts: [
@@ -306,7 +306,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       },
       {
         q: 'Do you offer same-day flower and cake combos in HITEC City?',
-        a: 'Yes. Place your order before 6:00 PM IST for same-day delivery across HITEC City and neighboring Madhapur and Kondapur.'
+        a: 'Yes. Place your order before 8:00 PM IST for same-day delivery across HITEC City and neighboring Madhapur and Kondapur.'
       },
       {
         q: 'Can we arrange bulk bouquets or plants for a HITEC City corporate event?',
@@ -449,7 +449,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       },
       {
         heading: 'Reliable Delivery Across Malakpet Colony, TV Tower & Moosarambagh',
-        body: 'Orders placed before 6:00 PM IST qualify for same-day hand-delivery between 9:00 AM and 9:00 PM across PIN codes 500036 and 500047. First-time shoppers and orders of ₹999 or more receive complimentary standard delivery.'
+        body: 'Orders placed before 8:00 PM IST qualify for same-day hand-delivery between 9:00 AM and 9:00 PM across PIN codes 500036 and 500047. First-time shoppers and orders of ₹999 or more receive complimentary standard delivery.'
       }
     ],
     popularGifts: [
@@ -516,7 +516,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
     faqs: [
       {
         q: 'Do you cover KPHB Colony and JNTU Kukatpally for same-day delivery?',
-        a: 'Yes. Both 500072 (Kukatpally / Vivekananda Nagar) and 500085 (JNTU Kukatpally / KPHB) are serviceable for same-day delivery when ordered before 6:00 PM IST.'
+        a: 'Yes. Both 500072 (Kukatpally / Vivekananda Nagar) and 500085 (JNTU Kukatpally / KPHB) are serviceable for same-day delivery when ordered before 8:00 PM IST.'
       },
       {
         q: 'Is midnight cake and flower delivery available in Kukatpally?',
@@ -559,7 +559,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       },
       {
         heading: 'Dependable Same-Day & 11 PM Midnight Celebrations in 500084',
-        body: 'Whether coordinating a midnight birthday cake and rose surprise at a Kondapur gated society or sending a same-day thank-you bouquet near Sarath City Mall, place your order before 6:00 PM IST for same-day delivery with free standard shipping on first orders and orders ₹999+.'
+        body: 'Whether coordinating a midnight birthday cake and rose surprise at a Kondapur gated society or sending a same-day thank-you bouquet near Sarath City Mall, place your order before 8:00 PM IST for same-day delivery with free standard shipping on first orders and orders ₹999+.'
       }
     ],
     popularGifts: [
@@ -579,7 +579,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       },
       {
         q: 'What is the same-day flower delivery cutoff for Kondapur?',
-        a: 'Orders placed before 6:00 PM IST are delivered the same day between 9:00 AM and 9:00 PM.'
+        a: 'Orders placed before 8:00 PM IST are delivered the same day between 9:00 AM and 9:00 PM.'
       },
       {
         q: 'How much is midnight flower delivery in Kondapur?',
@@ -667,7 +667,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       },
       {
         heading: 'Punctual Same-Day & Midnight Hand-Delivery Across 500082 & 500041',
-        body: 'Place your order before 6:00 PM IST for same-day delivery across Somajiguda, Irrum Manzil Colony, and Raj Bhavan Road. Every order comes fresh from our Mehdipatnam studio with free standard delivery on first orders and orders ₹999+.'
+        body: 'Place your order before 8:00 PM IST for same-day delivery across Somajiguda, Irrum Manzil Colony, and Raj Bhavan Road. Every order comes fresh from our Mehdipatnam studio with free standard delivery on first orders and orders ₹999+.'
       }
     ],
     popularGifts: [
@@ -687,7 +687,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       },
       {
         q: 'How soon can flowers reach Somajiguda from your studio?',
-        a: 'Somajiguda is a direct central-city drive from our Mehdipatnam studio via Khairatabad; orders placed before 6:00 PM IST arrive the same day between 9:00 AM and 9:00 PM.'
+        a: 'Somajiguda is a direct central-city drive from our Mehdipatnam studio via Khairatabad; orders placed before 8:00 PM IST arrive the same day between 9:00 AM and 9:00 PM.'
       },
       {
         q: 'Do you provide GST/order invoices for corporate flower orders in Somajiguda?',
@@ -722,7 +722,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       },
       {
         heading: 'Fast Central Dispatch for Birthdays, Festivals & Condolence Tributes',
-        body: 'Situated just a short drive from our Mehdipatnam design studio, PIN 500001 receives punctual hand-delivery without courier delays. Order before 6:00 PM IST for same-day delivery (9:00 AM – 9:00 PM) or reserve our 11:00 PM – 11:59 PM midnight surprise slot with complimentary delivery on first orders and orders ₹999+.'
+        body: 'Situated just a short drive from our Mehdipatnam design studio, PIN 500001 receives punctual hand-delivery without courier delays. Order before 8:00 PM IST for same-day delivery (9:00 AM – 9:00 PM) or reserve our 11:00 PM – 11:59 PM midnight surprise slot with complimentary delivery on first orders and orders ₹999+.'
       }
     ],
     popularGifts: [
@@ -738,7 +738,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       },
       {
         q: 'Can I send a flower and cake combo to Abids on the same day?',
-        a: 'Yes. Place your order before 6:00 PM IST to receive freshly tied bouquets paired with Chocolate, Black Forest, Butterscotch, Pineapple, or Red Velvet cakes the very same day.'
+        a: 'Yes. Place your order before 8:00 PM IST to receive freshly tied bouquets paired with Chocolate, Black Forest, Butterscotch, Pineapple, or Red Velvet cakes the very same day.'
       },
       {
         q: 'What are the delivery charges for Abids (500001)?',
@@ -777,7 +777,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       },
       {
         heading: 'Seamless Same-Day & Midnight Delivery Along the Narsingi – ORR Belt',
-        body: 'Our riders travel directly from our Mehdipatnam studio along the Tolichowki–Manikonda corridor into PIN 500089. Place orders before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM) or schedule our 11:00 PM – 11:59 PM midnight surprise delivery with free standard shipping on first orders and orders ₹999+.'
+        body: 'Our riders travel directly from our Mehdipatnam studio along the Tolichowki–Manikonda corridor into PIN 500089. Place orders before 8:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM) or schedule our 11:00 PM – 11:59 PM midnight surprise delivery with free standard shipping on first orders and orders ₹999+.'
       }
     ],
     popularGifts: [
@@ -832,7 +832,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       },
       {
         heading: 'Family Birthdays, Anniversaries & Midnight Combos Across PIN 500048',
-        body: 'Attapur’s growing apartment communities and family homes love pairing hand-tied flowers with oven-fresh cakes for birthdays, Eid, Diwali, and wedding anniversaries. Order before 6:00 PM IST for same-day delivery (free on your 1st order and orders ₹999+) or book our 11:00 PM – 11:59 PM midnight surprise slot.'
+        body: 'Attapur’s growing apartment communities and family homes love pairing hand-tied flowers with oven-fresh cakes for birthdays, Eid, Diwali, and wedding anniversaries. Order before 8:00 PM IST for same-day delivery (free on your 1st order and orders ₹999+) or book our 11:00 PM – 11:59 PM midnight surprise slot.'
       }
     ],
     popularGifts: [
@@ -886,7 +886,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       },
       {
         heading: 'Same-Day & Midnight Gifting for Birthdays, Anniversaries & Family Gatherings',
-        body: 'From classic 10- and 20-stem red rose bouquets paired with Chocolate or Pineapple cakes to vibrant mixed flower baskets for housewarmings and family festivals, place orders before 6:00 PM IST for same-day delivery with complimentary standard delivery on first orders and orders ₹999+.'
+        body: 'From classic 10- and 20-stem red rose bouquets paired with Chocolate or Pineapple cakes to vibrant mixed flower baskets for housewarmings and family festivals, place orders before 8:00 PM IST for same-day delivery with complimentary standard delivery on first orders and orders ₹999+.'
       }
     ],
     popularGifts: [
@@ -902,7 +902,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       },
       {
         q: 'What is the same-day delivery cutoff for Budvel orders?',
-        a: 'Order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM). Midnight surprise delivery (11:00 PM – 11:59 PM) is also available for ₹300.'
+        a: 'Order before 8:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM). Midnight surprise delivery (11:00 PM – 11:59 PM) is also available for ₹300.'
       },
       {
         q: 'How are flowers and cakes kept fresh on the way to Budvel?',
@@ -940,7 +940,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       },
       {
         heading: 'Same-Day & Midnight Secunderabad Delivery Across 500094 & 500103',
-        body: 'Whether sending a surprise midnight birthday cake to Vayupuri, a Mother’s Day carnation basket to Defence Colony, or an indoor jade plant to Saket, orders placed before 6:00 PM IST arrive the same day—with free standard delivery on first orders and orders ₹999+.'
+        body: 'Whether sending a surprise midnight birthday cake to Vayupuri, a Mother’s Day carnation basket to Defence Colony, or an indoor jade plant to Saket, orders placed before 8:00 PM IST arrive the same day—with free standard delivery on first orders and orders ₹999+.'
       }
     ],
     popularGifts: [
@@ -994,8 +994,8 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
         body: 'Home to bustling IT families and film-fraternity residences around Lanco Hills, Chitrapuri Colony, Alkapoor Township, and OU Colony, Manikonda is one of our fastest-growing same-day delivery corridors. Every order—from 20-stem blush rose bouquets and purple Dendrobium orchids to auspicious indoor jade and peace lily planters—is styled fresh to order at our nearby Mehdipatnam studio.'
       },
       {
-        heading: 'Same-Day Before 6 PM & Midnight Surprise Combos Across 500089 & 500104',
-        body: 'Skip crowded traffic on Manikonda Main Road. Place your order before 6:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM, free on your first order and orders ₹999+) or book our 11:00 PM – 11:59 PM Midnight Express slot (₹300) for unforgettable birthday and anniversary cake-and-flower surprises.'
+        heading: 'Same-Day Before 8 PM & Midnight Surprise Combos Across 500089 & 500104',
+        body: 'Skip crowded traffic on Manikonda Main Road. Place your order before 8:00 PM IST for same-day standard delivery (9:00 AM – 9:00 PM, free on your first order and orders ₹999+) or book our 11:00 PM – 11:59 PM Midnight Express slot (₹300) for unforgettable birthday and anniversary cake-and-flower surprises.'
       }
     ],
     popularGifts: [
@@ -1019,7 +1019,7 @@ export const HYDERABAD_LOCATIONS: HyderabadLocationConfig[] = [
       },
       {
         q: 'How fast do flowers arrive in Manikonda from your studio?',
-        a: 'Because our physical florist studio is located nearby in Mehdipatnam (Rethi Bowli Road, Pillar 32), bouquets reach Manikonda via the Tolichowki–Shaikpet corridor fresh, cool, and hydration-wrapped the same day when ordered before 6:00 PM IST.'
+        a: 'Because our physical florist studio is located nearby in Mehdipatnam (Rethi Bowli Road, Pillar 32), bouquets reach Manikonda via the Tolichowki–Shaikpet corridor fresh, cool, and hydration-wrapped the same day when ordered before 8:00 PM IST.'
       }
     ],
     nearbySlugs: ['narsingi', 'gachibowli', 'tolichowki', 'jubilee-hills'],

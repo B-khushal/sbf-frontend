@@ -335,7 +335,7 @@ const TimeSlotSelector = ({
       return true;
     }
 
-    // Check same-day delivery cutoff (6:00 PM IST) or if same-day is disabled in cart
+    // Check same-day delivery cutoff (8:00 PM IST) or if same-day is disabled in cart
     if (isSameDay(normalizedDate, today)) {
       const hasNoSameDayItem = items.some(item => item.sameDay === false);
       if (hasNoSameDayItem) {
@@ -345,7 +345,7 @@ const TimeSlotSelector = ({
       const now = new Date();
       const utcTime = now.getTime() + now.getTimezoneOffset() * 60000;
       const istTime = new Date(utcTime + 5.5 * 3600000);
-      if (istTime.getHours() >= 18) {
+      if (istTime.getHours() >= 20) {
         return true; // Disable today's date
       }
     }
@@ -677,7 +677,7 @@ const TimeSlotSelector = ({
       const currentHour = istTime.getHours() + (istTime.getMinutes() / 60);
 
       if (slot.id === 'same_day') {
-        return currentHour < 18; // 6 PM cutoff for same day
+        return currentHour < 20; // 8 PM cutoff for same day
       }
       if (slot.id === 'midnight') {
         return currentHour < 20; // 8 PM cutoff for midnight
@@ -729,7 +729,7 @@ const TimeSlotSelector = ({
       const currentHour = istTime.getHours() + (istTime.getMinutes() / 60);
 
       if (slot.id === 'same_day') {
-        return currentHour >= 18 ? 'Cutoff passed (6:00 PM)' : null;
+        return currentHour >= 20 ? 'Cutoff passed (8:00 PM)' : null;
       }
 
       if (slot.id === 'midnight') {
@@ -761,7 +761,7 @@ const TimeSlotSelector = ({
     const now = new Date();
     const utcTime = now.getTime() + now.getTimezoneOffset() * 60000;
     const istTime = new Date(utcTime + 5.5 * 3600000);
-    return istTime.getHours() >= 18;
+    return istTime.getHours() >= 20;
   };
 
   return (
@@ -772,7 +772,7 @@ const TimeSlotSelector = ({
           <div>
             <p className="text-sm font-bold text-amber-800">Same-Day Delivery Cutoff Warning</p>
             <p className="text-xs text-amber-700 leading-snug">
-              Same-day delivery is available only for orders placed before 6:00 PM. Please select the next available delivery date.
+              Same-day delivery is available only for orders placed before 8:00 PM. Please select the next available delivery date.
             </p>
           </div>
         </div>
@@ -885,7 +885,7 @@ const TimeSlotSelector = ({
             </div>
             <div className="mt-2.5">
               <p className="font-bold text-sm">{isToday ? 'Same Day Standard' : 'Standard Delivery'}</p>
-              <p className="text-[11px] text-slate-500">{isToday ? '9 AM - 9 PM • Cutoff 6:00 PM' : '9 AM - 9 PM • All Day Delivery'}</p>
+              <p className="text-[11px] text-slate-500">{isToday ? '9 AM - 9 PM • Cutoff 8:00 PM' : '9 AM - 9 PM • All Day Delivery'}</p>
             </div>
           </div>
 

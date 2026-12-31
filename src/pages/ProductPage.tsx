@@ -585,7 +585,7 @@ const ProductPage = () => {
                 <a href="/flower-delivery-secunderabad" className="font-semibold text-[#164B35] hover:underline">
                   Secunderabad
                 </a>
-                . Place orders before 6:00 PM IST for same-day plant delivery near you (9:00 AM – 9:00 PM) for home decor,
+                . Place orders before 8:00 PM IST for same-day plant delivery near you (9:00 AM – 9:00 PM) for home decor,
                 office desks, housewarmings, birthdays, and thoughtful green gifting.
               </p>
               <div className="flex flex-wrap gap-2 text-xs font-semibold">
@@ -639,7 +639,7 @@ const ProductPage = () => {
                 <a href="/flower-delivery-secunderabad" className="font-semibold text-rose-700 hover:underline">
                   Secunderabad
                 </a>
-                . Place orders before 6:00 PM IST for same-day delivery (9:00 AM – 9:00 PM) or before 8:00 PM IST for
+                . Place orders before 8:00 PM IST for same-day delivery (9:00 AM – 9:00 PM) or before 8:00 PM IST for
                 Midnight Express (10:00 PM – 12:00 AM).
                 {!isSympathyProduct && (
                   <>

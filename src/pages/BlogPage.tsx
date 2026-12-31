@@ -169,7 +169,7 @@ const FALLBACK_BLOG_POSTS: BlogPostSummary[] = [
     slug: 'flower-delivery-across-hyderabad-service-areas',
     title: 'Flower & Cake Delivery Across Hyderabad: Service Areas, Verified PIN Codes & Delivery Guide',
     seoTitle: 'Flower & Cake Delivery Across Hyderabad: Service Areas & PIN Codes | SBFlorist',
-    metaDescription: 'Complete guide to Spring Blossoms Florist serviceable Hyderabad & Secunderabad localities, verified PIN codes, same-day 6 PM cutoff, free delivery rules & midnight slots.',
+    metaDescription: 'Complete guide to Spring Blossoms Florist serviceable Hyderabad & Secunderabad localities, verified PIN codes, same-day 8 PM cutoff, free delivery rules & midnight slots.',
     focusKeyword: 'Flower Delivery Across Hyderabad Service Areas',
     category: 'Local Guides',
     author: 'Spring Blossoms Operations Team',
