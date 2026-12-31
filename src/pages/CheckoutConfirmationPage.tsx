@@ -319,12 +319,35 @@ const CheckoutConfirmationPage = () => {
             setIsOrderDataFetched(true);
             console.log('✅ Order state updated successfully');
 
+            const orderIdentifier = String(
+              parsedOrder.id || parsedOrder._id || parsedOrder.orderNumber || ''
+            ).trim();
+
             marketingTracker.trackPurchase(
-              parsedOrder.id || parsedOrder._id || parsedOrder.orderNumber,
+              orderIdentifier,
               parsedOrder.orderNumber,
-              Number(parsedOrder.totalAmount || parsedOrder.finalTotal || 0)
+              Number(parsedOrder.totalAmount || parsedOrder.finalTotal || parsedOrder.total || 0)
             );
             marketingTracker.flush();
+
+            // Fire OpenAI pixel order_created conversion once per unique order
+            try {
+              const oaiqDedupKey = orderIdentifier ? `oaiq_order_created_${orderIdentifier}` : '';
+              const alreadyMeasured = oaiqDedupKey ? sessionStorage.getItem(oaiqDedupKey) === 'true' : false;
+              const oaiqFn = (window as unknown as { oaiq?: (...args: unknown[]) => void }).oaiq;
+              if (!alreadyMeasured && typeof oaiqFn === 'function') {
+                oaiqFn(
+                  "measure",
+                  "order_created",
+                  { type: "contents" }
+                );
+                if (oaiqDedupKey) {
+                  sessionStorage.setItem(oaiqDedupKey, 'true');
+                }
+              }
+            } catch (oaiqErr) {
+              console.warn('Non-blocking OpenAI pixel measure error:', oaiqErr);
+            }
 
             // Keep order data available in both storage layers for refreshes and hard redirects.
             if (!localOrder) {
